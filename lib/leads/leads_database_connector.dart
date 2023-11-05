@@ -1,0 +1,1389 @@
+import "package:flutter/foundation.dart";
+import "package:network/endpoints/leads/models/customer_detail_resp.dart";
+import "package:network/endpoints/leads/models/lead_resp.dart";
+import "package:network/endpoints/leads/models/leads_resp.dart";
+import "package:realm/realm.dart";
+
+import "lead_database_parser.dart";
+import "tables/add_on_product_option_master.dart";
+import "tables/asset_master.dart";
+import "tables/bank_master.dart";
+import "tables/change_of_business_unit_option_master.dart";
+import "tables/charge_master.dart";
+import "tables/customer_detail.dart";
+import "tables/customer_segment_master.dart";
+import "tables/dealer_master.dart";
+import "tables/deferral_reason_master.dart";
+import "tables/deferred_image_info.dart";
+import "tables/gender_master.dart";
+import "tables/insurance_combo_option_master.dart";
+import "tables/insurance_family_construct_master.dart";
+import "tables/lead_application.dart";
+import "tables/lead_info.dart";
+import "tables/pincode_master.dart";
+import "tables/relationship_master.dart";
+import "tables/residence_ownership_master.dart";
+import "tables/salesman_master.dart";
+import "tables/secondary_lead_source_details_master.dart";
+import "tables/secondary_lead_source_master.dart";
+import "tables/withdraw_reason.dart";
+
+abstract class LeadsDatabaseConnector {
+  List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfo> leads);
+
+  LeadApplicationDB storeLead({required LeadDetails details});
+
+  LeadApplicationDB queryLeadByApplicantId(
+      {required String leadId, required String applicantId});
+
+  LeadInfoDB queryLeadInfoByApplicantId(
+      {required String leadId, required String applicantId});
+
+  // Todo revisit, Why we need mobileNumber, can't we take applicantID from LeadDetails and fetch
+  LeadApplicationDB storeLeadToDatabase(
+      {required LeadDetails leadDetails, required String mobileNumber});
+
+  // Todo revisit, Why we need mobileNumber, can't we take applicantID from LeadDetails and fetch
+  SecondaryApplicantsDB storeCoApplicantToDatabase(
+      {required LeadDetails leadDetails, required String mobileNumber});
+
+  List<LeadInfoDB> queryAllLeads();
+
+  LeadApplicationDB queryLead(
+      {required String leadId, required String mobileNumber});
+
+  SecondaryApplicantsDB queryCoApplicant(
+      {required String leadId, required String mobileNumber});
+
+  List<SecondaryApplicantsDB>? queryCoApplicants({required String leadId});
+
+  List<SecondaryApplicantsDB>? queryGuarantors({required String leadId});
+
+  Future<void> addDealersDataToMasterDB();
+
+  Future<void> addAssetsDataToMasterDB();
+
+  Future<void> addPinCodeDataToMasterDB();
+
+  Future<void> addSalesmanDataToMasterDB();
+
+  Future<void> addResidenceOwnershipToMasterDB();
+
+  Future<void> addBankDataToMasterDB();
+
+  Future<void> addChargeDataToMasterDB();
+
+  Future<void> addRelationshipsDataToMasterDB();
+
+  Future<List<String>> queryCashFlowOptions();
+
+  List<RelationshipMasterDB> queryRelationshipsDataFromMasterDB();
+
+  Future<void> addGenderDataToMasterDB();
+
+  List<GenderMasterDB> queryGenderDataFromMasterDB();
+
+  Future<void> addFamilyConstructToMasterDB();
+
+  Future<void> addComboDataOptionsToMasterDB();
+
+  Future<void> addDeferralReasonDataToMasterDB();
+
+  Future<void> deleteMasterSyncDealersDataToDB();
+
+  Future<void> deleteMasterSyncAssetsDataToDB();
+
+  PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode});
+
+  List<String> queryDealerByNameInMaster({required String searchString});
+
+  List<String> queryDealerByCodeInMaster({required String searchString});
+
+  List<String> queryDealerLocationInMaster({required String searchString});
+
+  List<String> queryDealerDetailsBasedOnNameInMaster(
+      {required String searchString});
+
+  List<String> queryAssetDetailsBasedOnNameInMaster(
+      {required String searchString});
+
+  List<String> queryAssetNameInMaster({required String searchString});
+
+  List<String> queryPinCodeInMaster({required String searchString});
+
+  List<String> querySalesmanInMaster({required String searchString});
+
+  String queryAssetNameWithCodeInMaster({required String assetCode});
+
+  String querySalesmanNameInMaster({required String salesmanCode});
+
+  List<String> queryBankNameListInMaster({required String searchString});
+
+  List<String> queryNEFTCodeInBankMaster({required String searchString});
+
+  String queryBankNameInBankMaster({required String neftCode});
+
+  String queryChargeCodeInChargeMaster(
+      {required String autoFinCodeAndDescription});
+
+  String queryIdInBankMaster({required String neftCode});
+
+  AssetMasterDB queryAssetsListFromMaster({required String assetName});
+
+  DealerMasterDB queryDealersListFromMaster({required String dealerCode});
+
+  void addWithdrawOptionsToDB();
+
+  List<WithdrawReasonDB> queryWithdrawOptions();
+
+  void addChangeOfBusinessUnitOptionsToDB();
+
+  List<String> queryChangeOfBusinessUnitOptions();
+
+  List<String> queryAddOnProductListFromMaster();
+
+  Future<void> saveAddOnProductListToMasterDB();
+
+  Future<void> addCustomerSegmentDataToMasterDB();
+
+  List<String> querySubSegmentListFromMaster({required String customerSegment});
+
+  List<String> getResidenceOwnershipListFromMaster();
+
+  List<String> queryAddressProofTypeListFromMaster(
+      {required String residenceOwnership});
+
+  List<String> queryCustomerSegmentListFromMaster();
+
+  InsuranceComboOptionMasterDB queryComboOptionFromPremiumId(String premiumId);
+
+  InsuranceFamilyConstructMasterDB fetchFamilyConstructNameFromCode(
+      String familyConstructCode);
+
+  List<String> querySecondarySourceListInMaster();
+
+  Future<void> saveSecondarySourceListToMasterDB();
+
+  Future<void> addSecondarySourceDataToMasterDB();
+
+  List<InsuranceFamilyConstructMasterDB>? queryFamilyConstruct();
+
+  List<String> querySecondarySourceNameAndCodeInMaster(
+      {required String searchString});
+
+  List<InsuranceComboOptionMasterDB>? queryComboOptions(
+      {required String familyConstructCode});
+
+  CustomerDetailDB? storeCustomerDetailsToDatabase(
+      {required CustomerDetail customerDetail,
+      required String leadId,
+      required String customerId});
+
+  CustomerDetailDB? queryCustomerDetail(
+      {required String leadId, required String customerId});
+
+  List<String> queryAllDeferralReasonsInMaster();
+
+  Future<void> addDeferredImageInfoToDB(
+      {required String leadId,
+      required String applicantId,
+      required String imageCategory,
+      required Map<String, dynamic> data});
+
+  DeferredImageInfoDB? getDeferredImageInfoFromDB(
+      {required String leadId,
+      required String applicantId,
+      required String imageCategory});
+
+  Future<void> deleteDeferredImageInfoInDB(
+      {required String leadId,
+      required String applicantId,
+      required String imageCategory});
+}
+
+class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
+  final Realm _realm;
+
+  LeadsDatabaseConnectorImpl({required int buildNumber})
+      : _realm = Realm(Configuration.local([
+          LeadInfoDB.schema,
+          LeadApplicationDB.schema,
+          LeadHeaderCardDB.schema,
+          PrimaryApplicantDB.schema,
+          PrimaryStagesDB.schema,
+          SubStagesDB.schema,
+          SecondaryApplicantDB.schema,
+          SecondaryApplicantsDB.schema,
+          FieldsDB.schema,
+          TabsDB.schema,
+          TabFieldsDB.schema,
+          DealerMasterDB.schema,
+          AssetMasterDB.schema,
+          ChargeMasterDB.schema,
+          PinCodeMasterDB.schema,
+          SalesmanMasterDB.schema,
+          RelationshipMasterDB.schema,
+          GenderMasterDB.schema,
+          WithdrawReasonDB.schema,
+          AddOnProductOptionMasterDB.schema,
+          CustomerSegmentMasterDB.schema,
+          SecondaryLeadSourceMasterDB.schema,
+          SecondaryLeadSourceDetailsMasterDB.schema,
+          ResidenceOwnershipMasterDB.schema,
+          ChangeOfBusinessUnitMasterDB.schema,
+          LeadOfferCardsDB.schema,
+          OfferDataDB.schema,
+          DocumentCardDB.schema,
+          BankAccountDetailsDB.schema,
+          TemplateOptionDB.schema,
+          AddOnDB.schema,
+          SalesmanPayoutDB.schema,
+          SalesmanDB.schema,
+          LabelModelDB.schema,
+          BankMasterDB.schema,
+          InsuranceComboOptionMasterDB.schema,
+          InsuranceFamilyConstructMasterDB.schema,
+          CustomerDetailDB.schema,
+          CustomerAddressesDB.schema,
+          DeferralReasonMasterDB.schema,
+          DeferredImageInfoDB.schema,
+        ], schemaVersion: buildNumber)) {
+    if (kDebugMode) {
+      print(_realm.config.path);
+    }
+  }
+
+  @override
+  List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfo> leads) {
+    _markAllRecordsAsInActive();
+    for (var eachLeads in leads) {
+      _realm.write(
+        () => _realm.add(
+            LeadInfoDB(eachLeads.leadId,
+                leadId: eachLeads.leadId,
+                userId: eachLeads.userId,
+                mobileNumber: eachLeads.mobileNumber,
+                firstName: eachLeads.firstName,
+                lastName: eachLeads.lastName,
+                applicantId: eachLeads.applicantId,
+                applicationId: eachLeads.applicationId,
+                customerUUID: eachLeads.customerUUID,
+                isActive: true),
+            update: true),
+      );
+    }
+    _removeAllInActiveRecords();
+    // Query all leads
+    return queryAllLeads();
+  }
+
+  @override
+  LeadApplicationDB storeLead({required LeadDetails details}) {
+    final loanApplication = _realm.write<LeadApplicationDB>(() {
+      return _realm.add(
+        leadApplicationDBModel(details),
+        update: true,
+      );
+    });
+    return loanApplication;
+  }
+
+  @override
+  LeadApplicationDB storeLeadToDatabase(
+      {required LeadDetails leadDetails, required String mobileNumber}) {
+    _realm.write(
+      () => _realm.add(
+        leadApplicationDBModel(leadDetails),
+        update: true,
+      ),
+    );
+    return queryLead(leadId: leadDetails.leadId, mobileNumber: mobileNumber);
+  }
+
+  @override
+  SecondaryApplicantsDB storeCoApplicantToDatabase(
+      {required LeadDetails leadDetails, required String mobileNumber}) {
+    _realm.write(
+      () => _realm.add(
+        leadApplicationDBModel(leadDetails),
+        update: true,
+      ),
+    );
+    return queryCoApplicant(
+        leadId: leadDetails.leadId, mobileNumber: mobileNumber);
+  }
+
+  @override
+  List<LeadInfoDB> queryAllLeads() {
+    final allLeads = _realm.all<LeadInfoDB>();
+    return allLeads.toList();
+  }
+
+  @override
+  LeadApplicationDB queryLead(
+      {required String leadId, required String mobileNumber}) {
+    String uniqueId = "$leadId.$mobileNumber";
+    final LeadApplicationDB lead =
+        _realm.query<LeadApplicationDB>("uniqueId == \$0", [uniqueId]).first;
+    return lead;
+  }
+
+  @override
+  LeadInfoDB queryLeadInfoByApplicantId(
+      {required String leadId, required String applicantId}) {
+    return _realm.query<LeadInfoDB>(
+        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+  }
+
+  @override
+  LeadApplicationDB queryLeadByApplicantId(
+      {required String leadId, required String applicantId}) {
+    return _realm.query<LeadApplicationDB>(
+        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+  }
+
+  @override
+  SecondaryApplicantsDB queryCoApplicant(
+      {required String leadId, required String mobileNumber}) {
+    String uniqueId = "$leadId.$mobileNumber";
+    final SecondaryApplicantsDB lead = _realm
+        .query<SecondaryApplicantsDB>("uniqueId == \$0", [uniqueId]).first;
+    return lead;
+  }
+
+  @override
+  List<SecondaryApplicantsDB>? queryCoApplicants({required String leadId}) {
+    final LeadApplicationDB lead =
+        _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
+    List<SecondaryApplicantsDB>? coApplicantsList = lead.coApplicants;
+    return coApplicantsList;
+  }
+
+  @override
+  List<SecondaryApplicantsDB>? queryGuarantors({required String leadId}) {
+    final LeadApplicationDB lead =
+        _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
+    List<SecondaryApplicantsDB>? coApplicantsList = lead.guarantors;
+    return coApplicantsList;
+  }
+
+  // -------- private methods -------- //
+  void _markAllRecordsAsInActive() {
+    final allLeads = _realm.all<LeadInfoDB>();
+    final allHeaders = _realm.all<LeadHeaderCardDB>();
+    final allPrimary = _realm.all<PrimaryApplicantDB>();
+    final allPrimaryStages = _realm.all<PrimaryStagesDB>();
+    final allSubStages = _realm.all<SubStagesDB>();
+    final allFields = _realm.all<FieldsDB>();
+
+    _realm.write(() => {
+          for (var element in allLeads) {element.isActive = false},
+          for (var element in allHeaders) {element.isActive = false},
+          for (var element in allPrimary) {element.isActive = false},
+          for (var element in allPrimaryStages) {element.isActive = false},
+          for (var element in allSubStages) {element.isActive = false},
+          for (var element in allFields) {element.isActive = false},
+        });
+  }
+
+  void _removeAllInActiveRecords() {
+    final allLeads = _realm.query<LeadInfoDB>("isActive == false");
+    // final alLeadApplication =
+    //     _realm.query<LeadApplicationDB>("isActive == false");
+    // final allHeaders = _realm.query<LeadHeaderCardDB>("isActive == false");
+    // final allPrimary = _realm.query<PrimaryApplicantDB>("isActive == false");
+    // final allPrimaryStages = _realm.query<PrimaryStagesDB>("isActive == false");
+    // final allSubStages = _realm.query<SubStagesDB>("isActive == false");
+    // final allFields = _realm.query<FieldsDB>("isActive == false");
+
+    // LeadApplicationDB.schema,
+
+    _realm.write(() => {
+          if (allLeads.isNotEmpty) _realm.deleteMany(allLeads),
+          // if (alLeadApplication.isNotEmpty)
+          //   _realm.deleteMany(alLeadApplication),
+          // if (allHeaders.isNotEmpty) _realm.deleteMany(allHeaders),
+          // if (allPrimary.isNotEmpty) _realm.deleteMany(allPrimary),
+          // if (allPrimaryStages.isNotEmpty) _realm.deleteMany(allPrimaryStages),
+          // if (allSubStages.isNotEmpty) _realm.deleteMany(allSubStages),
+          // if (allFields.isNotEmpty) _realm.deleteMany(allFields)
+        });
+  }
+
+  @override
+  Future<void> addDealersDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<DealerMasterDB>();
+      _realm.addAll([
+        DealerMasterDB("DN4120", "Raju bhai", "10000", true,
+            location: ["Delhi", "Banglore"]),
+        DealerMasterDB("DN4121", "Mahesh Sharma", "20000", true,
+            location: ["Dehradun", "Daman", "Odisha"]),
+        DealerMasterDB("DS4123", "Rajender Kumar", "15000", true,
+            location: ["Daman", "Diu", "Mumbai"]),
+        DealerMasterDB("DS4124", "Priya Mehta", "13000", true,
+            location: ["Mumbai", "Banglore"]),
+        DealerMasterDB("DP4125", "Aman Singh", "21000", true,
+            location: ["Pune", "Hyderabad"]),
+        DealerMasterDB("DP4126", "Kamal bhai", "9000", true,
+            location: ["Pune", "Gujarat"]),
+        DealerMasterDB("DA4127", "Karan kundra", "15000", true,
+            location: ["Thane", "Jammu"]),
+        DealerMasterDB("DA4128", "Salman bhai", "10000", true,
+            location: ["Thane", "Punjab"]),
+        DealerMasterDB("DR4129", "Ritik Mehta", "8000", true,
+            location: ["Chennai", "Kerela"]),
+        DealerMasterDB("DR41210", "Mahinder Arora", "18000", true,
+            location: ["Chennai", "Tamil Nadu"]),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addAssetsDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<AssetMasterDB>();
+      _realm.addAll([
+        AssetMasterDB("1", "Venue", 1034345.00, true),
+        AssetMasterDB("2", "Mahindra", 1034345.00, true),
+        AssetMasterDB("3", "Hyundai", 1034345.00, true),
+        AssetMasterDB("4", "Scorpio", 10343091.00, true),
+        AssetMasterDB("5", "Maruti", 10343234.00, true),
+        AssetMasterDB("6", "BMW", 1034378.00, true),
+        AssetMasterDB("7", "BMW2", 10343290.00, true),
+        AssetMasterDB("8", "Venue3", 1034345.00, true),
+        AssetMasterDB("9", "Venue4", 1034123.00, true),
+        AssetMasterDB("10", "Venue5", 1034378.00, true),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addPinCodeDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<PinCodeMasterDB>();
+      _realm.addAll([
+        PinCodeMasterDB("110086", "Begumpur", "North West Delhi",
+            "North West Delhi", "DELHI"),
+        PinCodeMasterDB("509210", "Abhangapur", "Mahabub Nagar",
+            "Mahabub Nagar", "ANDHRA PRADESH"),
+        PinCodeMasterDB("786181", "Alubari", "Margherita", "Tinsukia", "ASSAM"),
+        PinCodeMasterDB("403704", "Calem", "Sanguem", "South Goa", "GOA"),
+        PinCodeMasterDB(
+            "678601", "Alanallur", "Mannarkad", "Palakkad", "KERALA"),
+        PinCodeMasterDB("639001", "Karur West", "Karur", "Karur", "TAMIL NADU"),
+        PinCodeMasterDB(
+            "413216", "Basalegaon", "Akkalkot", "Solapur", "MAHARASHTRA"),
+        PinCodeMasterDB(
+            "571121", "Beeravalu", "Heggadadevankote", "Mysore", "KARNATAKA"),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addSalesmanDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<SalesmanMasterDB>();
+      _realm.addAll([
+        SalesmanMasterDB("1", "Raju bhai", "Delhi", "5000"),
+        SalesmanMasterDB("2", "Mahesh Sharma", "Dehradun", "5000"),
+        SalesmanMasterDB("3", "Rajender Kumar", "Daman", "5000"),
+        SalesmanMasterDB("4", "Priya Mehta", "Mumbai", "5000"),
+        SalesmanMasterDB("5", "Aman Singh", "Pune", "5000"),
+        SalesmanMasterDB("6", "Kamal bhai", "Pune", "5000"),
+        SalesmanMasterDB("7", "Karan kundra", "Thane", "5000"),
+        SalesmanMasterDB("8", "Salman bhai", "Thane", "5000"),
+        SalesmanMasterDB("9", "Ritik Mehta", "Chennai", "5000"),
+        SalesmanMasterDB("10", "Mahinder Arora", "Chennai", "5000"),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addResidenceOwnershipToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<ResidenceOwnershipMasterDB>();
+      _realm.addAll([
+        ResidenceOwnershipMasterDB(ObjectId(), "Self-owned", addressProofType: [
+          "Aadhaar Card(Preferred)",
+          "Passport",
+          "Driving License",
+          "Voter ID",
+          "NREGA Card"
+        ]),
+        ResidenceOwnershipMasterDB(ObjectId(), "Rented", addressProofType: [
+          "Aadhaar Card(Preferred)",
+          "Passport",
+          "Driving License",
+          "Voter ID",
+          "NREGA Card"
+        ]),
+        ResidenceOwnershipMasterDB(ObjectId(), "Family owned",
+            addressProofType: [
+              "Aadhaar Card(Preferred)",
+              "Passport",
+              "Driving License",
+              "Voter ID",
+              "NREGA Card"
+            ]),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addBankDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<BankMasterDB>();
+      _realm.addAll([
+        BankMasterDB("2f9bf993-d9c2-4579-842a-5369ddac1959",
+            "ABHYUDAYA CO-OP BANK LTD", "ABHY0065018", true),
+        BankMasterDB("9a40aea3-1b78-4551-b606-3a4bef6199a3", "ALLAHABAD BANK",
+            "ABHY0067019", true),
+        BankMasterDB("59c4e2a0-c2b1-44de-805c-fb7153759063",
+            "ABHYUDAYA CO-OP BANK LTD", "ABHY0076020", true),
+        BankMasterDB("0018ec06-28ef-4d80-b837-6dee8d79c7c0", "ALLAHABAD BANK",
+            "ABHY0065121", true)
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addCustomerSegmentDataToMasterDB() async {
+    if (queryCustomerSegmentListFromMaster().isEmpty) {
+      _realm.write(() {
+        // _realm.deleteAll<CustomerSegmentMasterDB>();
+        _realm.addAll([
+          /// Salaried
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Govt Employee"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Salaried", "Corporate/Private Employee"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Pensioner"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Others"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Police"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Salaried", "Post Office Employee"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Salaried", "Unorganised Sector Employee"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Dealer Employee"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "M&M Group Employee"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "MMFSL Employee"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Trust/NGO Employee"),
+
+          /// Self-Employed Professional
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Professional", "Doctor"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Professional", "CA/CS/ICWA"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Professional", "Engineer"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Professional", "Advocate"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Professional", "Architect"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Professional", "Others Professional"),
+
+          /// Self-Employed Business
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Trader"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Manufacturer"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Service Provider"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Stock Broker"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Building/Construction Material Supplier"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Real Estate Builder/Agent"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Tours and Travel operator"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Others"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business", "NIP"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Agency"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Contractor"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Mining"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Shop Owner"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Transporter"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Rent Owner"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Money Lender"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Housewife"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Self-Employed Business", "Student"),
+
+          /// Agriculture
+          CustomerSegmentMasterDB(
+              ObjectId(), "Agriculture", "Farmer(Land Owner)"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Agriculture", "Farmer(Rented Land)"),
+          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Dairy"),
+          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Fishery"),
+          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Poultry"),
+          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Allied services"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Agriculture", "Live Stock (Animal) Farmer"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Agriculture", "Others Agri Profile"),
+
+          /// Earn & Pay
+          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "DCO"),
+          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "FTB"),
+          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "Retail"),
+          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "Strategic"),
+          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "Others"),
+        ]);
+      });
+    }
+  }
+
+  @override
+  Future<void> addRelationshipsDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<RelationshipMasterDB>();
+      _realm.addAll([
+        RelationshipMasterDB("1", "SON", "Son", "MALE", true, true),
+        RelationshipMasterDB("2", "DAUGHTER", "Daughter", "FEMALE", true, true),
+        RelationshipMasterDB("3", "MOTHER", "Mother", "FEMALE", false, true),
+        RelationshipMasterDB("4", "FATHER", "Father", "MALE", false, true),
+        RelationshipMasterDB("5", "WIFE", "Wife", "FEMALE", true, true),
+        RelationshipMasterDB("6", "HUSBAND", "Husband", "MALE", true, true),
+        RelationshipMasterDB("7", "BROTHER", "Brother", "MALE", false, true),
+        RelationshipMasterDB("8", "SISTER", "Sister", "FEMALE", false, true),
+        RelationshipMasterDB("9", "SELF", "Self", "", true, true),
+      ]);
+    });
+  }
+
+  @override
+  List<RelationshipMasterDB> queryRelationshipsDataFromMasterDB() {
+    List<RelationshipMasterDB> listOfRelations =
+        _realm.all<RelationshipMasterDB>().map((item) => item).toList();
+
+    return listOfRelations;
+  }
+
+  @override
+  Future<void> addGenderDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<GenderMasterDB>();
+      _realm.addAll([
+        GenderMasterDB("1", "MALE", "Male", true),
+        GenderMasterDB("2", "FEMALE", "Female", true),
+        GenderMasterDB("3", "OTHERS", "Others", true),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addFamilyConstructToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<InsuranceFamilyConstructMasterDB>();
+      _realm.addAll([
+        InsuranceFamilyConstructMasterDB(
+            "1", "INDIVIDUAL", "Individual", "1A", "", true),
+        InsuranceFamilyConstructMasterDB(
+            "2", "FAMILY FLOATER", "Family Floater", "2A", "2 Adults", true),
+        InsuranceFamilyConstructMasterDB("3", "FAMILY FLOATER",
+            "Family Floater", "2A+1C", "2 Adults + 1 Child", true),
+        InsuranceFamilyConstructMasterDB("4", "FAMILY FLOATER",
+            "Family Floater", "2A+2C", "2 Adults + 2 Children", true),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addComboDataOptionsToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<InsuranceComboOptionMasterDB>();
+      _realm.addAll([
+        InsuranceComboOptionMasterDB(
+            "1", "1A", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "2", "2A", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "3", "2A+1C", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "4", "2A+2C", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "5", "1A", "3 yr, H.I. S.I is 1 Lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "6", "2A", "3 yr, H.I. S.I is 1 Lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "7", "2A+1C", "3 yr, H.I. S.I is 1 Lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "8", "2A+2C", "3 yr, H.I. S.I is 1 Lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "9", "1A", "3 yr, H.I. S.I is 2 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "10", "2A", "3 yr, H.I. S.I is 2 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "11", "2A+1C", "3 yr, H.I. S.I is 2 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "12", "2A+2C", "3 yr, H.I. S.I is 2 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "13", "1A", "3 yr, H.I. S.I is 5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "14", "2A", "3 yr, H.I. S.I is 5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "15", "2A+1C", "3 yr, H.I. S.I is 5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "16", "2A+2C", "3 yr, H.I. S.I is 5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "17", "1A", "2 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "18", "2A", "2 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "19", "2A+1C", "2 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "20", "2A+2C", "2 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "21", "1A", "2 yr, H.I. S.I is 2 Lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "22", "2A", "2 yr, H.I. S.I is 2 Lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "23", "2A+1C", "2 yr, H.I. S.I is 2 Lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "24", "2A+2C", "2 yr, H.I. S.I is 2 Lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "25", "1A", "2 yr, H.I. S.I is 4 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "26", "2A", "2 yr, H.I. S.I is 4 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "27", "2A+1C", "2 yr, H.I. S.I is 4 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "28", "2A+2C", "2 yr, H.I. S.I is 4 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "29", "1A", "2 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "30", "2A", "2 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB("31", "2A+1C",
+            "2 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB("32", "2A+2C",
+            "2 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "33", "1A", "1 yr, H.I. S.I is 2 Lac & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "34", "2A", "1 yr, H.I. S.I is 2 Lac & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "35", "2A+1C", "1 yr, H.I. S.I is 2 Lac & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "36", "2A+2C", "1 yr, H.I. S.I is 2 Lac & PA S.I. is 2 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "37", "1A", "1 yr, H.I. S.I is 3 lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "38", "2A", "1 yr, H.I. S.I is 3 lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "39", "2A+1C", "1 yr, H.I. S.I is 3 lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "40", "2A+2C", "1 yr, H.I. S.I is 3 lac & PA S.I. is 3 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "41", "1A", "1 yr, H.I. S.I is 5 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "42", "2A", "1 yr, H.I. S.I is 5 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "43", "2A+1C", "1 yr, H.I. S.I is 5 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "44", "2A+2C", "1 yr, H.I. S.I is 5 Lac & PA S.I. is 4 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "45", "1A", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "46", "2A", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB("47", "2A+1C",
+            "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
+        InsuranceComboOptionMasterDB(
+            "48", "2A+2C", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true)
+      ]);
+    });
+  }
+
+  @override
+  List<GenderMasterDB> queryGenderDataFromMasterDB() {
+    List<GenderMasterDB> listOfGender =
+        _realm.all<GenderMasterDB>().map((item) => item).toList();
+
+    return listOfGender;
+  }
+
+  @override
+  Future<void> addDeferralReasonDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<DeferralReasonMasterDB>();
+      _realm.addAll([
+        DeferralReasonMasterDB("1", "Document not available", true),
+        DeferralReasonMasterDB("2", "Document to be shared", true),
+        DeferralReasonMasterDB("3", "Pending at the origin", true),
+        DeferralReasonMasterDB("4", "Others", true),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> deleteMasterSyncDealersDataToDB() async {
+    _realm.write(() {
+      _realm.deleteAll<DealerMasterDB>();
+    });
+  }
+
+  @override
+  Future<void> deleteMasterSyncAssetsDataToDB() async {
+    _realm.write(() {
+      _realm.deleteAll<AssetMasterDB>();
+    });
+  }
+
+  @override
+  List<String> queryDealerByNameInMaster({required String searchString}) {
+    final dealerNamesList = _realm
+        .query<DealerMasterDB>("name BEGINSWITH[c] \$0", [searchString])
+        .map((item) => "${item.name} - ${item.code}")
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return dealerNamesList;
+  }
+
+  @override
+  List<String> queryDealerByCodeInMaster({required String searchString}) {
+    final dealerCodes = _realm
+        .query<DealerMasterDB>("code BEGINSWITH[c] \$0", [searchString])
+        .map((item) => "${item.name} - ${item.code}")
+        .toList()
+      ..sort((a, b) {
+        return a.compareTo(b);
+      });
+
+    return dealerCodes;
+  }
+
+  @override
+  List<String> queryDealerLocationInMaster({required String searchString}) {
+    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
+
+    final List<List<String>> locations =
+        dealerDB.map((item) => item.location).toList();
+    List<String> dealerLocations = [];
+
+    for (var element in locations) {
+      for (var element in element) {
+        if (!dealerLocations.contains(element)) {
+          dealerLocations.add(element);
+        }
+      }
+    }
+
+    int index;
+    List<String> dealerLocationsWithSearchString = [];
+    for (var element in dealerLocations) {
+      index = element.toLowerCase().contains(searchString.toLowerCase())
+          ? element.toLowerCase().indexOf(searchString.toLowerCase())
+          : -1;
+      if (index == 0) {
+        dealerLocationsWithSearchString.add(element);
+      }
+    }
+
+    return dealerLocationsWithSearchString
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+  }
+
+  @override
+  List<String> queryAssetNameInMaster({required String searchString}) {
+    final assetNamesList = _realm
+        .query<AssetMasterDB>("name BEGINSWITH[c] \$0", [searchString])
+        .map((item) => item.name)
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return assetNamesList;
+  }
+
+  @override
+  AssetMasterDB queryAssetsListFromMaster({required String assetName}) {
+    final asset = _realm.query<AssetMasterDB>("name == \$0", [assetName]).first;
+    return asset;
+  }
+
+  @override
+  DealerMasterDB queryDealersListFromMaster({required String dealerCode}) {
+    DealerMasterDB dealer = DealerMasterDB("", "", "", true);
+    try {
+      if (dealerCode.isNotEmpty) {
+        dealer =
+            _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
+      }
+    } catch (e) {
+      debugPrint("Dealer not found");
+    }
+    return dealer;
+  }
+
+  @override
+  void addWithdrawOptionsToDB() {
+    if (queryWithdrawOptions().isEmpty) {
+      _realm.write(() {
+        _realm.addAll([
+          WithdrawReasonDB("1", "Lost to Competition"),
+          WithdrawReasonDB("2", "Not Satisfied with ROI"),
+          WithdrawReasonDB("3", "Need Higher Loan Amount"),
+          WithdrawReasonDB("4", "Change of Business Unit"),
+        ]);
+      });
+    }
+  }
+
+  @override
+  List<WithdrawReasonDB> queryWithdrawOptions() {
+    List<WithdrawReasonDB> withdrawOptionsList =
+        _realm.all<WithdrawReasonDB>().toList();
+    return withdrawOptionsList;
+  }
+
+  @override
+  void addChangeOfBusinessUnitOptionsToDB() {
+    if (queryChangeOfBusinessUnitOptions().isEmpty) {
+      _realm.write(() {
+        _realm.addAll([
+          ChangeOfBusinessUnitMasterDB(ObjectId(), "BLM"),
+          ChangeOfBusinessUnitMasterDB(ObjectId(), "BAU")
+        ]);
+      });
+    }
+  }
+
+  @override
+  List<String> queryChangeOfBusinessUnitOptions() {
+    List<ChangeOfBusinessUnitMasterDB> businessUnitModel =
+        _realm.all<ChangeOfBusinessUnitMasterDB>().toList();
+    List<String> businessUnitList =
+        businessUnitModel.map((element) => element.name).toList();
+    return businessUnitList;
+  }
+
+  @override
+  Future<void> saveAddOnProductListToMasterDB() async {
+    if (queryAddOnProductListFromMaster().isEmpty) {
+      _realm.write(() {
+        _realm.addAll([
+          AddOnProductOptionMasterDB("RTO", true),
+          AddOnProductOptionMasterDB("Insurance", true),
+          AddOnProductOptionMasterDB("Accessories", true),
+          AddOnProductOptionMasterDB("Lorem Ipsum", true),
+        ]);
+      });
+    }
+  }
+
+  @override
+  List<String> queryAddOnProductListFromMaster() {
+    List<AddOnProductOptionMasterDB> listOfAddOnProductsModel =
+        _realm.all<AddOnProductOptionMasterDB>().toList();
+
+    List<String> listOfAddOnProducts =
+        listOfAddOnProductsModel.map((element) => element.name).toList();
+    return listOfAddOnProducts;
+  }
+
+  @override
+  List<String> queryPinCodeInMaster({required String searchString}) {
+    final pinCodeList = _realm
+        .query<PinCodeMasterDB>("pincode BEGINSWITH[c] \$0", [searchString])
+        .map((item) => item.pincode)
+        .toSet()
+        .toList()
+      ..sort();
+
+    return pinCodeList;
+  }
+
+  @override
+  PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode}) {
+    PinCodeMasterDB? pinCodeData =
+        _realm.query<PinCodeMasterDB>("pincode == \$0", [pinCode]).first;
+    return pinCodeData;
+  }
+
+  @override
+  List<String> querySalesmanInMaster({required String searchString}) {
+    final salesmanList = _realm
+        .query<SalesmanMasterDB>("name BEGINSWITH[c] \$0", [searchString])
+        .map((item) => "${item.name} - ${item.code}")
+        .toSet()
+        .toList()
+      ..sort();
+
+    return salesmanList;
+  }
+
+  @override
+  String querySalesmanNameInMaster({required String salesmanCode}) {
+    return _realm
+        .query<SalesmanMasterDB>("code BEGINSWITH[c] \$0", [salesmanCode])
+        .first
+        .name;
+  }
+
+  @override
+  List<String> queryBankNameListInMaster({required String searchString}) {
+    final bankNamesList = _realm
+        .query<BankMasterDB>("bankName BEGINSWITH[c] \$0", [searchString])
+        .map((item) => item.bankName)
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return bankNamesList;
+  }
+
+  @override
+  List<String> queryNEFTCodeInBankMaster({required String searchString}) {
+    final neftCodeList = _realm
+        .query<BankMasterDB>("neftCode BEGINSWITH[c] \$0", [searchString])
+        .map((item) => item.neftCode)
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return neftCodeList;
+  }
+
+  @override
+  String queryBankNameInBankMaster({required String neftCode}) {
+    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
+    String bankName = "";
+
+    for (var object in bankMasterData) {
+      if (object.neftCode == neftCode) {
+        bankName = object.bankName;
+      }
+    }
+    return bankName;
+  }
+
+  @override
+  String queryIdInBankMaster({required String neftCode}) {
+    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
+    String id = "";
+
+    for (var object in bankMasterData) {
+      if (object.neftCode == neftCode) {
+        id = object.id;
+      }
+    }
+
+    return id;
+  }
+
+  @override
+  List<String> getResidenceOwnershipListFromMaster() {
+    RealmResults<ResidenceOwnershipMasterDB> residenceOwnershipMasterDBList =
+        _realm.all<ResidenceOwnershipMasterDB>();
+    List<String> residenceOwnershipList = [];
+    for (var item in residenceOwnershipMasterDBList) {
+      residenceOwnershipList.add(item.residenceOwnership);
+    }
+    return residenceOwnershipList.toSet().toList();
+  }
+
+  @override
+  List<String> queryAddressProofTypeListFromMaster(
+      {required String residenceOwnership}) {
+    final addressProofTypeList = _realm
+        .query<ResidenceOwnershipMasterDB>(
+            "residenceOwnership == \$0", [residenceOwnership])
+        .first
+        .addressProofType;
+    return addressProofTypeList;
+  }
+
+  @override
+  List<String> queryCustomerSegmentListFromMaster() {
+    RealmResults<CustomerSegmentMasterDB> customerSegmentData =
+        _realm.all<CustomerSegmentMasterDB>();
+    List<String> customerSegmentTypeList = [];
+
+    for (var object in customerSegmentData) {
+      if (!customerSegmentTypeList.contains(object.segmentType)) {
+        customerSegmentTypeList.add(object.segmentType);
+      }
+    }
+    customerSegmentTypeList.sort();
+    return customerSegmentTypeList;
+  }
+
+  @override
+  List<String> querySubSegmentListFromMaster(
+      {required String customerSegment}) {
+    final subSegmentList = _realm
+        .query<CustomerSegmentMasterDB>("segmentType == \$0", [customerSegment])
+        .map((item) => item.subSegmentType)
+        .toSet()
+        .toList();
+    return subSegmentList;
+  }
+
+  @override
+  List<String> querySecondarySourceListInMaster() {
+    List<SecondaryLeadSourceMasterDB> listOfSecondarySourceModel =
+        _realm.all<SecondaryLeadSourceMasterDB>().toList();
+
+    List<String> listOfSecondarySource =
+        listOfSecondarySourceModel.map((element) => element.name).toList();
+    return listOfSecondarySource;
+  }
+
+  @override
+  Future<void> saveSecondarySourceListToMasterDB() async {
+    if (querySecondarySourceListInMaster().isEmpty) {
+      _realm.write(() {
+        _realm.addAll([
+          SecondaryLeadSourceMasterDB("Call Center", true),
+        ]);
+      });
+    }
+  }
+
+  @override
+  List<String> querySecondarySourceNameAndCodeInMaster(
+      {required String searchString}) {
+    final secondaryLeadSourceDetails = _realm
+        .query<SecondaryLeadSourceDetailsMasterDB>(
+            "name BEGINSWITH[c] \$0", [searchString])
+        .map((item) => "${item.name} - ${item.code}")
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return secondaryLeadSourceDetails.toList();
+  }
+
+  @override
+  Future<void> addSecondarySourceDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<SecondaryLeadSourceDetailsMasterDB>();
+      _realm.addAll([
+        SecondaryLeadSourceDetailsMasterDB("12345ABC", "Raju bhai", true),
+        SecondaryLeadSourceDetailsMasterDB("12345BCD", "Mahesh Sharma", true),
+        SecondaryLeadSourceDetailsMasterDB("12345CDE", "Rajender Kumar", true),
+        SecondaryLeadSourceDetailsMasterDB("23456ABC", "Priya Mehta", true),
+        SecondaryLeadSourceDetailsMasterDB("34567ABC", "Aman Singh", true)
+      ]);
+    });
+  }
+
+  @override
+  List<String> queryDealerDetailsBasedOnNameInMaster(
+      {required String searchString}) {
+    final dealer = _realm
+        .query<DealerMasterDB>("name == \$0", [searchString])
+        .map((item) => "${item.name} - ${item.code} - ${item.location}")
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return dealer;
+  }
+
+  @override
+  List<String> queryAssetDetailsBasedOnNameInMaster(
+      {required String searchString}) {
+    final asset = _realm
+        .query<AssetMasterDB>("name == \$0", [searchString])
+        .map((item) => "${item.name} - ${item.code} - ${item.cost}")
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return asset;
+  }
+
+  @override
+  String queryAssetNameWithCodeInMaster({required String assetCode}) {
+    var assetQueryResult =
+        _realm.query<AssetMasterDB>("code == \$0", [assetCode]);
+    if (assetQueryResult.isEmpty) {
+      return "NA";
+    }
+    return assetQueryResult.first.name;
+  }
+
+  @override
+  InsuranceComboOptionMasterDB queryComboOptionFromPremiumId(String premiumId) {
+    var comboOptionResult = _realm
+        .query<InsuranceComboOptionMasterDB>("premiumId == \$0", [premiumId]);
+    return comboOptionResult.first;
+  }
+
+  @override
+  InsuranceFamilyConstructMasterDB fetchFamilyConstructNameFromCode(
+      String code) {
+    var constructResult =
+        _realm.query<InsuranceFamilyConstructMasterDB>("code == \$0", [code]);
+    return constructResult.first;
+  }
+
+  @override
+  List<InsuranceComboOptionMasterDB>? queryComboOptions(
+      {required String familyConstructCode}) {
+    final comboOptionsList = _realm.query<InsuranceComboOptionMasterDB>(
+        "familyConstructCode == \$0", [familyConstructCode]).toList();
+    return comboOptionsList;
+  }
+
+  @override
+  List<InsuranceFamilyConstructMasterDB>? queryFamilyConstruct() {
+    final familyConstructList =
+        _realm.all<InsuranceFamilyConstructMasterDB>().toList();
+    return familyConstructList;
+  }
+
+  @override
+  CustomerDetailDB? storeCustomerDetailsToDatabase(
+      {required CustomerDetail customerDetail,
+      required String leadId,
+      required String customerId}) {
+    _realm.write(
+      () => _realm.add(
+        customerDetailDBModel(customerDetail),
+        update: true,
+      ),
+    );
+    return queryCustomerDetail(
+        customerId: customerDetail.customerId, leadId: leadId);
+  }
+
+  @override
+  CustomerDetailDB? queryCustomerDetail(
+      {required String customerId, required String leadId}) {
+    try {
+      return _realm
+          .query<CustomerDetailDB>("customerId == \$0", [customerId]).first;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  @override
+  Future<void> addChargeDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<ChargeMasterDB>();
+      _realm.addAll([
+        ChargeMasterDB(
+            ObjectId(),
+            _formatDescription("255 -- IHM VALUATION CHARGES*"),
+            "216",
+            true,
+            true),
+        ChargeMasterDB(
+            ObjectId(),
+            _formatDescription("45 -- INSURANCE PREMIUM VEHICLES-IHM"),
+            "222",
+            true,
+            true),
+        ChargeMasterDB(
+            ObjectId(),
+            _formatDescription("235-- IHM HEALTH INSURANCE"),
+            "53",
+            false,
+            true),
+        ChargeMasterDB(ObjectId(),
+            _formatDescription("288 --IHM CARE INSURANCE"), "76", true, true),
+        ChargeMasterDB(
+            ObjectId(),
+            _formatDescription("295 --IHM NIVABUPA INSURANCE PREMIUM"),
+            "35",
+            true,
+            true),
+        ChargeMasterDB(ObjectId(), _formatDescription("104-SERVICE CHARGES"),
+            "62", true, true),
+        ChargeMasterDB(
+            ObjectId(),
+            _formatDescription("231-IHM MLS INSURANCE PREMIUM -(NEW)"),
+            "52",
+            false,
+            true),
+      ]);
+    });
+  }
+
+  @override
+  Future<List<String>> queryCashFlowOptions() {
+    List<ChargeMasterDB> cashFlowOptionsList =
+        _realm.query<ChargeMasterDB>("isCashFlow == true").toList();
+    List<String> options = cashFlowOptionsList
+        .map((element) => element.autoFinCodeAndDescription)
+        .toList();
+    return Future(() => options);
+  }
+
+  String _formatDescription(String input) {
+    String result = input.replaceAll(RegExp(r"[^[a-zA-Z+\s]+"), "").trim();
+    return result;
+  }
+
+  @override
+  List<String> queryAllDeferralReasonsInMaster() {
+    List<DeferralReasonMasterDB> deferralReasonDB =
+        _realm.all<DeferralReasonMasterDB>().toList();
+    final List<String> deferralReason =
+        deferralReasonDB.map((item) => item.description).toList();
+    return deferralReason;
+  }
+
+  @override
+  Future<void> addDeferredImageInfoToDB(
+      {required String leadId,
+      required String applicantId,
+      required String imageCategory,
+      required Map<String, dynamic> data}) async {
+    _realm.write(
+      () => _realm.add(DeferredImageInfoDB(
+          "$leadId.$applicantId.$imageCategory",
+          leadId: leadId,
+          applicantId: applicantId,
+          imageCategory: imageCategory,
+          deferredTillDate: data["deferredTillDate"] ?? "",
+          reason: data["reason"] ?? "",
+          comment: data["comment"] ?? "",
+          isActive: true)),
+    );
+  }
+
+  @override
+  DeferredImageInfoDB? getDeferredImageInfoFromDB(
+      {required String leadId,
+      required String applicantId,
+      required String imageCategory}) {
+    String uniqueId = "$leadId.$applicantId.$imageCategory";
+    return _realm.find<DeferredImageInfoDB>(uniqueId);
+  }
+
+  @override
+  Future<void> deleteDeferredImageInfoInDB(
+      {required String leadId,
+      required String applicantId,
+      required String imageCategory}) async {
+    String uniqueId = "$leadId.$applicantId.$imageCategory";
+    DeferredImageInfoDB deferredImageInfoDB =
+        _realm.query<DeferredImageInfoDB>("uniqueId == \$0", [uniqueId]).first;
+    _realm.write(() {
+      _realm.delete(deferredImageInfoDB);
+    });
+  }
+
+  @override
+  String queryChargeCodeInChargeMaster(
+      {required String autoFinCodeAndDescription}) {
+    RealmResults<ChargeMasterDB> chargeMaster = _realm.query<ChargeMasterDB>(
+        "autoFinCodeAndDescription == '$autoFinCodeAndDescription'");
+    for (var result in chargeMaster) {
+      if (result.autoFinCodeAndDescription == autoFinCodeAndDescription) {
+        return result.chargeCode;
+      }
+    }
+    return "";
+  }
+}

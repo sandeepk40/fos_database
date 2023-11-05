@@ -1,0 +1,45 @@
+import "package:realm/realm.dart";
+
+part "customer_detail.g.dart";
+
+@RealmModel()
+class _CustomerDetailDB {
+  @PrimaryKey()
+  late String customerId;
+  late String firstName = "";
+  late List<_CustomerAddressesDB> customerAddresses;
+  late String isPoliticallyExposed = "";
+  late String salutation = "";
+  late String middleName = "";
+  late String lastName = "";
+  late String dob = "";
+  late String gender = "";
+  late String nationality = "";
+  late String alternateMobileNumber = "";
+  late String emailId = "";
+  late String mobileNumber = "";
+  late String entityCode = "";
+  late bool isActive;
+}
+
+@RealmModel()
+class _CustomerAddressesDB {
+  @PrimaryKey()
+  late String addressType = "";
+  late String addressLine1 = "";
+  late String addressLine2 = "";
+  late String addressLine3 = "";
+  late String pincode = "";
+  late String city = "";
+  late String taluka = "";
+  late String district = "";
+  late String state = "";
+  late String residenceOwnership = "";
+  late String addressProofType = "";
+  late String addressProofNumber = "";
+  late String addressProofReferenceId = "";
+  late int noOfYearsInCurrentResidence = 0;
+  late String geoLocation = "";
+
+  late bool isActive;
+}

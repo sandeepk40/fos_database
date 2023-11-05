@@ -1,0 +1,360 @@
+import "package:realm/realm.dart";
+
+part "lead_application.g.dart";
+
+@RealmModel()
+class _LeadApplicationDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String leadId = "";
+  late String sapCode = "";
+  late String mobileNumber = "";
+  late String firstName = "";
+  late String lastName = "";
+  late int createdAt = 0;
+  late int updatedAt = 0;
+  late String customerUUID = "";
+  late String applicationId = "";
+  late String applicantId = "";
+  late _LeadHeaderCardDB? header;
+  late List<_PrimaryStagesDB> stages;
+  late List<_SecondaryApplicantsDB> coApplicants;
+  late List<_SecondaryApplicantsDB> guarantors;
+
+  // Maintainable field
+  late bool isActive = false;
+}
+
+@RealmModel()
+class _LeadHeaderCardDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String leadId = "";
+  late String fullName = "";
+  late String mobileNumber = "";
+  late String androidTellUri = "";
+  late String iOSTellUri = "";
+  late String whatsAppUri = "";
+
+  // Maintainable field
+  late bool isActive = false;
+}
+
+@RealmModel()
+class _PrimaryApplicantDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late List<_PrimaryStagesDB> stages;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _SecondaryApplicantDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late List<_SecondaryApplicantsDB> coApplicants;
+  late List<_SecondaryApplicantsDB> guarantors;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _SecondaryApplicantsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String mobileNumber;
+  late String firstName;
+  late String lastName;
+  late String middleName;
+  late String applicantId;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _PrimaryStagesDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String title;
+  late String subTitle;
+  late String stepperSubTitle;
+  late String iconTemplate;
+  late String status;
+  late String generationStatus = "";
+  late String estampStatus = "";
+  late String esignStatus = "";
+  late List<_SubStagesDB> subStages;
+  late List<_LeadOfferCardsDB> offerPageStages;
+  late List<_DocumentCardDB> documents;
+
+  @Backlink(#stages)
+  late Iterable<_PrimaryApplicantDB> linkedApplicant;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _DocumentCardDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String title;
+  late String templateType;
+  late List<_BankAccountDetailsDB> bankAccounts;
+  late String documentURL;
+  late bool mandatory;
+  late List<_TemplateOptionDB> templateOption;
+
+  @Backlink(#documents)
+  late Iterable<_PrimaryStagesDB> linkedStages;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _BankAccountDetailsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String accountHolderName;
+  late String bankName;
+  late String accountNumber;
+  late String applicantId;
+  late String bankDetailId;
+  late String customerType;
+  late bool isApplicantDefault;
+
+  @Backlink(#bankAccounts)
+  late Iterable<_DocumentCardDB> linkedDocumentCard;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _TemplateOptionDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String type;
+
+  @Backlink(#templateOption)
+  late Iterable<_DocumentCardDB> linkedTemplateOption;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _LeadOfferCardsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String cardTemplate;
+  late String jsonKey;
+  late List<_OfferDataDB> offerData;
+
+  @Backlink(#offerPageStages)
+  late Iterable<_PrimaryStagesDB> linkedStages;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _OfferDataDB {
+  @PrimaryKey()
+  late ObjectId id;
+  late String offerId;
+  late double amountSanctioned;
+  late double availUpto;
+  late double rate;
+  late int tenure;
+  late double ltv;
+  late double instalment;
+  late String assetCode;
+  late double processingFee;
+  late double documentCharges;
+  late double stampDutyCharges;
+
+  @Backlink(#offerData)
+  late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _SubStagesDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String title;
+  late bool isEditable;
+  late String jsonKey;
+  late String path;
+  late List<_FieldsDB> fields;
+
+  @Backlink(#subStages)
+  late Iterable<_PrimaryStagesDB> linkedStages;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _FieldsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String fieldTemplate;
+  late String type;
+  late String title;
+  late String subTitle;
+  late String value;
+  late bool isMandatory;
+  late bool isEditable;
+  late String jsonKey;
+  late String subJsonKey;
+  late int fieldLength;
+  late String prefix;
+  late List<String> fieldRules;
+  late String validation;
+  late List<_LabelModelDB> labelValueList;
+  late List<String> options;
+  late String defaultOption;
+  late List<String> subOptions;
+  late String defaultSubOption;
+  late String masterCode;
+  late bool isChecked;
+  late bool isVerified;
+  late String suffixHelperText;
+  late String iconTemplate;
+  late List<_TabsDB> tabs;
+  late List<_AddOnDB> addOns;
+  late _SalesmanPayoutDB? salesmanPayout;
+
+  @Backlink(#fields)
+  late Iterable<_SubStagesDB> linkedSubStages;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _TabsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String title;
+  late bool isEditable;
+  late String jsonKey;
+  late List<_TabFieldsDB> tabFields;
+
+  @Backlink(#tabs)
+  late Iterable<_FieldsDB> linkedFields;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _AddOnDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String type;
+  late String cost;
+  late String financialAmount;
+
+  @Backlink(#addOns)
+  late Iterable<_FieldsDB> linkedFields;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _LabelModelDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String name;
+  late String amount;
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _SalesmanPayoutDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String title;
+  late String maxPayout;
+  late List<_SalesmanDB> salesmanList;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _SalesmanDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String name;
+  late String code;
+  late int payoutAmount;
+
+  @Backlink(#salesmanList)
+  late Iterable<_SalesmanPayoutDB> linkedSalesmanPayout;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _TabFieldsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String fieldTemplate;
+  late String type;
+  late String title;
+  late String subTitle;
+  late String value;
+  late bool isMandatory;
+  late bool isEditable;
+  late String jsonKey;
+  late String subJsonKey;
+  late int fieldLength;
+  late String prefix;
+  late List<String> fieldRules;
+  late String validation;
+  late List<String> options;
+  late String defaultOption;
+  late List<String> subOptions;
+  late String defaultSubOption;
+  late bool isChecked;
+  late bool isVerified;
+  late String suffixHelperText;
+  late String iconTemplate;
+
+  @Backlink(#tabFields)
+  late Iterable<_TabsDB> linkedTabs;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+// @RealmModel()
+// class _OptionDB {
+//   @PrimaryKey()
+//   late String uniqueId;
+//   late String value;
+//   late String key;
+//
+//   @Backlink(#options)
+//   late Iterable<_FieldsDB> linkedOptionsFields;
+//
+//   @Backlink(#subOptions)
+//   late Iterable<_FieldsDB> linkedSubOptionsFields;
+//
+//   // Maintainable field
+//   late bool isActive;
+// }

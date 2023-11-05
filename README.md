@@ -1,29 +1,23 @@
-# README #
+<!--
+This README describes the package. If you publish this package to pub.dev,
+this README's contents appear on the landing page for your package.
 
-This README would normally document whatever steps are necessary to get your application up and running.
+For information about how to write a good package README, see the guide for
+[writing package pages](https://dart.dev/guides/libraries/writing-package-pages).
 
-### What is this repository for? ###
+For general information about developing packages, see the Dart guide for
+[creating packages](https://dart.dev/guides/libraries/create-library-packages)
+and the Flutter guide for
+[developing packages and plugins](https://flutter.dev/developing-packages).
+-->
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+## Database
+This package contains all database tables used for FOS application
 
-### How do I get set up? ###
+## Getting started
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+https://www.mongodb.com/docs/realm/sdk/flutter/realm-database/model-data/define-realm-object-schema/#std-label-flutter-define-realm-object-schema
 
-### Contribution guidelines ###
+## Re-Generate the Database models 
 
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+`flutter pub run realm_dart generate`
