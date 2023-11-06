@@ -168,7 +168,7 @@ LeadApplicationDB leadApplicationDBModel(LeadDetails eachLeads) {
                 bankAccount.accountHolderName,
                 bankAccount.bankName,
                 bankAccount.accountNumber,
-                bankAccount.applicantId,
+                bankAccount.customerId,
                 bankAccount.bankDetailId,
                 bankAccount.customerType,
                 bankAccount.isApplicantDefault,
