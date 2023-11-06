@@ -56,3 +56,4 @@ Thumbs.db
 /.dart_tool/
 /melos_dls.iml
 /melos_database.iml
+/pubspec_overrides.yaml
