@@ -252,6 +252,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerAddressesDB.schema,
           DeferralReasonMasterDB.schema,
           DeferredImageInfoDB.schema,
+          ResidencyTypeMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
