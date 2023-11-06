@@ -847,7 +847,7 @@ class BankAccountDetailsDB extends _BankAccountDetailsDB
     String accountHolderName,
     String bankName,
     String accountNumber,
-    String applicantId,
+    String customerId,
     String bankDetailId,
     String customerType,
     bool isApplicantDefault,
@@ -857,7 +857,7 @@ class BankAccountDetailsDB extends _BankAccountDetailsDB
     RealmObjectBase.set(this, 'accountHolderName', accountHolderName);
     RealmObjectBase.set(this, 'bankName', bankName);
     RealmObjectBase.set(this, 'accountNumber', accountNumber);
-    RealmObjectBase.set(this, 'applicantId', applicantId);
+    RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'bankDetailId', bankDetailId);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isApplicantDefault', isApplicantDefault);
@@ -893,11 +893,11 @@ class BankAccountDetailsDB extends _BankAccountDetailsDB
       RealmObjectBase.set(this, 'accountNumber', value);
 
   @override
-  String get applicantId =>
-      RealmObjectBase.get<String>(this, 'applicantId') as String;
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
   @override
-  set applicantId(String value) =>
-      RealmObjectBase.set(this, 'applicantId', value);
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
 
   @override
   String get bankDetailId =>
@@ -951,7 +951,7 @@ class BankAccountDetailsDB extends _BankAccountDetailsDB
       SchemaProperty('accountHolderName', RealmPropertyType.string),
       SchemaProperty('bankName', RealmPropertyType.string),
       SchemaProperty('accountNumber', RealmPropertyType.string),
-      SchemaProperty('applicantId', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
       SchemaProperty('bankDetailId', RealmPropertyType.string),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isApplicantDefault', RealmPropertyType.bool),

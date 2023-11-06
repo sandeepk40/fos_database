@@ -123,7 +123,7 @@ class _BankAccountDetailsDB {
   late String accountHolderName;
   late String bankName;
   late String accountNumber;
-  late String applicantId;
+  late String customerId;
   late String bankDetailId;
   late String customerType;
   late bool isApplicantDefault;
