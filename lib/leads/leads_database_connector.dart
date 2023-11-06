@@ -1,3 +1,4 @@
+import "package:database/leads/tables/residency_type_master.dart";
 import "package:flutter/foundation.dart";
 import "package:network/endpoints/leads/models/customer_detail_resp.dart";
 import "package:network/endpoints/leads/models/lead_resp.dart";
@@ -199,6 +200,10 @@ abstract class LeadsDatabaseConnector {
       {required String leadId,
       required String applicantId,
       required String imageCategory});
+
+  Future<void> addResidencyTypeToMasterDB();
+
+  List<ResidencyTypeMasterDB> queryResidencyTypeDataFromMasterDB();
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -408,6 +413,43 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           // if (allSubStages.isNotEmpty) _realm.deleteMany(allSubStages),
           // if (allFields.isNotEmpty) _realm.deleteMany(allFields)
         });
+  }
+
+  @override
+  Future<void> addResidencyTypeToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<ResidencyTypeMasterDB>();
+      _realm.addAll([
+        ResidencyTypeMasterDB(
+          "1",
+          "ResidenceType",
+          "Flat",
+          "Flat",
+          true,
+        ),
+        ResidencyTypeMasterDB(
+          "2",
+          "ResidenceType",
+          "Row House",
+          "Row House",
+          true,
+        ),
+        ResidencyTypeMasterDB(
+          "3",
+          "ResidenceType",
+          "Bungalow/Independent House",
+          "Bungalow/Independent House",
+          true,
+        ),
+        ResidencyTypeMasterDB(
+          "4",
+          "ResidenceType",
+          "Chawl",
+          "Chawl",
+          true,
+        ),
+      ]);
+    });
   }
 
   @override
@@ -921,9 +963,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         dealer =
             _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
       }
-    } catch (e) {
-      debugPrint("Dealer not found");
-    }
+    } catch (_) {}
     return dealer;
   }
 
@@ -1385,5 +1425,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       }
     }
     return "";
+  }
+
+  @override
+  List<ResidencyTypeMasterDB> queryResidencyTypeDataFromMasterDB() {
+    List<ResidencyTypeMasterDB> residencyTypeList = [];
+    try {
+      residencyTypeList = _realm.all<ResidencyTypeMasterDB>().toList();
+    } catch (e) {
+      debugPrint("Residency Type not found");
+    }
+    return residencyTypeList;
   }
 }
