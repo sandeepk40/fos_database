@@ -10,15 +10,14 @@ class ChargeMasterDB extends _ChargeMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ChargeMasterDB(
     ObjectId id,
-    String autoFinCodeAndDescription,
-    String chargeCode,
+    String displayName,
+    String chargeId,
     bool isCashFlow,
     bool isActive,
   ) {
     RealmObjectBase.set(this, 'id', id);
-    RealmObjectBase.set(
-        this, 'autoFinCodeAndDescription', autoFinCodeAndDescription);
-    RealmObjectBase.set(this, 'chargeCode', chargeCode);
+    RealmObjectBase.set(this, 'displayName', displayName);
+    RealmObjectBase.set(this, 'chargeId', chargeId);
     RealmObjectBase.set(this, 'isCashFlow', isCashFlow);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
@@ -31,18 +30,17 @@ class ChargeMasterDB extends _ChargeMasterDB
   set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
-  String get autoFinCodeAndDescription =>
-      RealmObjectBase.get<String>(this, 'autoFinCodeAndDescription') as String;
+  String get displayName =>
+      RealmObjectBase.get<String>(this, 'displayName') as String;
   @override
-  set autoFinCodeAndDescription(String value) =>
-      RealmObjectBase.set(this, 'autoFinCodeAndDescription', value);
+  set displayName(String value) =>
+      RealmObjectBase.set(this, 'displayName', value);
 
   @override
-  String get chargeCode =>
-      RealmObjectBase.get<String>(this, 'chargeCode') as String;
+  String get chargeId =>
+      RealmObjectBase.get<String>(this, 'chargeId') as String;
   @override
-  set chargeCode(String value) =>
-      RealmObjectBase.set(this, 'chargeCode', value);
+  set chargeId(String value) => RealmObjectBase.set(this, 'chargeId', value);
 
   @override
   bool get isCashFlow => RealmObjectBase.get<bool>(this, 'isCashFlow') as bool;
@@ -68,8 +66,8 @@ class ChargeMasterDB extends _ChargeMasterDB
     return const SchemaObject(
         ObjectType.realmObject, ChargeMasterDB, 'ChargeMasterDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('autoFinCodeAndDescription', RealmPropertyType.string),
-      SchemaProperty('chargeCode', RealmPropertyType.string),
+      SchemaProperty('displayName', RealmPropertyType.string),
+      SchemaProperty('chargeId', RealmPropertyType.string),
       SchemaProperty('isCashFlow', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);

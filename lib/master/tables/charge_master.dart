@@ -6,8 +6,8 @@ part "charge_master.g.dart";
 class _ChargeMasterDB {
   @PrimaryKey()
   late ObjectId id;
-  late String autoFinCodeAndDescription;
-  late String chargeCode;
+  late String displayName;
+  late String chargeId;
   late bool isCashFlow;
   // Maintainable field
   late bool isActive;

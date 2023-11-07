@@ -1,18 +1,18 @@
-import "../master/tables/bank_master.dart";
-import "../master/tables/dealer_location_master.dart";
-import "../master/tables/deferral_reason_master.dart";
-import '../master/tables/residency_type_master.dart';
 import "package:flutter/foundation.dart";
 import "package:network/endpoints/leads/models/customer_detail_resp.dart";
 import "package:network/endpoints/leads/models/lead_resp.dart";
 import "package:network/endpoints/leads/models/leads_resp.dart";
 import "package:realm/realm.dart";
 
+import "../master/tables/asset_master.dart";
+import "../master/tables/bank_master.dart";
+import "../master/tables/charge_master.dart";
+import "../master/tables/dealer_location_master.dart";
+import "../master/tables/deferral_reason_master.dart";
+import '../master/tables/residency_type_master.dart';
 import "lead_database_parser.dart";
 import "tables/add_on_product_option_master.dart";
-import "../master/tables/asset_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
-import "../master/tables/charge_master.dart";
 import "tables/customer_detail.dart";
 import "tables/customer_segment_master.dart";
 import "tables/deferred_image_info.dart";
@@ -124,8 +124,7 @@ abstract class LeadsDatabaseConnector {
 
   String queryBankNameInBankMaster({required String neftCode});
 
-  String queryChargeCodeInChargeMaster(
-      {required String autoFinCodeAndDescription});
+  String queryChargeIdInChargeMaster({required String displayName});
 
   String queryIdInBankMaster({required String neftCode});
 
@@ -1313,39 +1312,14 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.deleteAll<ChargeMasterDB>();
       _realm.addAll([
         ChargeMasterDB(
-            ObjectId(),
-            _formatDescription("255 -- IHM VALUATION CHARGES*"),
-            "216",
-            true,
-            true),
+            ObjectId(), "IHM NIVABUPA INSURANCE PREMIUM", "245", true, true),
+        ChargeMasterDB(ObjectId(), "SERVICE CHARGES", "74", true, true),
+        ChargeMasterDB(ObjectId(), "IHM VALUATION CHARGES*", "257", true, true),
         ChargeMasterDB(
-            ObjectId(),
-            _formatDescription("45 -- INSURANCE PREMIUM VEHICLES-IHM"),
-            "222",
-            true,
-            true),
-        ChargeMasterDB(
-            ObjectId(),
-            _formatDescription("235-- IHM HEALTH INSURANCE"),
-            "53",
-            false,
-            true),
-        ChargeMasterDB(ObjectId(),
-            _formatDescription("288 --IHM CARE INSURANCE"), "76", true, true),
-        ChargeMasterDB(
-            ObjectId(),
-            _formatDescription("295 --IHM NIVABUPA INSURANCE PREMIUM"),
-            "35",
-            true,
-            true),
-        ChargeMasterDB(ObjectId(), _formatDescription("104-SERVICE CHARGES"),
-            "62", true, true),
-        ChargeMasterDB(
-            ObjectId(),
-            _formatDescription("231-IHM MLS INSURANCE PREMIUM -(NEW)"),
-            "52",
-            false,
-            true),
+            ObjectId(), "INSURANCE PREMIUM VEHICLES-IHM", "110040", true, true),
+        ChargeMasterDB(ObjectId(), "IHM CARE INSURANCE", "52", true, true),
+        ChargeMasterDB(ObjectId(), "231-IHM MLS INSURANCE PREMIUM -(NEW)", "52",
+            false, true),
       ]);
     });
   }
@@ -1354,15 +1328,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   Future<List<String>> queryCashFlowOptions() {
     List<ChargeMasterDB> cashFlowOptionsList =
         _realm.query<ChargeMasterDB>("isCashFlow == true").toList();
-    List<String> options = cashFlowOptionsList
-        .map((element) => element.autoFinCodeAndDescription)
-        .toList();
+    List<String> options =
+        cashFlowOptionsList.map((element) => element.displayName).toList();
     return Future(() => options);
-  }
-
-  String _formatDescription(String input) {
-    String result = input.replaceAll(RegExp(r"[^[a-zA-Z+\s]+"), "").trim();
-    return result;
   }
 
   @override
@@ -1416,13 +1384,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  String queryChargeCodeInChargeMaster(
-      {required String autoFinCodeAndDescription}) {
-    RealmResults<ChargeMasterDB> chargeMaster = _realm.query<ChargeMasterDB>(
-        "autoFinCodeAndDescription == '$autoFinCodeAndDescription'");
+  String queryChargeIdInChargeMaster({required String displayName}) {
+    RealmResults<ChargeMasterDB> chargeMaster =
+        _realm.query<ChargeMasterDB>("displayName == '$displayName'");
     for (var result in chargeMaster) {
-      if (result.autoFinCodeAndDescription == autoFinCodeAndDescription) {
-        return result.chargeCode;
+      if (result.displayName == displayName) {
+        return result.chargeId;
       }
     }
     return "";
