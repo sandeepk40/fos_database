@@ -1,4 +1,3 @@
-
 import "package:json_annotation/json_annotation.dart";
 
 part "charge_master_model.g.dart";
@@ -45,7 +44,8 @@ class ChargeMaster {
     required this.isCashFlow,
   });
 
-  factory ChargeMaster.fromJson(Map<String, dynamic> json) => _$ChargeMasterFromJson(json);
+  factory ChargeMaster.fromJson(Map<String, dynamic> json) =>
+      _$ChargeMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChargeMasterToJson(this);
 }

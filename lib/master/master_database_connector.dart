@@ -1,11 +1,13 @@
 import "package:network/endpoints/master_sync/models/master_data_resp.dart";
 
+import "json_models/assets_master_model.dart" as json_model;
+import "tables/asset_master.dart";
+
 import "tables/district_master.dart";
 import "tables/zipcode_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
-import "../leads/tables/asset_master.dart";
 import "../leads/tables/dealer_master.dart";
 
 abstract class MasterDatabaseConnector {
@@ -31,15 +33,20 @@ abstract class MasterDatabaseConnector {
   List<DistrictMasterDB> fetchAllDistricts();
 
   List<ZipCodeMasterDB> fetAllZipCodes();
+
+  // Master data sync
+  void storeAssetMaster({required List<json_model.AssetMaster> assetList});
 }
 
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   final Realm _realm;
 
   MasterDatabaseConnectorImpl({required int buildNumber})
-      : _realm = Realm(Configuration.local(
-            [ZipCodeMasterDB.schema, DistrictMasterDB.schema],
-            schemaVersion: buildNumber)) {
+      : _realm = Realm(Configuration.local([
+          ZipCodeMasterDB.schema,
+          DistrictMasterDB.schema,
+          AssetMasterDB1.schema
+        ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
     }
@@ -147,5 +154,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   List<DealerMasterDB> queryAllDealersFromMaster() {
     final dealers = _realm.all<DealerMasterDB>();
     return dealers.toList();
+  }
+
+  @override
+  void storeAssetMaster({required List<json_model.AssetMaster> assetList}) {
+    List<AssetMasterDB1> dbList = assetList.map((e) => e.dbObject).toList();
+    _realm.write(() {
+      _realm.addAll(dbList);
+    });
   }
 }

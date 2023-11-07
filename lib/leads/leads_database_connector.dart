@@ -1,4 +1,4 @@
-import "package:database/leads/tables/residency_type_master.dart";
+import "tables/residency_type_master.dart";
 import "package:flutter/foundation.dart";
 import "package:network/endpoints/leads/models/customer_detail_resp.dart";
 import "package:network/endpoints/leads/models/lead_resp.dart";
@@ -7,7 +7,7 @@ import "package:realm/realm.dart";
 
 import "lead_database_parser.dart";
 import "tables/add_on_product_option_master.dart";
-import "tables/asset_master.dart";
+import "../master/tables/asset_master.dart";
 import "tables/bank_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/charge_master.dart";
