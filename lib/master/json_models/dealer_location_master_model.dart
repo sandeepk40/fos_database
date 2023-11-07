@@ -29,7 +29,8 @@ class DealerLocationMaster {
     required this.operativeTill,
   });
 
-  factory DealerLocationMaster.fromJson(Map<String, dynamic> json) => _$DealerLocationMasterFromJson(json);
+  factory DealerLocationMaster.fromJson(Map<String, dynamic> json) =>
+      _$DealerLocationMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$DealerLocationMasterToJson(this);
 }

@@ -1,4 +1,3 @@
-
 import "package:json_annotation/json_annotation.dart";
 
 part "residency_type_master_model.g.dart";
@@ -24,7 +23,8 @@ class ResidencyTypeMaster {
     required this.description,
   });
 
-  factory ResidencyTypeMaster.fromJson(Map<String, dynamic> json) => _$ResidencyTypeMasterFromJson(json);
+  factory ResidencyTypeMaster.fromJson(Map<String, dynamic> json) =>
+      _$ResidencyTypeMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$ResidencyTypeMasterToJson(this);
 }
