@@ -422,28 +422,28 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.deleteAll<ResidencyTypeMasterDB>();
       _realm.addAll([
         ResidencyTypeMasterDB(
-          "1",
+          "Flat",
           "ResidenceType",
           "Flat",
           "Flat",
           true,
         ),
         ResidencyTypeMasterDB(
-          "2",
+          "Row House",
           "ResidenceType",
           "Row House",
           "Row House",
           true,
         ),
         ResidencyTypeMasterDB(
-          "3",
+          "Bungalow",
           "ResidenceType",
           "Bungalow/Independent House",
           "Bungalow/Independent House",
           true,
         ),
         ResidencyTypeMasterDB(
-          "4",
+          "Chawl",
           "ResidenceType",
           "Chawl",
           "Chawl",
