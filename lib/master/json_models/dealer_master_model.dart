@@ -1,3 +1,4 @@
+
 import "package:json_annotation/json_annotation.dart";
 
 part "dealer_master_model.g.dart";
@@ -122,8 +123,7 @@ class DealerMaster {
     required this.tcsDealerCode,
   });
 
-  factory DealerMaster.fromJson(Map<String, dynamic> json) =>
-      _$DealerMasterFromJson(json);
+  factory DealerMaster.fromJson(Map<String, dynamic> json) => _$DealerMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$DealerMasterToJson(this);
 }

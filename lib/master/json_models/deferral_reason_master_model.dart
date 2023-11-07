@@ -1,3 +1,4 @@
+
 import "package:json_annotation/json_annotation.dart";
 
 part "deferral_reason_master_model.g.dart";
@@ -17,8 +18,7 @@ class DeferralReasonsMaster {
     required this.deferralDescription,
   });
 
-  factory DeferralReasonsMaster.fromJson(Map<String, dynamic> json) =>
-      _$DeferralReasonsMasterFromJson(json);
+  factory DeferralReasonsMaster.fromJson(Map<String, dynamic> json) => _$DeferralReasonsMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$DeferralReasonsMasterToJson(this);
 }

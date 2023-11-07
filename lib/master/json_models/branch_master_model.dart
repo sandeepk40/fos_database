@@ -65,8 +65,7 @@ class BranchMaster {
     required this.zonalOfficeId,
   });
 
-  factory BranchMaster.fromJson(Map<String, dynamic> json) =>
-      _$BranchMasterFromJson(json);
+  factory BranchMaster.fromJson(Map<String, dynamic> json) => _$BranchMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$BranchMasterToJson(this);
 }

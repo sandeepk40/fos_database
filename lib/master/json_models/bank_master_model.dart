@@ -47,8 +47,7 @@ class BankMaster {
     required this.accLenNo,
   });
 
-  factory BankMaster.fromJson(Map<String, dynamic> json) =>
-      _$BankMasterFromJson(json);
+  factory BankMaster.fromJson(Map<String, dynamic> json) => _$BankMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$BankMasterToJson(this);
 }

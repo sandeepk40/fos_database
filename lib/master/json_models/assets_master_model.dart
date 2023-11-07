@@ -1,7 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
 
-import "../tables/asset_master.dart";
-
 part "assets_master_model.g.dart";
 
 @JsonSerializable()
@@ -182,61 +180,4 @@ class AssetMaster {
       _$AssetMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$AssetMasterToJson(this);
-
-  AssetMasterDB1 get dbObject => AssetMasterDB1(id,
-      amAssetMasterCode: amAssetMasterCode,
-      amShortDesc: amShortDesc,
-      amStartDate: amStartDate,
-      amEndDate: amEndDate,
-      amAssetCategoryCode: amAssetCategoryCode,
-      astCategory: astCategory,
-      make17: make17,
-      make: make,
-      sector32: sector32,
-      sector: sector,
-      astClass24: astClass24,
-      astClass: astClass,
-      astSclass25: astSclass25,
-      astSclass: astSclass,
-      astType19: astType19,
-      astType: astType,
-      subType18: subType18,
-      astStype: astStype,
-      astStyle16: astStyle16,
-      astStyle: astStyle,
-      energy22: energy22,
-      energy: energy,
-      bodytype20: bodytype20,
-      bodytype: bodytype,
-      astIfci26: astIfci26,
-      astIfci: astIfci,
-      astMis27: astMis27,
-      astMis: astMis,
-      astRbi28: astRbi28,
-      astRbi: astRbi,
-      astCri29: astCri29,
-      astCri: astCri,
-      astMmf30: astMmf30,
-      astMmf: astMmf,
-      astOprnSect1171: astOprnSect1171,
-      astOprnSect: astOprnSect,
-      astOprnProd1172: astOprnProd1172,
-      astOprnProd: astOprnProd,
-      astOprnSubProd1173: astOprnSubProd1173,
-      astOprnSubProd: astOprnSubProd,
-      astMmGroup1174: astMmGroup1174,
-      astMmfGroup: astMmfGroup,
-      curCost: curCost,
-      listPrice: listPrice,
-      tolerancePercentage: tolerancePercentage,
-      shortMake: shortMake,
-      siamClassification: siamClassification,
-      assetRegistrable: assetRegistrable,
-      capacityUnit: capacityUnit,
-      capacity: capacity,
-      validTillRefinance: validTillRefinance,
-      assetStatusNew: assetStatusNew,
-      assetStatusUsed: assetStatusUsed,
-      oemProductCode: oemProductCode,
-      ibbAssetCode: ibbAssetCode);
 }
