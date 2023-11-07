@@ -1,3 +1,4 @@
+import "tables/dealer_location_master.dart";
 import "package:network/endpoints/master_sync/models/master_data_resp.dart";
 
 import "tables/asset_master.dart";
@@ -6,8 +7,6 @@ import "tables/district_master.dart";
 import "tables/zipcode_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
-import 'tables/dealer_master.dart';
 
 abstract class MasterDatabaseConnector {
   Future<void> addZipCodeDataToMasterDB(List<ZipcodeMaster> masterZipCodes);

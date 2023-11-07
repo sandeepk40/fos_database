@@ -11,3 +11,11 @@ class _DeferralReasonMasterDB {
   // Maintainable field
   late bool isActive;
 }
+
+@RealmModel()
+class _DeferralReasonMasterDB1 {
+  @PrimaryKey()
+  String? id;
+  String? code;
+  String? deferralDescription;
+}

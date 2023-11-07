@@ -1,6 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 
-import "../tables/dealer_master.dart";
+import "../tables/dealer_location_master.dart";
 
 part "dealer_master_model.g.dart";
 

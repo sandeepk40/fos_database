@@ -73,3 +73,72 @@ class ResidencyTypeMasterDB extends _ResidencyTypeMasterDB
     ]);
   }
 }
+
+class ResidencyTypeMasterDB1 extends _ResidencyTypeMasterDB1
+    with RealmEntity, RealmObjectBase, RealmObject {
+  ResidencyTypeMasterDB1(
+    String? id, {
+    String? dtype,
+    String? code,
+    String? name,
+    String? description,
+  }) {
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'dtype', dtype);
+    RealmObjectBase.set(this, 'code', code);
+    RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'description', description);
+  }
+
+  ResidencyTypeMasterDB1._();
+
+  @override
+  String? get id => RealmObjectBase.get<String>(this, 'id') as String?;
+  @override
+  set id(String? value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  String? get dtype => RealmObjectBase.get<String>(this, 'dtype') as String?;
+  @override
+  set dtype(String? value) => RealmObjectBase.set(this, 'dtype', value);
+
+  @override
+  String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
+  @override
+  set code(String? value) => RealmObjectBase.set(this, 'code', value);
+
+  @override
+  String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
+  @override
+  set name(String? value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String? get description =>
+      RealmObjectBase.get<String>(this, 'description') as String?;
+  @override
+  set description(String? value) =>
+      RealmObjectBase.set(this, 'description', value);
+
+  @override
+  Stream<RealmObjectChanges<ResidencyTypeMasterDB1>> get changes =>
+      RealmObjectBase.getChanges<ResidencyTypeMasterDB1>(this);
+
+  @override
+  ResidencyTypeMasterDB1 freeze() =>
+      RealmObjectBase.freezeObject<ResidencyTypeMasterDB1>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(ResidencyTypeMasterDB1._);
+    return const SchemaObject(ObjectType.realmObject, ResidencyTypeMasterDB1,
+        'ResidencyTypeMasterDB1', [
+      SchemaProperty('id', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('dtype', RealmPropertyType.string, optional: true),
+      SchemaProperty('code', RealmPropertyType.string, optional: true),
+      SchemaProperty('name', RealmPropertyType.string, optional: true),
+      SchemaProperty('description', RealmPropertyType.string, optional: true),
+    ]);
+  }
+}

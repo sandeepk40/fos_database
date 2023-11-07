@@ -1,6 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 
-import "../tables/branch_master.dart";
+import "../tables/dealer_location_master.dart";
 
 part "branch_master_model.g.dart";
 
