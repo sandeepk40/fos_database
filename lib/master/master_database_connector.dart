@@ -1,3 +1,9 @@
+import "tables/bank_master.dart";
+
+import "tables/charge_master.dart";
+import "tables/deferral_reason_master.dart";
+import "tables/residency_type_master.dart";
+
 import "tables/dealer_location_master.dart";
 import "package:network/endpoints/master_sync/models/master_data_resp.dart";
 
@@ -43,7 +49,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       : _realm = Realm(Configuration.local([
           ZipCodeMasterDB.schema,
           DistrictMasterDB.schema,
-          AssetMasterDB1.schema
+          AssetMasterDB1.schema,
+          BankMasterDB1.schema,
+          BranchMasterDB.schema,
+          DealerMasterDB1.schema,
+          ChargeMasterDB1.schema,
+          DealerLocationMasterDB.schema,
+          DeferralReasonMasterDB1.schema,
+          ResidencyTypeMasterDB1.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
