@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/bank_master.dart";
+
 part "bank_master_model.g.dart";
 
 @JsonSerializable()
@@ -51,4 +53,18 @@ class BankMaster {
       _$BankMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$BankMasterToJson(this);
+
+  BankMasterDB1 get dbObject => BankMasterDB1(id,
+      neftCode: neftCode,
+      bankGroup: bankGroup,
+      bankName: bankName,
+      bankBranch: bankBranch,
+      micrCode: micrCode,
+      bankNameCode: bankNameCode,
+      bankBranchCode: bankBranchCode,
+      userid: userid,
+      modifyDate: modifyDate,
+      recStatus: recStatus,
+      paymentType: paymentType,
+      accLenNo: accLenNo);
 }

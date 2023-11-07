@@ -1,6 +1,5 @@
 import "package:network/endpoints/master_sync/models/master_data_resp.dart";
 
-import "json_models/assets_master_model.dart" as json_model;
 import "tables/asset_master.dart";
 
 import "tables/district_master.dart";
@@ -8,7 +7,7 @@ import "tables/zipcode_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
-import "../leads/tables/dealer_master.dart";
+import 'tables/dealer_master.dart';
 
 abstract class MasterDatabaseConnector {
   Future<void> addZipCodeDataToMasterDB(List<ZipcodeMaster> masterZipCodes);
@@ -34,8 +33,8 @@ abstract class MasterDatabaseConnector {
 
   List<ZipCodeMasterDB> fetAllZipCodes();
 
-  // Master data sync
-  void storeAssetMaster({required List<json_model.AssetMaster> assetList});
+  // Master data sync - Storing to Database
+  void storeMasterData({required List<RealmObject> masterData});
 }
 
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
@@ -157,10 +156,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  void storeAssetMaster({required List<json_model.AssetMaster> assetList}) {
-    List<AssetMasterDB1> dbList = assetList.map((e) => e.dbObject).toList();
+  void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
-      _realm.addAll(dbList);
+      _realm.addAll(masterData, update: true);
     });
   }
 }

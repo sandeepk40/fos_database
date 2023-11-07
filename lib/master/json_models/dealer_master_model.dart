@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/dealer_master.dart";
+
 part "dealer_master_model.g.dart";
 
 @JsonSerializable()
@@ -126,4 +128,43 @@ class DealerMaster {
       _$DealerMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$DealerMasterToJson(this);
+
+  DealerMasterDB1 get dbObject => DealerMasterDB1(id,
+      dealerCode: dealerCode,
+      dealerAbbr: dealerAbbr,
+      name: name,
+      branchCode: branchCode,
+      branchName: branchName,
+      locationCode: locationCode,
+      deliveryState: deliveryState,
+      contactPerson: contactPerson,
+      dealerGroupCode: dealerGroupCode,
+      residentialCode: residentialCode,
+      residentialDesc: residentialDesc,
+      constitutionCode: constitutionCode,
+      constitutionDesc: constitutionDesc,
+      dealerOperative: dealerOperative,
+      operativeFrom: operativeFrom,
+      operativeTill: operativeTill,
+      address: address,
+      mmSapCode: mmSapCode,
+      contactPersonDesig: contactPersonDesig,
+      contactPersonMobileNo: contactPersonMobileNo,
+      partnerName: partnerName,
+      dealerType: dealerType,
+      mmAreaOffice: mmAreaOffice,
+      gstNumber: gstNumber,
+      gstDate: gstDate,
+      cstNumber: cstNumber,
+      cstDate: cstDate,
+      dealerAssetSector: dealerAssetSector,
+      dealerOprnSectorCd: dealerOprnSectorCd,
+      dealerOprnSector: dealerOprnSector,
+      dealerNameAsPerMm: dealerNameAsPerMm,
+      panStatus: panStatus,
+      pan: pan,
+      mobileNo: mobileNo,
+      mailId: mailId,
+      dmEndDate: dmEndDate,
+      tcsDealerCode: tcsDealerCode);
 }

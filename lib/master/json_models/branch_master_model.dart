@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/branch_master.dart";
+
 part "branch_master_model.g.dart";
 
 @JsonSerializable()
@@ -69,4 +71,24 @@ class BranchMaster {
       _$BranchMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$BranchMasterToJson(this);
+
+  BranchMasterDB get dbObject => BranchMasterDB(id,
+      branchId: branchId,
+      branchAddressLine2: branchAddressLine2,
+      branchAddressLine3: branchAddressLine3,
+      branchCity: branchCity,
+      branchCode: branchCode,
+      branchCountry: branchCountry,
+      branchDistrict: branchDistrict,
+      branchFlatPlotNumber: branchFlatPlotNumber,
+      branchPincode: branchPincode,
+      branchRegion: branchRegion,
+      branchState: branchState,
+      headOffice: headOffice,
+      headOfficeId: headOfficeId,
+      parentBranch: parentBranch,
+      regionalOffice: regionalOffice,
+      regionalOfficeId: regionalOfficeId,
+      zonalOffice: zonalOffice,
+      zonalOfficeId: zonalOfficeId);
 }

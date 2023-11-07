@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/charge_master.dart";
+
 part "charge_master_model.g.dart";
 
 @JsonSerializable()
@@ -48,6 +50,19 @@ class ChargeMaster {
       _$ChargeMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChargeMasterToJson(this);
+
+  ChargeMasterDB1 get dbObject => ChargeMasterDB1(id,
+      adhocDrcrAllowed: adhocDrcrAllowed,
+      chargeCode: chargeCode,
+      chargeDesc: chargeDesc,
+      chargeCodeNatureId: chargeCodeNatureId.name,
+      chargeId: chargeId,
+      bpTypeId: bpTypeId,
+      chargeDesc1: chargeDesc1,
+      transactionType: transactionType,
+      transactionDesc: transactionDesc,
+      autoFinCodeAndDescription: autoFinCodeAndDescription,
+      isCashFlow: isCashFlow);
 }
 
 enum ChargeCodeNatureId {
