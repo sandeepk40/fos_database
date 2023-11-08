@@ -730,8 +730,12 @@ class DocumentCardDB extends _DocumentCardDB
     String templateType,
     String documentURL,
     bool mandatory,
+    String selectedOption,
+    String bankDetailId,
+    String customerId,
     bool isActive, {
     Iterable<BankAccountDetailsDB> bankAccounts = const [],
+    Iterable<MandateDetailsDB> mandateList = const [],
     Iterable<TemplateOptionDB> templateOption = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -739,9 +743,14 @@ class DocumentCardDB extends _DocumentCardDB
     RealmObjectBase.set(this, 'templateType', templateType);
     RealmObjectBase.set(this, 'documentURL', documentURL);
     RealmObjectBase.set(this, 'mandatory', mandatory);
+    RealmObjectBase.set(this, 'selectedOption', selectedOption);
+    RealmObjectBase.set(this, 'bankDetailId', bankDetailId);
+    RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<BankAccountDetailsDB>>(
         this, 'bankAccounts', RealmList<BankAccountDetailsDB>(bankAccounts));
+    RealmObjectBase.set<RealmList<MandateDetailsDB>>(
+        this, 'mandateList', RealmList<MandateDetailsDB>(mandateList));
     RealmObjectBase.set<RealmList<TemplateOptionDB>>(
         this, 'templateOption', RealmList<TemplateOptionDB>(templateOption));
   }
@@ -787,6 +796,35 @@ class DocumentCardDB extends _DocumentCardDB
   set mandatory(bool value) => RealmObjectBase.set(this, 'mandatory', value);
 
   @override
+  String get selectedOption =>
+      RealmObjectBase.get<String>(this, 'selectedOption') as String;
+  @override
+  set selectedOption(String value) =>
+      RealmObjectBase.set(this, 'selectedOption', value);
+
+  @override
+  String get bankDetailId =>
+      RealmObjectBase.get<String>(this, 'bankDetailId') as String;
+  @override
+  set bankDetailId(String value) =>
+      RealmObjectBase.set(this, 'bankDetailId', value);
+
+  @override
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
+  @override
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
+
+  @override
+  RealmList<MandateDetailsDB> get mandateList =>
+      RealmObjectBase.get<MandateDetailsDB>(this, 'mandateList')
+          as RealmList<MandateDetailsDB>;
+  @override
+  set mandateList(covariant RealmList<MandateDetailsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   RealmList<TemplateOptionDB> get templateOption =>
       RealmObjectBase.get<TemplateOptionDB>(this, 'templateOption')
           as RealmList<TemplateOptionDB>;
@@ -828,6 +866,12 @@ class DocumentCardDB extends _DocumentCardDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('documentURL', RealmPropertyType.string),
       SchemaProperty('mandatory', RealmPropertyType.bool),
+      SchemaProperty('selectedOption', RealmPropertyType.string),
+      SchemaProperty('bankDetailId', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('mandateList', RealmPropertyType.object,
+          linkTarget: 'MandateDetailsDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('templateOption', RealmPropertyType.object,
           linkTarget: 'TemplateOptionDB',
           collectionType: RealmCollectionType.list),
@@ -836,6 +880,122 @@ class DocumentCardDB extends _DocumentCardDB
           linkOriginProperty: 'documents',
           collectionType: RealmCollectionType.list,
           linkTarget: 'PrimaryStagesDB'),
+    ]);
+  }
+}
+
+class MandateDetailsDB extends _MandateDetailsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  MandateDetailsDB(
+    String uniqueId,
+    String title,
+    String templateType, {
+    Iterable<SubOptionsDB> subOptionsList = const [],
+  }) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'title', title);
+    RealmObjectBase.set(this, 'templateType', templateType);
+    RealmObjectBase.set<RealmList<SubOptionsDB>>(
+        this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
+  }
+
+  MandateDetailsDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  String get title => RealmObjectBase.get<String>(this, 'title') as String;
+  @override
+  set title(String value) => RealmObjectBase.set(this, 'title', value);
+
+  @override
+  String get templateType =>
+      RealmObjectBase.get<String>(this, 'templateType') as String;
+  @override
+  set templateType(String value) =>
+      RealmObjectBase.set(this, 'templateType', value);
+
+  @override
+  RealmList<SubOptionsDB> get subOptionsList =>
+      RealmObjectBase.get<SubOptionsDB>(this, 'subOptionsList')
+          as RealmList<SubOptionsDB>;
+  @override
+  set subOptionsList(covariant RealmList<SubOptionsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<MandateDetailsDB>> get changes =>
+      RealmObjectBase.getChanges<MandateDetailsDB>(this);
+
+  @override
+  MandateDetailsDB freeze() =>
+      RealmObjectBase.freezeObject<MandateDetailsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(MandateDetailsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, MandateDetailsDB, 'MandateDetailsDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('title', RealmPropertyType.string),
+      SchemaProperty('templateType', RealmPropertyType.string),
+      SchemaProperty('subOptionsList', RealmPropertyType.object,
+          linkTarget: 'SubOptionsDB', collectionType: RealmCollectionType.list),
+    ]);
+  }
+}
+
+class SubOptionsDB extends _SubOptionsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  SubOptionsDB(
+    String uniqueId,
+    String title,
+    bool isEnabled,
+  ) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'title', title);
+    RealmObjectBase.set(this, 'isEnabled', isEnabled);
+  }
+
+  SubOptionsDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  String get title => RealmObjectBase.get<String>(this, 'title') as String;
+  @override
+  set title(String value) => RealmObjectBase.set(this, 'title', value);
+
+  @override
+  bool get isEnabled => RealmObjectBase.get<bool>(this, 'isEnabled') as bool;
+  @override
+  set isEnabled(bool value) => RealmObjectBase.set(this, 'isEnabled', value);
+
+  @override
+  Stream<RealmObjectChanges<SubOptionsDB>> get changes =>
+      RealmObjectBase.getChanges<SubOptionsDB>(this);
+
+  @override
+  SubOptionsDB freeze() => RealmObjectBase.freezeObject<SubOptionsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(SubOptionsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, SubOptionsDB, 'SubOptionsDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('title', RealmPropertyType.string),
+      SchemaProperty('isEnabled', RealmPropertyType.bool),
     ]);
   }
 }

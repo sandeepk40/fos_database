@@ -107,6 +107,10 @@ class _DocumentCardDB {
   late List<_BankAccountDetailsDB> bankAccounts;
   late String documentURL;
   late bool mandatory;
+  late String selectedOption;
+  late String bankDetailId;
+  late String customerId;
+  late List<_MandateDetailsDB> mandateList;
   late List<_TemplateOptionDB> templateOption;
 
   @Backlink(#documents)
@@ -114,6 +118,23 @@ class _DocumentCardDB {
 
   // Maintainable field
   late bool isActive;
+}
+
+@RealmModel()
+class _MandateDetailsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String title;
+  late String templateType;
+  late List<_SubOptionsDB> subOptionsList;
+}
+
+@RealmModel()
+class _SubOptionsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String title;
+  late bool isEnabled;
 }
 
 @RealmModel()
@@ -278,6 +299,7 @@ class _LabelModelDB {
   late String uniqueId;
   late String name;
   late String amount;
+
   // Maintainable field
   late bool isActive;
 }
