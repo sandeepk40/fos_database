@@ -554,6 +554,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     String iconTemplate,
     String status,
     bool isActive, {
+    String subStatus = "",
     String generationStatus = "",
     String estampStatus = "",
     String esignStatus = "",
@@ -563,6 +564,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<PrimaryStagesDB>({
+        'subStatus': "",
         'generationStatus': "",
         'estampStatus': "",
         'esignStatus': "",
@@ -574,6 +576,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'stepperSubTitle', stepperSubTitle);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
     RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'subStatus', subStatus);
     RealmObjectBase.set(this, 'generationStatus', generationStatus);
     RealmObjectBase.set(this, 'estampStatus', estampStatus);
     RealmObjectBase.set(this, 'esignStatus', esignStatus);
@@ -623,6 +626,12 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   String get status => RealmObjectBase.get<String>(this, 'status') as String;
   @override
   set status(String value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
+  String get subStatus =>
+      RealmObjectBase.get<String>(this, 'subStatus') as String;
+  @override
+  set subStatus(String value) => RealmObjectBase.set(this, 'subStatus', value);
 
   @override
   String get generationStatus =>
@@ -702,6 +711,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('stepperSubTitle', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
+      SchemaProperty('subStatus', RealmPropertyType.string),
       SchemaProperty('generationStatus', RealmPropertyType.string),
       SchemaProperty('estampStatus', RealmPropertyType.string),
       SchemaProperty('esignStatus', RealmPropertyType.string),

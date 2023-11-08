@@ -84,9 +84,11 @@ class _PrimaryStagesDB {
   late String stepperSubTitle;
   late String iconTemplate;
   late String status;
+  late String subStatus = "";
   late String generationStatus = "";
   late String estampStatus = "";
   late String esignStatus = "";
+
   late List<_SubStagesDB> subStages;
   late List<_LeadOfferCardsDB> offerPageStages;
   late List<_DocumentCardDB> documents;
