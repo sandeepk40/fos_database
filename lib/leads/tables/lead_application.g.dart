@@ -899,12 +899,14 @@ class MandateDetailsDB extends _MandateDetailsDB
   MandateDetailsDB(
     String uniqueId,
     String title,
-    String templateType, {
+    String templateType,
+    bool isActive, {
     Iterable<SubOptionsDB> subOptionsList = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
+    RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubOptionsDB>>(
         this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
   }
@@ -938,6 +940,19 @@ class MandateDetailsDB extends _MandateDetailsDB
       throw RealmUnsupportedSetError();
 
   @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  RealmResults<DocumentCardDB> get linkedDocumentCard =>
+      RealmObjectBase.get<DocumentCardDB>(this, 'linkedDocumentCard')
+          as RealmResults<DocumentCardDB>;
+  @override
+  set linkedDocumentCard(covariant RealmResults<DocumentCardDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   Stream<RealmObjectChanges<MandateDetailsDB>> get changes =>
       RealmObjectBase.getChanges<MandateDetailsDB>(this);
 
@@ -956,6 +971,11 @@ class MandateDetailsDB extends _MandateDetailsDB
       SchemaProperty('templateType', RealmPropertyType.string),
       SchemaProperty('subOptionsList', RealmPropertyType.object,
           linkTarget: 'SubOptionsDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('linkedDocumentCard', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'mandateList',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'DocumentCardDB'),
     ]);
   }
 }
@@ -966,10 +986,12 @@ class SubOptionsDB extends _SubOptionsDB
     String uniqueId,
     String title,
     bool isEnabled,
+    bool isActive,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'isEnabled', isEnabled);
+    RealmObjectBase.set(this, 'isActive', isActive);
   }
 
   SubOptionsDB._();
@@ -991,6 +1013,19 @@ class SubOptionsDB extends _SubOptionsDB
   set isEnabled(bool value) => RealmObjectBase.set(this, 'isEnabled', value);
 
   @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  RealmResults<MandateDetailsDB> get linkedMandateDetails =>
+      RealmObjectBase.get<MandateDetailsDB>(this, 'linkedMandateDetails')
+          as RealmResults<MandateDetailsDB>;
+  @override
+  set linkedMandateDetails(covariant RealmResults<MandateDetailsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   Stream<RealmObjectChanges<SubOptionsDB>> get changes =>
       RealmObjectBase.getChanges<SubOptionsDB>(this);
 
@@ -1006,6 +1041,11 @@ class SubOptionsDB extends _SubOptionsDB
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('isEnabled', RealmPropertyType.bool),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('linkedMandateDetails', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'subOptionsList',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'MandateDetailsDB'),
     ]);
   }
 }

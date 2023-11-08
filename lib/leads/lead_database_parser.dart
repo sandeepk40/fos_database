@@ -30,186 +30,242 @@ LeadApplicationDB leadApplicationDBModel(LeadDetails eachLeads) {
         whatsAppUri: eachLeads.headerCard.whatsAppUri,
         isActive: true),
     stages: eachLeads.stages.map(
-      (primaryElement) => PrimaryStagesDB(
-          "${eachLeads.leadId}.${eachLeads.applicantId}.${primaryElement.title}",
-          primaryElement.title,
-          primaryElement.subTitle,
-          primaryElement.stepperSubTitle,
-          primaryElement.iconTemplate,
-          primaryElement.status,
-          true,
-          subStages: primaryElement.subStages.map(
-            (subElement) => SubStagesDB(
-              "${eachLeads.leadId}.${eachLeads.applicantId}.${primaryElement.title}.${subElement.title}",
-              subElement.title,
-              subElement.isEditable,
-              subElement.jsonKey,
-              subElement.path,
+          (primaryElement) =>
+          PrimaryStagesDB(
+              "${eachLeads.leadId}.${eachLeads.applicantId}.${primaryElement
+                  .title}",
+              primaryElement.title,
+              primaryElement.subTitle,
+              primaryElement.stepperSubTitle,
+              primaryElement.iconTemplate,
+              primaryElement.status,
               true,
-              fields: subElement.fields.map(
-                (fieldElement) => FieldsDB(
-                  "${eachLeads.leadId}.${eachLeads.applicantId}.${primaryElement.title}.${fieldElement.title}.${fieldElement.jsonKey}",
-                  fieldElement.fieldTemplate,
-                  fieldElement.type,
-                  fieldElement.title,
-                  fieldElement.subTitle,
-                  fieldElement.value,
-                  fieldElement.isMandatory,
-                  fieldElement.isEditable,
-                  fieldElement.jsonKey,
-                  fieldElement.subJsonKey,
-                  fieldElement.fieldLength,
-                  fieldElement.prefix,
-                  fieldElement.validation,
-                  json.encode(fieldElement.defaultOption),
-                  json.encode(fieldElement.defaultSubOption),
-                  fieldElement.masterCode,
-                  fieldElement.isChecked,
-                  fieldElement.isVerified,
-                  fieldElement.suffixHelperText,
-                  fieldElement.iconTemplate,
-                  true,
-                  labelValueList: fieldElement.labelValueList
-                      .map((labelModel) => LabelModelDB(
-                          "${labelModel.name}.${labelModel.amount}",
-                          labelModel.name,
-                          labelModel.amount,
-                          true))
-                      .toList(),
-                  salesmanPayout: fieldElement.salesmanPayout == null
-                      ? null
-                      : SalesmanPayoutDB(
-                          "${eachLeads.leadId}.${eachLeads.applicantId}.${fieldElement.title}.${fieldElement.jsonKey}.${fieldElement.masterCode}",
-                          fieldElement.salesmanPayout?.title ?? "",
-                          fieldElement.salesmanPayout?.maxPayout ?? "0",
-                          true,
-                          salesmanList: fieldElement
-                                  .salesmanPayout?.salesmanList
-                                  .map((e) => SalesmanDB(
-                                      "${eachLeads.leadId}.${eachLeads.applicantId}.${e.name}.${e.code}.${e.payoutAmount}",
-                                      e.name,
-                                      e.code,
-                                      e.payoutAmount,
-                                      true))
-                                  .toList() ??
-                              []),
-                  tabs: fieldElement.tabs.map(
-                    (subElement) => TabsDB(
-                      "${eachLeads.leadId}.${eachLeads.applicantId}.${primaryElement.title}.${subElement.title}",
+              subStages: primaryElement.subStages.map(
+                    (subElement) =>
+                    SubStagesDB(
+                      "${eachLeads.leadId}.${eachLeads
+                          .applicantId}.${primaryElement.title}.${subElement
+                          .title}",
                       subElement.title,
                       subElement.isEditable,
                       subElement.jsonKey,
+                      subElement.path,
                       true,
-                      tabFields: subElement.tabFields.map(
-                        (fieldElement) => TabFieldsDB(
-                          "${eachLeads.leadId}.${eachLeads.applicantId}.${primaryElement.title}.${fieldElement.title}",
-                          fieldElement.fieldTemplate,
-                          fieldElement.type,
-                          fieldElement.title,
-                          fieldElement.subTitle,
-                          fieldElement.value,
-                          fieldElement.isMandatory,
-                          fieldElement.isEditable,
-                          fieldElement.jsonKey,
-                          fieldElement.subJsonKey,
-                          fieldElement.fieldLength,
-                          fieldElement.prefix,
-                          fieldElement.validation,
-                          json.encode(fieldElement.defaultOption),
-                          json.encode(fieldElement.defaultSubOption),
-                          fieldElement.isChecked,
-                          fieldElement.isVerified,
-                          fieldElement.suffixHelperText,
-                          fieldElement.iconTemplate,
-                          true,
-                          fieldRules: fieldElement.fieldRules,
-                          options: fieldElement.options
-                              .map((e) => json.encode(e))
-                              .toList(),
-                          subOptions: fieldElement.subOptions
-                              .map((e) => json.encode(e))
-                              .toList(),
-                        ),
+                      fields: subElement.fields.map(
+                            (fieldElement) =>
+                            FieldsDB(
+                              "${eachLeads.leadId}.${eachLeads
+                                  .applicantId}.${primaryElement
+                                  .title}.${fieldElement.title}.${fieldElement
+                                  .jsonKey}",
+                              fieldElement.fieldTemplate,
+                              fieldElement.type,
+                              fieldElement.title,
+                              fieldElement.subTitle,
+                              fieldElement.value,
+                              fieldElement.isMandatory,
+                              fieldElement.isEditable,
+                              fieldElement.jsonKey,
+                              fieldElement.subJsonKey,
+                              fieldElement.fieldLength,
+                              fieldElement.prefix,
+                              fieldElement.validation,
+                              json.encode(fieldElement.defaultOption),
+                              json.encode(fieldElement.defaultSubOption),
+                              fieldElement.masterCode,
+                              fieldElement.isChecked,
+                              fieldElement.isVerified,
+                              fieldElement.suffixHelperText,
+                              fieldElement.iconTemplate,
+                              true,
+                              labelValueList: fieldElement.labelValueList
+                                  .map((labelModel) =>
+                                  LabelModelDB(
+                                      "${labelModel.name}.${labelModel.amount}",
+                                      labelModel.name,
+                                      labelModel.amount,
+                                      true))
+                                  .toList(),
+                              salesmanPayout: fieldElement.salesmanPayout ==
+                                  null
+                                  ? null
+                                  : SalesmanPayoutDB(
+                                  "${eachLeads.leadId}.${eachLeads
+                                      .applicantId}.${fieldElement
+                                      .title}.${fieldElement
+                                      .jsonKey}.${fieldElement.masterCode}",
+                                  fieldElement.salesmanPayout?.title ?? "",
+                                  fieldElement.salesmanPayout?.maxPayout ?? "0",
+                                  true,
+                                  salesmanList: fieldElement
+                                      .salesmanPayout?.salesmanList
+                                      .map((e) =>
+                                      SalesmanDB(
+                                          "${eachLeads.leadId}.${eachLeads
+                                              .applicantId}.${e.name}.${e
+                                              .code}.${e.payoutAmount}",
+                                          e.name,
+                                          e.code,
+                                          e.payoutAmount,
+                                          true))
+                                      .toList() ??
+                                      []),
+                              tabs: fieldElement.tabs.map(
+                                    (subElement) =>
+                                    TabsDB(
+                                      "${eachLeads.leadId}.${eachLeads
+                                          .applicantId}.${primaryElement
+                                          .title}.${subElement.title}",
+                                      subElement.title,
+                                      subElement.isEditable,
+                                      subElement.jsonKey,
+                                      true,
+                                      tabFields: subElement.tabFields.map(
+                                            (fieldElement) =>
+                                            TabFieldsDB(
+                                              "${eachLeads.leadId}.${eachLeads
+                                                  .applicantId}.${primaryElement
+                                                  .title}.${fieldElement
+                                                  .title}",
+                                              fieldElement.fieldTemplate,
+                                              fieldElement.type,
+                                              fieldElement.title,
+                                              fieldElement.subTitle,
+                                              fieldElement.value,
+                                              fieldElement.isMandatory,
+                                              fieldElement.isEditable,
+                                              fieldElement.jsonKey,
+                                              fieldElement.subJsonKey,
+                                              fieldElement.fieldLength,
+                                              fieldElement.prefix,
+                                              fieldElement.validation,
+                                              json.encode(
+                                                  fieldElement.defaultOption),
+                                              json.encode(fieldElement
+                                                  .defaultSubOption),
+                                              fieldElement.isChecked,
+                                              fieldElement.isVerified,
+                                              fieldElement.suffixHelperText,
+                                              fieldElement.iconTemplate,
+                                              true,
+                                              fieldRules: fieldElement
+                                                  .fieldRules,
+                                              options: fieldElement.options
+                                                  .map((e) => json.encode(e))
+                                                  .toList(),
+                                              subOptions: fieldElement
+                                                  .subOptions
+                                                  .map((e) => json.encode(e))
+                                                  .toList(),
+                                            ),
+                                      ),
+                                    ),
+                              ),
+                              addOns: fieldElement.addOns
+                                  .map((addOn) =>
+                                  AddOnDB(
+                                      "${addOn.type}.${addOn.cost}.${addOn
+                                          .financialAmount}",
+                                      addOn.type,
+                                      addOn.cost,
+                                      addOn.financialAmount,
+                                      true))
+                                  .toList(),
+                              fieldRules: fieldElement.fieldRules,
+                              options:
+                              fieldElement.options.map((e) => json.encode(e))
+                                  .toList(),
+                              subOptions: fieldElement.subOptions
+                                  .map((e) => json.encode(e))
+                                  .toList(),
+                            ),
                       ),
                     ),
-                  ),
-                  addOns: fieldElement.addOns
-                      .map((addOn) => AddOnDB(
-                          "${addOn.type}.${addOn.cost}.${addOn.financialAmount}",
-                          addOn.type,
-                          addOn.cost,
-                          addOn.financialAmount,
-                          true))
-                      .toList(),
-                  fieldRules: fieldElement.fieldRules,
-                  options:
-                      fieldElement.options.map((e) => json.encode(e)).toList(),
-                  subOptions: fieldElement.subOptions
-                      .map((e) => json.encode(e))
-                      .toList(),
-                ),
               ),
-            ),
-          ),
-          generationStatus: primaryElement.generationStatus,
-          estampStatus: primaryElement.estampStatus,
-          esignStatus: primaryElement.esignStatus,
-          subStatus: primaryElement.subStatus,
-          documents: primaryElement.documents.map((documents) {
-        return DocumentCardDB(
-          "${eachLeads.leadId}.${eachLeads.applicantId}.${documents.title}",
-          documents.title,
-          documents.templateType,
-          documents.documentURL,
-          documents.mandatory,
-          documents.selectedOption,
-          documents.bankDetailId,
-          documents.customerId,
-          true,
-          mandateList: documents.mandateList.map((mandate) {
-            return MandateDetailsDB(
-                "${eachLeads.leadId}.${eachLeads.applicantId}.${mandate.title}",
-                mandate.title,
-                mandate.templateType,
-                subOptionsList: mandate.subOptions.map((subOption) {
-              return SubOptionsDB(
-                  "${eachLeads.leadId}.${eachLeads.applicantId}.${subOption.title}",
-                  subOption.title,
-                  subOption.isEnabled);
-            }));
-          }),
-          bankAccounts: documents.bankAccounts.map((bankAccount) {
-            return BankAccountDetailsDB(
-                "${eachLeads.leadId}.${eachLeads.applicantId}.${bankAccount.bankDetailId}",
-                bankAccount.accountHolderName,
-                bankAccount.bankName,
-                bankAccount.accountNumber,
-                bankAccount.customerId,
-                bankAccount.bankDetailId,
-                bankAccount.customerType,
-                bankAccount.isApplicantDefault,
-                true);
-          }),
-          templateOption: documents.templateOption.map((templateOption) {
-            return TemplateOptionDB(
-                "${eachLeads.leadId}.${eachLeads.applicantId}.${documents.title}.${templateOption.type}",
-                templateOption.type,
-                true);
-          }).toList(),
-        );
-      }),
-          offerPageStages: primaryElement.offerCardStages.map((cardSubStages) =>
-              LeadOfferCardsDB(
-                  "${eachLeads.leadId}.${eachLeads.applicantId}.${primaryElement.title}",
-                  cardSubStages.cardTemplate,
-                  cardSubStages.jsonKey,
+              generationStatus: primaryElement.generationStatus,
+              estampStatus: primaryElement.estampStatus,
+              esignStatus: primaryElement.esignStatus,
+              subStatus: primaryElement.subStatus,
+              documents: primaryElement.documents.map((documents) {
+                return DocumentCardDB(
+                  "${eachLeads.leadId}.${eachLeads.applicantId}.${documents
+                      .title}",
+                  documents.title,
+                  documents.templateType,
+                  documents.documentURL,
+                  documents.mandatory,
+                  documents.selectedOption,
+                  documents.bankDetailId,
+                  documents.customerId,
                   true,
-                  offerData: cardSubStages.data.map((offerData) =>
-                      OfferDataDB(ObjectId(), offerData.offerId ?? "", offerData.amountSanctioned, offerData.availUpto, offerData.rate, offerData.tenure, offerData.ltv, offerData.instalment, offerData.assetCode ?? "", offerData.processingFee ?? 0, offerData.documentationCharges ?? 0, offerData.stampDutyFee ?? 0, true))))),
+                  mandateList: documents.mandateList.map((mandate) {
+                    return MandateDetailsDB(
+                        "${eachLeads.leadId}.${eachLeads.applicantId}.${mandate
+                            .title}",
+                        mandate.title,
+                        mandate.templateType,
+                        true,
+                        subOptionsList: mandate.subOptions.map((subOption) {
+                          return SubOptionsDB(
+                            "${eachLeads.leadId}.${eachLeads
+                                .applicantId}.${subOption.title}",
+                            subOption.title,
+                            subOption.isEnabled, true,);
+                        }).toList()
+                    );
+                  }).toList(),
+                  bankAccounts: documents.bankAccounts.map((bankAccount) {
+                    return BankAccountDetailsDB(
+                        "${eachLeads.leadId}.${eachLeads
+                            .applicantId}.${bankAccount.bankDetailId}",
+                        bankAccount.accountHolderName,
+                        bankAccount.bankName,
+                        bankAccount.accountNumber,
+                        bankAccount.customerId,
+                        bankAccount.bankDetailId,
+                        bankAccount.customerType,
+                        bankAccount.isApplicantDefault,
+                        true);
+                  }),
+                  templateOption: documents.templateOption.map((
+                      templateOption) {
+                    return TemplateOptionDB(
+                        "${eachLeads.leadId}.${eachLeads
+                            .applicantId}.${documents.title}.${templateOption
+                            .type}",
+                        templateOption.type,
+                        true);
+                  }).toList(),
+                );
+              }),
+              offerPageStages: primaryElement.offerCardStages.map((
+                  cardSubStages) =>
+                  LeadOfferCardsDB(
+                      "${eachLeads.leadId}.${eachLeads
+                          .applicantId}.${primaryElement.title}",
+                      cardSubStages.cardTemplate,
+                      cardSubStages.jsonKey,
+                      true,
+                      offerData: cardSubStages.data.map((offerData) =>
+                          OfferDataDB(
+                              ObjectId(),
+                              offerData.offerId ?? "",
+                              offerData.amountSanctioned,
+                              offerData.availUpto,
+                              offerData.rate,
+                              offerData.tenure,
+                              offerData.ltv,
+                              offerData.instalment,
+                              offerData.assetCode ?? "",
+                              offerData.processingFee ?? 0,
+                              offerData.documentationCharges ?? 0,
+                              offerData.stampDutyFee ?? 0,
+                              true))))),
     ),
     coApplicants: eachLeads.coApplicants
         .map(
-          (e) => SecondaryApplicantsDB(
+          (e) =>
+          SecondaryApplicantsDB(
               "${eachLeads.leadId}.${e.applicantId}",
               e.mobileNumber,
               e.firstName,
@@ -217,11 +273,12 @@ LeadApplicationDB leadApplicationDBModel(LeadDetails eachLeads) {
               e.middleName,
               e.applicantId,
               true),
-        )
+    )
         .toList(),
     guarantors: eachLeads.guarantors
         .map(
-          (e) => SecondaryApplicantsDB(
+          (e) =>
+          SecondaryApplicantsDB(
               "${eachLeads.leadId}.${e.applicantId}",
               e.mobileNumber,
               e.firstName,
@@ -229,7 +286,7 @@ LeadApplicationDB leadApplicationDBModel(LeadDetails eachLeads) {
               e.middleName,
               e.applicantId,
               true),
-        )
+    )
         .toList(),
   );
 }

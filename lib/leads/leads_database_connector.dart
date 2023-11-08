@@ -9,7 +9,7 @@ import "../master/tables/bank_master.dart";
 import "../master/tables/charge_master.dart";
 import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
-import '../master/tables/residency_type_master.dart';
+import "../master/tables/residency_type_master.dart";
 import "lead_database_parser.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
@@ -239,6 +239,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           OfferDataDB.schema,
           DocumentCardDB.schema,
           BankAccountDetailsDB.schema,
+          MandateDetailsDB.schema,
+          SubOptionsDB.schema,
           TemplateOptionDB.schema,
           AddOnDB.schema,
           SalesmanPayoutDB.schema,
