@@ -107,6 +107,12 @@ class _DocumentCardDB {
   late String title;
   late String templateType;
 
+  late int selectedIndex;
+  late bool isEnabled;
+  late List<String> optionLinksText;
+  late List<String> optionsLinksStatus;
+  late List<String> optionsList;
+
   late String documentURL;
   late bool mandatory;
   late String selectedOption;

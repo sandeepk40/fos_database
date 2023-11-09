@@ -13,8 +13,12 @@ DealerLocationMaster _$DealerLocationMasterFromJson(
       locationCode: json['locationCode'] as int,
       branch: BranchMaster.fromJson(json['branch'] as Map<String, dynamic>),
       dealer: DealerMaster.fromJson(json['dealer'] as Map<String, dynamic>),
-      operativeFrom: json['operativeFrom'],
-      operativeTill: json['operativeTill'],
+      operativeFrom: json['operativeFrom'] == null
+          ? null
+          : DateTime.parse(json['operativeFrom'] as String),
+      operativeTill: json['operativeTill'] == null
+          ? null
+          : DateTime.parse(json['operativeTill'] as String),
     );
 
 Map<String, dynamic> _$DealerLocationMasterToJson(
@@ -24,6 +28,6 @@ Map<String, dynamic> _$DealerLocationMasterToJson(
       'locationCode': instance.locationCode,
       'branch': instance.branch,
       'dealer': instance.dealer,
-      'operativeFrom': instance.operativeFrom,
-      'operativeTill': instance.operativeTill,
+      'operativeFrom': instance.operativeFrom?.toIso8601String(),
+      'operativeTill': instance.operativeTill?.toIso8601String(),
     };

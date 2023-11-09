@@ -192,12 +192,18 @@ LeadApplicationDB leadApplicationDBModel(LeadDetails eachLeads) {
                       .title}",
                   documents.title,
                   documents.templateType,
+                  documents.selectedIndex,
+                  documents.isEnabled,
                   documents.documentURL,
                   documents.mandatory,
                   documents.selectedOption,
                   documents.bankDetailId,
                   documents.customerId,
                   true,
+                  optionLinksText: documents.optionLinksText,
+                  optionsLinksStatus: documents.optionsLinksStatus,
+                  optionsList: documents.optionsList,
+
                   mandateList: documents.mandateList.map((mandate) {
                     return MandateDetailsDB(
                         "${eachLeads.leadId}.${eachLeads.applicantId}.${mandate

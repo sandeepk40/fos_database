@@ -738,12 +738,17 @@ class DocumentCardDB extends _DocumentCardDB
     String uniqueId,
     String title,
     String templateType,
+    int selectedIndex,
+    bool isEnabled,
     String documentURL,
     bool mandatory,
     String selectedOption,
     String bankDetailId,
     String customerId,
     bool isActive, {
+    Iterable<String> optionLinksText = const [],
+    Iterable<String> optionsLinksStatus = const [],
+    Iterable<String> optionsList = const [],
     Iterable<BankAccountDetailsDB> bankAccounts = const [],
     Iterable<MandateDetailsDB> mandateList = const [],
     Iterable<TemplateOptionDB> templateOption = const [],
@@ -751,12 +756,20 @@ class DocumentCardDB extends _DocumentCardDB
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
+    RealmObjectBase.set(this, 'selectedIndex', selectedIndex);
+    RealmObjectBase.set(this, 'isEnabled', isEnabled);
     RealmObjectBase.set(this, 'documentURL', documentURL);
     RealmObjectBase.set(this, 'mandatory', mandatory);
     RealmObjectBase.set(this, 'selectedOption', selectedOption);
     RealmObjectBase.set(this, 'bankDetailId', bankDetailId);
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'optionLinksText', RealmList<String>(optionLinksText));
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'optionsLinksStatus', RealmList<String>(optionsLinksStatus));
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'optionsList', RealmList<String>(optionsList));
     RealmObjectBase.set<RealmList<BankAccountDetailsDB>>(
         this, 'bankAccounts', RealmList<BankAccountDetailsDB>(bankAccounts));
     RealmObjectBase.set<RealmList<MandateDetailsDB>>(
@@ -786,11 +799,37 @@ class DocumentCardDB extends _DocumentCardDB
       RealmObjectBase.set(this, 'templateType', value);
 
   @override
-  RealmList<BankAccountDetailsDB> get bankAccounts =>
-      RealmObjectBase.get<BankAccountDetailsDB>(this, 'bankAccounts')
-          as RealmList<BankAccountDetailsDB>;
+  int get selectedIndex =>
+      RealmObjectBase.get<int>(this, 'selectedIndex') as int;
   @override
-  set bankAccounts(covariant RealmList<BankAccountDetailsDB> value) =>
+  set selectedIndex(int value) =>
+      RealmObjectBase.set(this, 'selectedIndex', value);
+
+  @override
+  bool get isEnabled => RealmObjectBase.get<bool>(this, 'isEnabled') as bool;
+  @override
+  set isEnabled(bool value) => RealmObjectBase.set(this, 'isEnabled', value);
+
+  @override
+  RealmList<String> get optionLinksText =>
+      RealmObjectBase.get<String>(this, 'optionLinksText') as RealmList<String>;
+  @override
+  set optionLinksText(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get optionsLinksStatus =>
+      RealmObjectBase.get<String>(this, 'optionsLinksStatus')
+          as RealmList<String>;
+  @override
+  set optionsLinksStatus(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get optionsList =>
+      RealmObjectBase.get<String>(this, 'optionsList') as RealmList<String>;
+  @override
+  set optionsList(covariant RealmList<String> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -825,6 +864,14 @@ class DocumentCardDB extends _DocumentCardDB
   @override
   set customerId(String value) =>
       RealmObjectBase.set(this, 'customerId', value);
+
+  @override
+  RealmList<BankAccountDetailsDB> get bankAccounts =>
+      RealmObjectBase.get<BankAccountDetailsDB>(this, 'bankAccounts')
+          as RealmList<BankAccountDetailsDB>;
+  @override
+  set bankAccounts(covariant RealmList<BankAccountDetailsDB> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   RealmList<MandateDetailsDB> get mandateList =>
@@ -871,14 +918,22 @@ class DocumentCardDB extends _DocumentCardDB
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('templateType', RealmPropertyType.string),
-      SchemaProperty('bankAccounts', RealmPropertyType.object,
-          linkTarget: 'BankAccountDetailsDB',
+      SchemaProperty('selectedIndex', RealmPropertyType.int),
+      SchemaProperty('isEnabled', RealmPropertyType.bool),
+      SchemaProperty('optionLinksText', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('optionsLinksStatus', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('optionsList', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
       SchemaProperty('documentURL', RealmPropertyType.string),
       SchemaProperty('mandatory', RealmPropertyType.bool),
       SchemaProperty('selectedOption', RealmPropertyType.string),
       SchemaProperty('bankDetailId', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('bankAccounts', RealmPropertyType.object,
+          linkTarget: 'BankAccountDetailsDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('mandateList', RealmPropertyType.object,
           linkTarget: 'MandateDetailsDB',
           collectionType: RealmCollectionType.list),
