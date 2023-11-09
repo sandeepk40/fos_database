@@ -210,6 +210,9 @@ LeadApplicationDB leadApplicationDBModel(LeadDetails eachLeads) {
                             .title}",
                         mandate.title,
                         mandate.templateType,
+                        mandate.isEditable,
+                        mandate.isMandatory,
+                        mandate.value,
                         true,
                         subOptionsList: mandate.subOptions.map((subOption) {
                           return SubOptionsDB(
@@ -217,7 +220,7 @@ LeadApplicationDB leadApplicationDBModel(LeadDetails eachLeads) {
                                 .applicantId}.${subOption.title}",
                             subOption.title,
                             subOption.isEnabled, true,);
-                        }).toList()
+                        }).toList(),
                     );
                   }).toList(),
                   bankAccounts: documents.bankAccounts.map((bankAccount) {

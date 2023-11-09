@@ -955,12 +955,18 @@ class MandateDetailsDB extends _MandateDetailsDB
     String uniqueId,
     String title,
     String templateType,
+    bool isEditable,
+    bool isMandatory,
+    String value,
     bool isActive, {
     Iterable<SubOptionsDB> subOptionsList = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
+    RealmObjectBase.set(this, 'isEditable', isEditable);
+    RealmObjectBase.set(this, 'isMandatory', isMandatory);
+    RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubOptionsDB>>(
         this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
@@ -995,6 +1001,23 @@ class MandateDetailsDB extends _MandateDetailsDB
       throw RealmUnsupportedSetError();
 
   @override
+  bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
+  @override
+  set isEditable(bool value) => RealmObjectBase.set(this, 'isEditable', value);
+
+  @override
+  bool get isMandatory =>
+      RealmObjectBase.get<bool>(this, 'isMandatory') as bool;
+  @override
+  set isMandatory(bool value) =>
+      RealmObjectBase.set(this, 'isMandatory', value);
+
+  @override
+  String get value => RealmObjectBase.get<String>(this, 'value') as String;
+  @override
+  set value(String value) => RealmObjectBase.set(this, 'value', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -1026,6 +1049,9 @@ class MandateDetailsDB extends _MandateDetailsDB
       SchemaProperty('templateType', RealmPropertyType.string),
       SchemaProperty('subOptionsList', RealmPropertyType.object,
           linkTarget: 'SubOptionsDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('isEditable', RealmPropertyType.bool),
+      SchemaProperty('isMandatory', RealmPropertyType.bool),
+      SchemaProperty('value', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedDocumentCard', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'mandateList',

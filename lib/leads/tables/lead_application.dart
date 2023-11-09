@@ -136,6 +136,9 @@ class _MandateDetailsDB {
   late String title;
   late String templateType;
   late List<_SubOptionsDB> subOptionsList;
+  late bool isEditable;
+  late bool isMandatory;
+  late String value;
 
   @Backlink(#mandateList)
   late Iterable<_DocumentCardDB> linkedDocumentCard;
