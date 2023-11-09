@@ -702,7 +702,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         RelationshipMasterDB("6", "HUSBAND", "Husband", "MALE", true, true),
         RelationshipMasterDB("7", "BROTHER", "Brother", "MALE", false, true),
         RelationshipMasterDB("8", "SISTER", "Sister", "FEMALE", false, true),
-        RelationshipMasterDB("9", "SELF", "Self", "", true, true),
       ]);
     });
   }
@@ -722,7 +721,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.addAll([
         GenderMasterDB("1", "MALE", "Male", true),
         GenderMasterDB("2", "FEMALE", "Female", true),
-        GenderMasterDB("3", "OTHERS", "Others", true),
       ]);
     });
   }
@@ -1263,7 +1261,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   InsuranceFamilyConstructMasterDB fetchFamilyConstructNameFromCode(
       String code) {
     var constructResult =
-        _realm.query<InsuranceFamilyConstructMasterDB>("code == \$0", [code]);
+        _realm.query<InsuranceFamilyConstructMasterDB>("familyConstructCode == \$0", [code]);
     return constructResult.first;
   }
 
