@@ -122,6 +122,8 @@ abstract class LeadsDatabaseConnector {
 
   List<String> queryNEFTCodeInBankMaster({required String searchString});
 
+  String queryNEFTCodeFromMasterWithUUID({required String uuid});
+
   String queryBankNameInBankMaster({required String neftCode});
 
   String queryChargeIdInChargeMaster({required String displayName});
@@ -1092,6 +1094,19 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
     return neftCodeList;
+  }
+
+  @override
+  String queryNEFTCodeFromMasterWithUUID({required String uuid}) {
+    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
+    String neftCode = "";
+
+    for (var object in bankMasterData) {
+      if (object.id == uuid) {
+        neftCode = object.neftCode;
+      }
+    }
+    return neftCode;
   }
 
   @override
