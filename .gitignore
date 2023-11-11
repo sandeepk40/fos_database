@@ -21,7 +21,6 @@ dist/
 
 # Maven
 target/
-dist/
 
 # JetBrains IDE
 .idea/
@@ -48,12 +47,33 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Miscellaneous
+*.pyc
+*.swp
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+# Libraries should not include pubspec.lock, per https://dart.dev/guides/libraries/private-files#pubspeclock.
 .flutter-plugins
 .flutter-plugins-dependencies
+
 /pubspec.lock
-/build/
-/coverage/
-/.dart_tool/
-/melos_dls.iml
-/melos_database.iml
-/pubspec_overrides.yaml
+**/doc/api/
+.dart_tool/
+.packages
+build/
+coverage/
