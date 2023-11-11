@@ -1275,8 +1275,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   InsuranceFamilyConstructMasterDB fetchFamilyConstructNameFromCode(
       String code) {
-    var constructResult =
-        _realm.query<InsuranceFamilyConstructMasterDB>("familyConstructCode == \$0", [code]);
+    var constructResult = _realm.query<InsuranceFamilyConstructMasterDB>(
+        "familyConstructCode == \$0", [code]);
     return constructResult.first;
   }
 
