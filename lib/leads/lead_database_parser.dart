@@ -167,6 +167,7 @@ LeadApplicationDB leadApplicationDBModel(LeadDetails eachLeads) {
           documents.selectedOption,
           documents.bankDetailId,
           documents.customerId,
+          documents.status,
           true,
           optionLinksText: documents.optionLinksText,
           optionsLinksStatus: documents.optionsLinksStatus,

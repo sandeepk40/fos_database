@@ -745,6 +745,7 @@ class DocumentCardDB extends _DocumentCardDB
     String selectedOption,
     String bankDetailId,
     String customerId,
+    String status,
     bool isActive, {
     Iterable<String> optionLinksText = const [],
     Iterable<String> optionsLinksStatus = const [],
@@ -763,6 +764,7 @@ class DocumentCardDB extends _DocumentCardDB
     RealmObjectBase.set(this, 'selectedOption', selectedOption);
     RealmObjectBase.set(this, 'bankDetailId', bankDetailId);
     RealmObjectBase.set(this, 'customerId', customerId);
+    RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<String>>(
         this, 'optionLinksText', RealmList<String>(optionLinksText));
@@ -866,6 +868,11 @@ class DocumentCardDB extends _DocumentCardDB
       RealmObjectBase.set(this, 'customerId', value);
 
   @override
+  String get status => RealmObjectBase.get<String>(this, 'status') as String;
+  @override
+  set status(String value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
   RealmList<BankAccountDetailsDB> get bankAccounts =>
       RealmObjectBase.get<BankAccountDetailsDB>(this, 'bankAccounts')
           as RealmList<BankAccountDetailsDB>;
@@ -931,6 +938,7 @@ class DocumentCardDB extends _DocumentCardDB
       SchemaProperty('selectedOption', RealmPropertyType.string),
       SchemaProperty('bankDetailId', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('bankAccounts', RealmPropertyType.object,
           linkTarget: 'BankAccountDetailsDB',
           collectionType: RealmCollectionType.list),

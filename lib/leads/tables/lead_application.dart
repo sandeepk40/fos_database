@@ -118,6 +118,7 @@ class _DocumentCardDB {
   late String selectedOption;
   late String bankDetailId;
   late String customerId;
+  late String status;
   late List<_BankAccountDetailsDB> bankAccounts;
   late List<_MandateDetailsDB> mandateList;
   late List<_TemplateOptionDB> templateOption;
