@@ -30,7 +30,7 @@ import "tables/secondary_lead_source_master.dart";
 import "tables/withdraw_reason.dart";
 
 abstract class LeadsDatabaseConnector {
-  List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfo> leads);
+  List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
 
   LeadApplicationDB storeLead({required LeadDetails details});
 
@@ -263,24 +263,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfo> leads) {
+  List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads) {
     _markAllRecordsAsInActive();
-    for (var eachLeads in leads) {
-      _realm.write(
-        () => _realm.add(
-            LeadInfoDB(eachLeads.leadId,
-                leadId: eachLeads.leadId,
-                userId: eachLeads.userId,
-                mobileNumber: eachLeads.mobileNumber,
-                firstName: eachLeads.firstName,
-                lastName: eachLeads.lastName,
-                applicantId: eachLeads.applicantId,
-                applicationId: eachLeads.applicationId,
-                customerUUID: eachLeads.customerUUID,
-                isActive: true),
-            update: true),
-      );
-    }
+    _realm.write(() {
+      _realm.addAll(leads, update: true);
+    });
     _removeAllInActiveRecords();
     // Query all leads
     return queryAllLeads();
