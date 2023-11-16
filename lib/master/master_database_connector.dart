@@ -5,7 +5,6 @@ import "tables/deferral_reason_master.dart";
 import "tables/residency_type_master.dart";
 
 import "tables/dealer_location_master.dart";
-import "package:network/endpoints/master_sync/models/master_data_resp.dart";
 
 import "tables/asset_master.dart";
 
@@ -15,18 +14,6 @@ import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
 abstract class MasterDatabaseConnector {
-  Future<void> addZipCodeDataToMasterDB(List<ZipcodeMaster> masterZipCodes);
-
-  Future<void> addDistrictDataToMasterDB(List<DistrictMaster> masterDistricts);
-
-  Future<void> deleteMasterSyncZipCodesDataFromDB();
-
-  Future<void> deleteMasterSyncDistrictsDataFromDB();
-
-  Future<void> addMasterSyncDealersDataToDB(List<DealerMaster> masterDealers);
-
-  Future<void> addMasterSyncAssetsDataToDB(List<AssetMaster> masterAssets);
-
   List<String> queryzipcodePlaceNameInMaster({required String searchString});
 
   List<String> queryDistrictNameInMaster({required String searchString});
@@ -71,72 +58,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<ZipCodeMasterDB> fetAllZipCodes() {
     return _realm.all<ZipCodeMasterDB>().toList();
-  }
-
-  @override
-  Future<void> addZipCodeDataToMasterDB(
-      List<ZipcodeMaster> masterZipCodes) async {
-    _realm.write(() {
-      for (var eachZip in masterZipCodes) {
-        _realm.add(
-            ZipCodeMasterDB(eachZip.zipcode, eachZip.city, eachZip.placename,
-                eachZip.state),
-            update: true);
-      }
-    });
-  }
-
-  @override
-  Future<void> addDistrictDataToMasterDB(
-      List<DistrictMaster> masterDistricts) async {
-    _realm.write(() {
-      for (var eachDistrict in masterDistricts) {
-        _realm.add(
-            DistrictMasterDB(eachDistrict.abbreviation, eachDistrict.code,
-                eachDistrict.name),
-            update: true);
-      }
-    });
-  }
-
-  @override
-  Future<void> addMasterSyncDealersDataToDB(
-      List<DealerMaster> masterDealers) async {
-    _realm.write(() {
-      for (var eachDealer in masterDealers) {
-        _realm.add(
-            DealerMasterDB(
-                eachDealer.code, eachDealer.name, "10343290.00", true,
-                location: [eachDealer.location]),
-            update: true);
-      }
-    });
-  }
-
-  @override
-  Future<void> addMasterSyncAssetsDataToDB(
-      List<AssetMaster> masterAssets) async {
-    _realm.write(() {
-      for (var eachAsset in masterAssets) {
-        _realm.add(
-            AssetMasterDB(eachAsset.code, eachAsset.name, eachAsset.cost, true),
-            update: true);
-      }
-    });
-  }
-
-  @override
-  Future<void> deleteMasterSyncZipCodesDataFromDB() async {
-    _realm.write(() {
-      _realm.deleteAll<ZipCodeMasterDB>();
-    });
-  }
-
-  @override
-  Future<void> deleteMasterSyncDistrictsDataFromDB() async {
-    _realm.write(() {
-      _realm.deleteAll<DistrictMasterDB>();
-    });
   }
 
   @override

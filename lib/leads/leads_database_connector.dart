@@ -1,7 +1,4 @@
 import "package:flutter/foundation.dart";
-import "package:network/endpoints/leads/models/customer_detail_resp.dart";
-import "package:network/endpoints/leads/models/lead_resp.dart";
-import "package:network/endpoints/leads/models/leads_resp.dart";
 import "package:realm/realm.dart";
 
 import "../master/tables/asset_master.dart";
@@ -10,7 +7,6 @@ import "../master/tables/charge_master.dart";
 import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/residency_type_master.dart";
-import "lead_database_parser.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/customer_detail.dart";
@@ -32,7 +28,7 @@ import "tables/withdraw_reason.dart";
 abstract class LeadsDatabaseConnector {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
 
-  LeadApplicationDB storeLead({required LeadDetails details});
+  LeadApplicationDB storeLead({required LeadApplicationDB details});
 
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId});
@@ -42,11 +38,11 @@ abstract class LeadsDatabaseConnector {
 
   // Todo revisit, Why we need mobileNumber, can't we take applicantID from LeadDetails and fetch
   LeadApplicationDB storeLeadToDatabase(
-      {required LeadDetails leadDetails, required String mobileNumber});
+      {required LeadApplicationDB leadDetails, required String mobileNumber});
 
   // Todo revisit, Why we need mobileNumber, can't we take applicantID from LeadDetails and fetch
   SecondaryApplicantsDB storeCoApplicantToDatabase(
-      {required LeadDetails leadDetails, required String mobileNumber});
+      {required LeadApplicationDB leadDetails, required String mobileNumber});
 
   List<LeadInfoDB> queryAllLeads();
 
@@ -177,7 +173,7 @@ abstract class LeadsDatabaseConnector {
       {required String familyConstructCode});
 
   CustomerDetailDB? storeCustomerDetailsToDatabase(
-      {required CustomerDetail customerDetail,
+      {required CustomerDetailDB customerDetail,
       required String leadId,
       required String customerId});
 
@@ -274,10 +270,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  LeadApplicationDB storeLead({required LeadDetails details}) {
+  LeadApplicationDB storeLead({required LeadApplicationDB details}) {
     final loanApplication = _realm.write<LeadApplicationDB>(() {
       return _realm.add(
-        leadApplicationDBModel(details),
+        details,
         update: true,
       );
     });
@@ -286,10 +282,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   LeadApplicationDB storeLeadToDatabase(
-      {required LeadDetails leadDetails, required String mobileNumber}) {
+      {required LeadApplicationDB leadDetails, required String mobileNumber}) {
     _realm.write(
       () => _realm.add(
-        leadApplicationDBModel(leadDetails),
+        leadDetails,
         update: true,
       ),
     );
@@ -298,10 +294,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   SecondaryApplicantsDB storeCoApplicantToDatabase(
-      {required LeadDetails leadDetails, required String mobileNumber}) {
+      {required LeadApplicationDB leadDetails, required String mobileNumber}) {
     _realm.write(
       () => _realm.add(
-        leadApplicationDBModel(leadDetails),
+        leadDetails,
         update: true,
       ),
     );
@@ -1284,12 +1280,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   CustomerDetailDB? storeCustomerDetailsToDatabase(
-      {required CustomerDetail customerDetail,
+      {required CustomerDetailDB customerDetail,
       required String leadId,
       required String customerId}) {
     _realm.write(
       () => _realm.add(
-        customerDetailDBModel(customerDetail),
+        customerDetail,
         update: true,
       ),
     );
