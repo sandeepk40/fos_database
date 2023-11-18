@@ -963,21 +963,26 @@ class MandateDetailsDB extends _MandateDetailsDB
     String uniqueId,
     String title,
     String templateType,
+    String documentURL,
     bool isEditable,
     bool isMandatory,
     String value,
     bool isActive, {
     Iterable<SubOptionsDB> subOptionsList = const [],
+    Iterable<TileDetailsDB> tiles = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
+    RealmObjectBase.set(this, 'documentURL', documentURL);
     RealmObjectBase.set(this, 'isEditable', isEditable);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubOptionsDB>>(
         this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
+    RealmObjectBase.set<RealmList<TileDetailsDB>>(
+        this, 'tiles', RealmList<TileDetailsDB>(tiles));
   }
 
   MandateDetailsDB._();
@@ -1007,6 +1012,21 @@ class MandateDetailsDB extends _MandateDetailsDB
   @override
   set subOptionsList(covariant RealmList<SubOptionsDB> value) =>
       throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<TileDetailsDB> get tiles =>
+      RealmObjectBase.get<TileDetailsDB>(this, 'tiles')
+          as RealmList<TileDetailsDB>;
+  @override
+  set tiles(covariant RealmList<TileDetailsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  String get documentURL =>
+      RealmObjectBase.get<String>(this, 'documentURL') as String;
+  @override
+  set documentURL(String value) =>
+      RealmObjectBase.set(this, 'documentURL', value);
 
   @override
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
@@ -1057,6 +1077,10 @@ class MandateDetailsDB extends _MandateDetailsDB
       SchemaProperty('templateType', RealmPropertyType.string),
       SchemaProperty('subOptionsList', RealmPropertyType.object,
           linkTarget: 'SubOptionsDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('tiles', RealmPropertyType.object,
+          linkTarget: 'TileDetailsDB',
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('documentURL', RealmPropertyType.string),
       SchemaProperty('isEditable', RealmPropertyType.bool),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('value', RealmPropertyType.string),
@@ -1065,6 +1089,110 @@ class MandateDetailsDB extends _MandateDetailsDB
           linkOriginProperty: 'mandateList',
           collectionType: RealmCollectionType.list,
           linkTarget: 'DocumentCardDB'),
+    ]);
+  }
+}
+
+class TileDetailsDB extends _TileDetailsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  TileDetailsDB(
+    String uniqueId,
+    String title,
+    String templateType,
+    String documentURL,
+    String subtitle,
+    bool isActive, {
+    Iterable<SubOptionsDB> subOptionsList = const [],
+  }) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'title', title);
+    RealmObjectBase.set(this, 'templateType', templateType);
+    RealmObjectBase.set(this, 'documentURL', documentURL);
+    RealmObjectBase.set(this, 'subtitle', subtitle);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<SubOptionsDB>>(
+        this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
+  }
+
+  TileDetailsDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  String get title => RealmObjectBase.get<String>(this, 'title') as String;
+  @override
+  set title(String value) => RealmObjectBase.set(this, 'title', value);
+
+  @override
+  String get templateType =>
+      RealmObjectBase.get<String>(this, 'templateType') as String;
+  @override
+  set templateType(String value) =>
+      RealmObjectBase.set(this, 'templateType', value);
+
+  @override
+  RealmList<SubOptionsDB> get subOptionsList =>
+      RealmObjectBase.get<SubOptionsDB>(this, 'subOptionsList')
+          as RealmList<SubOptionsDB>;
+  @override
+  set subOptionsList(covariant RealmList<SubOptionsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  String get documentURL =>
+      RealmObjectBase.get<String>(this, 'documentURL') as String;
+  @override
+  set documentURL(String value) =>
+      RealmObjectBase.set(this, 'documentURL', value);
+
+  @override
+  String get subtitle =>
+      RealmObjectBase.get<String>(this, 'subtitle') as String;
+  @override
+  set subtitle(String value) => RealmObjectBase.set(this, 'subtitle', value);
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  RealmResults<MandateDetailsDB> get linkedMandateDetails =>
+      RealmObjectBase.get<MandateDetailsDB>(this, 'linkedMandateDetails')
+          as RealmResults<MandateDetailsDB>;
+  @override
+  set linkedMandateDetails(covariant RealmResults<MandateDetailsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<TileDetailsDB>> get changes =>
+      RealmObjectBase.getChanges<TileDetailsDB>(this);
+
+  @override
+  TileDetailsDB freeze() => RealmObjectBase.freezeObject<TileDetailsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(TileDetailsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, TileDetailsDB, 'TileDetailsDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('title', RealmPropertyType.string),
+      SchemaProperty('templateType', RealmPropertyType.string),
+      SchemaProperty('subOptionsList', RealmPropertyType.object,
+          linkTarget: 'SubOptionsDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('documentURL', RealmPropertyType.string),
+      SchemaProperty('subtitle', RealmPropertyType.string),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('linkedMandateDetails', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'tiles',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'MandateDetailsDB'),
     ]);
   }
 }

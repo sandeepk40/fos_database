@@ -137,12 +137,31 @@ class _MandateDetailsDB {
   late String title;
   late String templateType;
   late List<_SubOptionsDB> subOptionsList;
+  late List<_TileDetailsDB> tiles;
+  late String documentURL;
   late bool isEditable;
   late bool isMandatory;
   late String value;
 
   @Backlink(#mandateList)
   late Iterable<_DocumentCardDB> linkedDocumentCard;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _TileDetailsDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String title;
+  late String templateType;
+  late List<_SubOptionsDB> subOptionsList;
+  late String documentURL;
+  late String subtitle;
+
+  @Backlink(#tiles)
+  late Iterable<_MandateDetailsDB> linkedMandateDetails;
 
   // Maintainable field
   late bool isActive;

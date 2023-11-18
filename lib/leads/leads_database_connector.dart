@@ -238,6 +238,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DocumentCardDB.schema,
           BankAccountDetailsDB.schema,
           MandateDetailsDB.schema,
+          TileDetailsDB.schema,
           SubOptionsDB.schema,
           TemplateOptionDB.schema,
           AddOnDB.schema,
