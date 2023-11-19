@@ -1,3 +1,5 @@
+import "package:database/leads/tables/crop_category_master.dart";
+import "package:database/leads/tables/crop_type_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -85,6 +87,14 @@ abstract class LeadsDatabaseConnector {
   Future<void> addComboDataOptionsToMasterDB();
 
   Future<void> addDeferralReasonDataToMasterDB();
+
+  Future<void> addCropNameToMasterDB();
+
+  Future<void> addCropTypeToMasterDB();
+
+  List<String> queryCropCategoryDataFromMasterDB();
+
+  List<String> queryCropTypeDataFromMasterDB();
 
   Future<void> deleteMasterSyncDealersDataToDB();
 
@@ -252,7 +262,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerAddressesDB.schema,
           DeferralReasonMasterDB.schema,
           DeferredImageInfoDB.schema,
-          ResidencyTypeMasterDB.schema
+          ResidencyTypeMasterDB.schema,
+    CropCategoryMasterDB.schema,
+    CropTypeMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -831,6 +843,47 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             "48", "2A+2C", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true)
       ]);
     });
+  }
+
+  @override
+  Future<void> addCropNameToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<CropCategoryMasterDB>();
+      _realm.addAll([
+        CropCategoryMasterDB("VEGETABLES","Vegetables",true),
+        CropCategoryMasterDB("FRUITS","Fruits",true),
+      ]);
+    });
+  }
+
+  @override
+  Future<void> addCropTypeToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<CropTypeMasterDB>();
+      _realm.addAll([
+        CropTypeMasterDB("FOOD_CROPS","Food Crops", true),
+        CropTypeMasterDB("OIL_SEEDS","Oil Seeds", true),
+        CropTypeMasterDB("ANNUAL_CROPS","Annual Crops", true),
+      ]);
+    });
+  }
+
+  @override
+  List<String> queryCropCategoryDataFromMasterDB() {
+    List<CropCategoryMasterDB> listOfCropCategory =
+    _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
+    List<String> options =
+    listOfCropCategory.map((element) => element.name).toList();
+    return options;
+  }
+
+  @override
+  List<String> queryCropTypeDataFromMasterDB() {
+    List<CropTypeMasterDB> listOfCropType =
+    _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+    List<String> options =
+    listOfCropType.map((element) => element.name).toList();
+    return options;
   }
 
   @override
