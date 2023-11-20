@@ -603,92 +603,138 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         // _realm.deleteAll<CustomerSegmentMasterDB>();
         _realm.addAll([
           /// Salaried
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Govt Employee","SALARIED","GOVT_EMPLOYEE"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Govt Employee",
+              "SALARIED", "GOVT_EMPLOYEE"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Salaried", "Corporate/Private Employee","SALARIED","CORPORATE_OR_PRIVATE_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Pensioner","SALARIED","PENSIONER"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Others","SALARIED","OTHERS"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Police","SALARIED","POLICE"),
+              ObjectId(),
+              "Salaried",
+              "Corporate/Private Employee",
+              "SALARIED",
+              "CORPORATE_OR_PRIVATE_EMPLOYEE"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Salaried", "Post Office Employee","SALARIED","POST_OFFICE_EMPLOYEE"),
+              ObjectId(), "Salaried", "Pensioner", "SALARIED", "PENSIONER"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Salaried", "Unorganised Sector Employee","SALARIED","UNORGANISED_SECTOR_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Dealer Employee","SALARIED","DEALER_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "M&M Group Employee","SALARIED","MM_GROUP_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "MMFSL Employee","SALARIED","MMFSL_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Trust/NGO Employee","SALARIED","TRUST_NGO_EMPLOYEE"),
+              ObjectId(), "Salaried", "Others", "SALARIED", "OTHERS"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Salaried", "Police", "SALARIED", "POLICE"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried",
+              "Post Office Employee", "SALARIED", "POST_OFFICE_EMPLOYEE"),
+          CustomerSegmentMasterDB(
+              ObjectId(),
+              "Salaried",
+              "Unorganised Sector Employee",
+              "SALARIED",
+              "UNORGANISED_SECTOR_EMPLOYEE"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Dealer Employee",
+              "SALARIED", "DEALER_EMPLOYEE"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "M&M Group Employee",
+              "SALARIED", "MM_GROUP_EMPLOYEE"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "MMFSL Employee",
+              "SALARIED", "MMFSL_EMPLOYEE"),
+          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Trust/NGO Employee",
+              "SALARIED", "TRUST_NGO_EMPLOYEE"),
 
           /// Self-Employed Professional
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+              "Doctor", "SELF_EMPLOYED_PROFESSIONAL", "DOCTOR"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+              "CA/CS/ICWA", "SELF_EMPLOYED_PROFESSIONAL", "CA_CS_ICWA"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+              "Engineer", "SELF_EMPLOYED_PROFESSIONAL", "ENGINEER"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+              "Advocate", "SELF_EMPLOYED_PROFESSIONAL", "ADVOCATE"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+              "Architect", "SELF_EMPLOYED_PROFESSIONAL", "ARCHITECT"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Professional", "Doctor","SELF_EMPLOYED_PROFESSIONAL","DOCTOR"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Professional", "CA/CS/ICWA","SELF_EMPLOYED_PROFESSIONAL","CA_CS_ICWA"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Professional", "Engineer","SELF_EMPLOYED_PROFESSIONAL","ENGINEER"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Professional", "Advocate","SELF_EMPLOYED_PROFESSIONAL","ADVOCATE"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Professional", "Architect","SELF_EMPLOYED_PROFESSIONAL","ARCHITECT"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Professional", "Others Professional","SELF_EMPLOYED_PROFESSIONAL","OTHERS_PROFESSIONAL"),
+              ObjectId(),
+              "Self-Employed Professional",
+              "Others Professional",
+              "SELF_EMPLOYED_PROFESSIONAL",
+              "OTHERS_PROFESSIONAL"),
 
           /// Self-Employed Business
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Trader","SELF_EMPLOYED_BUSINESS","TRADER"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Manufacturer","SELF_EMPLOYED_BUSINESS","MANUFACTURER"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Service Provider","SELF_EMPLOYED_BUSINESS","SERVICE_PROVIDER"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Stock Broker","SELF_EMPLOYED_BUSINESS","STOCK_BROKER"),
           CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
-              "Building/Construction Material Supplier","SELF_EMPLOYED_BUSINESS","BUILDING_OR_CONSTRUCTION_MATERIAL_SUPPLIER"),
+              "Trader", "SELF_EMPLOYED_BUSINESS", "TRADER"),
           CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
-              "Real Estate Builder/Agent","SELF_EMPLOYED_BUSINESS","REAL_ESTATE_BUILDER_OR_AGENT"),
+              "Manufacturer", "SELF_EMPLOYED_BUSINESS", "MANUFACTURER"),
           CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
-              "Tours and Travel operator","SELF_EMPLOYED_BUSINESS","TOURS_AND_TRAVEL_OPERATOR"),
+              "Service Provider", "SELF_EMPLOYED_BUSINESS", "SERVICE_PROVIDER"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Stock Broker", "SELF_EMPLOYED_BUSINESS", "STOCK_BROKER"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Others","SELF_EMPLOYED_BUSINESS","OTHERS"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business", "NIP","SELF_EMPLOYED_BUSINESS","NIP"),
+              ObjectId(),
+              "Self-Employed Business",
+              "Building/Construction Material Supplier",
+              "SELF_EMPLOYED_BUSINESS",
+              "BUILDING_OR_CONSTRUCTION_MATERIAL_SUPPLIER"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Agency","SELF_EMPLOYED_BUSINESS","AGENCY"),
+              ObjectId(),
+              "Self-Employed Business",
+              "Real Estate Builder/Agent",
+              "SELF_EMPLOYED_BUSINESS",
+              "REAL_ESTATE_BUILDER_OR_AGENT"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Contractor","SELF_EMPLOYED_BUSINESS","CONTRACTOR"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Mining","SELF_EMPLOYED_BUSINESS","MINING"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Shop Owner","SELF_EMPLOYED_BUSINESS","SHOP_OWNER"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Transporter","SELF_EMPLOYED_BUSINESS","TRANSPORTER"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Rent Owner","SELF_EMPLOYED_BUSINESS","RENT_OWNER"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Money Lender","SELF_EMPLOYED_BUSINESS","MONEY_LENDER"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Housewife","SELF_EMPLOYED_BUSINESS","HOUSEWIFE"),
-          CustomerSegmentMasterDB(
-              ObjectId(), "Self-Employed Business", "Student","SELF_EMPLOYED_BUSINESS","STUDENT"),
+              ObjectId(),
+              "Self-Employed Business",
+              "Tours and Travel operator",
+              "SELF_EMPLOYED_BUSINESS",
+              "TOURS_AND_TRAVEL_OPERATOR"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Others", "SELF_EMPLOYED_BUSINESS", "OTHERS"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business", "NIP",
+              "SELF_EMPLOYED_BUSINESS", "NIP"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Agency", "SELF_EMPLOYED_BUSINESS", "AGENCY"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Contractor", "SELF_EMPLOYED_BUSINESS", "CONTRACTOR"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Mining", "SELF_EMPLOYED_BUSINESS", "MINING"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Shop Owner", "SELF_EMPLOYED_BUSINESS", "SHOP_OWNER"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Transporter", "SELF_EMPLOYED_BUSINESS", "TRANSPORTER"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Rent Owner", "SELF_EMPLOYED_BUSINESS", "RENT_OWNER"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Money Lender", "SELF_EMPLOYED_BUSINESS", "MONEY_LENDER"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Housewife", "SELF_EMPLOYED_BUSINESS", "HOUSEWIFE"),
+          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+              "Student", "SELF_EMPLOYED_BUSINESS", "STUDENT"),
 
           /// Agriculture
+          CustomerSegmentMasterDB(ObjectId(), "Agriculture",
+              "Farmer(Land Owner)", "AGRICULTURE", "FARMER_LAND_OWNER"),
+          CustomerSegmentMasterDB(ObjectId(), "Agriculture",
+              "Farmer(Rented Land)", "AGRICULTURE", "FARMER_RENTED_LAND"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Agriculture", "Farmer(Land Owner)", "AGRICULTURE", "FARMER_LAND_OWNER"),
+              ObjectId(), "Agriculture", "Dairy", "AGRICULTURE", "DAIRY"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Agriculture", "Farmer(Rented Land)","AGRICULTURE","FARMER_RENTED_LAND"),
-          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Dairy","AGRICULTURE","DAIRY"),
-          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Fishery","AGRICULTURE","FISHERY"),
-          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Poultry","AGRICULTURE","POULTRY"),
-          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Allied services","AGRICULTURE","ALLIED_SERVICES"),
+              ObjectId(), "Agriculture", "Fishery", "AGRICULTURE", "FISHERY"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Agriculture", "Live Stock (Animal) Farmer","AGRICULTURE","LIVE_STOCK_ANIMAL_FARMER"),
+              ObjectId(), "Agriculture", "Poultry", "AGRICULTURE", "POULTRY"),
+          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Allied services",
+              "AGRICULTURE", "ALLIED_SERVICES"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Agriculture", "Others Agri Profile","AGRICULTURE","OTHERS_AGRI_PROFILE"),
+              ObjectId(),
+              "Agriculture",
+              "Live Stock (Animal) Farmer",
+              "AGRICULTURE",
+              "LIVE_STOCK_ANIMAL_FARMER"),
+          CustomerSegmentMasterDB(ObjectId(), "Agriculture",
+              "Others Agri Profile", "AGRICULTURE", "OTHERS_AGRI_PROFILE"),
 
           /// Earn & Pay
-          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "DCO","EARN_PAY","DCO"),
-          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "FTB","EARN_PAY","FTB"),
-          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "Retail","EARN_PAY","RETAIL"),
-          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "Strategic","EARN_PAY","STRATEGIC"),
-          CustomerSegmentMasterDB(ObjectId(), "Earn & Pay", "Others","EARN_PAY","OTHERS"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Earn & Pay", "DCO", "EARN_PAY", "DCO"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Earn & Pay", "FTB", "EARN_PAY", "FTB"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Earn & Pay", "Retail", "EARN_PAY", "RETAIL"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Earn & Pay", "Strategic", "EARN_PAY", "STRATEGIC"),
+          CustomerSegmentMasterDB(
+              ObjectId(), "Earn & Pay", "Others", "EARN_PAY", "OTHERS"),
         ]);
       });
     }
