@@ -12,10 +12,14 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
     ObjectId id,
     String segmentType,
     String subSegmentType,
+    String segmentKey,
+    String subSegmentKey,
   ) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'segmentType', segmentType);
     RealmObjectBase.set(this, 'subSegmentType', subSegmentType);
+    RealmObjectBase.set(this, 'segmentKey', segmentKey);
+    RealmObjectBase.set(this, 'subSegmentKey', subSegmentKey);
   }
 
   CustomerSegmentMasterDB._();
@@ -40,6 +44,20 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
       RealmObjectBase.set(this, 'subSegmentType', value);
 
   @override
+  String get segmentKey =>
+      RealmObjectBase.get<String>(this, 'segmentKey') as String;
+  @override
+  set segmentKey(String value) =>
+      RealmObjectBase.set(this, 'segmentKey', value);
+
+  @override
+  String get subSegmentKey =>
+      RealmObjectBase.get<String>(this, 'subSegmentKey') as String;
+  @override
+  set subSegmentKey(String value) =>
+      RealmObjectBase.set(this, 'subSegmentKey', value);
+
+  @override
   Stream<RealmObjectChanges<CustomerSegmentMasterDB>> get changes =>
       RealmObjectBase.getChanges<CustomerSegmentMasterDB>(this);
 
@@ -56,6 +74,8 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('segmentType', RealmPropertyType.string),
       SchemaProperty('subSegmentType', RealmPropertyType.string),
+      SchemaProperty('segmentKey', RealmPropertyType.string),
+      SchemaProperty('subSegmentKey', RealmPropertyType.string),
     ]);
   }
 }

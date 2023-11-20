@@ -8,4 +8,6 @@ class _CustomerSegmentMasterDB {
   late ObjectId id;
   late String segmentType;
   late String subSegmentType;
+  late String segmentKey;
+  late String subSegmentKey;
 }
