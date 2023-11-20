@@ -270,10 +270,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DeferredImageInfoDB.schema,
           ResidencyTypeMasterDB.schema,
           CropCategoryMasterDB.schema,
-<<<<<<< Updated upstream
           DocumentCheckListMasterDB.schema,
-=======
->>>>>>> Stashed changes
           CropTypeMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
