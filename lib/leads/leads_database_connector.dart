@@ -1517,15 +1517,14 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.deleteAll<DocumentCheckListMasterDB>();
       _realm.addAll([
         DocumentCheckListMasterDB(
-            "1", "category1", "KYC Documents", true, true),
+            "1", "KYC Documents", "Aadhaar Card", true, true),
         DocumentCheckListMasterDB(
-            "2", "category2", "KYC Documents", true, true),
-        DocumentCheckListMasterDB(
-            "3", "category3", "KYC Documents", true, true),
-        DocumentCheckListMasterDB("4", "category4", "PAN", true, true),
-        DocumentCheckListMasterDB("5", "category5", "Insurance", true, true),
-        DocumentCheckListMasterDB("6", "category6", "Insurance", true, true),
-        DocumentCheckListMasterDB("7", "category7", "Insurance", true, true),
+            "2", "KYC Documents", "Driving License", true, true),
+        DocumentCheckListMasterDB("3", "KYC Documents", "Voter Id", true, true),
+        DocumentCheckListMasterDB("4", "PAN", "Pan Card", true, true),
+        DocumentCheckListMasterDB("5", "Insurance", "MAS Premium", true, true),
+        DocumentCheckListMasterDB("6", "Insurance", "MIS Premium", true, true),
+        DocumentCheckListMasterDB("7", "Insurance", "MAS2 Premium", true, true),
       ]);
     });
   }
