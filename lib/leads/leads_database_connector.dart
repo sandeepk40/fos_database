@@ -1514,13 +1514,18 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   Future<void> addDocCheckListDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<BankMasterDB>();
+      _realm.deleteAll<DocumentCheckListMasterDB>();
       _realm.addAll([
-        DocumentCheckListMasterDB("1", "category1", "subCategory1", true, true),
-        DocumentCheckListMasterDB("2", "category2", "subCategory2", true, true),
-        DocumentCheckListMasterDB("3", "category3", "subCategory3", true, true),
-        DocumentCheckListMasterDB("4", "category4", "subCategory4", true, true),
-        DocumentCheckListMasterDB("5", "category5", "subCategory5", true, true),
+        DocumentCheckListMasterDB(
+            "1", "category1", "KYC Documents", true, true),
+        DocumentCheckListMasterDB(
+            "2", "category2", "KYC Documents", true, true),
+        DocumentCheckListMasterDB(
+            "3", "category3", "KYC Documents", true, true),
+        DocumentCheckListMasterDB("4", "category4", "PAN", true, true),
+        DocumentCheckListMasterDB("5", "category5", "Insurance", true, true),
+        DocumentCheckListMasterDB("6", "category6", "Insurance", true, true),
+        DocumentCheckListMasterDB("7", "category7", "Insurance", true, true),
       ]);
     });
   }
