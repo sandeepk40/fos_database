@@ -142,6 +142,8 @@ class _MandateDetailsDB {
   late bool isEditable;
   late bool isMandatory;
   late String value;
+  late String minValue;
+  late String maxValue;
 
   @Backlink(#mandateList)
   late Iterable<_DocumentCardDB> linkedDocumentCard;

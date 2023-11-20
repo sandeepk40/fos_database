@@ -967,6 +967,8 @@ class MandateDetailsDB extends _MandateDetailsDB
     bool isEditable,
     bool isMandatory,
     String value,
+    String minValue,
+    String maxValue,
     bool isActive, {
     Iterable<SubOptionsDB> subOptionsList = const [],
     Iterable<TileDetailsDB> tiles = const [],
@@ -978,6 +980,8 @@ class MandateDetailsDB extends _MandateDetailsDB
     RealmObjectBase.set(this, 'isEditable', isEditable);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'value', value);
+    RealmObjectBase.set(this, 'minValue', minValue);
+    RealmObjectBase.set(this, 'maxValue', maxValue);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubOptionsDB>>(
         this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
@@ -1046,6 +1050,18 @@ class MandateDetailsDB extends _MandateDetailsDB
   set value(String value) => RealmObjectBase.set(this, 'value', value);
 
   @override
+  String get minValue =>
+      RealmObjectBase.get<String>(this, 'minValue') as String;
+  @override
+  set minValue(String value) => RealmObjectBase.set(this, 'minValue', value);
+
+  @override
+  String get maxValue =>
+      RealmObjectBase.get<String>(this, 'maxValue') as String;
+  @override
+  set maxValue(String value) => RealmObjectBase.set(this, 'maxValue', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -1084,6 +1100,8 @@ class MandateDetailsDB extends _MandateDetailsDB
       SchemaProperty('isEditable', RealmPropertyType.bool),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('value', RealmPropertyType.string),
+      SchemaProperty('minValue', RealmPropertyType.string),
+      SchemaProperty('maxValue', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedDocumentCard', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'mandateList',
