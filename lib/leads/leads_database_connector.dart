@@ -8,6 +8,7 @@ import "../master/tables/bank_master.dart";
 import "../master/tables/charge_master.dart";
 import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
+import "../master/tables/document_check_list_master.dart";
 import "../master/tables/residency_type_master.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
@@ -71,6 +72,8 @@ abstract class LeadsDatabaseConnector {
   Future<void> addBankDataToMasterDB();
 
   Future<void> addChargeDataToMasterDB();
+
+  Future<void> addDocCheckListDataToMasterDB();
 
   Future<void> addRelationshipsDataToMasterDB();
 
@@ -139,6 +142,9 @@ abstract class LeadsDatabaseConnector {
   AssetMasterDB queryAssetsListFromMaster({required String assetName});
 
   DealerMasterDB queryDealersListFromMaster({required String dealerCode});
+
+  DocumentCheckListMasterDB? queryDocCheckListFromMaster(
+      {required String checkListId});
 
   void addWithdrawOptionsToDB();
 
@@ -263,8 +269,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DeferralReasonMasterDB.schema,
           DeferredImageInfoDB.schema,
           ResidencyTypeMasterDB.schema,
-    CropCategoryMasterDB.schema,
-    CropTypeMasterDB.schema,
+          CropCategoryMasterDB.schema,
+          DocumentCheckListMasterDB.schema,
+          CropTypeMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -850,8 +857,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     _realm.write(() {
       _realm.deleteAll<CropCategoryMasterDB>();
       _realm.addAll([
-        CropCategoryMasterDB("VEGETABLES","Vegetables",true),
-        CropCategoryMasterDB("FRUITS","Fruits",true),
+        CropCategoryMasterDB("VEGETABLES", "Vegetables", true),
+        CropCategoryMasterDB("FRUITS", "Fruits", true),
       ]);
     });
   }
@@ -861,9 +868,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     _realm.write(() {
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.addAll([
-        CropTypeMasterDB("FOOD_CROPS","Food Crops", true),
-        CropTypeMasterDB("OIL_SEEDS","Oil Seeds", true),
-        CropTypeMasterDB("ANNUAL_CROPS","Annual Crops", true),
+        CropTypeMasterDB("FOOD_CROPS", "Food Crops", true),
+        CropTypeMasterDB("OIL_SEEDS", "Oil Seeds", true),
+        CropTypeMasterDB("ANNUAL_CROPS", "Annual Crops", true),
       ]);
     });
   }
@@ -871,18 +878,18 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   List<String> queryCropCategoryDataFromMasterDB() {
     List<CropCategoryMasterDB> listOfCropCategory =
-    _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
+        _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
     List<String> options =
-    listOfCropCategory.map((element) => element.name).toList();
+        listOfCropCategory.map((element) => element.name).toList();
     return options;
   }
 
   @override
   List<String> queryCropTypeDataFromMasterDB() {
     List<CropTypeMasterDB> listOfCropType =
-    _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+        _realm.all<CropTypeMasterDB>().map((item) => item).toList();
     List<String> options =
-    listOfCropType.map((element) => element.name).toList();
+        listOfCropType.map((element) => element.name).toList();
     return options;
   }
 
@@ -1456,5 +1463,28 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       debugPrint("Residency Type not found");
     }
     return residencyTypeList;
+  }
+
+  @override
+  Future<void> addDocCheckListDataToMasterDB() async {
+    _realm.write(() {
+      _realm.deleteAll<BankMasterDB>();
+      _realm.addAll([
+        DocumentCheckListMasterDB("1", "category1", "subCategory1", true, true),
+        DocumentCheckListMasterDB("2", "category2", "subCategory2", true, true),
+        DocumentCheckListMasterDB("3", "category3", "subCategory3", true, true),
+        DocumentCheckListMasterDB("4", "category4", "subCategory4", true, true),
+        DocumentCheckListMasterDB("5", "category5", "subCategory5", true, true),
+      ]);
+    });
+  }
+
+  @override
+  DocumentCheckListMasterDB? queryDocCheckListFromMaster(
+      {required String checkListId}) {
+    DocumentCheckListMasterDB? docCheckListData = _realm
+        .query<DocumentCheckListMasterDB>(
+            "docChecklistId == \$0", [checkListId]).first;
+    return docCheckListData;
   }
 }
