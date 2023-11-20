@@ -1533,9 +1533,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   DocumentCheckListMasterDB? queryDocCheckListFromMaster(
       {required String checkListId}) {
-    DocumentCheckListMasterDB? docCheckListData = _realm
-        .query<DocumentCheckListMasterDB>(
-            "docChecklistId == \$0", [checkListId]).first;
-    return docCheckListData;
+    try {
+      DocumentCheckListMasterDB? docCheckListData = _realm
+          .query<DocumentCheckListMasterDB>(
+              "docChecklistId == \$0", [checkListId]).first;
+      return docCheckListData;
+    } catch (e) {
+      return null;
+    }
   }
 }
