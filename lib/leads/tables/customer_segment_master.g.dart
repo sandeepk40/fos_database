@@ -9,7 +9,7 @@ part of 'customer_segment_master.dart';
 class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CustomerSegmentMasterDB(
-    ObjectId id,
+    String id,
     String segmentType,
     String subSegmentType,
     String segmentKey,
@@ -25,9 +25,9 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
   CustomerSegmentMasterDB._();
 
   @override
-  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String get segmentType =>
@@ -71,7 +71,7 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
     RealmObjectBase.registerFactory(CustomerSegmentMasterDB._);
     return const SchemaObject(ObjectType.realmObject, CustomerSegmentMasterDB,
         'CustomerSegmentMasterDB', [
-      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('segmentType', RealmPropertyType.string),
       SchemaProperty('subSegmentType', RealmPropertyType.string),
       SchemaProperty('segmentKey', RealmPropertyType.string),

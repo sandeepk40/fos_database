@@ -462,7 +462,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   Future<void> addDealersDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<DealerMasterDB>();
       _realm.addAll([
         DealerMasterDB("DN4120", "Raju bhai", "10000", true,
             location: ["Delhi", "Banglore"]),
@@ -484,14 +483,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             location: ["Chennai", "Kerela"]),
         DealerMasterDB("DR41210", "Mahinder Arora", "18000", true,
             location: ["Chennai", "Tamil Nadu"]),
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addAssetsDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<AssetMasterDB>();
       _realm.addAll([
         AssetMasterDB("1", "Venue", 1034345.00, true),
         AssetMasterDB("2", "Mahindra", 1034345.00, true),
@@ -503,14 +501,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         AssetMasterDB("8", "Venue3", 1034345.00, true),
         AssetMasterDB("9", "Venue4", 1034123.00, true),
         AssetMasterDB("10", "Venue5", 1034378.00, true),
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addPinCodeDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<PinCodeMasterDB>();
       _realm.addAll([
         PinCodeMasterDB("110086", "Begumpur", "North West Delhi",
             "North West Delhi", "DELHI"),
@@ -525,14 +522,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             "413216", "Basalegaon", "Akkalkot", "Solapur", "MAHARASHTRA"),
         PinCodeMasterDB(
             "571121", "Beeravalu", "Heggadadevankote", "Mysore", "KARNATAKA"),
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addSalesmanDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<SalesmanMasterDB>();
       _realm.addAll([
         SalesmanMasterDB("1", "Raju bhai", "Delhi", "5000"),
         SalesmanMasterDB("2", "Mahesh Sharma", "Dehradun", "5000"),
@@ -544,14 +540,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         SalesmanMasterDB("8", "Salman bhai", "Thane", "5000"),
         SalesmanMasterDB("9", "Ritik Mehta", "Chennai", "5000"),
         SalesmanMasterDB("10", "Mahinder Arora", "Chennai", "5000"),
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addResidenceOwnershipToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<ResidenceOwnershipMasterDB>();
       _realm.addAll([
         ResidenceOwnershipMasterDB(ObjectId(), "Self-owned", addressProofType: [
           "Aadhaar Card(Preferred)",
@@ -575,14 +570,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
               "Voter ID",
               "NREGA Card"
             ]),
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addBankDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<BankMasterDB>();
       _realm.addAll([
         BankMasterDB("2f9bf993-d9c2-4579-842a-5369ddac1959",
             "ABHYUDAYA CO-OP BANK LTD", "ABHY0065018", true),
@@ -592,7 +586,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             "ABHYUDAYA CO-OP BANK LTD", "ABHY0076020", true),
         BankMasterDB("0018ec06-28ef-4d80-b837-6dee8d79c7c0", "ALLAHABAD BANK",
             "ABHY0065121", true)
-      ]);
+      ], update: true);
     });
   }
 
@@ -600,142 +594,141 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   Future<void> addCustomerSegmentDataToMasterDB() async {
     if (queryCustomerSegmentListFromMaster().isEmpty) {
       _realm.write(() {
-        // _realm.deleteAll<CustomerSegmentMasterDB>();
         _realm.addAll([
           /// Salaried
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Govt Employee",
+          CustomerSegmentMasterDB("1_SALARIED", "Salaried", "Govt Employee",
               "SALARIED", "GOVT_EMPLOYEE"),
           CustomerSegmentMasterDB(
-              ObjectId(),
+              "2_SALARIED",
               "Salaried",
               "Corporate/Private Employee",
               "SALARIED",
               "CORPORATE_OR_PRIVATE_EMPLOYEE"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Salaried", "Pensioner", "SALARIED", "PENSIONER"),
+              "3_SALARIED", "Salaried", "Pensioner", "SALARIED", "PENSIONER"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Salaried", "Others", "SALARIED", "OTHERS"),
+              "4_SALARIED", "Salaried", "Others", "SALARIED", "OTHERS"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Salaried", "Police", "SALARIED", "POLICE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried",
+              "5_SALARIED", "Salaried", "Police", "SALARIED", "POLICE"),
+          CustomerSegmentMasterDB("6_SALARIED", "Salaried",
               "Post Office Employee", "SALARIED", "POST_OFFICE_EMPLOYEE"),
           CustomerSegmentMasterDB(
-              ObjectId(),
+              "7_SALARIED",
               "Salaried",
               "Unorganised Sector Employee",
               "SALARIED",
               "UNORGANISED_SECTOR_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Dealer Employee",
+          CustomerSegmentMasterDB("8_SALARIED", "Salaried", "Dealer Employee",
               "SALARIED", "DEALER_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "M&M Group Employee",
+          CustomerSegmentMasterDB("9_SALARIED", "Salaried", "M&M Group Employee",
               "SALARIED", "MM_GROUP_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "MMFSL Employee",
+          CustomerSegmentMasterDB("10_SALARIED", "Salaried", "MMFSL Employee",
               "SALARIED", "MMFSL_EMPLOYEE"),
-          CustomerSegmentMasterDB(ObjectId(), "Salaried", "Trust/NGO Employee",
+          CustomerSegmentMasterDB("11_SALARIED", "Salaried", "Trust/NGO Employee",
               "SALARIED", "TRUST_NGO_EMPLOYEE"),
 
           /// Self-Employed Professional
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+          CustomerSegmentMasterDB("1_SELF_EMPLOYED_PROFESSIONAL", "Self-Employed Professional",
               "Doctor", "SELF_EMPLOYED_PROFESSIONAL", "DOCTOR"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+          CustomerSegmentMasterDB("2_SELF_EMPLOYED_PROFESSIONAL", "Self-Employed Professional",
               "CA/CS/ICWA", "SELF_EMPLOYED_PROFESSIONAL", "CA_CS_ICWA"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+          CustomerSegmentMasterDB("3_SELF_EMPLOYED_PROFESSIONAL", "Self-Employed Professional",
               "Engineer", "SELF_EMPLOYED_PROFESSIONAL", "ENGINEER"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+          CustomerSegmentMasterDB("4_SELF_EMPLOYED_PROFESSIONAL", "Self-Employed Professional",
               "Advocate", "SELF_EMPLOYED_PROFESSIONAL", "ADVOCATE"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Professional",
+          CustomerSegmentMasterDB("5_SELF_EMPLOYED_PROFESSIONAL", "Self-Employed Professional",
               "Architect", "SELF_EMPLOYED_PROFESSIONAL", "ARCHITECT"),
           CustomerSegmentMasterDB(
-              ObjectId(),
+              "6_SELF_EMPLOYED_PROFESSIONAL",
               "Self-Employed Professional",
               "Others Professional",
               "SELF_EMPLOYED_PROFESSIONAL",
               "OTHERS_PROFESSIONAL"),
 
           /// Self-Employed Business
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("1_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Trader", "SELF_EMPLOYED_BUSINESS", "TRADER"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("2_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Manufacturer", "SELF_EMPLOYED_BUSINESS", "MANUFACTURER"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("3_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Service Provider", "SELF_EMPLOYED_BUSINESS", "SERVICE_PROVIDER"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("4_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Stock Broker", "SELF_EMPLOYED_BUSINESS", "STOCK_BROKER"),
           CustomerSegmentMasterDB(
-              ObjectId(),
+              "5_SELF_EMPLOYED_BUSINESS",
               "Self-Employed Business",
               "Building/Construction Material Supplier",
               "SELF_EMPLOYED_BUSINESS",
               "BUILDING_OR_CONSTRUCTION_MATERIAL_SUPPLIER"),
           CustomerSegmentMasterDB(
-              ObjectId(),
+              "6_SELF_EMPLOYED_BUSINESS",
               "Self-Employed Business",
               "Real Estate Builder/Agent",
               "SELF_EMPLOYED_BUSINESS",
               "REAL_ESTATE_BUILDER_OR_AGENT"),
           CustomerSegmentMasterDB(
-              ObjectId(),
+              "7_SELF_EMPLOYED_BUSINESS",
               "Self-Employed Business",
               "Tours and Travel operator",
               "SELF_EMPLOYED_BUSINESS",
               "TOURS_AND_TRAVEL_OPERATOR"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("8_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Others", "SELF_EMPLOYED_BUSINESS", "OTHERS"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business", "NIP",
+          CustomerSegmentMasterDB("9_SELF_EMPLOYED_BUSINESS", "Self-Employed Business", "NIP",
               "SELF_EMPLOYED_BUSINESS", "NIP"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("10_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Agency", "SELF_EMPLOYED_BUSINESS", "AGENCY"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("11_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Contractor", "SELF_EMPLOYED_BUSINESS", "CONTRACTOR"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("12_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Mining", "SELF_EMPLOYED_BUSINESS", "MINING"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("13_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Shop Owner", "SELF_EMPLOYED_BUSINESS", "SHOP_OWNER"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("14_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Transporter", "SELF_EMPLOYED_BUSINESS", "TRANSPORTER"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("15_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Rent Owner", "SELF_EMPLOYED_BUSINESS", "RENT_OWNER"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("16_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Money Lender", "SELF_EMPLOYED_BUSINESS", "MONEY_LENDER"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("17_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Housewife", "SELF_EMPLOYED_BUSINESS", "HOUSEWIFE"),
-          CustomerSegmentMasterDB(ObjectId(), "Self-Employed Business",
+          CustomerSegmentMasterDB("18_SELF_EMPLOYED_BUSINESS", "Self-Employed Business",
               "Student", "SELF_EMPLOYED_BUSINESS", "STUDENT"),
 
           /// Agriculture
-          CustomerSegmentMasterDB(ObjectId(), "Agriculture",
+          CustomerSegmentMasterDB("1_AGRICULTURE", "Agriculture",
               "Farmer(Land Owner)", "AGRICULTURE", "FARMER_LAND_OWNER"),
-          CustomerSegmentMasterDB(ObjectId(), "Agriculture",
+          CustomerSegmentMasterDB("2_AGRICULTURE", "Agriculture",
               "Farmer(Rented Land)", "AGRICULTURE", "FARMER_RENTED_LAND"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Agriculture", "Dairy", "AGRICULTURE", "DAIRY"),
+              "3_AGRICULTURE", "Agriculture", "Dairy", "AGRICULTURE", "DAIRY"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Agriculture", "Fishery", "AGRICULTURE", "FISHERY"),
+              "4_AGRICULTURE", "Agriculture", "Fishery", "AGRICULTURE", "FISHERY"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Agriculture", "Poultry", "AGRICULTURE", "POULTRY"),
-          CustomerSegmentMasterDB(ObjectId(), "Agriculture", "Allied services",
+              "5_AGRICULTURE", "Agriculture", "Poultry", "AGRICULTURE", "POULTRY"),
+          CustomerSegmentMasterDB("6_AGRICULTURE", "Agriculture", "Allied services",
               "AGRICULTURE", "ALLIED_SERVICES"),
           CustomerSegmentMasterDB(
-              ObjectId(),
+              "7_AGRICULTURE",
               "Agriculture",
               "Live Stock (Animal) Farmer",
               "AGRICULTURE",
               "LIVE_STOCK_ANIMAL_FARMER"),
-          CustomerSegmentMasterDB(ObjectId(), "Agriculture",
+          CustomerSegmentMasterDB("8_AGRICULTURE", "Agriculture",
               "Others Agri Profile", "AGRICULTURE", "OTHERS_AGRI_PROFILE"),
 
           /// Earn & Pay
           CustomerSegmentMasterDB(
-              ObjectId(), "Earn & Pay", "DCO", "EARN_PAY", "DCO"),
+              "1_EARN_PAY", "Earn & Pay", "DCO", "EARN_PAY", "DCO"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Earn & Pay", "FTB", "EARN_PAY", "FTB"),
+              "2_EARN_PAY", "Earn & Pay", "FTB", "EARN_PAY", "FTB"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Earn & Pay", "Retail", "EARN_PAY", "RETAIL"),
+              "3_EARN_PAY", "Earn & Pay", "Retail", "EARN_PAY", "RETAIL"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Earn & Pay", "Strategic", "EARN_PAY", "STRATEGIC"),
+              "4_EARN_PAY", "Earn & Pay", "Strategic", "EARN_PAY", "STRATEGIC"),
           CustomerSegmentMasterDB(
-              ObjectId(), "Earn & Pay", "Others", "EARN_PAY", "OTHERS"),
-        ]);
+              "5_EARN_PAY", "Earn & Pay", "Others", "EARN_PAY", "OTHERS"),
+        ], update: true);
       });
     }
   }
@@ -743,7 +736,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   Future<void> addRelationshipsDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<RelationshipMasterDB>();
       _realm.addAll([
         RelationshipMasterDB("1", "SON", "Son", "MALE", true, true),
         RelationshipMasterDB("2", "DAUGHTER", "Daughter", "FEMALE", true, true),
@@ -753,7 +745,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         RelationshipMasterDB("6", "HUSBAND", "Husband", "MALE", true, true),
         RelationshipMasterDB("7", "BROTHER", "Brother", "MALE", false, true),
         RelationshipMasterDB("8", "SISTER", "Sister", "FEMALE", false, true),
-      ]);
+      ], update: true);
     });
   }
 
@@ -768,18 +760,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   Future<void> addGenderDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<GenderMasterDB>();
       _realm.addAll([
         GenderMasterDB("1", "MALE", "Male", true),
         GenderMasterDB("2", "FEMALE", "Female", true),
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addFamilyConstructToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<InsuranceFamilyConstructMasterDB>();
       _realm.addAll([
         InsuranceFamilyConstructMasterDB(
             "1", "INDIVIDUAL", "Individual", "1A", "", true),
@@ -789,14 +779,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             "Family Floater", "2A+1C", "2 Adults + 1 Child", true),
         InsuranceFamilyConstructMasterDB("4", "FAMILY FLOATER",
             "Family Floater", "2A+2C", "2 Adults + 2 Children", true),
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addComboDataOptionsToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<InsuranceComboOptionMasterDB>();
       _realm.addAll([
         InsuranceComboOptionMasterDB(
             "1", "1A", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
@@ -894,30 +883,28 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
         InsuranceComboOptionMasterDB(
             "48", "2A+2C", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true)
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addCropNameToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<CropCategoryMasterDB>();
       _realm.addAll([
         CropCategoryMasterDB("VEGETABLES", "Vegetables", true),
         CropCategoryMasterDB("FRUITS", "Fruits", true),
-      ]);
+      ], update: true);
     });
   }
 
   @override
   Future<void> addCropTypeToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<CropTypeMasterDB>();
       _realm.addAll([
         CropTypeMasterDB("FOOD_CROPS", "Food Crops", true),
         CropTypeMasterDB("OIL_SEEDS", "Oil Seeds", true),
         CropTypeMasterDB("ANNUAL_CROPS", "Annual Crops", true),
-      ]);
+      ], update: true);
     });
   }
 
@@ -950,13 +937,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   Future<void> addDeferralReasonDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<DeferralReasonMasterDB>();
       _realm.addAll([
         DeferralReasonMasterDB("1", "Document not available", true),
         DeferralReasonMasterDB("2", "Document to be shared", true),
         DeferralReasonMasterDB("3", "Pending at the origin", true),
         DeferralReasonMasterDB("4", "Others", true),
-      ]);
+      ], update: true);
     });
   }
 
@@ -1068,7 +1054,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           WithdrawReasonDB("2", "Not Satisfied with ROI"),
           WithdrawReasonDB("3", "Need Higher Loan Amount"),
           WithdrawReasonDB("4", "Change of Business Unit"),
-        ]);
+        ], update: true);
       });
     }
   }
@@ -1110,7 +1096,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           AddOnProductOptionMasterDB("Insurance", true),
           AddOnProductOptionMasterDB("Accessories", true),
           AddOnProductOptionMasterDB("Lorem Ipsum", true),
-        ]);
+        ], update: true);
       });
     }
   }
@@ -1312,14 +1298,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   Future<void> addSecondarySourceDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<SecondaryLeadSourceDetailsMasterDB>();
       _realm.addAll([
         SecondaryLeadSourceDetailsMasterDB("12345ABC", "Raju bhai", true),
         SecondaryLeadSourceDetailsMasterDB("12345BCD", "Mahesh Sharma", true),
         SecondaryLeadSourceDetailsMasterDB("12345CDE", "Rajender Kumar", true),
         SecondaryLeadSourceDetailsMasterDB("23456ABC", "Priya Mehta", true),
         SecondaryLeadSourceDetailsMasterDB("34567ABC", "Aman Singh", true)
-      ]);
+      ], update: true);
     });
   }
 
@@ -1514,7 +1499,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   Future<void> addDocCheckListDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<DocumentCheckListMasterDB>();
       _realm.addAll([
         DocumentCheckListMasterDB(
             "1", "KYC Documents", "Aadhaar Card", true, true),
@@ -1525,7 +1509,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         DocumentCheckListMasterDB("5", "Insurance", "MAS Premium", true, true),
         DocumentCheckListMasterDB("6", "Insurance", "MIS Premium", true, true),
         DocumentCheckListMasterDB("7", "Insurance", "MAS2 Premium", true, true),
-      ]);
+      ], update: true);
     });
   }
 
