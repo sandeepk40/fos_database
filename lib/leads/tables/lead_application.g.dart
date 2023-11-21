@@ -544,8 +544,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
 
 class PrimaryStagesDB extends _PrimaryStagesDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  static var _defaultsSet = false;
-
   PrimaryStagesDB(
     String uniqueId,
     String title,
@@ -554,39 +552,22 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     String iconTemplate,
     String status,
     bool isActive, {
-    String subStatus = "",
-    String generationStatus = "",
-    String estampStatus = "",
-    String esignStatus = "",
+    DisbursementDB? disbursement,
     Iterable<SubStagesDB> subStages = const [],
     Iterable<LeadOfferCardsDB> offerPageStages = const [],
-    Iterable<DocumentCardDB> documents = const [],
   }) {
-    if (!_defaultsSet) {
-      _defaultsSet = RealmObjectBase.setDefaults<PrimaryStagesDB>({
-        'subStatus': "",
-        'generationStatus': "",
-        'estampStatus': "",
-        'esignStatus': "",
-      });
-    }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
     RealmObjectBase.set(this, 'stepperSubTitle', stepperSubTitle);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
     RealmObjectBase.set(this, 'status', status);
-    RealmObjectBase.set(this, 'subStatus', subStatus);
-    RealmObjectBase.set(this, 'generationStatus', generationStatus);
-    RealmObjectBase.set(this, 'estampStatus', estampStatus);
-    RealmObjectBase.set(this, 'esignStatus', esignStatus);
+    RealmObjectBase.set(this, 'disbursement', disbursement);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubStagesDB>>(
         this, 'subStages', RealmList<SubStagesDB>(subStages));
     RealmObjectBase.set<RealmList<LeadOfferCardsDB>>(
         this, 'offerPageStages', RealmList<LeadOfferCardsDB>(offerPageStages));
-    RealmObjectBase.set<RealmList<DocumentCardDB>>(
-        this, 'documents', RealmList<DocumentCardDB>(documents));
   }
 
   PrimaryStagesDB._();
@@ -628,33 +609,6 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   set status(String value) => RealmObjectBase.set(this, 'status', value);
 
   @override
-  String get subStatus =>
-      RealmObjectBase.get<String>(this, 'subStatus') as String;
-  @override
-  set subStatus(String value) => RealmObjectBase.set(this, 'subStatus', value);
-
-  @override
-  String get generationStatus =>
-      RealmObjectBase.get<String>(this, 'generationStatus') as String;
-  @override
-  set generationStatus(String value) =>
-      RealmObjectBase.set(this, 'generationStatus', value);
-
-  @override
-  String get estampStatus =>
-      RealmObjectBase.get<String>(this, 'estampStatus') as String;
-  @override
-  set estampStatus(String value) =>
-      RealmObjectBase.set(this, 'estampStatus', value);
-
-  @override
-  String get esignStatus =>
-      RealmObjectBase.get<String>(this, 'esignStatus') as String;
-  @override
-  set esignStatus(String value) =>
-      RealmObjectBase.set(this, 'esignStatus', value);
-
-  @override
   RealmList<SubStagesDB> get subStages =>
       RealmObjectBase.get<SubStagesDB>(this, 'subStages')
           as RealmList<SubStagesDB>;
@@ -671,12 +625,12 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<DocumentCardDB> get documents =>
-      RealmObjectBase.get<DocumentCardDB>(this, 'documents')
-          as RealmList<DocumentCardDB>;
+  DisbursementDB? get disbursement =>
+      RealmObjectBase.get<DisbursementDB>(this, 'disbursement')
+          as DisbursementDB?;
   @override
-  set documents(covariant RealmList<DocumentCardDB> value) =>
-      throw RealmUnsupportedSetError();
+  set disbursement(covariant DisbursementDB? value) =>
+      RealmObjectBase.set(this, 'disbursement', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -711,23 +665,113 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('stepperSubTitle', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
-      SchemaProperty('subStatus', RealmPropertyType.string),
-      SchemaProperty('generationStatus', RealmPropertyType.string),
-      SchemaProperty('estampStatus', RealmPropertyType.string),
-      SchemaProperty('esignStatus', RealmPropertyType.string),
       SchemaProperty('subStages', RealmPropertyType.object,
           linkTarget: 'SubStagesDB', collectionType: RealmCollectionType.list),
       SchemaProperty('offerPageStages', RealmPropertyType.object,
           linkTarget: 'LeadOfferCardsDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('documents', RealmPropertyType.object,
-          linkTarget: 'DocumentCardDB',
-          collectionType: RealmCollectionType.list),
+      SchemaProperty('disbursement', RealmPropertyType.object,
+          optional: true, linkTarget: 'DisbursementDB'),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
           collectionType: RealmCollectionType.list,
           linkTarget: 'PrimaryApplicantDB'),
+    ]);
+  }
+}
+
+class DisbursementDB extends _DisbursementDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  static var _defaultsSet = false;
+
+  DisbursementDB(
+    String uniqueId,
+    bool isActive, {
+    String disbursementStatus = "",
+    String generationStatus = "",
+    String estampStatus = "",
+    Iterable<DocumentCardDB> documents = const [],
+  }) {
+    if (!_defaultsSet) {
+      _defaultsSet = RealmObjectBase.setDefaults<DisbursementDB>({
+        'disbursementStatus': "",
+        'generationStatus': "",
+        'estampStatus': "",
+      });
+    }
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'disbursementStatus', disbursementStatus);
+    RealmObjectBase.set(this, 'generationStatus', generationStatus);
+    RealmObjectBase.set(this, 'estampStatus', estampStatus);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<DocumentCardDB>>(
+        this, 'documents', RealmList<DocumentCardDB>(documents));
+  }
+
+  DisbursementDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  String get disbursementStatus =>
+      RealmObjectBase.get<String>(this, 'disbursementStatus') as String;
+  @override
+  set disbursementStatus(String value) =>
+      RealmObjectBase.set(this, 'disbursementStatus', value);
+
+  @override
+  String get generationStatus =>
+      RealmObjectBase.get<String>(this, 'generationStatus') as String;
+  @override
+  set generationStatus(String value) =>
+      RealmObjectBase.set(this, 'generationStatus', value);
+
+  @override
+  String get estampStatus =>
+      RealmObjectBase.get<String>(this, 'estampStatus') as String;
+  @override
+  set estampStatus(String value) =>
+      RealmObjectBase.set(this, 'estampStatus', value);
+
+  @override
+  RealmList<DocumentCardDB> get documents =>
+      RealmObjectBase.get<DocumentCardDB>(this, 'documents')
+          as RealmList<DocumentCardDB>;
+  @override
+  set documents(covariant RealmList<DocumentCardDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  Stream<RealmObjectChanges<DisbursementDB>> get changes =>
+      RealmObjectBase.getChanges<DisbursementDB>(this);
+
+  @override
+  DisbursementDB freeze() => RealmObjectBase.freezeObject<DisbursementDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(DisbursementDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, DisbursementDB, 'DisbursementDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('disbursementStatus', RealmPropertyType.string),
+      SchemaProperty('generationStatus', RealmPropertyType.string),
+      SchemaProperty('estampStatus', RealmPropertyType.string),
+      SchemaProperty('documents', RealmPropertyType.object,
+          linkTarget: 'DocumentCardDB',
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
 }
@@ -902,11 +946,11 @@ class DocumentCardDB extends _DocumentCardDB
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
-  RealmResults<PrimaryStagesDB> get linkedStages =>
-      RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
-          as RealmResults<PrimaryStagesDB>;
+  RealmResults<DisbursementDB> get linkedDisbursement =>
+      RealmObjectBase.get<DisbursementDB>(this, 'linkedDisbursement')
+          as RealmResults<DisbursementDB>;
   @override
-  set linkedStages(covariant RealmResults<PrimaryStagesDB> value) =>
+  set linkedDisbursement(covariant RealmResults<DisbursementDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -949,10 +993,10 @@ class DocumentCardDB extends _DocumentCardDB
           linkTarget: 'TemplateOptionDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('isActive', RealmPropertyType.bool),
-      SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
+      SchemaProperty('linkedDisbursement', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'documents',
           collectionType: RealmCollectionType.list,
-          linkTarget: 'PrimaryStagesDB'),
+          linkTarget: 'DisbursementDB'),
     ]);
   }
 }

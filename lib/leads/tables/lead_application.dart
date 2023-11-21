@@ -84,17 +84,31 @@ class _PrimaryStagesDB {
   late String stepperSubTitle;
   late String iconTemplate;
   late String status;
-  late String subStatus = "";
-  late String generationStatus = "";
-  late String estampStatus = "";
-  late String esignStatus = "";
 
   late List<_SubStagesDB> subStages;
   late List<_LeadOfferCardsDB> offerPageStages;
-  late List<_DocumentCardDB> documents;
+
+  late _DisbursementDB? disbursement;
 
   @Backlink(#stages)
   late Iterable<_PrimaryApplicantDB> linkedApplicant;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _DisbursementDB {
+  @PrimaryKey()
+  late String uniqueId;
+
+  late String disbursementStatus = "";
+  late String generationStatus = "";
+  late String estampStatus = "";
+  late List<_DocumentCardDB> documents;
+
+  // @Backlink(#disbursement)
+  // late Iterable<_PrimaryStagesDB> linkedStages;
 
   // Maintainable field
   late bool isActive;
@@ -124,7 +138,7 @@ class _DocumentCardDB {
   late List<_TemplateOptionDB> templateOption;
 
   @Backlink(#documents)
-  late Iterable<_PrimaryStagesDB> linkedStages;
+  late Iterable<_DisbursementDB> linkedDisbursement;
 
   // Maintainable field
   late bool isActive;
