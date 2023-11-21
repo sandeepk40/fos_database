@@ -5,7 +5,7 @@ part "document_check_list_master.g.dart";
 @RealmModel()
 class _DocumentCheckListMasterDB {
   @PrimaryKey()
-  late String docChecklistId;
+  late String docReferenceId;
   late String docCategory;
   late String docSubCategory;
   late bool isEligibleForDeferral;

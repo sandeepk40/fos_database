@@ -1475,7 +1475,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   Future<void> addChargeDataToMasterDB() async {
     _realm.write(() {
-      _realm.deleteAll<ChargeMasterDB>();
       _realm.addAll([
         ChargeMasterDB(
             ObjectId(), "IHM NIVABUPA INSURANCE PREMIUM", "245", true, true),
@@ -1486,7 +1485,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         ChargeMasterDB(ObjectId(), "IHM CARE INSURANCE", "52", true, true),
         ChargeMasterDB(ObjectId(), "231-IHM MLS INSURANCE PREMIUM -(NEW)", "52",
             false, true),
-      ]);
+      ], update: true);
     });
   }
 
@@ -1595,7 +1594,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     try {
       DocumentCheckListMasterDB? docCheckListData = _realm
           .query<DocumentCheckListMasterDB>(
-              "docChecklistId == \$0", [checkListId]).first;
+              "docReferenceId == \$0", [checkListId]).first;
       return docCheckListData;
     } catch (e) {
       return null;

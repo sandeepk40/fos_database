@@ -9,13 +9,13 @@ part of 'document_check_list_master.dart';
 class DocumentCheckListMasterDB extends _DocumentCheckListMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DocumentCheckListMasterDB(
-    String docChecklistId,
+    String docReferenceId,
     String docCategory,
     String docSubCategory,
     bool isEligibleForDeferral,
     bool isActive,
   ) {
-    RealmObjectBase.set(this, 'docChecklistId', docChecklistId);
+    RealmObjectBase.set(this, 'docReferenceId', docReferenceId);
     RealmObjectBase.set(this, 'docCategory', docCategory);
     RealmObjectBase.set(this, 'docSubCategory', docSubCategory);
     RealmObjectBase.set(this, 'isEligibleForDeferral', isEligibleForDeferral);
@@ -25,11 +25,11 @@ class DocumentCheckListMasterDB extends _DocumentCheckListMasterDB
   DocumentCheckListMasterDB._();
 
   @override
-  String get docChecklistId =>
-      RealmObjectBase.get<String>(this, 'docChecklistId') as String;
+  String get docReferenceId =>
+      RealmObjectBase.get<String>(this, 'docReferenceId') as String;
   @override
-  set docChecklistId(String value) =>
-      RealmObjectBase.set(this, 'docChecklistId', value);
+  set docReferenceId(String value) =>
+      RealmObjectBase.set(this, 'docReferenceId', value);
 
   @override
   String get docCategory =>
@@ -71,7 +71,7 @@ class DocumentCheckListMasterDB extends _DocumentCheckListMasterDB
     RealmObjectBase.registerFactory(DocumentCheckListMasterDB._);
     return const SchemaObject(ObjectType.realmObject, DocumentCheckListMasterDB,
         'DocumentCheckListMasterDB', [
-      SchemaProperty('docChecklistId', RealmPropertyType.string,
+      SchemaProperty('docReferenceId', RealmPropertyType.string,
           primaryKey: true),
       SchemaProperty('docCategory', RealmPropertyType.string),
       SchemaProperty('docSubCategory', RealmPropertyType.string),
