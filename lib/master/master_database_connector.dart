@@ -1,3 +1,5 @@
+import "tables/document_reference_master.dart";
+
 import "tables/bank_master.dart";
 
 import "tables/charge_master.dart";
@@ -43,6 +45,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DealerLocationMasterDB.schema,
           DeferralReasonMasterDB1.schema,
           ResidencyTypeMasterDB1.schema,
+          DocumentsReferenceMasterDB1.schema,
           AssetMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
