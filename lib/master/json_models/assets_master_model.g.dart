@@ -6,15 +6,14 @@ part of 'assets_master_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-AssetMasterNew _$AssetMasterNewFromJson(Map<String, dynamic> json) =>
-    AssetMasterNew(
+AssetMaster _$AssetMasterFromJson(Map<String, dynamic> json) => AssetMaster(
       name: json['name'] as String,
       code: json['code'] as String,
       cost: (json['cost'] as num).toDouble(),
       isActive: json['isActive'] as bool,
     );
 
-Map<String, dynamic> _$AssetMasterNewToJson(AssetMasterNew instance) =>
+Map<String, dynamic> _$AssetMasterToJson(AssetMaster instance) =>
     <String, dynamic>{
       'name': instance.name,
       'code': instance.code,

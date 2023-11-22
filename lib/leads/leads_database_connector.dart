@@ -97,8 +97,6 @@ abstract class LeadsDatabaseConnector {
 
   Future<void> deleteMasterSyncDealersDataToDB();
 
-  Future<void> deleteMasterSyncAssetsDataToDB();
-
   PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode});
 
   List<String> queryDealerByNameInMaster({required String searchString});
@@ -1007,13 +1005,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  Future<void> deleteMasterSyncAssetsDataToDB() async {
-    _realm.write(() {
-      _realm.deleteAll<AssetMasterDB>();
-    });
-  }
-
-  @override
   List<String> queryDealerByNameInMaster({required String searchString}) {
     final dealerNamesList = _realm
         .query<DealerMasterDB>("name BEGINSWITH[c] \$0", [searchString])
@@ -1072,7 +1063,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   List<String> queryAssetNameInMaster({required String searchString}) {
     final assetNamesList = _realm
         .query<AssetMasterDB>("name BEGINSWITH[c] \$0", [searchString])
-        .map((item) => item.name)
+        .map((item) => item.name ?? "")
         .toSet()
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
@@ -1371,7 +1362,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       {required String searchString}) {
     final asset = _realm.query<AssetMasterDB>("name == \$0", [searchString]);
     if (asset.isEmpty) {
-      return AssetMasterDB("", "", 0.0, true);
+      return AssetMasterDB("", name: "", cost: 0.0, isActive: true);
     }
     return asset.first;
   }
@@ -1383,7 +1374,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     if (assetQueryResult.isEmpty) {
       return "NA";
     }
-    return assetQueryResult.first.name;
+    return assetQueryResult.first.name ?? "";
   }
 
   @override

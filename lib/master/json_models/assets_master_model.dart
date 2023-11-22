@@ -5,7 +5,7 @@ import "../tables/asset_master.dart";
 part "assets_master_model.g.dart";
 
 @JsonSerializable()
-class AssetMasterNew {
+class AssetMaster {
   @JsonKey(name: "name")
   String name;
   @JsonKey(name: "code")
@@ -15,16 +15,17 @@ class AssetMasterNew {
   @JsonKey(name: "isActive")
   bool isActive;
 
-  AssetMasterNew(
+  AssetMaster(
       {required this.name,
       required this.code,
       required this.cost,
       required this.isActive});
 
-  factory AssetMasterNew.fromJson(Map<String, dynamic> json) =>
-      _$AssetMasterNewFromJson(json);
+  factory AssetMaster.fromJson(Map<String, dynamic> json) =>
+      _$AssetMasterFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AssetMasterNewToJson(this);
+  Map<String, dynamic> toJson() => _$AssetMasterToJson(this);
 
-  AssetMasterDB get dbObject => AssetMasterDB(code, name, cost, isActive);
+  AssetMasterDB get dbObject =>
+      AssetMasterDB(code, name: name, cost: cost, isActive: isActive);
 }
