@@ -61,8 +61,6 @@ abstract class LeadsDatabaseConnector {
 
   Future<void> addDealersDataToMasterDB();
 
-  Future<void> addAssetsDataToMasterDB();
-
   Future<void> addPinCodeDataToMasterDB();
 
   Future<void> addSalesmanDataToMasterDB();
@@ -114,7 +112,7 @@ abstract class LeadsDatabaseConnector {
   List<String> queryDealerDetailsBasedOnNameInMaster(
       {required String searchString});
 
-  List<String> queryAssetDetailsBasedOnNameInMaster(
+  AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
       {required String searchString});
 
   List<String> queryAssetNameInMaster({required String searchString});
@@ -138,8 +136,6 @@ abstract class LeadsDatabaseConnector {
   String queryChargeIdInChargeMaster({required String displayName});
 
   String queryIdInBankMaster({required String neftCode});
-
-  AssetMasterDB queryAssetsListFromMaster({required String assetName});
 
   DealerMasterDB queryDealersListFromMaster({required String dealerCode});
 
@@ -272,7 +268,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ResidencyTypeMasterDB.schema,
           CropCategoryMasterDB.schema,
           DocumentCheckListMasterDB.schema,
-          CropTypeMasterDB.schema,
+          CropTypeMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -484,24 +480,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             location: ["Chennai", "Kerela"]),
         DealerMasterDB("DR41210", "Mahinder Arora", "18000", true,
             location: ["Chennai", "Tamil Nadu"]),
-      ], update: true);
-    });
-  }
-
-  @override
-  Future<void> addAssetsDataToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        AssetMasterDB("1", "Venue", 1034345.00, true),
-        AssetMasterDB("2", "Mahindra", 1034345.00, true),
-        AssetMasterDB("3", "Hyundai", 1034345.00, true),
-        AssetMasterDB("4", "Scorpio", 10343091.00, true),
-        AssetMasterDB("5", "Maruti", 10343234.00, true),
-        AssetMasterDB("6", "BMW", 1034378.00, true),
-        AssetMasterDB("7", "BMW2", 10343290.00, true),
-        AssetMasterDB("8", "Venue3", 1034345.00, true),
-        AssetMasterDB("9", "Venue4", 1034123.00, true),
-        AssetMasterDB("10", "Venue5", 1034378.00, true),
       ], update: true);
     });
   }
@@ -1105,12 +1083,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  AssetMasterDB queryAssetsListFromMaster({required String assetName}) {
-    final asset = _realm.query<AssetMasterDB>("name == \$0", [assetName]).first;
-    return asset;
-  }
-
-  @override
   DealerMasterDB queryDealersListFromMaster({required String dealerCode}) {
     DealerMasterDB dealer = DealerMasterDB("", "", "", true);
     try {
@@ -1397,14 +1369,14 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<String> queryAssetDetailsBasedOnNameInMaster(
+  AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
       {required String searchString}) {
     final asset = _realm
-        .query<AssetMasterDB>("name == \$0", [searchString])
-        .map((item) => "${item.name} - ${item.code} - ${item.cost}")
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return asset;
+        .query<AssetMasterDB>("name == \$0", [searchString]);
+    if (asset.isEmpty) {
+      return AssetMasterDB("","",0.0,true);
+    }
+    return asset.first;
   }
 
   @override

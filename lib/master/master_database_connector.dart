@@ -36,14 +36,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       : _realm = Realm(Configuration.local([
           ZipCodeMasterDB.schema,
           DistrictMasterDB.schema,
-          AssetMasterDB1.schema,
           BankMasterDB1.schema,
           BranchMasterDB.schema,
           DealerMasterDB1.schema,
           ChargeMasterDB1.schema,
           DealerLocationMasterDB.schema,
           DeferralReasonMasterDB1.schema,
-          ResidencyTypeMasterDB1.schema
+          ResidencyTypeMasterDB1.schema,
+          AssetMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
