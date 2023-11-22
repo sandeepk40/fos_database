@@ -1594,7 +1594,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     try {
       DocumentCheckListMasterDB? docCheckListData = _realm
           .query<DocumentCheckListMasterDB>(
-              "docReferenceId == \$0", [checkListId]).first;
+              "referenceId == \$0", [checkListId]).first;
       return docCheckListData;
     } catch (e) {
       return null;
