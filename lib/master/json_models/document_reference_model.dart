@@ -27,9 +27,6 @@ class DocumentReferenceMaster {
 
   Map<String, dynamic> toJson() => _$DocumentReferenceMasterToJson(this);
 
-  DocumentsReferenceMasterDB1 get dbObject =>
-      DocumentsReferenceMasterDB1(referenceId,
-          category: category,
-          subCategory: subCategory,
-          eligibleForDeferral: eligibleForDeferral);
+  DocumentsReferenceMaster get dbObject => DocumentsReferenceMaster(
+      referenceId, category, subCategory, eligibleForDeferral);
 }

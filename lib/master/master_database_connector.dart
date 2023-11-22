@@ -45,7 +45,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DealerLocationMasterDB.schema,
           DeferralReasonMasterDB1.schema,
           ResidencyTypeMasterDB1.schema,
-          DocumentsReferenceMasterDB1.schema,
+          DocumentsReferenceMaster.schema,
           AssetMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
