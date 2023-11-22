@@ -1163,6 +1163,8 @@ class TileDetailsDB extends _TileDetailsDB
     String templateType,
     String documentURL,
     String subtitle,
+    String documentType,
+    String documentFormat,
     bool isActive, {
     Iterable<SubOptionsDB> subOptionsList = const [],
   }) {
@@ -1171,6 +1173,8 @@ class TileDetailsDB extends _TileDetailsDB
     RealmObjectBase.set(this, 'templateType', templateType);
     RealmObjectBase.set(this, 'documentURL', documentURL);
     RealmObjectBase.set(this, 'subtitle', subtitle);
+    RealmObjectBase.set(this, 'documentType', documentType);
+    RealmObjectBase.set(this, 'documentFormat', documentFormat);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubOptionsDB>>(
         this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
@@ -1218,6 +1222,20 @@ class TileDetailsDB extends _TileDetailsDB
   set subtitle(String value) => RealmObjectBase.set(this, 'subtitle', value);
 
   @override
+  String get documentType =>
+      RealmObjectBase.get<String>(this, 'documentType') as String;
+  @override
+  set documentType(String value) =>
+      RealmObjectBase.set(this, 'documentType', value);
+
+  @override
+  String get documentFormat =>
+      RealmObjectBase.get<String>(this, 'documentFormat') as String;
+  @override
+  set documentFormat(String value) =>
+      RealmObjectBase.set(this, 'documentFormat', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -1250,6 +1268,8 @@ class TileDetailsDB extends _TileDetailsDB
           linkTarget: 'SubOptionsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('documentURL', RealmPropertyType.string),
       SchemaProperty('subtitle', RealmPropertyType.string),
+      SchemaProperty('documentType', RealmPropertyType.string),
+      SchemaProperty('documentFormat', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedMandateDetails', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tiles',

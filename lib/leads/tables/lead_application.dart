@@ -175,6 +175,8 @@ class _TileDetailsDB {
   late List<_SubOptionsDB> subOptionsList;
   late String documentURL;
   late String subtitle;
+  late String documentType;
+  late String documentFormat;
 
   @Backlink(#tiles)
   late Iterable<_MandateDetailsDB> linkedMandateDetails;
