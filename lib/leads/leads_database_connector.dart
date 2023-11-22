@@ -8,7 +8,7 @@ import "../master/tables/bank_master.dart";
 import "../master/tables/charge_master.dart";
 import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
-import "../master/tables/document_check_list_master.dart";
+import "../master/tables/document_reference_master.dart";
 import "../master/tables/residency_type_master.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
@@ -70,8 +70,6 @@ abstract class LeadsDatabaseConnector {
   Future<void> addBankDataToMasterDB();
 
   Future<void> addChargeDataToMasterDB();
-
-  Future<void> addDocCheckListDataToMasterDB();
 
   Future<void> addRelationshipsDataToMasterDB();
 
@@ -139,7 +137,7 @@ abstract class LeadsDatabaseConnector {
 
   DealerMasterDB queryDealersListFromMaster({required String dealerCode});
 
-  DocumentCheckListMasterDB? queryDocCheckListFromMaster(
+  DocumentsReferenceMaster? queryDocCheckListFromMaster(
       {required String checkListId});
 
   void addWithdrawOptionsToDB();
@@ -267,8 +265,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DeferredImageInfoDB.schema,
           ResidencyTypeMasterDB.schema,
           CropCategoryMasterDB.schema,
-          DocumentCheckListMasterDB.schema,
-          CropTypeMasterDB.schema
+          CropTypeMasterDB.schema,
+          DocumentsReferenceMaster.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -1371,10 +1369,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
       {required String searchString}) {
-    final asset = _realm
-        .query<AssetMasterDB>("name == \$0", [searchString]);
+    final asset = _realm.query<AssetMasterDB>("name == \$0", [searchString]);
     if (asset.isEmpty) {
-      return AssetMasterDB("","",0.0,true);
+      return AssetMasterDB("", "", 0.0, true);
     }
     return asset.first;
   }
@@ -1545,28 +1542,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  Future<void> addDocCheckListDataToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        DocumentCheckListMasterDB(
-            "1", "KYC Documents", "Aadhaar Card", true, true),
-        DocumentCheckListMasterDB(
-            "2", "KYC Documents", "Driving License", true, true),
-        DocumentCheckListMasterDB("3", "KYC Documents", "Voter Id", true, true),
-        DocumentCheckListMasterDB("4", "PAN", "Pan Card", true, true),
-        DocumentCheckListMasterDB("5", "Insurance", "MAS Premium", true, true),
-        DocumentCheckListMasterDB("6", "Insurance", "MIS Premium", true, true),
-        DocumentCheckListMasterDB("7", "Insurance", "MAS2 Premium", true, true),
-      ], update: true);
-    });
-  }
-
-  @override
-  DocumentCheckListMasterDB? queryDocCheckListFromMaster(
+  DocumentsReferenceMaster? queryDocCheckListFromMaster(
       {required String checkListId}) {
     try {
-      DocumentCheckListMasterDB? docCheckListData = _realm
-          .query<DocumentCheckListMasterDB>(
+      DocumentsReferenceMaster? docCheckListData = _realm
+          .query<DocumentsReferenceMaster>(
               "referenceId == \$0", [checkListId]).first;
       return docCheckListData;
     } catch (e) {
