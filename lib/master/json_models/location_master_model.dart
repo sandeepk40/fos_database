@@ -22,7 +22,7 @@ class LocationMaster {
   Map<String, dynamic> toJson() => _$LocationMasterToJson(this);
 
   LocationMasterDB get dbObject => LocationMasterDB(
-    code,
-    name: name,
-  );
+        code,
+        name: name,
+      );
 }

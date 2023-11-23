@@ -26,8 +26,8 @@ class DealerLocationMaster {
   Map<String, dynamic> toJson() => _$DealerLocationMasterToJson(this);
 
   DealerLocationMasterDB get dbObject => DealerLocationMasterDB(
-      code,
-      name: name,
-      locations: locations.map((e) => e.dbObject),
-  );
+        code,
+        name: name,
+        locations: locations.map((e) => e.dbObject),
+      );
 }
