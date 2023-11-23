@@ -1476,9 +1476,17 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster() {
     try {
-      List<DocumentsReferenceMaster> documentCheckList =
-          _realm.all<DocumentsReferenceMaster>().toList();
-      return documentCheckList;
+      List<DocumentsReferenceMaster> documentCheckList = _realm
+          .query<DocumentsReferenceMaster>("displayOnDocUploadScreen == true")
+          .toList();
+      List<DocumentsReferenceMaster> filteredDocumentCheckList = [];
+      for (DocumentsReferenceMaster item in documentCheckList) {
+        if (!item.autoDeferral) {
+          filteredDocumentCheckList.add(item);
+        }
+      }
+
+      return filteredDocumentCheckList;
     } catch (e) {
       return [];
     }
