@@ -46,7 +46,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DeferralReasonMasterDB1.schema,
           ResidencyTypeMasterDB1.schema,
           DocumentsReferenceMaster.schema,
-          AssetMasterDB.schema
+          AssetMasterDB.schema,
+          LocationMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

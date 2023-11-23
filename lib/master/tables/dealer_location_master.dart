@@ -5,12 +5,16 @@ part "dealer_location_master.g.dart";
 @RealmModel()
 class _DealerLocationMasterDB {
   @PrimaryKey()
-  String? id;
-  int? locationCode;
-  _BranchMasterDB? branch;
-  _DealerMasterDB1? dealer;
-  DateTime? operativeFrom;
-  DateTime? operativeTill;
+  String? code;
+  String? name;
+  List<_LocationMasterDB> locations = [];
+}
+
+@RealmModel()
+class _LocationMasterDB {
+  @PrimaryKey()
+  int? code;
+  String? name;
 }
 
 @RealmModel()

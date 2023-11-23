@@ -59,8 +59,6 @@ abstract class LeadsDatabaseConnector {
 
   List<SecondaryApplicantsDB>? queryGuarantors({required String leadId});
 
-  Future<void> addDealersDataToMasterDB();
-
   Future<void> addPinCodeDataToMasterDB();
 
   Future<void> addSalesmanDataToMasterDB();
@@ -99,9 +97,9 @@ abstract class LeadsDatabaseConnector {
 
   PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode});
 
-  List<String> queryDealerByNameInMaster({required String searchString});
+  List<DealerLocationMasterDB> queryDealerByNameInMaster({required String searchString});
 
-  List<String> queryDealerByCodeInMaster({required String searchString});
+  List<DealerLocationMasterDB> queryDealerByCodeInMaster({required String searchString});
 
   List<String> queryDealerLocationInMaster({required String searchString});
 
@@ -133,7 +131,7 @@ abstract class LeadsDatabaseConnector {
 
   String queryIdInBankMaster({required String neftCode});
 
-  DealerMasterDB queryDealersListFromMaster({required String dealerCode});
+  DealerLocationMasterDB queryDealersListFromMaster({required String dealerCode});
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -448,34 +446,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           true,
         ),
       ]);
-    });
-  }
-
-  @override
-  Future<void> addDealersDataToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        DealerMasterDB("DN4120", "Raju bhai", "10000", true,
-            location: ["Delhi", "Banglore"]),
-        DealerMasterDB("DN4121", "Mahesh Sharma", "20000", true,
-            location: ["Dehradun", "Daman", "Odisha"]),
-        DealerMasterDB("DS4123", "Rajender Kumar", "15000", true,
-            location: ["Daman", "Diu", "Mumbai"]),
-        DealerMasterDB("DS4124", "Priya Mehta", "13000", true,
-            location: ["Mumbai", "Banglore"]),
-        DealerMasterDB("DP4125", "Aman Singh", "21000", true,
-            location: ["Pune", "Hyderabad"]),
-        DealerMasterDB("DP4126", "Kamal bhai", "9000", true,
-            location: ["Pune", "Gujarat"]),
-        DealerMasterDB("DA4127", "Karan kundra", "15000", true,
-            location: ["Thane", "Jammu"]),
-        DealerMasterDB("DA4128", "Salman bhai", "10000", true,
-            location: ["Thane", "Punjab"]),
-        DealerMasterDB("DR4129", "Ritik Mehta", "8000", true,
-            location: ["Chennai", "Kerela"]),
-        DealerMasterDB("DR41210", "Mahinder Arora", "18000", true,
-            location: ["Chennai", "Tamil Nadu"]),
-      ], update: true);
     });
   }
 
@@ -1004,24 +974,24 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<String> queryDealerByNameInMaster({required String searchString}) {
+  List<DealerLocationMasterDB> queryDealerByNameInMaster({required String searchString}) {
     final dealerNamesList = _realm
-        .query<DealerMasterDB>("name BEGINSWITH[c] \$0", [searchString])
-        .map((item) => "${item.name} - ${item.code}")
+        .query<DealerLocationMasterDB>("name BEGINSWITH[c] \$0", [searchString])
         .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+        ..sort((a, b) =>
+          (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase())
+        );
 
     return dealerNamesList;
   }
 
   @override
-  List<String> queryDealerByCodeInMaster({required String searchString}) {
+  List<DealerLocationMasterDB> queryDealerByCodeInMaster({required String searchString}) {
     final dealerCodes = _realm
-        .query<DealerMasterDB>("code BEGINSWITH[c] \$0", [searchString])
-        .map((item) => "${item.name} - ${item.code}")
+        .query<DealerLocationMasterDB>("code BEGINSWITH[c] \$0", [searchString])
         .toList()
       ..sort((a, b) {
-        return a.compareTo(b);
+        return (a.name ?? "").compareTo((b.name ?? ""));
       });
 
     return dealerCodes;
@@ -1029,16 +999,19 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<String> queryDealerLocationInMaster({required String searchString}) {
-    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
+    List<DealerLocationMasterDB> dealerDB = _realm.all<DealerLocationMasterDB>().toList();
 
-    final List<List<String>> locations =
-        dealerDB.map((item) => item.location).toList();
+    final List<List<LocationMasterDB>> locations =
+        dealerDB.map((item) => item.locations).toList();
     List<String> dealerLocations = [];
 
     for (var element in locations) {
       for (var element in element) {
         if (!dealerLocations.contains(element)) {
-          dealerLocations.add(element);
+          final name = element.name;
+          if (name != null) {
+            dealerLocations.add(name);
+          }
         }
       }
     }
@@ -1071,12 +1044,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  DealerMasterDB queryDealersListFromMaster({required String dealerCode}) {
-    DealerMasterDB dealer = DealerMasterDB("", "", "", true);
+  DealerLocationMasterDB queryDealersListFromMaster({required String dealerCode}) {
+    DealerLocationMasterDB dealer = DealerLocationMasterDB("", name: "", locations: []);
     try {
       if (dealerCode.isNotEmpty) {
         dealer =
-            _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
+            _realm.query<DealerLocationMasterDB>("code == \$0", [dealerCode]).first;
       }
     } catch (_) {}
     return dealer;

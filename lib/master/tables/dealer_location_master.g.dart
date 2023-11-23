@@ -9,62 +9,35 @@ part of 'dealer_location_master.dart';
 class DealerLocationMasterDB extends _DealerLocationMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DealerLocationMasterDB(
-    String? id, {
-    int? locationCode,
-    BranchMasterDB? branch,
-    DealerMasterDB1? dealer,
-    DateTime? operativeFrom,
-    DateTime? operativeTill,
+    String? code, {
+    String? name,
+    Iterable<LocationMasterDB> locations = const [],
   }) {
-    RealmObjectBase.set(this, 'id', id);
-    RealmObjectBase.set(this, 'locationCode', locationCode);
-    RealmObjectBase.set(this, 'branch', branch);
-    RealmObjectBase.set(this, 'dealer', dealer);
-    RealmObjectBase.set(this, 'operativeFrom', operativeFrom);
-    RealmObjectBase.set(this, 'operativeTill', operativeTill);
+    RealmObjectBase.set(this, 'code', code);
+    RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set<RealmList<LocationMasterDB>>(
+        this, 'locations', RealmList<LocationMasterDB>(locations));
   }
 
   DealerLocationMasterDB._();
 
   @override
-  String? get id => RealmObjectBase.get<String>(this, 'id') as String?;
+  String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
   @override
-  set id(String? value) => RealmObjectBase.set(this, 'id', value);
+  set code(String? value) => RealmObjectBase.set(this, 'code', value);
 
   @override
-  int? get locationCode =>
-      RealmObjectBase.get<int>(this, 'locationCode') as int?;
+  String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
   @override
-  set locationCode(int? value) =>
-      RealmObjectBase.set(this, 'locationCode', value);
+  set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
-  BranchMasterDB? get branch =>
-      RealmObjectBase.get<BranchMasterDB>(this, 'branch') as BranchMasterDB?;
+  RealmList<LocationMasterDB> get locations =>
+      RealmObjectBase.get<LocationMasterDB>(this, 'locations')
+          as RealmList<LocationMasterDB>;
   @override
-  set branch(covariant BranchMasterDB? value) =>
-      RealmObjectBase.set(this, 'branch', value);
-
-  @override
-  DealerMasterDB1? get dealer =>
-      RealmObjectBase.get<DealerMasterDB1>(this, 'dealer') as DealerMasterDB1?;
-  @override
-  set dealer(covariant DealerMasterDB1? value) =>
-      RealmObjectBase.set(this, 'dealer', value);
-
-  @override
-  DateTime? get operativeFrom =>
-      RealmObjectBase.get<DateTime>(this, 'operativeFrom') as DateTime?;
-  @override
-  set operativeFrom(DateTime? value) =>
-      RealmObjectBase.set(this, 'operativeFrom', value);
-
-  @override
-  DateTime? get operativeTill =>
-      RealmObjectBase.get<DateTime>(this, 'operativeTill') as DateTime?;
-  @override
-  set operativeTill(DateTime? value) =>
-      RealmObjectBase.set(this, 'operativeTill', value);
+  set locations(covariant RealmList<LocationMasterDB> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   Stream<RealmObjectChanges<DealerLocationMasterDB>> get changes =>
@@ -80,17 +53,55 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     RealmObjectBase.registerFactory(DealerLocationMasterDB._);
     return const SchemaObject(ObjectType.realmObject, DealerLocationMasterDB,
         'DealerLocationMasterDB', [
-      SchemaProperty('id', RealmPropertyType.string,
+      SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
-      SchemaProperty('locationCode', RealmPropertyType.int, optional: true),
-      SchemaProperty('branch', RealmPropertyType.object,
-          optional: true, linkTarget: 'BranchMasterDB'),
-      SchemaProperty('dealer', RealmPropertyType.object,
-          optional: true, linkTarget: 'DealerMasterDB1'),
-      SchemaProperty('operativeFrom', RealmPropertyType.timestamp,
-          optional: true),
-      SchemaProperty('operativeTill', RealmPropertyType.timestamp,
-          optional: true),
+      SchemaProperty('name', RealmPropertyType.string, optional: true),
+      SchemaProperty('locations', RealmPropertyType.object,
+          linkTarget: 'LocationMasterDB',
+          collectionType: RealmCollectionType.list),
+    ]);
+  }
+}
+
+class LocationMasterDB extends _LocationMasterDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  LocationMasterDB(
+    int? code, {
+    String? name,
+  }) {
+    RealmObjectBase.set(this, 'code', code);
+    RealmObjectBase.set(this, 'name', name);
+  }
+
+  LocationMasterDB._();
+
+  @override
+  int? get code => RealmObjectBase.get<int>(this, 'code') as int?;
+  @override
+  set code(int? value) => RealmObjectBase.set(this, 'code', value);
+
+  @override
+  String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
+  @override
+  set name(String? value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  Stream<RealmObjectChanges<LocationMasterDB>> get changes =>
+      RealmObjectBase.getChanges<LocationMasterDB>(this);
+
+  @override
+  LocationMasterDB freeze() =>
+      RealmObjectBase.freezeObject<LocationMasterDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(LocationMasterDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, LocationMasterDB, 'LocationMasterDB', [
+      SchemaProperty('code', RealmPropertyType.int,
+          optional: true, primaryKey: true),
+      SchemaProperty('name', RealmPropertyType.string, optional: true),
     ]);
   }
 }
