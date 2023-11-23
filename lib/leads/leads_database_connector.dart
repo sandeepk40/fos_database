@@ -135,8 +135,7 @@ abstract class LeadsDatabaseConnector {
 
   DealerMasterDB queryDealersListFromMaster({required String dealerCode});
 
-  DocumentsReferenceMaster? queryDocReferenceIdFromMaster(
-      {required String referenceId});
+  List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
   void addWithdrawOptionsToDB();
 
@@ -1533,20 +1532,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  DocumentsReferenceMaster? queryDocReferenceIdFromMaster(
-      {required String referenceId}) {
+  List<DocumentsReferenceMaster> getDocumentCheckListFromMaster() {
     try {
-      debugPrint("-----queryDocReferenceIdFromMaster }");
-      List<DocumentsReferenceMaster> deferralReasonDB =
+      List<DocumentsReferenceMaster> documentCheckList =
           _realm.all<DocumentsReferenceMaster>().toList();
-      debugPrint("-----queryDocReferenceIdFromMaster $deferralReasonDB");
-      DocumentsReferenceMaster? docReferenceIdData = _realm
-          .query<DocumentsReferenceMaster>(
-              "referenceId == \$0", [referenceId]).first;
-      debugPrint("-----docReferenceIdData ${docReferenceIdData.subCategory}");
-      return docReferenceIdData;
+      return documentCheckList;
     } catch (e) {
-      return null;
+      return [];
     }
   }
 }
