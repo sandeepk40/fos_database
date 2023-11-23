@@ -9,4 +9,6 @@ class _DocumentsReferenceMaster {
   late String category;
   late String subCategory;
   late bool eligibleForDeferral;
+  late bool autoDeferral;
+  late bool displayOnDocUploadScreen;
 }

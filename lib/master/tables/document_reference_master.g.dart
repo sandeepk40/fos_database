@@ -13,11 +13,16 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     String category,
     String subCategory,
     bool eligibleForDeferral,
+    bool autoDeferral,
+    bool displayOnDocUploadScreen,
   ) {
     RealmObjectBase.set(this, 'referenceId', referenceId);
     RealmObjectBase.set(this, 'category', category);
     RealmObjectBase.set(this, 'subCategory', subCategory);
     RealmObjectBase.set(this, 'eligibleForDeferral', eligibleForDeferral);
+    RealmObjectBase.set(this, 'autoDeferral', autoDeferral);
+    RealmObjectBase.set(
+        this, 'displayOnDocUploadScreen', displayOnDocUploadScreen);
   }
 
   DocumentsReferenceMaster._();
@@ -50,6 +55,20 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       RealmObjectBase.set(this, 'eligibleForDeferral', value);
 
   @override
+  bool get autoDeferral =>
+      RealmObjectBase.get<bool>(this, 'autoDeferral') as bool;
+  @override
+  set autoDeferral(bool value) =>
+      RealmObjectBase.set(this, 'autoDeferral', value);
+
+  @override
+  bool get displayOnDocUploadScreen =>
+      RealmObjectBase.get<bool>(this, 'displayOnDocUploadScreen') as bool;
+  @override
+  set displayOnDocUploadScreen(bool value) =>
+      RealmObjectBase.set(this, 'displayOnDocUploadScreen', value);
+
+  @override
   Stream<RealmObjectChanges<DocumentsReferenceMaster>> get changes =>
       RealmObjectBase.getChanges<DocumentsReferenceMaster>(this);
 
@@ -67,6 +86,8 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       SchemaProperty('category', RealmPropertyType.string),
       SchemaProperty('subCategory', RealmPropertyType.string),
       SchemaProperty('eligibleForDeferral', RealmPropertyType.bool),
+      SchemaProperty('autoDeferral', RealmPropertyType.bool),
+      SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool),
     ]);
   }
 }

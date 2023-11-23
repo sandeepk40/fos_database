@@ -14,13 +14,18 @@ class DocumentReferenceMaster {
   String subCategory;
   @JsonKey(name: "eligibleForDeferral")
   bool eligibleForDeferral;
+  @JsonKey(name: "autoDeferral")
+  bool autoDeferral;
+  @JsonKey(name: "displayOnDocUploadScreen")
+  bool displayOnDocUploadScreen;
 
-  DocumentReferenceMaster({
-    required this.referenceId,
-    required this.category,
-    required this.subCategory,
-    required this.eligibleForDeferral,
-  });
+  DocumentReferenceMaster(
+      {required this.referenceId,
+      required this.category,
+      required this.subCategory,
+      required this.eligibleForDeferral,
+      required this.autoDeferral,
+      required this.displayOnDocUploadScreen});
 
   factory DocumentReferenceMaster.fromJson(Map<String, dynamic> json) =>
       _$DocumentReferenceMasterFromJson(json);
@@ -28,5 +33,10 @@ class DocumentReferenceMaster {
   Map<String, dynamic> toJson() => _$DocumentReferenceMasterToJson(this);
 
   DocumentsReferenceMaster get dbObject => DocumentsReferenceMaster(
-      referenceId, category, subCategory, eligibleForDeferral);
+      referenceId,
+      category,
+      subCategory,
+      eligibleForDeferral,
+      autoDeferral,
+      displayOnDocUploadScreen);
 }
