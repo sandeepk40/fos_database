@@ -22,6 +22,13 @@ abstract class MasterDatabaseConnector {
 
   List<DealerMasterDB> queryAllDealersFromMaster();
 
+  AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
+      {required String searchString});
+
+  List<String> queryAssetNameInMaster({required String searchString});
+
+  String queryAssetNameWithCodeInMaster({required String assetCode});
+
   // read data
   List<DistrictMasterDB> fetchAllDistricts();
 
@@ -97,5 +104,37 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     _realm.write(() {
       _realm.addAll(masterData, update: true);
     });
+  }
+
+  @override
+  List<String> queryAssetNameInMaster({required String searchString}) {
+    final assetNamesList = _realm
+        .query<AssetMasterDB>("name BEGINSWITH[c] \$0", [searchString])
+        .map((item) => item.name ?? "")
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return assetNamesList;
+  }
+
+  @override
+  AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
+      {required String searchString}) {
+    final asset = _realm.query<AssetMasterDB>("name == \$0", [searchString]);
+    if (asset.isEmpty) {
+      return AssetMasterDB("", name: "", cost: 0.0, isActive: true);
+    }
+    return asset.first;
+  }
+
+  @override
+  String queryAssetNameWithCodeInMaster({required String assetCode}) {
+    var assetQueryResult =
+        _realm.query<AssetMasterDB>("code == \$0", [assetCode]);
+    if (assetQueryResult.isEmpty) {
+      return "NA";
+    }
+    return assetQueryResult.first.name ?? "";
   }
 }

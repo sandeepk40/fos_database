@@ -1,5 +1,5 @@
-import "package:database/leads/tables/crop_category_master.dart";
-import "package:database/leads/tables/crop_type_master.dart";
+import "tables/crop_category_master.dart";
+import "tables/crop_type_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -108,16 +108,9 @@ abstract class LeadsDatabaseConnector {
   List<String> queryDealerDetailsBasedOnNameInMaster(
       {required String searchString});
 
-  AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
-      {required String searchString});
-
-  List<String> queryAssetNameInMaster({required String searchString});
-
   List<String> queryPinCodeInMaster({required String searchString});
 
   List<String> querySalesmanInMaster({required String searchString});
-
-  String queryAssetNameWithCodeInMaster({required String assetCode});
 
   String querySalesmanNameInMaster({required String salesmanCode});
 
@@ -1037,18 +1030,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<String> queryAssetNameInMaster({required String searchString}) {
-    final assetNamesList = _realm
-        .query<AssetMasterDB>("name BEGINSWITH[c] \$0", [searchString])
-        .map((item) => item.name ?? "")
-        .toSet()
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-
-    return assetNamesList;
-  }
-
-  @override
   DealerLocationMasterDB queryDealersListFromMaster(
       {required String dealerCode}) {
     DealerLocationMasterDB dealer =
@@ -1335,26 +1316,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
     return dealer;
-  }
-
-  @override
-  AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
-      {required String searchString}) {
-    final asset = _realm.query<AssetMasterDB>("name == \$0", [searchString]);
-    if (asset.isEmpty) {
-      return AssetMasterDB("", name: "", cost: 0.0, isActive: true);
-    }
-    return asset.first;
-  }
-
-  @override
-  String queryAssetNameWithCodeInMaster({required String assetCode}) {
-    var assetQueryResult =
-        _realm.query<AssetMasterDB>("code == \$0", [assetCode]);
-    if (assetQueryResult.isEmpty) {
-      return "NA";
-    }
-    return assetQueryResult.first.name ?? "";
   }
 
   @override
