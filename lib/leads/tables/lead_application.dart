@@ -158,6 +158,7 @@ class _MandateDetailsDB {
   late String value;
   late String minValue;
   late String maxValue;
+  late String jsonKey;
 
   @Backlink(#mandateList)
   late Iterable<_DocumentCardDB> linkedDocumentCard;

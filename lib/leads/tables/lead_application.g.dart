@@ -1013,6 +1013,7 @@ class MandateDetailsDB extends _MandateDetailsDB
     String value,
     String minValue,
     String maxValue,
+    String jsonKey,
     bool isActive, {
     Iterable<SubOptionsDB> subOptionsList = const [],
     Iterable<TileDetailsDB> tiles = const [],
@@ -1026,6 +1027,7 @@ class MandateDetailsDB extends _MandateDetailsDB
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'minValue', minValue);
     RealmObjectBase.set(this, 'maxValue', maxValue);
+    RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubOptionsDB>>(
         this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
@@ -1106,6 +1108,11 @@ class MandateDetailsDB extends _MandateDetailsDB
   set maxValue(String value) => RealmObjectBase.set(this, 'maxValue', value);
 
   @override
+  String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
+  @override
+  set jsonKey(String value) => RealmObjectBase.set(this, 'jsonKey', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -1146,6 +1153,7 @@ class MandateDetailsDB extends _MandateDetailsDB
       SchemaProperty('value', RealmPropertyType.string),
       SchemaProperty('minValue', RealmPropertyType.string),
       SchemaProperty('maxValue', RealmPropertyType.string),
+      SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedDocumentCard', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'mandateList',
