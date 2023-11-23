@@ -1329,8 +1329,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   List<String> queryDealerDetailsBasedOnNameInMaster(
       {required String searchString}) {
     final dealer = _realm
-        .query<DealerMasterDB>("name == \$0", [searchString])
-        .map((item) => "${item.name} - ${item.code} - ${item.location}")
+        .query<DealerLocationMasterDB>("name == \$0", [searchString])
+        .map((item) =>
+            "${item.name} _break_ ${item.code} _break_ ${item.locations.where((element) => element.name != null).map((e) => e.name ?? "")}")
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
     return dealer;
