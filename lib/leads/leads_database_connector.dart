@@ -105,9 +105,6 @@ abstract class LeadsDatabaseConnector {
 
   String queryLocationCodeInMaster({required String locationName});
 
-  List<String> queryDealerDetailsBasedOnNameInMaster(
-      {required String searchString});
-
   List<String> queryPinCodeInMaster({required String searchString});
 
   List<String> querySalesmanInMaster({required String searchString});
