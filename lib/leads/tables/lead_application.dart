@@ -84,7 +84,7 @@ class _PrimaryStagesDB {
   late String stepperSubTitle;
   late String iconTemplate;
   late String status;
-
+  late _BreStatusDB? breStatus;
   late List<_SubStagesDB> subStages;
   late List<_LeadOfferCardsDB> offerPageStages;
 
@@ -268,6 +268,17 @@ class _OfferDataDB {
 
   // Maintainable field
   late bool isActive;
+}
+
+@RealmModel()
+class _BreStatusDB {
+  @PrimaryKey()
+  late String title;
+  late String subTitle;
+  late String status;
+
+  @Backlink(#breStatus)
+  late Iterable<_PrimaryStagesDB> linkedStages;
 }
 
 @RealmModel()

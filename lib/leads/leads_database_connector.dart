@@ -260,6 +260,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DocumentsReferenceMaster.schema,
           DealerLocationMasterDB.schema,
           LocationMasterDB.schema,
+          BreStatusDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

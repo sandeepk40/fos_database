@@ -552,6 +552,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     String iconTemplate,
     String status,
     bool isActive, {
+    BreStatusDB? breStatus,
     DisbursementDB? disbursement,
     Iterable<SubStagesDB> subStages = const [],
     Iterable<LeadOfferCardsDB> offerPageStages = const [],
@@ -562,6 +563,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'stepperSubTitle', stepperSubTitle);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
     RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'breStatus', breStatus);
     RealmObjectBase.set(this, 'disbursement', disbursement);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubStagesDB>>(
@@ -607,6 +609,13 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   String get status => RealmObjectBase.get<String>(this, 'status') as String;
   @override
   set status(String value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
+  BreStatusDB? get breStatus =>
+      RealmObjectBase.get<BreStatusDB>(this, 'breStatus') as BreStatusDB?;
+  @override
+  set breStatus(covariant BreStatusDB? value) =>
+      RealmObjectBase.set(this, 'breStatus', value);
 
   @override
   RealmList<SubStagesDB> get subStages =>
@@ -665,6 +674,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('stepperSubTitle', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
+      SchemaProperty('breStatus', RealmPropertyType.object,
+          optional: true, linkTarget: 'BreStatusDB'),
       SchemaProperty('subStages', RealmPropertyType.object,
           linkTarget: 'SubStagesDB', collectionType: RealmCollectionType.list),
       SchemaProperty('offerPageStages', RealmPropertyType.object,
@@ -1779,6 +1790,68 @@ class OfferDataDB extends _OfferDataDB
           linkOriginProperty: 'offerData',
           collectionType: RealmCollectionType.list,
           linkTarget: 'LeadOfferCardsDB'),
+    ]);
+  }
+}
+
+class BreStatusDB extends _BreStatusDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  BreStatusDB(
+    String title,
+    String subTitle,
+    String status,
+  ) {
+    RealmObjectBase.set(this, 'title', title);
+    RealmObjectBase.set(this, 'subTitle', subTitle);
+    RealmObjectBase.set(this, 'status', status);
+  }
+
+  BreStatusDB._();
+
+  @override
+  String get title => RealmObjectBase.get<String>(this, 'title') as String;
+  @override
+  set title(String value) => RealmObjectBase.set(this, 'title', value);
+
+  @override
+  String get subTitle =>
+      RealmObjectBase.get<String>(this, 'subTitle') as String;
+  @override
+  set subTitle(String value) => RealmObjectBase.set(this, 'subTitle', value);
+
+  @override
+  String get status => RealmObjectBase.get<String>(this, 'status') as String;
+  @override
+  set status(String value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
+  RealmResults<PrimaryStagesDB> get linkedStages =>
+      RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
+          as RealmResults<PrimaryStagesDB>;
+  @override
+  set linkedStages(covariant RealmResults<PrimaryStagesDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<BreStatusDB>> get changes =>
+      RealmObjectBase.getChanges<BreStatusDB>(this);
+
+  @override
+  BreStatusDB freeze() => RealmObjectBase.freezeObject<BreStatusDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(BreStatusDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, BreStatusDB, 'BreStatusDB', [
+      SchemaProperty('title', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('subTitle', RealmPropertyType.string),
+      SchemaProperty('status', RealmPropertyType.string),
+      SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'breStatus',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'PrimaryStagesDB'),
     ]);
   }
 }
