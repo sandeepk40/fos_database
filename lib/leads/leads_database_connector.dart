@@ -105,6 +105,8 @@ abstract class LeadsDatabaseConnector {
 
   List<String> queryDealerLocationInMaster({required String searchString});
 
+  String queryLocationCodeInMaster({required String locationName});
+
   List<String> queryDealerDetailsBasedOnNameInMaster(
       {required String searchString});
 
@@ -993,6 +995,25 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       });
 
     return dealerCodes;
+  }
+
+  @override
+  String queryLocationCodeInMaster({required String locationName}) {
+    List<DealerLocationMasterDB> dealerDB =
+        _realm.all<DealerLocationMasterDB>().toList();
+
+    final List<List<LocationMasterDB>> locations =
+        dealerDB.map((item) => item.locations).toList();
+
+    for (var element in locations) {
+      for (var element in element) {
+        if (element.name == locationName) {
+          return element.code == null ? "" : "${element.code}";
+        }
+      }
+    }
+
+    return "";
   }
 
   @override
