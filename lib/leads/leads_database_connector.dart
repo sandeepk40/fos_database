@@ -92,8 +92,6 @@ abstract class LeadsDatabaseConnector {
 
   List<String> queryCropTypeDataFromMasterDB();
 
-  Future<void> deleteMasterSyncDealersDataToDB();
-
   PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode});
 
   List<DealerLocationMasterDB> queryDealerByNameInMaster(
@@ -127,9 +125,6 @@ abstract class LeadsDatabaseConnector {
   String queryChargeIdInChargeMaster({required String displayName});
 
   String queryIdInBankMaster({required String neftCode});
-
-  DealerLocationMasterDB queryDealersListFromMaster(
-      {required String dealerCode});
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -259,8 +254,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CropCategoryMasterDB.schema,
           CropTypeMasterDB.schema,
           DocumentsReferenceMaster.schema,
-          DealerLocationMasterDB.schema,
-          LocationMasterDB.schema,
           BreStatusDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
@@ -1328,18 +1321,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         SecondaryLeadSourceDetailsMasterDB("34567ABC", "Aman Singh", true)
       ], update: true);
     });
-  }
-
-  @override
-  List<String> queryDealerDetailsBasedOnNameInMaster(
-      {required String searchString}) {
-    final dealer = _realm
-        .query<DealerLocationMasterDB>("name == \$0", [searchString])
-        .map((item) =>
-            "${item.name} _break_ ${item.code} _break_ ${item.locations.where((element) => element.name != null).map((e) => e.name ?? "")}")
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return dealer;
   }
 
   @override

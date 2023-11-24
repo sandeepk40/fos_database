@@ -29,6 +29,25 @@ abstract class MasterDatabaseConnector {
 
   String queryAssetNameWithCodeInMaster({required String assetCode});
 
+  List<DealerLocationMasterDB> queryDealerByNameInMaster(
+      {required String searchString});
+
+  List<DealerLocationMasterDB> queryDealerByCodeInMaster(
+      {required String searchString});
+
+  List<String> queryDealerLocationInMaster(
+      {required String searchString, required String dealerCode});
+
+  String queryDealerLocationCodeInMaster({required String locationName});
+
+  List<String> queryDealerDetailsBasedOnNameInMaster(
+      {required String searchString});
+
+  DealerLocationMasterDB queryDealersListFromMaster(
+      {required String dealerCode});
+
+  Future<void> deleteMasterSyncDealersDataToDB();
+
   // read data
   List<DistrictMasterDB> fetchAllDistricts();
 
@@ -136,5 +155,118 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       return "NA";
     }
     return assetQueryResult.first.name ?? "";
+  }
+
+  @override
+  Future<void> deleteMasterSyncDealersDataToDB() async {
+    _realm.write(() {
+      _realm.deleteAll<DealerMasterDB>();
+    });
+  }
+
+  @override
+  List<DealerLocationMasterDB> queryDealerByNameInMaster(
+      {required String searchString}) {
+    final dealerNamesList = _realm.query<DealerLocationMasterDB>(
+        "name BEGINSWITH[c] \$0", [searchString]).toList()
+      ..sort((a, b) =>
+          (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
+
+    return dealerNamesList;
+  }
+
+  @override
+  List<DealerLocationMasterDB> queryDealerByCodeInMaster(
+      {required String searchString}) {
+    final dealerCodes = _realm.query<DealerLocationMasterDB>(
+        "code BEGINSWITH[c] \$0", [searchString]).toList()
+      ..sort((a, b) {
+        return (a.name ?? "").compareTo((b.name ?? ""));
+      });
+
+    return dealerCodes;
+  }
+
+  @override
+  String queryDealerLocationCodeInMaster({required String locationName}) {
+    List<DealerLocationMasterDB> dealerDB =
+        _realm.all<DealerLocationMasterDB>().toList();
+
+    final List<List<LocationMasterDB>> locations =
+        dealerDB.map((item) => item.locations).toList();
+
+    for (var element in locations) {
+      for (var element in element) {
+        if (element.name == locationName) {
+          return element.code == null ? "" : "${element.code}";
+        }
+      }
+    }
+
+    return "";
+  }
+
+  @override
+  List<String> queryDealerLocationInMaster(
+      {required String searchString, required String dealerCode}) {
+    List<DealerLocationMasterDB> dealerDB =
+        _realm.all<DealerLocationMasterDB>().toList();
+
+    final List<List<LocationMasterDB>> locations = dealerDB
+        .where((element) => element.code == dealerCode)
+        .map((item) => item.locations)
+        .toList();
+    List<String> dealerLocations = [];
+
+    for (var element in locations) {
+      for (var element in element) {
+        if (!dealerLocations.contains(element)) {
+          final name = element.name;
+          if (name != null) {
+            dealerLocations.add(name);
+          }
+        }
+      }
+    }
+
+    int index;
+    List<String> dealerLocationsWithSearchString = [];
+    for (var element in dealerLocations) {
+      index = element.toLowerCase().contains(searchString.toLowerCase())
+          ? element.toLowerCase().indexOf(searchString.toLowerCase())
+          : -1;
+      if (index == 0) {
+        dealerLocationsWithSearchString.add(element);
+      }
+    }
+
+    return dealerLocationsWithSearchString
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+  }
+
+  @override
+  DealerLocationMasterDB queryDealersListFromMaster(
+      {required String dealerCode}) {
+    DealerLocationMasterDB dealer =
+        DealerLocationMasterDB("", name: "", locations: []);
+    try {
+      if (dealerCode.isNotEmpty) {
+        dealer = _realm
+            .query<DealerLocationMasterDB>("code == \$0", [dealerCode]).first;
+      }
+    } catch (_) {}
+    return dealer;
+  }
+
+  @override
+  List<String> queryDealerDetailsBasedOnNameInMaster(
+      {required String searchString}) {
+    final dealer = _realm
+        .query<DealerLocationMasterDB>("name == \$0", [searchString])
+        .map((item) =>
+            "${item.name} _break_ ${item.code} _break_ ${item.locations.where((element) => element.name != null).map((e) => e.name ?? "")}")
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return dealer;
   }
 }
