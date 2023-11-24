@@ -11,6 +11,7 @@ DealerLocationMaster _$DealerLocationMasterFromJson(
     DealerLocationMaster(
       code: json['code'] as String,
       name: json['name'] as String,
+      cost: json['cost'] as String,
       locations: (json['locations'] as List<dynamic>)
           .map((e) => LocationMaster.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -21,5 +22,6 @@ Map<String, dynamic> _$DealerLocationMasterToJson(
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,
+      'cost': instance.cost,
       'locations': instance.locations,
     };

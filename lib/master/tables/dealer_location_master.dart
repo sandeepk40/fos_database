@@ -7,6 +7,7 @@ class _DealerLocationMasterDB {
   @PrimaryKey()
   String? code;
   String? name;
+  String? cost;
   List<_LocationMasterDB> locations = [];
 }
 

@@ -11,10 +11,12 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   DealerLocationMasterDB(
     String? code, {
     String? name,
+    String? cost,
     Iterable<LocationMasterDB> locations = const [],
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'cost', cost);
     RealmObjectBase.set<RealmList<LocationMasterDB>>(
         this, 'locations', RealmList<LocationMasterDB>(locations));
   }
@@ -30,6 +32,11 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
   @override
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String? get cost => RealmObjectBase.get<String>(this, 'cost') as String?;
+  @override
+  set cost(String? value) => RealmObjectBase.set(this, 'cost', value);
 
   @override
   RealmList<LocationMasterDB> get locations =>
@@ -56,6 +63,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
+      SchemaProperty('cost', RealmPropertyType.string, optional: true),
       SchemaProperty('locations', RealmPropertyType.object,
           linkTarget: 'LocationMasterDB',
           collectionType: RealmCollectionType.list),
