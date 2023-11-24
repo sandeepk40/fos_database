@@ -102,7 +102,8 @@ abstract class LeadsDatabaseConnector {
   List<DealerLocationMasterDB> queryDealerByCodeInMaster(
       {required String searchString});
 
-  List<String> queryDealerLocationInMaster({required String searchString});
+  List<String> queryDealerLocationInMaster(
+      {required String searchString, required String dealerCode});
 
   String queryLocationCodeInMaster({required String locationName});
 
@@ -1015,12 +1016,15 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<String> queryDealerLocationInMaster({required String searchString}) {
+  List<String> queryDealerLocationInMaster(
+      {required String searchString, required String dealerCode}) {
     List<DealerLocationMasterDB> dealerDB =
         _realm.all<DealerLocationMasterDB>().toList();
 
-    final List<List<LocationMasterDB>> locations =
-        dealerDB.map((item) => item.locations).toList();
+    final List<List<LocationMasterDB>> locations = dealerDB
+        .where((element) => element.code == dealerCode)
+        .map((item) => item.locations)
+        .toList();
     List<String> dealerLocations = [];
 
     for (var element in locations) {
