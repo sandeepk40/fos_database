@@ -3,7 +3,6 @@ import "tables/crop_type_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
-import "../master/tables/asset_master.dart";
 import "../master/tables/bank_master.dart";
 import "../master/tables/charge_master.dart";
 import "../master/tables/dealer_location_master.dart";
@@ -223,7 +222,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           TabsDB.schema,
           TabFieldsDB.schema,
           DealerMasterDB.schema,
-          AssetMasterDB.schema,
           ChargeMasterDB.schema,
           PinCodeMasterDB.schema,
           SalesmanMasterDB.schema,
