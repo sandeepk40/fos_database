@@ -553,6 +553,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     String status,
     bool isActive, {
     BreStatusDB? breStatus,
+    NoOfferDataDB? noOfferData,
     DisbursementDB? disbursement,
     Iterable<SubStagesDB> subStages = const [],
     Iterable<LeadOfferCardsDB> offerPageStages = const [],
@@ -564,6 +565,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'breStatus', breStatus);
+    RealmObjectBase.set(this, 'noOfferData', noOfferData);
     RealmObjectBase.set(this, 'disbursement', disbursement);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubStagesDB>>(
@@ -616,6 +618,13 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   @override
   set breStatus(covariant BreStatusDB? value) =>
       RealmObjectBase.set(this, 'breStatus', value);
+
+  @override
+  NoOfferDataDB? get noOfferData =>
+      RealmObjectBase.get<NoOfferDataDB>(this, 'noOfferData') as NoOfferDataDB?;
+  @override
+  set noOfferData(covariant NoOfferDataDB? value) =>
+      RealmObjectBase.set(this, 'noOfferData', value);
 
   @override
   RealmList<SubStagesDB> get subStages =>
@@ -676,6 +685,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('breStatus', RealmPropertyType.object,
           optional: true, linkTarget: 'BreStatusDB'),
+      SchemaProperty('noOfferData', RealmPropertyType.object,
+          optional: true, linkTarget: 'NoOfferDataDB'),
       SchemaProperty('subStages', RealmPropertyType.object,
           linkTarget: 'SubStagesDB', collectionType: RealmCollectionType.list),
       SchemaProperty('offerPageStages', RealmPropertyType.object,
@@ -688,6 +699,156 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           linkOriginProperty: 'stages',
           collectionType: RealmCollectionType.list,
           linkTarget: 'PrimaryApplicantDB'),
+    ]);
+  }
+}
+
+class NoOfferDataDB extends _NoOfferDataDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  NoOfferDataDB(
+    String uniqueId, {
+    String? maxAvailAmount,
+    Iterable<NoOfferDocumentDB> noOfferDocList = const [],
+  }) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'maxAvailAmount', maxAvailAmount);
+    RealmObjectBase.set<RealmList<NoOfferDocumentDB>>(
+        this, 'noOfferDocList', RealmList<NoOfferDocumentDB>(noOfferDocList));
+  }
+
+  NoOfferDataDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  String? get maxAvailAmount =>
+      RealmObjectBase.get<String>(this, 'maxAvailAmount') as String?;
+  @override
+  set maxAvailAmount(String? value) =>
+      RealmObjectBase.set(this, 'maxAvailAmount', value);
+
+  @override
+  RealmList<NoOfferDocumentDB> get noOfferDocList =>
+      RealmObjectBase.get<NoOfferDocumentDB>(this, 'noOfferDocList')
+          as RealmList<NoOfferDocumentDB>;
+  @override
+  set noOfferDocList(covariant RealmList<NoOfferDocumentDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmResults<PrimaryStagesDB> get linkedStages =>
+      RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
+          as RealmResults<PrimaryStagesDB>;
+  @override
+  set linkedStages(covariant RealmResults<PrimaryStagesDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<NoOfferDataDB>> get changes =>
+      RealmObjectBase.getChanges<NoOfferDataDB>(this);
+
+  @override
+  NoOfferDataDB freeze() => RealmObjectBase.freezeObject<NoOfferDataDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(NoOfferDataDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, NoOfferDataDB, 'NoOfferDataDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('maxAvailAmount', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('noOfferDocList', RealmPropertyType.object,
+          linkTarget: 'NoOfferDocumentDB',
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'noOfferData',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'PrimaryStagesDB'),
+    ]);
+  }
+}
+
+class NoOfferDocumentDB extends _NoOfferDocumentDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  NoOfferDocumentDB(
+    String uniqueId,
+    String refId,
+    String docName,
+    String period,
+    String status,
+  ) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'refId', refId);
+    RealmObjectBase.set(this, 'docName', docName);
+    RealmObjectBase.set(this, 'period', period);
+    RealmObjectBase.set(this, 'status', status);
+  }
+
+  NoOfferDocumentDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  String get refId => RealmObjectBase.get<String>(this, 'refId') as String;
+  @override
+  set refId(String value) => RealmObjectBase.set(this, 'refId', value);
+
+  @override
+  String get docName => RealmObjectBase.get<String>(this, 'docName') as String;
+  @override
+  set docName(String value) => RealmObjectBase.set(this, 'docName', value);
+
+  @override
+  String get period => RealmObjectBase.get<String>(this, 'period') as String;
+  @override
+  set period(String value) => RealmObjectBase.set(this, 'period', value);
+
+  @override
+  String get status => RealmObjectBase.get<String>(this, 'status') as String;
+  @override
+  set status(String value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
+  RealmResults<NoOfferDataDB> get noOfferData =>
+      RealmObjectBase.get<NoOfferDataDB>(this, 'noOfferData')
+          as RealmResults<NoOfferDataDB>;
+  @override
+  set noOfferData(covariant RealmResults<NoOfferDataDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<NoOfferDocumentDB>> get changes =>
+      RealmObjectBase.getChanges<NoOfferDocumentDB>(this);
+
+  @override
+  NoOfferDocumentDB freeze() =>
+      RealmObjectBase.freezeObject<NoOfferDocumentDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(NoOfferDocumentDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, NoOfferDocumentDB, 'NoOfferDocumentDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('refId', RealmPropertyType.string),
+      SchemaProperty('docName', RealmPropertyType.string),
+      SchemaProperty('period', RealmPropertyType.string),
+      SchemaProperty('status', RealmPropertyType.string),
+      SchemaProperty('noOfferData', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'noOfferDocList',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'NoOfferDataDB'),
     ]);
   }
 }

@@ -85,6 +85,7 @@ class _PrimaryStagesDB {
   late String iconTemplate;
   late String status;
   late _BreStatusDB? breStatus;
+  late _NoOfferDataDB? noOfferData;
   late List<_SubStagesDB> subStages;
   late List<_LeadOfferCardsDB> offerPageStages;
 
@@ -95,6 +96,30 @@ class _PrimaryStagesDB {
 
   // Maintainable field
   late bool isActive;
+}
+
+@RealmModel()
+class _NoOfferDataDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String? maxAvailAmount;
+  late List<_NoOfferDocumentDB> noOfferDocList;
+
+  @Backlink(#noOfferData)
+  late Iterable<_PrimaryStagesDB> linkedStages;
+}
+
+@RealmModel()
+class _NoOfferDocumentDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late String refId;
+  late String docName;
+  late String period;
+  late String status;
+
+  @Backlink(#noOfferDocList)
+  late Iterable<_NoOfferDataDB> noOfferData;
 }
 
 @RealmModel()

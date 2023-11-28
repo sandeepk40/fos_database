@@ -252,6 +252,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CropTypeMasterDB.schema,
           DocumentsReferenceMaster.schema,
           BreStatusDB.schema,
+          NoOfferDataDB.schema,
+          NoOfferDocumentDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
