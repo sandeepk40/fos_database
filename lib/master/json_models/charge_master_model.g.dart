@@ -20,6 +20,7 @@ ChargeMaster _$ChargeMasterFromJson(Map<String, dynamic> json) => ChargeMaster(
       transactionDesc: json['transactionDesc'] as String,
       autoFinCodeAndDescription: json['autoFinCodeAndDescription'] as String,
       isCashFlow: json['isCashFlow'] as bool?,
+      displayName: json['displayName'] as String?,
     );
 
 Map<String, dynamic> _$ChargeMasterToJson(ChargeMaster instance) =>
@@ -37,6 +38,7 @@ Map<String, dynamic> _$ChargeMasterToJson(ChargeMaster instance) =>
       'transactionDesc': instance.transactionDesc,
       'autoFinCodeAndDescription': instance.autoFinCodeAndDescription,
       'isCashFlow': instance.isCashFlow,
+      'displayName': instance.displayName,
     };
 
 const _$ChargeCodeNatureIdEnumMap = {

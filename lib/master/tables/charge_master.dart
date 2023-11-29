@@ -5,17 +5,6 @@ part "charge_master.g.dart";
 @RealmModel()
 class _ChargeMasterDB {
   @PrimaryKey()
-  late ObjectId id;
-  late String displayName;
-  late String chargeId;
-  late bool isCashFlow;
-  // Maintainable field
-  late bool isActive;
-}
-
-@RealmModel()
-class _ChargeMasterDB1 {
-  @PrimaryKey()
   String? id;
   bool? adhocDrcrAllowed;
   String? chargeCode;
@@ -28,4 +17,5 @@ class _ChargeMasterDB1 {
   String? transactionDesc;
   String? autoFinCodeAndDescription;
   bool? isCashFlow;
+  String? displayName;
 }

@@ -9,74 +9,6 @@ part of 'charge_master.dart';
 class ChargeMasterDB extends _ChargeMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ChargeMasterDB(
-    ObjectId id,
-    String displayName,
-    String chargeId,
-    bool isCashFlow,
-    bool isActive,
-  ) {
-    RealmObjectBase.set(this, 'id', id);
-    RealmObjectBase.set(this, 'displayName', displayName);
-    RealmObjectBase.set(this, 'chargeId', chargeId);
-    RealmObjectBase.set(this, 'isCashFlow', isCashFlow);
-    RealmObjectBase.set(this, 'isActive', isActive);
-  }
-
-  ChargeMasterDB._();
-
-  @override
-  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
-  @override
-  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
-
-  @override
-  String get displayName =>
-      RealmObjectBase.get<String>(this, 'displayName') as String;
-  @override
-  set displayName(String value) =>
-      RealmObjectBase.set(this, 'displayName', value);
-
-  @override
-  String get chargeId =>
-      RealmObjectBase.get<String>(this, 'chargeId') as String;
-  @override
-  set chargeId(String value) => RealmObjectBase.set(this, 'chargeId', value);
-
-  @override
-  bool get isCashFlow => RealmObjectBase.get<bool>(this, 'isCashFlow') as bool;
-  @override
-  set isCashFlow(bool value) => RealmObjectBase.set(this, 'isCashFlow', value);
-
-  @override
-  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
-  @override
-  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
-
-  @override
-  Stream<RealmObjectChanges<ChargeMasterDB>> get changes =>
-      RealmObjectBase.getChanges<ChargeMasterDB>(this);
-
-  @override
-  ChargeMasterDB freeze() => RealmObjectBase.freezeObject<ChargeMasterDB>(this);
-
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(ChargeMasterDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, ChargeMasterDB, 'ChargeMasterDB', [
-      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('displayName', RealmPropertyType.string),
-      SchemaProperty('chargeId', RealmPropertyType.string),
-      SchemaProperty('isCashFlow', RealmPropertyType.bool),
-      SchemaProperty('isActive', RealmPropertyType.bool),
-    ]);
-  }
-}
-
-class ChargeMasterDB1 extends _ChargeMasterDB1
-    with RealmEntity, RealmObjectBase, RealmObject {
-  ChargeMasterDB1(
     String? id, {
     bool? adhocDrcrAllowed,
     String? chargeCode,
@@ -89,6 +21,7 @@ class ChargeMasterDB1 extends _ChargeMasterDB1
     String? transactionDesc,
     String? autoFinCodeAndDescription,
     bool? isCashFlow,
+    String? displayName,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'adhocDrcrAllowed', adhocDrcrAllowed);
@@ -103,9 +36,10 @@ class ChargeMasterDB1 extends _ChargeMasterDB1
     RealmObjectBase.set(
         this, 'autoFinCodeAndDescription', autoFinCodeAndDescription);
     RealmObjectBase.set(this, 'isCashFlow', isCashFlow);
+    RealmObjectBase.set(this, 'displayName', displayName);
   }
 
-  ChargeMasterDB1._();
+  ChargeMasterDB._();
 
   @override
   String? get id => RealmObjectBase.get<String>(this, 'id') as String?;
@@ -187,19 +121,25 @@ class ChargeMasterDB1 extends _ChargeMasterDB1
   set isCashFlow(bool? value) => RealmObjectBase.set(this, 'isCashFlow', value);
 
   @override
-  Stream<RealmObjectChanges<ChargeMasterDB1>> get changes =>
-      RealmObjectBase.getChanges<ChargeMasterDB1>(this);
+  String? get displayName =>
+      RealmObjectBase.get<String>(this, 'displayName') as String?;
+  @override
+  set displayName(String? value) =>
+      RealmObjectBase.set(this, 'displayName', value);
 
   @override
-  ChargeMasterDB1 freeze() =>
-      RealmObjectBase.freezeObject<ChargeMasterDB1>(this);
+  Stream<RealmObjectChanges<ChargeMasterDB>> get changes =>
+      RealmObjectBase.getChanges<ChargeMasterDB>(this);
+
+  @override
+  ChargeMasterDB freeze() => RealmObjectBase.freezeObject<ChargeMasterDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(ChargeMasterDB1._);
+    RealmObjectBase.registerFactory(ChargeMasterDB._);
     return const SchemaObject(
-        ObjectType.realmObject, ChargeMasterDB1, 'ChargeMasterDB1', [
+        ObjectType.realmObject, ChargeMasterDB, 'ChargeMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('adhocDrcrAllowed', RealmPropertyType.bool,
@@ -218,6 +158,7 @@ class ChargeMasterDB1 extends _ChargeMasterDB1
       SchemaProperty('autoFinCodeAndDescription', RealmPropertyType.string,
           optional: true),
       SchemaProperty('isCashFlow', RealmPropertyType.bool, optional: true),
+      SchemaProperty('displayName', RealmPropertyType.string, optional: true),
     ]);
   }
 }

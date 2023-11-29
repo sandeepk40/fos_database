@@ -30,6 +30,8 @@ class ChargeMaster {
   String autoFinCodeAndDescription;
   @JsonKey(name: "isCashFlow")
   bool? isCashFlow;
+  @JsonKey(name: "displayName")
+  String? displayName;
 
   ChargeMaster({
     required this.id,
@@ -44,6 +46,7 @@ class ChargeMaster {
     required this.transactionDesc,
     required this.autoFinCodeAndDescription,
     required this.isCashFlow,
+    required this.displayName,
   });
 
   factory ChargeMaster.fromJson(Map<String, dynamic> json) =>
@@ -51,7 +54,7 @@ class ChargeMaster {
 
   Map<String, dynamic> toJson() => _$ChargeMasterToJson(this);
 
-  ChargeMasterDB1 get dbObject => ChargeMasterDB1(id,
+  ChargeMasterDB get dbObject => ChargeMasterDB(id,
       adhocDrcrAllowed: adhocDrcrAllowed,
       chargeCode: chargeCode,
       chargeDesc: chargeDesc,
@@ -62,7 +65,9 @@ class ChargeMaster {
       transactionType: transactionType,
       transactionDesc: transactionDesc,
       autoFinCodeAndDescription: autoFinCodeAndDescription,
-      isCashFlow: isCashFlow);
+      isCashFlow: isCashFlow,
+    displayName: displayName,
+  );
 }
 
 enum ChargeCodeNatureId {

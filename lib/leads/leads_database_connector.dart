@@ -66,7 +66,6 @@ abstract class LeadsDatabaseConnector {
 
   Future<void> addBankDataToMasterDB();
 
-  Future<void> addChargeDataToMasterDB();
 
   Future<void> addRelationshipsDataToMasterDB();
 
@@ -1378,29 +1377,14 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     }
   }
 
-  @override
-  Future<void> addChargeDataToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        ChargeMasterDB(
-            ObjectId(), "IHM NIVABUPA INSURANCE PREMIUM", "245", true, true),
-        ChargeMasterDB(ObjectId(), "SERVICE CHARGES", "74", true, true),
-        ChargeMasterDB(ObjectId(), "IHM VALUATION CHARGES*", "257", true, true),
-        ChargeMasterDB(
-            ObjectId(), "INSURANCE PREMIUM VEHICLES-IHM", "110040", true, true),
-        ChargeMasterDB(ObjectId(), "IHM CARE INSURANCE", "52", true, true),
-        ChargeMasterDB(ObjectId(), "231-IHM MLS INSURANCE PREMIUM -(NEW)", "52",
-            false, true),
-      ], update: true);
-    });
-  }
 
   @override
   Future<List<String>> queryCashFlowOptions() {
     List<ChargeMasterDB> cashFlowOptionsList =
         _realm.query<ChargeMasterDB>("isCashFlow == true").toList();
-    List<String> options =
-        cashFlowOptionsList.map((element) => element.displayName).toList();
+    List<String> options = cashFlowOptionsList
+        .map((element) => element.displayName ?? "")
+        .toList();
     return Future(() => options);
   }
 
@@ -1460,7 +1444,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         _realm.query<ChargeMasterDB>("displayName == '$displayName'");
     for (var result in chargeMaster) {
       if (result.displayName == displayName) {
-        return result.chargeId;
+        return result.chargeId ?? "";
       }
     }
     return "";
