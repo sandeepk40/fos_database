@@ -15,6 +15,7 @@ DocumentReferenceMaster _$DocumentReferenceMasterFromJson(
       eligibleForDeferral: json['eligibleForDeferral'] as bool,
       autoDeferral: json['autoDeferral'] as bool,
       displayOnDocUploadScreen: json['displayOnDocUploadScreen'] as bool,
+      stage: json['stage'] as String,
     );
 
 Map<String, dynamic> _$DocumentReferenceMasterToJson(
@@ -26,4 +27,5 @@ Map<String, dynamic> _$DocumentReferenceMasterToJson(
       'eligibleForDeferral': instance.eligibleForDeferral,
       'autoDeferral': instance.autoDeferral,
       'displayOnDocUploadScreen': instance.displayOnDocUploadScreen,
+      'stage': instance.stage,
     };
