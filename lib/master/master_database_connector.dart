@@ -35,13 +35,12 @@ abstract class MasterDatabaseConnector {
   List<DealerLocationMasterDB> queryDealerByCodeInMaster(
       {required String searchString});
 
-  List<String> queryDealerLocationInMaster(
-      {required String searchString, required String dealerCode});
+  List<String> queryDealerLocationInMaster({required String dealerCode});
 
   String queryDealerLocationCodeInMaster({required String locationName});
 
   List<String> queryDealerDetailsBasedOnNameInMaster(
-      {required String searchString});
+      {required String searchString, required String code});
 
   DealerLocationMasterDB queryDealersListFromMaster(
       {required String dealerCode});
@@ -207,8 +206,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryDealerLocationInMaster(
-      {required String searchString, required String dealerCode}) {
+  List<String> queryDealerLocationInMaster({required String dealerCode}) {
     List<DealerLocationMasterDB> dealerDB =
         _realm.all<DealerLocationMasterDB>().toList();
 
@@ -228,19 +226,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         }
       }
     }
-
-    int index;
-    List<String> dealerLocationsWithSearchString = [];
-    for (var element in dealerLocations) {
-      index = element.toLowerCase().contains(searchString.toLowerCase())
-          ? element.toLowerCase().indexOf(searchString.toLowerCase())
-          : -1;
-      if (index == 0) {
-        dealerLocationsWithSearchString.add(element);
-      }
-    }
-
-    return dealerLocationsWithSearchString
+    return dealerLocations
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
   }
 
@@ -260,9 +246,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<String> queryDealerDetailsBasedOnNameInMaster(
-      {required String searchString}) {
+      {required String searchString, required String code}) {
     final dealer = _realm
-        .query<DealerLocationMasterDB>("name == \$0", [searchString])
+        .query<DealerLocationMasterDB>(
+            "name == \$0 AND code == \$1", [searchString, code])
         .map((item) =>
             "${item.name} _break_ ${item.code} _break_ ${item.locations.where((element) => element.name != null).map((e) => e.name ?? "")}")
         .toList()
