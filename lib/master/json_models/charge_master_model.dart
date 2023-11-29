@@ -54,20 +54,21 @@ class ChargeMaster {
 
   Map<String, dynamic> toJson() => _$ChargeMasterToJson(this);
 
-  ChargeMasterDB get dbObject => ChargeMasterDB(id,
-      adhocDrcrAllowed: adhocDrcrAllowed,
-      chargeCode: chargeCode,
-      chargeDesc: chargeDesc,
-      chargeCodeNatureId: chargeCodeNatureId.name,
-      chargeId: chargeId,
-      bpTypeId: bpTypeId,
-      chargeDesc1: chargeDesc1,
-      transactionType: transactionType,
-      transactionDesc: transactionDesc,
-      autoFinCodeAndDescription: autoFinCodeAndDescription,
-      isCashFlow: isCashFlow,
-    displayName: displayName,
-  );
+  ChargeMasterDB get dbObject => ChargeMasterDB(
+        id,
+        adhocDrcrAllowed: adhocDrcrAllowed,
+        chargeCode: chargeCode,
+        chargeDesc: chargeDesc,
+        chargeCodeNatureId: chargeCodeNatureId.name,
+        chargeId: chargeId,
+        bpTypeId: bpTypeId,
+        chargeDesc1: chargeDesc1,
+        transactionType: transactionType,
+        transactionDesc: transactionDesc,
+        autoFinCodeAndDescription: autoFinCodeAndDescription,
+        isCashFlow: isCashFlow,
+        displayName: displayName,
+      );
 }
 
 enum ChargeCodeNatureId {

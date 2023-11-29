@@ -66,7 +66,6 @@ abstract class LeadsDatabaseConnector {
 
   Future<void> addBankDataToMasterDB();
 
-
   Future<void> addRelationshipsDataToMasterDB();
 
   Future<List<String>> queryCashFlowOptions();
@@ -1376,7 +1375,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       return null;
     }
   }
-
 
   @override
   Future<List<String>> queryCashFlowOptions() {
