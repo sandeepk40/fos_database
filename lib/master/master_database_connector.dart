@@ -47,13 +47,10 @@ abstract class MasterDatabaseConnector {
 
   Future<void> deleteMasterSyncDealersDataToDB();
 
-  // read data
-  List<DistrictMasterDB> fetchAllDistricts();
-
-  List<ZipCodeMasterDB> fetAllZipCodes();
-
   // Master data sync - Storing to Database
   void storeMasterData({required List<RealmObject> masterData});
+
+  bool isMasterDataSynced();
 }
 
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
@@ -80,13 +77,17 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<DistrictMasterDB> fetchAllDistricts() {
-    return _realm.all<DistrictMasterDB>().toList();
+  void storeMasterData({required List<RealmObject> masterData}) {
+    _realm.write(() {
+      _realm.addAll(masterData, update: true);
+    });
   }
 
   @override
-  List<ZipCodeMasterDB> fetAllZipCodes() {
-    return _realm.all<ZipCodeMasterDB>().toList();
+  bool isMasterDataSynced() {
+    final assetsStatus = _realm.all<AssetMasterDB>().isNotEmpty;
+    if (assetsStatus == false) return assetsStatus;
+    return true;
   }
 
   @override
@@ -115,13 +116,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   List<DealerMasterDB> queryAllDealersFromMaster() {
     final dealers = _realm.all<DealerMasterDB>();
     return dealers.toList();
-  }
-
-  @override
-  void storeMasterData({required List<RealmObject> masterData}) {
-    _realm.write(() {
-      _realm.addAll(masterData, update: true);
-    });
   }
 
   @override
