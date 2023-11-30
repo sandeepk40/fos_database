@@ -209,6 +209,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     String taluka = "",
     String district = "",
     String state = "",
+    String cpvStatus = "",
     String residenceOwnership = "",
     String addressProofType = "",
     String addressProofNumber = "",
@@ -227,6 +228,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
         'taluka': "",
         'district': "",
         'state': "",
+        'cpvStatus': "",
         'residenceOwnership': "",
         'addressProofType': "",
         'addressProofNumber': "",
@@ -244,6 +246,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     RealmObjectBase.set(this, 'taluka', taluka);
     RealmObjectBase.set(this, 'district', district);
     RealmObjectBase.set(this, 'state', state);
+    RealmObjectBase.set(this, 'cpvStatus', cpvStatus);
     RealmObjectBase.set(this, 'residenceOwnership', residenceOwnership);
     RealmObjectBase.set(this, 'addressProofType', addressProofType);
     RealmObjectBase.set(this, 'addressProofNumber', addressProofNumber);
@@ -310,6 +313,12 @@ class CustomerAddressesDB extends _CustomerAddressesDB
   String get state => RealmObjectBase.get<String>(this, 'state') as String;
   @override
   set state(String value) => RealmObjectBase.set(this, 'state', value);
+
+  @override
+  String get cpvStatus =>
+      RealmObjectBase.get<String>(this, 'cpvStatus') as String;
+  @override
+  set cpvStatus(String value) => RealmObjectBase.set(this, 'cpvStatus', value);
 
   @override
   String get residenceOwnership =>
@@ -381,6 +390,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       SchemaProperty('taluka', RealmPropertyType.string),
       SchemaProperty('district', RealmPropertyType.string),
       SchemaProperty('state', RealmPropertyType.string),
+      SchemaProperty('cpvStatus', RealmPropertyType.string),
       SchemaProperty('residenceOwnership', RealmPropertyType.string),
       SchemaProperty('addressProofType', RealmPropertyType.string),
       SchemaProperty('addressProofNumber', RealmPropertyType.string),

@@ -34,6 +34,7 @@ class _CustomerAddressesDB {
   late String taluka = "";
   late String district = "";
   late String state = "";
+  late String cpvStatus = "";
   late String residenceOwnership = "";
   late String addressProofType = "";
   late String addressProofNumber = "";
