@@ -14,7 +14,19 @@ class _LeadInfoDB {
   late String customerUUID = "";
   late String applicationId = "";
   late String applicantId = "";
-
+  late String middleName = "";
+  late String? constitution;
+  late String? emailId;
+  late String? leadStatus;
+  late String? dealerCode;
+  late String? assetCode;
+  late int? requestedLoanAmount;
+  late String? applicationStatus;
+  late int? applicationCreatedOn;
+  late bool? fiIndicator;
+  late int? createdAt;
+  late int? updatedAt;
+  late String? contractType;
   // Maintainable field
   late bool isActive = false;
 }

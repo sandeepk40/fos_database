@@ -20,6 +20,19 @@ class LeadInfoDB extends _LeadInfoDB
     String customerUUID = "",
     String applicationId = "",
     String applicantId = "",
+    String middleName = "",
+    String? constitution,
+    String? emailId,
+    String? leadStatus,
+    String? dealerCode,
+    String? assetCode,
+    int? requestedLoanAmount,
+    String? applicationStatus,
+    int? applicationCreatedOn,
+    bool? fiIndicator,
+    int? createdAt,
+    int? updatedAt,
+    String? contractType,
     bool isActive = false,
   }) {
     if (!_defaultsSet) {
@@ -32,6 +45,7 @@ class LeadInfoDB extends _LeadInfoDB
         'customerUUID': "",
         'applicationId': "",
         'applicantId': "",
+        'middleName': "",
         'isActive': false,
       });
     }
@@ -44,6 +58,19 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'customerUUID', customerUUID);
     RealmObjectBase.set(this, 'applicationId', applicationId);
     RealmObjectBase.set(this, 'applicantId', applicantId);
+    RealmObjectBase.set(this, 'middleName', middleName);
+    RealmObjectBase.set(this, 'constitution', constitution);
+    RealmObjectBase.set(this, 'emailId', emailId);
+    RealmObjectBase.set(this, 'leadStatus', leadStatus);
+    RealmObjectBase.set(this, 'dealerCode', dealerCode);
+    RealmObjectBase.set(this, 'assetCode', assetCode);
+    RealmObjectBase.set(this, 'requestedLoanAmount', requestedLoanAmount);
+    RealmObjectBase.set(this, 'applicationStatus', applicationStatus);
+    RealmObjectBase.set(this, 'applicationCreatedOn', applicationCreatedOn);
+    RealmObjectBase.set(this, 'fiIndicator', fiIndicator);
+    RealmObjectBase.set(this, 'createdAt', createdAt);
+    RealmObjectBase.set(this, 'updatedAt', updatedAt);
+    RealmObjectBase.set(this, 'contractType', contractType);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -106,6 +133,91 @@ class LeadInfoDB extends _LeadInfoDB
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
+  String get middleName =>
+      RealmObjectBase.get<String>(this, 'middleName') as String;
+  @override
+  set middleName(String value) =>
+      RealmObjectBase.set(this, 'middleName', value);
+
+  @override
+  String? get constitution =>
+      RealmObjectBase.get<String>(this, 'constitution') as String?;
+  @override
+  set constitution(String? value) =>
+      RealmObjectBase.set(this, 'constitution', value);
+
+  @override
+  String? get emailId =>
+      RealmObjectBase.get<String>(this, 'emailId') as String?;
+  @override
+  set emailId(String? value) => RealmObjectBase.set(this, 'emailId', value);
+
+  @override
+  String? get leadStatus =>
+      RealmObjectBase.get<String>(this, 'leadStatus') as String?;
+  @override
+  set leadStatus(String? value) =>
+      RealmObjectBase.set(this, 'leadStatus', value);
+
+  @override
+  String? get dealerCode =>
+      RealmObjectBase.get<String>(this, 'dealerCode') as String?;
+  @override
+  set dealerCode(String? value) =>
+      RealmObjectBase.set(this, 'dealerCode', value);
+
+  @override
+  String? get assetCode =>
+      RealmObjectBase.get<String>(this, 'assetCode') as String?;
+  @override
+  set assetCode(String? value) => RealmObjectBase.set(this, 'assetCode', value);
+
+  @override
+  int? get requestedLoanAmount =>
+      RealmObjectBase.get<int>(this, 'requestedLoanAmount') as int?;
+  @override
+  set requestedLoanAmount(int? value) =>
+      RealmObjectBase.set(this, 'requestedLoanAmount', value);
+
+  @override
+  String? get applicationStatus =>
+      RealmObjectBase.get<String>(this, 'applicationStatus') as String?;
+  @override
+  set applicationStatus(String? value) =>
+      RealmObjectBase.set(this, 'applicationStatus', value);
+
+  @override
+  int? get applicationCreatedOn =>
+      RealmObjectBase.get<int>(this, 'applicationCreatedOn') as int?;
+  @override
+  set applicationCreatedOn(int? value) =>
+      RealmObjectBase.set(this, 'applicationCreatedOn', value);
+
+  @override
+  bool? get fiIndicator =>
+      RealmObjectBase.get<bool>(this, 'fiIndicator') as bool?;
+  @override
+  set fiIndicator(bool? value) =>
+      RealmObjectBase.set(this, 'fiIndicator', value);
+
+  @override
+  int? get createdAt => RealmObjectBase.get<int>(this, 'createdAt') as int?;
+  @override
+  set createdAt(int? value) => RealmObjectBase.set(this, 'createdAt', value);
+
+  @override
+  int? get updatedAt => RealmObjectBase.get<int>(this, 'updatedAt') as int?;
+  @override
+  set updatedAt(int? value) => RealmObjectBase.set(this, 'updatedAt', value);
+
+  @override
+  String? get contractType =>
+      RealmObjectBase.get<String>(this, 'contractType') as String?;
+  @override
+  set contractType(String? value) =>
+      RealmObjectBase.set(this, 'contractType', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -132,6 +244,22 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('customerUUID', RealmPropertyType.string),
       SchemaProperty('applicationId', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
+      SchemaProperty('middleName', RealmPropertyType.string),
+      SchemaProperty('constitution', RealmPropertyType.string, optional: true),
+      SchemaProperty('emailId', RealmPropertyType.string, optional: true),
+      SchemaProperty('leadStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('assetCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('requestedLoanAmount', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('applicationStatus', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('applicationCreatedOn', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('fiIndicator', RealmPropertyType.bool, optional: true),
+      SchemaProperty('createdAt', RealmPropertyType.int, optional: true),
+      SchemaProperty('updatedAt', RealmPropertyType.int, optional: true),
+      SchemaProperty('contractType', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
