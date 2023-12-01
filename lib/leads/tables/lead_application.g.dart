@@ -782,12 +782,14 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
     String docName,
     String period,
     String status,
+    bool isMandatory,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'refId', refId);
     RealmObjectBase.set(this, 'docName', docName);
     RealmObjectBase.set(this, 'period', period);
     RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'isMandatory', isMandatory);
   }
 
   NoOfferDocumentDB._();
@@ -819,6 +821,13 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
   set status(String value) => RealmObjectBase.set(this, 'status', value);
 
   @override
+  bool get isMandatory =>
+      RealmObjectBase.get<bool>(this, 'isMandatory') as bool;
+  @override
+  set isMandatory(bool value) =>
+      RealmObjectBase.set(this, 'isMandatory', value);
+
+  @override
   RealmResults<NoOfferDataDB> get noOfferData =>
       RealmObjectBase.get<NoOfferDataDB>(this, 'noOfferData')
           as RealmResults<NoOfferDataDB>;
@@ -845,6 +854,7 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       SchemaProperty('docName', RealmPropertyType.string),
       SchemaProperty('period', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
+      SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('noOfferData', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'noOfferDocList',
           collectionType: RealmCollectionType.list,

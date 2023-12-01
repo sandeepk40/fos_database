@@ -117,6 +117,7 @@ class _NoOfferDocumentDB {
   late String docName;
   late String period;
   late String status;
+  late bool isMandatory;
 
   @Backlink(#noOfferDocList)
   late Iterable<_NoOfferDataDB> noOfferData;
