@@ -555,6 +555,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     BreStatusDB? breStatus,
     NoOfferDataDB? noOfferData,
     DisbursementDB? disbursement,
+    DoIssuanceDB? doIssuance,
     Iterable<SubStagesDB> subStages = const [],
     Iterable<LeadOfferCardsDB> offerPageStages = const [],
   }) {
@@ -567,6 +568,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'breStatus', breStatus);
     RealmObjectBase.set(this, 'noOfferData', noOfferData);
     RealmObjectBase.set(this, 'disbursement', disbursement);
+    RealmObjectBase.set(this, 'doIssuance', doIssuance);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubStagesDB>>(
         this, 'subStages', RealmList<SubStagesDB>(subStages));
@@ -651,6 +653,13 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.set(this, 'disbursement', value);
 
   @override
+  DoIssuanceDB? get doIssuance =>
+      RealmObjectBase.get<DoIssuanceDB>(this, 'doIssuance') as DoIssuanceDB?;
+  @override
+  set doIssuance(covariant DoIssuanceDB? value) =>
+      RealmObjectBase.set(this, 'doIssuance', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -694,6 +703,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('disbursement', RealmPropertyType.object,
           optional: true, linkTarget: 'DisbursementDB'),
+      SchemaProperty('doIssuance', RealmPropertyType.object,
+          optional: true, linkTarget: 'DoIssuanceDB'),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
@@ -954,6 +965,190 @@ class DisbursementDB extends _DisbursementDB
           linkTarget: 'DocumentCardDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('isActive', RealmPropertyType.bool),
+    ]);
+  }
+}
+
+class DoIssuanceDB extends _DoIssuanceDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  DoIssuanceDB(
+    String uniqueId,
+    bool isActive, {
+    Iterable<FieldsListDB> fieldsList = const [],
+  }) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<FieldsListDB>>(
+        this, 'fieldsList', RealmList<FieldsListDB>(fieldsList));
+  }
+
+  DoIssuanceDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  RealmList<FieldsListDB> get fieldsList =>
+      RealmObjectBase.get<FieldsListDB>(this, 'fieldsList')
+          as RealmList<FieldsListDB>;
+  @override
+  set fieldsList(covariant RealmList<FieldsListDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  Stream<RealmObjectChanges<DoIssuanceDB>> get changes =>
+      RealmObjectBase.getChanges<DoIssuanceDB>(this);
+
+  @override
+  DoIssuanceDB freeze() => RealmObjectBase.freezeObject<DoIssuanceDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(DoIssuanceDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, DoIssuanceDB, 'DoIssuanceDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('fieldsList', RealmPropertyType.object,
+          linkTarget: 'FieldsListDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+    ]);
+  }
+}
+
+class FieldsListDB extends _FieldsListDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  FieldsListDB(
+    String uniqueId,
+    String title,
+    String templateType,
+    String subTitle,
+    int selectedIndex,
+    bool isDealerTaEnabled,
+    bool isEnabled,
+    String comment,
+    bool isActive, {
+    Iterable<String> optionsList = const [],
+  }) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'title', title);
+    RealmObjectBase.set(this, 'templateType', templateType);
+    RealmObjectBase.set(this, 'subTitle', subTitle);
+    RealmObjectBase.set(this, 'selectedIndex', selectedIndex);
+    RealmObjectBase.set(this, 'isDealerTaEnabled', isDealerTaEnabled);
+    RealmObjectBase.set(this, 'isEnabled', isEnabled);
+    RealmObjectBase.set(this, 'comment', comment);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'optionsList', RealmList<String>(optionsList));
+  }
+
+  FieldsListDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  String get title => RealmObjectBase.get<String>(this, 'title') as String;
+  @override
+  set title(String value) => RealmObjectBase.set(this, 'title', value);
+
+  @override
+  String get templateType =>
+      RealmObjectBase.get<String>(this, 'templateType') as String;
+  @override
+  set templateType(String value) =>
+      RealmObjectBase.set(this, 'templateType', value);
+
+  @override
+  String get subTitle =>
+      RealmObjectBase.get<String>(this, 'subTitle') as String;
+  @override
+  set subTitle(String value) => RealmObjectBase.set(this, 'subTitle', value);
+
+  @override
+  int get selectedIndex =>
+      RealmObjectBase.get<int>(this, 'selectedIndex') as int;
+  @override
+  set selectedIndex(int value) =>
+      RealmObjectBase.set(this, 'selectedIndex', value);
+
+  @override
+  bool get isDealerTaEnabled =>
+      RealmObjectBase.get<bool>(this, 'isDealerTaEnabled') as bool;
+  @override
+  set isDealerTaEnabled(bool value) =>
+      RealmObjectBase.set(this, 'isDealerTaEnabled', value);
+
+  @override
+  bool get isEnabled => RealmObjectBase.get<bool>(this, 'isEnabled') as bool;
+  @override
+  set isEnabled(bool value) => RealmObjectBase.set(this, 'isEnabled', value);
+
+  @override
+  RealmList<String> get optionsList =>
+      RealmObjectBase.get<String>(this, 'optionsList') as RealmList<String>;
+  @override
+  set optionsList(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  String get comment => RealmObjectBase.get<String>(this, 'comment') as String;
+  @override
+  set comment(String value) => RealmObjectBase.set(this, 'comment', value);
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  RealmResults<DoIssuanceDB> get linkedDoIssuance =>
+      RealmObjectBase.get<DoIssuanceDB>(this, 'linkedDoIssuance')
+          as RealmResults<DoIssuanceDB>;
+  @override
+  set linkedDoIssuance(covariant RealmResults<DoIssuanceDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<FieldsListDB>> get changes =>
+      RealmObjectBase.getChanges<FieldsListDB>(this);
+
+  @override
+  FieldsListDB freeze() => RealmObjectBase.freezeObject<FieldsListDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(FieldsListDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, FieldsListDB, 'FieldsListDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string),
+      SchemaProperty('title', RealmPropertyType.string),
+      SchemaProperty('templateType', RealmPropertyType.string),
+      SchemaProperty('subTitle', RealmPropertyType.string),
+      SchemaProperty('selectedIndex', RealmPropertyType.int),
+      SchemaProperty('isDealerTaEnabled', RealmPropertyType.bool),
+      SchemaProperty('isEnabled', RealmPropertyType.bool),
+      SchemaProperty('optionsList', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('comment', RealmPropertyType.string),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('linkedDoIssuance', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'fieldsList',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'DoIssuanceDB'),
     ]);
   }
 }

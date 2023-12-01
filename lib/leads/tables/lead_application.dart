@@ -90,6 +90,7 @@ class _PrimaryStagesDB {
   late List<_LeadOfferCardsDB> offerPageStages;
 
   late _DisbursementDB? disbursement;
+  late _DoIssuanceDB? doIssuance;
 
   @Backlink(#stages)
   late Iterable<_PrimaryApplicantDB> linkedApplicant;
@@ -132,9 +133,33 @@ class _DisbursementDB {
   late String generationStatus = "";
   late String estampStatus = "";
   late List<_DocumentCardDB> documents;
+  // Maintainable field
+  late bool isActive;
+}
 
-  // @Backlink(#disbursement)
-  // late Iterable<_PrimaryStagesDB> linkedStages;
+@RealmModel()
+class _DoIssuanceDB {
+  @PrimaryKey()
+  late String uniqueId;
+  late List<_FieldsListDB> fieldsList;
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _FieldsListDB {
+  late String uniqueId;
+  late String title;
+  late String templateType;
+  late String subTitle;
+  late int selectedIndex;
+  late bool isDealerTaEnabled;
+  late bool isEnabled;
+  late List<String> optionsList;
+  late String comment;
+
+  @Backlink(#fieldsList)
+  late Iterable<_DoIssuanceDB> linkedDoIssuance;
 
   // Maintainable field
   late bool isActive;
