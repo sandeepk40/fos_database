@@ -158,6 +158,25 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  String queryDealerLocationBasedOnCodeInMaster({required String locationCode}) {
+    List<DealerLocationMasterDB> dealerDB =
+        _realm.all<DealerLocationMasterDB>().toList();
+
+    final List<List<LocationMasterDB>> locations =
+        dealerDB.map((item) => item.locations).toList();
+
+    for (var element in locations) {
+      for (var element in element) {
+        if (element.code.toString() == locationCode) {
+          return element.name == null ? "" : "${element.name}";
+        }
+      }
+    }
+
+    return "";
+  }
+
+  @override
   List<String> queryDealerLocationInMaster({required String dealerCode}) {
     List<DealerLocationMasterDB> dealerDB =
         _realm.all<DealerLocationMasterDB>().toList();
