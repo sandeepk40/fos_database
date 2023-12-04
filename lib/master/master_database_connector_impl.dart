@@ -158,7 +158,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  String queryDealerLocationBasedOnCodeInMaster({required String locationCode}) {
+  String queryDealerLocationBasedOnCodeInMaster(
+      {required String locationCode}) {
     List<DealerLocationMasterDB> dealerDB =
         _realm.all<DealerLocationMasterDB>().toList();
 
