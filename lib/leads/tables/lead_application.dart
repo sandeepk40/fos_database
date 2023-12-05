@@ -20,6 +20,7 @@ class _LeadApplicationDB {
   late List<_PrimaryStagesDB> stages;
   late List<_SecondaryApplicantsDB> coApplicants;
   late List<_SecondaryApplicantsDB> guarantors;
+  late List<_SentBackDB> sentBackHeader;
 
   // Maintainable field
   late bool isActive = false;
@@ -133,6 +134,7 @@ class _DisbursementDB {
   late String generationStatus = "";
   late String estampStatus = "";
   late List<_DocumentCardDB> documents;
+
   // Maintainable field
   late bool isActive;
 }
@@ -142,6 +144,7 @@ class _DoIssuanceDB {
   @PrimaryKey()
   late String uniqueId;
   late List<_FieldsListDB> fieldsList;
+
   // Maintainable field
   late bool isActive;
 }
@@ -488,6 +491,14 @@ class _TabFieldsDB {
 
   // Maintainable field
   late bool isActive;
+}
+
+@RealmModel()
+class _SentBackDB {
+  late String label;
+  late String date;
+  late String path;
+  late String jsonKey;
 }
 
 // @RealmModel()

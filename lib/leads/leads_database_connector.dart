@@ -242,6 +242,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           NoOfferDocumentDB.schema,
           DoIssuanceDB.schema,
           FieldsListDB.schema,
+          SentBackDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
