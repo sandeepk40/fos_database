@@ -23,7 +23,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       : _realm = Realm(Configuration.local([
           ZipCodeMasterDB.schema,
           DistrictMasterDB.schema,
-          BankMasterDB1.schema,
+          BankMasterDB.schema,
           BranchMasterDB.schema,
           DealerMasterDB1.schema,
           ChargeMasterDB.schema,
@@ -228,4 +228,68 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
     return dealer;
   }
+
+  @override
+  Future<List<String>> queryNEFTCodeInBankMaster(
+      {required String searchString}) {
+    final neftCodeList = _realm
+        .query<BankMasterDB>("neftCode BEGINSWITH[c] \$0", [searchString])
+        .map((item) => item.neftCode ?? "")
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return Future(() => neftCodeList);
+  }
+
+  @override
+  String queryNEFTCodeFromMasterWithUUID({required String uuid}) {
+    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
+    String neftCode = "";
+
+    for (var object in bankMasterData) {
+      if (object.id == uuid) {
+        neftCode = object.neftCode ?? "";
+      }
+    }
+    return neftCode;
+  }
+
+  @override
+  String queryBankNameInBankMaster({required String neftCode}) {
+    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
+    String bankName = "";
+    for (var object in bankMasterData) {
+      if (object.neftCode == neftCode) {
+        bankName = object.bankName ?? "";
+      }
+    }
+    return bankName;
+  }
+
+  @override
+  Future<List<String>> queryBankNameListInMaster(
+      {required String searchString}) {
+    final bankNamesList = _realm
+        .query<BankMasterDB>("bankName BEGINSWITH[c] \$0", [searchString])
+        .map((item) => item.bankName ?? "")
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return Future(() => bankNamesList);
+  }
+
+  @override
+  String queryIdInBankMaster({required String neftCode}) {
+    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
+    String id = "";
+
+    for (var object in bankMasterData) {
+      if (object.neftCode == neftCode) {
+        id = object.id ?? "";
+      }
+    }
+
+    return id;
+  }
+
 }

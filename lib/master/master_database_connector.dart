@@ -26,6 +26,7 @@ abstract class MasterDatabaseConnector {
   List<String> queryDealerLocationInMaster({required String dealerCode});
 
   String queryDealerLocationCodeInMaster({required String locationName});
+
   String queryDealerLocationBasedOnCodeInMaster({required String locationCode});
 
   List<String> queryDealerDetailsBasedOnNameInMaster(
@@ -38,4 +39,16 @@ abstract class MasterDatabaseConnector {
   void storeMasterData({required List<RealmObject> masterData});
 
   bool isMasterDataSynced();
+
+  String queryNEFTCodeFromMasterWithUUID({required String uuid});
+
+  Future<List<String>> queryNEFTCodeInBankMaster(
+      {required String searchString});
+
+  String queryBankNameInBankMaster({required String neftCode});
+
+  Future<List<String>> queryBankNameListInMaster(
+      {required String searchString});
+
+  String queryIdInBankMaster({required String neftCode});
 }

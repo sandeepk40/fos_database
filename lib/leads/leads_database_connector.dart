@@ -64,8 +64,6 @@ abstract class LeadsDatabaseConnector {
 
   Future<void> addResidenceOwnershipToMasterDB();
 
-  Future<void> addBankDataToMasterDB();
-
   Future<void> addRelationshipsDataToMasterDB();
 
   Future<List<String>> queryCashFlowOptions();
@@ -109,17 +107,12 @@ abstract class LeadsDatabaseConnector {
 
   String querySalesmanNameInMaster({required String salesmanCode});
 
-  List<String> queryBankNameListInMaster({required String searchString});
 
-  List<String> queryNEFTCodeInBankMaster({required String searchString});
 
-  String queryNEFTCodeFromMasterWithUUID({required String uuid});
 
-  String queryBankNameInBankMaster({required String neftCode});
 
   String queryChargeIdInChargeMaster({required String displayName});
 
-  String queryIdInBankMaster({required String neftCode});
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -506,22 +499,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
               "Voter ID",
               "NREGA Card"
             ]),
-      ], update: true);
-    });
-  }
-
-  @override
-  Future<void> addBankDataToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        BankMasterDB("2f9bf993-d9c2-4579-842a-5369ddac1959",
-            "ABHYUDAYA CO-OP BANK LTD", "ABHY0065018", true),
-        BankMasterDB("9a40aea3-1b78-4551-b606-3a4bef6199a3", "ALLAHABAD BANK",
-            "ABHY0067019", true),
-        BankMasterDB("59c4e2a0-c2b1-44de-805c-fb7153759063",
-            "ABHYUDAYA CO-OP BANK LTD", "ABHY0076020", true),
-        BankMasterDB("0018ec06-28ef-4d80-b837-6dee8d79c7c0", "ALLAHABAD BANK",
-            "ABHY0065121", true)
       ], update: true);
     });
   }
@@ -1164,67 +1141,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         .name;
   }
 
-  @override
-  List<String> queryBankNameListInMaster({required String searchString}) {
-    final bankNamesList = _realm
-        .query<BankMasterDB>("bankName BEGINSWITH[c] \$0", [searchString])
-        .map((item) => item.bankName)
-        .toSet()
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return bankNamesList;
-  }
 
-  @override
-  List<String> queryNEFTCodeInBankMaster({required String searchString}) {
-    final neftCodeList = _realm
-        .query<BankMasterDB>("neftCode BEGINSWITH[c] \$0", [searchString])
-        .map((item) => item.neftCode)
-        .toSet()
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return neftCodeList;
-  }
 
-  @override
-  String queryNEFTCodeFromMasterWithUUID({required String uuid}) {
-    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
-    String neftCode = "";
 
-    for (var object in bankMasterData) {
-      if (object.id == uuid) {
-        neftCode = object.neftCode;
-      }
-    }
-    return neftCode;
-  }
 
-  @override
-  String queryBankNameInBankMaster({required String neftCode}) {
-    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
-    String bankName = "";
-
-    for (var object in bankMasterData) {
-      if (object.neftCode == neftCode) {
-        bankName = object.bankName;
-      }
-    }
-    return bankName;
-  }
-
-  @override
-  String queryIdInBankMaster({required String neftCode}) {
-    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
-    String id = "";
-
-    for (var object in bankMasterData) {
-      if (object.neftCode == neftCode) {
-        id = object.id;
-      }
-    }
-
-    return id;
-  }
 
   @override
   List<String> getResidenceOwnershipListFromMaster() {

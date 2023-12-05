@@ -54,7 +54,7 @@ class BankMaster {
 
   Map<String, dynamic> toJson() => _$BankMasterToJson(this);
 
-  BankMasterDB1 get dbObject => BankMasterDB1(id,
+  BankMasterDB get dbObject => BankMasterDB(id,
       neftCode: neftCode,
       bankGroup: bankGroup,
       bankName: bankName,
