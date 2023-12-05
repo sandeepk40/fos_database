@@ -2163,16 +2163,23 @@ class OfferDataDB extends _OfferDataDB
 class BreStatusDB extends _BreStatusDB
     with RealmEntity, RealmObjectBase, RealmObject {
   BreStatusDB(
+    ObjectId id,
     String title,
     String subTitle,
     String status,
   ) {
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
     RealmObjectBase.set(this, 'status', status);
   }
 
   BreStatusDB._();
+
+  @override
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  @override
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String get title => RealmObjectBase.get<String>(this, 'title') as String;
@@ -2211,7 +2218,8 @@ class BreStatusDB extends _BreStatusDB
     RealmObjectBase.registerFactory(BreStatusDB._);
     return const SchemaObject(
         ObjectType.realmObject, BreStatusDB, 'BreStatusDB', [
-      SchemaProperty('title', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
+      SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('subTitle', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,

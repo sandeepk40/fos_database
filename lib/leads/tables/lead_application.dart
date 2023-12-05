@@ -324,6 +324,7 @@ class _OfferDataDB {
 @RealmModel()
 class _BreStatusDB {
   @PrimaryKey()
+  late ObjectId id;
   late String title;
   late String subTitle;
   late String status;
