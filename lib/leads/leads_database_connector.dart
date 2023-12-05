@@ -107,12 +107,7 @@ abstract class LeadsDatabaseConnector {
 
   String querySalesmanNameInMaster({required String salesmanCode});
 
-
-
-
-
   String queryChargeIdInChargeMaster({required String displayName});
-
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -1140,11 +1135,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         .first
         .name;
   }
-
-
-
-
-
 
   @override
   List<String> getResidenceOwnershipListFromMaster() {

@@ -291,5 +291,4 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
     return id;
   }
-
 }
