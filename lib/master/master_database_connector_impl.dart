@@ -25,7 +25,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DistrictMasterDB.schema,
           BankMasterDB.schema,
           BranchMasterDB.schema,
-          DealerMasterDB1.schema,
           ChargeMasterDB.schema,
           DealerLocationMasterDB.schema,
           DeferralReasonMasterDB1.schema,
