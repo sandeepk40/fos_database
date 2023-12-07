@@ -113,6 +113,9 @@ abstract class LeadsDatabaseConnector {
 
   List<String> querySubSegmentListFromMaster({required String customerSegment});
 
+  Map<String, String> querySubSegmentKeysAndValuesFromMaster(
+      {required String customerSegment});
+
   List<String> getResidenceOwnershipListFromMaster();
 
   List<String> queryAddressProofTypeListFromMaster(
@@ -1109,6 +1112,18 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         .toSet()
         .toList();
     return subSegmentList;
+  }
+
+  @override
+  Map<String, String> querySubSegmentKeysAndValuesFromMaster(
+      {required String customerSegment}) {
+    final subSegmentList = _realm.query<CustomerSegmentMasterDB>(
+        "segmentType == \$0", [customerSegment]).toList();
+    Map<String, String> map = {};
+    for (final subSegment in subSegmentList) {
+      map[subSegment.subSegmentKey] = subSegment.subSegmentType;
+    }
+    return map;
   }
 
   @override
