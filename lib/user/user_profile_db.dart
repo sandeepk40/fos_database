@@ -4,7 +4,6 @@ part "user_profile_db.g.dart";
 
 @RealmModel()
 class _UserProfileDB {
- 
   late String name;
   late String uPn;
   late String atHash;

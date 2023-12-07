@@ -38,21 +38,7 @@ abstract class LeadsDatabaseConnector {
   LeadInfoDB queryLeadInfoByApplicantId(
       {required String leadId, required String applicantId});
 
-  // Todo revisit, Why we need mobileNumber, can't we take applicantID from LeadDetails and fetch
-  LeadApplicationDB storeLeadToDatabase(
-      {required LeadApplicationDB leadDetails, required String mobileNumber});
-
-  // Todo revisit, Why we need mobileNumber, can't we take applicantID from LeadDetails and fetch
-  SecondaryApplicantsDB storeCoApplicantToDatabase(
-      {required LeadApplicationDB leadDetails, required String mobileNumber});
-
   List<LeadInfoDB> queryAllLeads();
-
-  LeadApplicationDB queryLead(
-      {required String leadId, required String mobileNumber});
-
-  SecondaryApplicantsDB queryCoApplicant(
-      {required String leadId, required String mobileNumber});
 
   List<SecondaryApplicantsDB>? queryCoApplicants({required String leadId});
 
@@ -272,43 +258,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  LeadApplicationDB storeLeadToDatabase(
-      {required LeadApplicationDB leadDetails, required String mobileNumber}) {
-    _realm.write(
-      () => _realm.add(
-        leadDetails,
-        update: true,
-      ),
-    );
-    return queryLead(leadId: leadDetails.leadId, mobileNumber: mobileNumber);
-  }
-
-  @override
-  SecondaryApplicantsDB storeCoApplicantToDatabase(
-      {required LeadApplicationDB leadDetails, required String mobileNumber}) {
-    _realm.write(
-      () => _realm.add(
-        leadDetails,
-        update: true,
-      ),
-    );
-    return queryCoApplicant(
-        leadId: leadDetails.leadId, mobileNumber: mobileNumber);
-  }
-
-  @override
   List<LeadInfoDB> queryAllLeads() {
     final allLeads = _realm.all<LeadInfoDB>();
     return allLeads.toList();
-  }
-
-  @override
-  LeadApplicationDB queryLead(
-      {required String leadId, required String mobileNumber}) {
-    String uniqueId = "$leadId.$mobileNumber";
-    final LeadApplicationDB lead =
-        _realm.query<LeadApplicationDB>("uniqueId == \$0", [uniqueId]).first;
-    return lead;
   }
 
   @override
@@ -323,15 +275,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       {required String leadId, required String applicantId}) {
     return _realm.query<LeadApplicationDB>(
         "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
-  }
-
-  @override
-  SecondaryApplicantsDB queryCoApplicant(
-      {required String leadId, required String mobileNumber}) {
-    String uniqueId = "$leadId.$mobileNumber";
-    final SecondaryApplicantsDB lead = _realm
-        .query<SecondaryApplicantsDB>("uniqueId == \$0", [uniqueId]).first;
-    return lead;
   }
 
   @override
@@ -371,25 +314,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   void _removeAllInActiveRecords() {
     final allLeads = _realm.query<LeadInfoDB>("isActive == false");
-    // final alLeadApplication =
-    //     _realm.query<LeadApplicationDB>("isActive == false");
-    // final allHeaders = _realm.query<LeadHeaderCardDB>("isActive == false");
-    // final allPrimary = _realm.query<PrimaryApplicantDB>("isActive == false");
-    // final allPrimaryStages = _realm.query<PrimaryStagesDB>("isActive == false");
-    // final allSubStages = _realm.query<SubStagesDB>("isActive == false");
-    // final allFields = _realm.query<FieldsDB>("isActive == false");
-
-    // LeadApplicationDB.schema,
-
     _realm.write(() => {
           if (allLeads.isNotEmpty) _realm.deleteMany(allLeads),
-          // if (alLeadApplication.isNotEmpty)
-          //   _realm.deleteMany(alLeadApplication),
-          // if (allHeaders.isNotEmpty) _realm.deleteMany(allHeaders),
-          // if (allPrimary.isNotEmpty) _realm.deleteMany(allPrimary),
-          // if (allPrimaryStages.isNotEmpty) _realm.deleteMany(allPrimaryStages),
-          // if (allSubStages.isNotEmpty) _realm.deleteMany(allSubStages),
-          // if (allFields.isNotEmpty) _realm.deleteMany(allFields)
         });
   }
 
