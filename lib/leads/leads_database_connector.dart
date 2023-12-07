@@ -97,6 +97,9 @@ abstract class LeadsDatabaseConnector {
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
+  String queryDocumentRefIdUsingCategoryAndSubCategory(
+      String category, String subCategory);
+
   void addWithdrawOptionsToDB();
 
   List<WithdrawReasonDB> queryWithdrawOptions();
@@ -1330,5 +1333,17 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     } catch (e) {
       return [];
     }
+  }
+
+  @override
+  String queryDocumentRefIdUsingCategoryAndSubCategory(
+      String category, String subCategory) {
+    var docRefId = _realm.all<DocumentsReferenceMaster>().firstWhere(
+        (element) =>
+            element.category == category.trim() && element.subCategory == subCategory.trim(),
+        orElse: () {
+      return DocumentsReferenceMaster("", "", "", false, false, false, "");
+    }).referenceId;
+    return docRefId;
   }
 }
