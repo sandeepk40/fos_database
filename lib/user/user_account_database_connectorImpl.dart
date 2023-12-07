@@ -1,0 +1,27 @@
+import "user_profile_db.dart";
+
+import "user_account_database_connector.dart";
+import "package:realm/realm.dart";
+
+class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
+  final Realm _realm;
+
+  UserAccountDatabaseConnectorImpl({required int buildNumber})
+      : _realm = Realm(Configuration.local([UserProfileDB.schema],
+            schemaVersion: buildNumber));
+
+  @override
+  UserProfileDB? storeUserInfoToDatabase(
+      {required UserProfileDB? userProfileDB}) {
+    _realm.write(() {
+      _realm.add(userProfileDB!, update: true);
+    });
+    return userProfileDB;
+  }
+
+  @override
+  UserProfileDB queryUserInfo() {
+    final userInfo = _realm.all<UserProfileDB>();
+    return userInfo.first;
+  }
+}
