@@ -1340,8 +1340,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       String category, String subCategory) {
     var docRefId = _realm.all<DocumentsReferenceMaster>().firstWhere(
         (element) =>
-            element.category == category.trim() && element.subCategory == subCategory.trim(),
-        orElse: () {
+            element.category == category.trim() &&
+            element.subCategory == subCategory.trim(), orElse: () {
       return DocumentsReferenceMaster("", "", "", false, false, false, "");
     }).referenceId;
     return docRefId;
