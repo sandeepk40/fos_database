@@ -1,3 +1,4 @@
+import "package:database/leads/tables/change_request_offer.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -174,6 +175,11 @@ abstract class LeadsDatabaseConnector {
   Future<void> addResidencyTypeToMasterDB();
 
   List<ResidencyTypeMasterDB> queryResidencyTypeDataFromMasterDB();
+
+  Future<void> addChangeRequestOfferToMasterDB(
+      ChangeRequestOfferDB changeRequestOfferDB);
+
+  Future<ChangeRequestOfferDB?> fetchChangeRequestOffer(String offerId);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -1345,5 +1351,21 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       return DocumentsReferenceMaster("", "", "", false, false, false, "");
     }).referenceId;
     return docRefId;
+  }
+
+  @override
+  Future<void> addChangeRequestOfferToMasterDB(
+      ChangeRequestOfferDB changeRequestOfferDB) async {
+    _realm.write(() => _realm.add(changeRequestOfferDB, update: true));
+  }
+
+  @override
+  Future<ChangeRequestOfferDB?> fetchChangeRequestOffer(String offerId) async {
+    try {
+      return _realm
+          .query<ChangeRequestOfferDB>("offerId == \$0", [offerId]).first;
+    } catch (e) {
+      return null;
+    }
   }
 }

@@ -1,0 +1,20 @@
+import "package:realm/realm.dart";
+
+part "change_request_offer.g.dart";
+
+@RealmModel()
+class _ChangeRequestOfferDB {
+  @PrimaryKey()
+  late String offerId;
+  late double? amountSanctioned;
+  late double? rate;
+  late String? tenure;
+  late double? processingFee;
+  late double? availAmount;
+  late double? availUpto;
+  late double? ltv;
+  late double? instalment;
+  late String? assetCode;
+  late double? documentCharges;
+  late double? stampDuty;
+}
