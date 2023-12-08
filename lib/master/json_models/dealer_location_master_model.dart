@@ -1,37 +1,55 @@
 import "package:json_annotation/json_annotation.dart";
 
 import "../tables/dealer_location_master.dart";
-import "location_master_model.dart";
 
 part "dealer_location_master_model.g.dart";
 
 @JsonSerializable()
-class DealerLocationMaster {
+class DealerMaster {
+  @JsonKey(name: "id")
+  final String id;
   @JsonKey(name: "code")
-  String code;
+  final String code;
   @JsonKey(name: "name")
-  String name;
-  @JsonKey(name: "cost")
-  String cost;
+  final String name;
   @JsonKey(name: "locations")
-  List<LocationMaster> locations;
+  final List<DealerLocationMaster> locations;
 
-  DealerLocationMaster({
+  DealerMaster({
+    required this.id,
     required this.code,
     required this.name,
-    required this.cost,
     required this.locations,
   });
+
+  factory DealerMaster.fromJson(Map<String, dynamic> json) =>
+      _$DealerMasterFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DealerMasterToJson(this);
+
+  DealerMasterDB get dbObject => DealerMasterDB(id,
+      code: code,
+      name: name,
+      locations: locations.map((e) => e.dbObject).toList());
+}
+
+@JsonSerializable()
+class DealerLocationMaster {
+  @JsonKey(name: "code")
+  String? code;
+  @JsonKey(name: "name")
+  String? name;
+  @JsonKey(name: "salesmanCappingAmt")
+  int? cost;
+
+  DealerLocationMaster(
+      {required this.code, required this.name, required this.cost});
 
   factory DealerLocationMaster.fromJson(Map<String, dynamic> json) =>
       _$DealerLocationMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$DealerLocationMasterToJson(this);
 
-  DealerLocationMasterDB get dbObject => DealerLocationMasterDB(
-        code,
-        name: name,
-        cost: cost,
-        locations: locations.map((e) => e.dbObject),
-      );
+  DealerLocationMasterDB get dbObject =>
+      DealerLocationMasterDB(code, name: name, cost: cost);
 }

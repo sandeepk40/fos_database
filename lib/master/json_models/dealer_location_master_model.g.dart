@@ -6,15 +6,29 @@ part of 'dealer_location_master_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+DealerMaster _$DealerMasterFromJson(Map<String, dynamic> json) => DealerMaster(
+      id: json['id'] as String,
+      code: json['code'] as String,
+      name: json['name'] as String,
+      locations: (json['locations'] as List<dynamic>)
+          .map((e) => DealerLocationMaster.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$DealerMasterToJson(DealerMaster instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'code': instance.code,
+      'name': instance.name,
+      'locations': instance.locations,
+    };
+
 DealerLocationMaster _$DealerLocationMasterFromJson(
         Map<String, dynamic> json) =>
     DealerLocationMaster(
-      code: json['code'] as String,
-      name: json['name'] as String,
-      cost: json['cost'] as String,
-      locations: (json['locations'] as List<dynamic>)
-          .map((e) => LocationMaster.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      code: json['code'] as String?,
+      name: json['name'] as String?,
+      cost: json['salesmanCappingAmt'] as int?,
     );
 
 Map<String, dynamic> _$DealerLocationMasterToJson(
@@ -22,6 +36,5 @@ Map<String, dynamic> _$DealerLocationMasterToJson(
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,
-      'cost': instance.cost,
-      'locations': instance.locations,
+      'salesmanCappingAmt': instance.cost,
     };

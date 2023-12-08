@@ -1,20 +1,16 @@
-import "tables/zipcode_master.dart";
-import "package:realm/realm.dart";
-import "tables/document_reference_master.dart";
-
-import "tables/bank_master.dart";
-
-import "tables/charge_master.dart";
-import "tables/deferral_reason_master.dart";
-import "tables/residency_type_master.dart";
-
-import "tables/dealer_location_master.dart";
-
-import "tables/asset_master.dart";
-
-import "tables/district_master.dart";
 import "package:flutter/foundation.dart";
+import "package:realm/realm.dart";
+
 import "master_database_connector.dart";
+import "tables/asset_master.dart";
+import "tables/bank_master.dart";
+import "tables/charge_master.dart";
+import "tables/dealer_location_master.dart";
+import "tables/deferral_reason_master.dart";
+import "tables/district_master.dart";
+import "tables/document_reference_master.dart";
+import "tables/residency_type_master.dart";
+import "tables/zipcode_master.dart";
 
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   final Realm _realm;
@@ -24,14 +20,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           ZipCodeMasterDB.schema,
           DistrictMasterDB.schema,
           BankMasterDB.schema,
-          BranchMasterDB.schema,
           ChargeMasterDB.schema,
-          DealerLocationMasterDB.schema,
           DeferralReasonMasterDB1.schema,
           ResidencyTypeMasterDB1.schema,
           DocumentsReferenceMaster.schema,
           AssetMasterDB.schema,
-          LocationMasterDB.schema,
+          DealerMasterDB.schema,
+          DealerLocationMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -115,9 +110,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<DealerLocationMasterDB> queryDealerByNameInMaster(
+  List<DealerMasterDB> queryDealerByNameInMaster(
       {required String searchString}) {
-    final dealerNamesList = _realm.query<DealerLocationMasterDB>(
+    final dealerNamesList = _realm.query<DealerMasterDB>(
         "name BEGINSWITH[c] \$0", [searchString]).toList()
       ..sort((a, b) =>
           (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
@@ -139,10 +134,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   String queryDealerLocationCodeInMaster({required String locationName}) {
-    List<DealerLocationMasterDB> dealerDB =
-        _realm.all<DealerLocationMasterDB>().toList();
+    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
 
-    final List<List<LocationMasterDB>> locations =
+    final List<List<DealerLocationMasterDB>> locations =
         dealerDB.map((item) => item.locations).toList();
 
     for (var element in locations) {
@@ -159,10 +153,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   String queryDealerLocationBasedOnCodeInMaster(
       {required String locationCode}) {
-    List<DealerLocationMasterDB> dealerDB =
-        _realm.all<DealerLocationMasterDB>().toList();
+    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
 
-    final List<List<LocationMasterDB>> locations =
+    final List<List<DealerLocationMasterDB>> locations =
         dealerDB.map((item) => item.locations).toList();
 
     for (var element in locations) {
@@ -178,10 +171,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<String> queryDealerLocationInMaster({required String dealerCode}) {
-    List<DealerLocationMasterDB> dealerDB =
-        _realm.all<DealerLocationMasterDB>().toList();
+    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
 
-    final List<List<LocationMasterDB>> locations = dealerDB
+    final List<List<DealerLocationMasterDB>> locations = dealerDB
         .where((element) => element.code == dealerCode)
         .map((item) => item.locations)
         .toList();
@@ -205,7 +197,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   DealerLocationMasterDB queryDealersListFromMaster(
       {required String dealerCode}) {
     DealerLocationMasterDB dealer =
-        DealerLocationMasterDB("", name: "", locations: []);
+        DealerLocationMasterDB("", name: "", cost: 0);
     try {
       if (dealerCode.isNotEmpty) {
         dealer = _realm
@@ -219,7 +211,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   List<String> queryDealerDetailsBasedOnNameInMaster(
       {required String searchString, required String code}) {
     final dealer = _realm
-        .query<DealerLocationMasterDB>(
+        .query<DealerMasterDB>(
             "name == \$0 AND code == \$1", [searchString, code])
         .map((item) =>
             "${item.name} _break_ ${item.code} _break_ ${item.locations.where((element) => element.name != null).map((e) => e.name ?? "")}")

@@ -17,7 +17,7 @@ abstract class MasterDatabaseConnector {
 
   String queryAssetNameWithCodeInMaster({required String assetCode});
 
-  List<DealerLocationMasterDB> queryDealerByNameInMaster(
+  List<DealerMasterDB> queryDealerByNameInMaster(
       {required String searchString});
 
   List<DealerLocationMasterDB> queryDealerByCodeInMaster(
