@@ -1,4 +1,3 @@
-import "package:database/leads/tables/change_request_offer.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -10,6 +9,7 @@ import "../master/tables/document_reference_master.dart";
 import "../master/tables/residency_type_master.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
+import "tables/change_request_offer.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
 import "tables/customer_detail.dart";
