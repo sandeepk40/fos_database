@@ -9,7 +9,7 @@ part of 'change_request_offer.dart';
 class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ChangeRequestOfferDB(
-    String offerId, {
+    String? offerId, {
     double? amountSanctioned,
     double? rate,
     String? tenure,
@@ -39,9 +39,10 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
   ChangeRequestOfferDB._();
 
   @override
-  String get offerId => RealmObjectBase.get<String>(this, 'offerId') as String;
+  String? get offerId =>
+      RealmObjectBase.get<String>(this, 'offerId') as String?;
   @override
-  set offerId(String value) => RealmObjectBase.set(this, 'offerId', value);
+  set offerId(String? value) => RealmObjectBase.set(this, 'offerId', value);
 
   @override
   double? get amountSanctioned =>
@@ -125,7 +126,8 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     RealmObjectBase.registerFactory(ChangeRequestOfferDB._);
     return const SchemaObject(
         ObjectType.realmObject, ChangeRequestOfferDB, 'ChangeRequestOfferDB', [
-      SchemaProperty('offerId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('offerId', RealmPropertyType.string,
+          optional: true, primaryKey: true),
       SchemaProperty('amountSanctioned', RealmPropertyType.double,
           optional: true),
       SchemaProperty('rate', RealmPropertyType.double, optional: true),

@@ -5,7 +5,7 @@ part "change_request_offer.g.dart";
 @RealmModel()
 class _ChangeRequestOfferDB {
   @PrimaryKey()
-  late String offerId;
+  late String? offerId;
   late double? amountSanctioned;
   late double? rate;
   late String? tenure;
