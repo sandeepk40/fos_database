@@ -2035,6 +2035,7 @@ class OfferDataDB extends _OfferDataDB
     String assetCode,
     double processingFee,
     double documentCharges,
+    String emiDueDate,
     double stampDutyCharges,
     bool isActive,
   ) {
@@ -2049,6 +2050,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'processingFee', processingFee);
     RealmObjectBase.set(this, 'documentCharges', documentCharges);
+    RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
@@ -2121,6 +2123,13 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'documentCharges', value);
 
   @override
+  String get emiDueDate =>
+      RealmObjectBase.get<String>(this, 'emiDueDate') as String;
+  @override
+  set emiDueDate(String value) =>
+      RealmObjectBase.set(this, 'emiDueDate', value);
+
+  @override
   double get stampDutyCharges =>
       RealmObjectBase.get<double>(this, 'stampDutyCharges') as double;
   @override
@@ -2164,6 +2173,7 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('assetCode', RealmPropertyType.string),
       SchemaProperty('processingFee', RealmPropertyType.double),
       SchemaProperty('documentCharges', RealmPropertyType.double),
+      SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,

@@ -315,6 +315,7 @@ class _OfferDataDB {
   late String assetCode;
   late double processingFee;
   late double documentCharges;
+  late String emiDueDate;
   late double stampDutyCharges;
 
   @Backlink(#offerData)
