@@ -20,7 +20,7 @@ class _LeadApplicationDB {
   late List<_PrimaryStagesDB> stages;
   late List<_SecondaryApplicantsDB> coApplicants;
   late List<_SecondaryApplicantsDB> guarantors;
-  late List<_SentBackDB> sentBackHeader;
+  late List<_NudgeHeaderDB> nudgeHeader;
 
   // Maintainable field
   late bool isActive = false;
@@ -494,11 +494,12 @@ class _TabFieldsDB {
 }
 
 @RealmModel()
-class _SentBackDB {
+class _NudgeHeaderDB {
   late String label;
   late String date;
   late String path;
   late String jsonKey;
+  late String stage;
 }
 
 // @RealmModel()

@@ -27,7 +27,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     Iterable<PrimaryStagesDB> stages = const [],
     Iterable<SecondaryApplicantsDB> coApplicants = const [],
     Iterable<SecondaryApplicantsDB> guarantors = const [],
-    Iterable<SentBackDB> sentBackHeader = const [],
+    Iterable<NudgeHeaderDB> nudgeHeader = const [],
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadApplicationDB>({
@@ -63,8 +63,8 @@ class LeadApplicationDB extends _LeadApplicationDB
         this, 'coApplicants', RealmList<SecondaryApplicantsDB>(coApplicants));
     RealmObjectBase.set<RealmList<SecondaryApplicantsDB>>(
         this, 'guarantors', RealmList<SecondaryApplicantsDB>(guarantors));
-    RealmObjectBase.set<RealmList<SentBackDB>>(
-        this, 'sentBackHeader', RealmList<SentBackDB>(sentBackHeader));
+    RealmObjectBase.set<RealmList<NudgeHeaderDB>>(
+        this, 'nudgeHeader', RealmList<NudgeHeaderDB>(nudgeHeader));
   }
 
   LeadApplicationDB._();
@@ -168,11 +168,11 @@ class LeadApplicationDB extends _LeadApplicationDB
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<SentBackDB> get sentBackHeader =>
-      RealmObjectBase.get<SentBackDB>(this, 'sentBackHeader')
-          as RealmList<SentBackDB>;
+  RealmList<NudgeHeaderDB> get nudgeHeader =>
+      RealmObjectBase.get<NudgeHeaderDB>(this, 'nudgeHeader')
+          as RealmList<NudgeHeaderDB>;
   @override
-  set sentBackHeader(covariant RealmList<SentBackDB> value) =>
+  set nudgeHeader(covariant RealmList<NudgeHeaderDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -216,8 +216,9 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('guarantors', RealmPropertyType.object,
           linkTarget: 'SecondaryApplicantsDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('sentBackHeader', RealmPropertyType.object,
-          linkTarget: 'SentBackDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('nudgeHeader', RealmPropertyType.object,
+          linkTarget: 'NudgeHeaderDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
@@ -3277,21 +3278,23 @@ class TabFieldsDB extends _TabFieldsDB
   }
 }
 
-class SentBackDB extends _SentBackDB
+class NudgeHeaderDB extends _NudgeHeaderDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  SentBackDB(
+  NudgeHeaderDB(
     String label,
     String date,
     String path,
     String jsonKey,
+    String stage,
   ) {
     RealmObjectBase.set(this, 'label', label);
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
+    RealmObjectBase.set(this, 'stage', stage);
   }
 
-  SentBackDB._();
+  NudgeHeaderDB._();
 
   @override
   String get label => RealmObjectBase.get<String>(this, 'label') as String;
@@ -3314,22 +3317,28 @@ class SentBackDB extends _SentBackDB
   set jsonKey(String value) => RealmObjectBase.set(this, 'jsonKey', value);
 
   @override
-  Stream<RealmObjectChanges<SentBackDB>> get changes =>
-      RealmObjectBase.getChanges<SentBackDB>(this);
+  String get stage => RealmObjectBase.get<String>(this, 'stage') as String;
+  @override
+  set stage(String value) => RealmObjectBase.set(this, 'stage', value);
 
   @override
-  SentBackDB freeze() => RealmObjectBase.freezeObject<SentBackDB>(this);
+  Stream<RealmObjectChanges<NudgeHeaderDB>> get changes =>
+      RealmObjectBase.getChanges<NudgeHeaderDB>(this);
+
+  @override
+  NudgeHeaderDB freeze() => RealmObjectBase.freezeObject<NudgeHeaderDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(SentBackDB._);
+    RealmObjectBase.registerFactory(NudgeHeaderDB._);
     return const SchemaObject(
-        ObjectType.realmObject, SentBackDB, 'SentBackDB', [
+        ObjectType.realmObject, NudgeHeaderDB, 'NudgeHeaderDB', [
       SchemaProperty('label', RealmPropertyType.string),
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
       SchemaProperty('jsonKey', RealmPropertyType.string),
+      SchemaProperty('stage', RealmPropertyType.string),
     ]);
   }
 }

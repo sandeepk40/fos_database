@@ -248,7 +248,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           NoOfferDocumentDB.schema,
           DoIssuanceDB.schema,
           FieldsListDB.schema,
-          SentBackDB.schema,
+          NudgeHeaderDB.schema,
           DealerLocationMasterDB.schema,
           ChangeRequestOfferDB.schema
         ], schemaVersion: buildNumber)) {
