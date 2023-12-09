@@ -72,3 +72,74 @@ class PinCodeMasterDB extends _PinCodeMasterDB
     ]);
   }
 }
+
+class PinCodeMasterDB1 extends _PinCodeMasterDB1
+    with RealmEntity, RealmObjectBase, RealmObject {
+  PinCodeMasterDB1(
+    String? id, {
+    String? pincode,
+    String? country,
+    String? cityCode,
+    String? stateCode,
+  }) {
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'pincode', pincode);
+    RealmObjectBase.set(this, 'country', country);
+    RealmObjectBase.set(this, 'cityCode', cityCode);
+    RealmObjectBase.set(this, 'stateCode', stateCode);
+  }
+
+  PinCodeMasterDB1._();
+
+  @override
+  String? get id => RealmObjectBase.get<String>(this, 'id') as String?;
+  @override
+  set id(String? value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  String? get pincode =>
+      RealmObjectBase.get<String>(this, 'pincode') as String?;
+  @override
+  set pincode(String? value) => RealmObjectBase.set(this, 'pincode', value);
+
+  @override
+  String? get country =>
+      RealmObjectBase.get<String>(this, 'country') as String?;
+  @override
+  set country(String? value) => RealmObjectBase.set(this, 'country', value);
+
+  @override
+  String? get cityCode =>
+      RealmObjectBase.get<String>(this, 'cityCode') as String?;
+  @override
+  set cityCode(String? value) => RealmObjectBase.set(this, 'cityCode', value);
+
+  @override
+  String? get stateCode =>
+      RealmObjectBase.get<String>(this, 'stateCode') as String?;
+  @override
+  set stateCode(String? value) => RealmObjectBase.set(this, 'stateCode', value);
+
+  @override
+  Stream<RealmObjectChanges<PinCodeMasterDB1>> get changes =>
+      RealmObjectBase.getChanges<PinCodeMasterDB1>(this);
+
+  @override
+  PinCodeMasterDB1 freeze() =>
+      RealmObjectBase.freezeObject<PinCodeMasterDB1>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(PinCodeMasterDB1._);
+    return const SchemaObject(
+        ObjectType.realmObject, PinCodeMasterDB1, 'PinCodeMasterDB1', [
+      SchemaProperty('id', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('pincode', RealmPropertyType.string, optional: true),
+      SchemaProperty('country', RealmPropertyType.string, optional: true),
+      SchemaProperty('cityCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('stateCode', RealmPropertyType.string, optional: true),
+    ]);
+  }
+}

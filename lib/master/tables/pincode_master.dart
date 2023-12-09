@@ -11,3 +11,13 @@ class _PinCodeMasterDB {
   late String district;
   late String state;
 }
+
+@RealmModel()
+class _PinCodeMasterDB1 {
+  @PrimaryKey()
+  String? id;
+  String? pincode;
+  String? country;
+  String? cityCode;
+  String? stateCode;
+}

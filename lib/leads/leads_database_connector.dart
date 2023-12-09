@@ -20,7 +20,7 @@ import "tables/insurance_combo_option_master.dart";
 import "tables/insurance_family_construct_master.dart";
 import "tables/lead_application.dart";
 import "tables/lead_info.dart";
-import "tables/pincode_master.dart";
+import "../master/tables/pincode_master.dart";
 import "tables/relationship_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/salesman_master.dart";

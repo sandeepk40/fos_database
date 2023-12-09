@@ -8,6 +8,7 @@ import "tables/charge_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/district_master.dart";
+import "tables/area_taluk_distric_state_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/zipcode_master.dart";
@@ -27,6 +28,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           AssetMasterDB.schema,
           DealerMasterDB.schema,
           DealerLocationMasterDB.schema,
+          AreaTalukDistricStateMaster.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
