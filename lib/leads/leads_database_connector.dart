@@ -475,6 +475,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
               "SALARIED", "MMFSL_EMPLOYEE"),
           CustomerSegmentMasterDB("11_SALARIED", "Salaried",
               "Trust/NGO Employee", "SALARIED", "TRUST_NGO_EMPLOYEE"),
+          CustomerSegmentMasterDB("11_SALARIED", "Salaried", "Cash Salaried",
+              "SALARIED", "CASH_SALARIED"),
+          CustomerSegmentMasterDB("12_SALARIED", "Salaried",
+              "Salary Certificate", "SALARIED", "SALARY_CERTIFICATE"),
+          CustomerSegmentMasterDB(
+              "13_SALARIED",
+              "Salaried",
+              "Salary proof not available but salary credits in bank statement ",
+              "SALARIED",
+              "SALARY_PROOF_NOT_AVAILABLE_BUT_SALARY_CREDITS_IN_BANK_STATEMENT"),
 
           /// Self-Employed Professional
           CustomerSegmentMasterDB(
