@@ -75,6 +75,10 @@ abstract class LeadsDatabaseConnector {
 
   List<String> queryCropTypeDataFromMasterDB();
 
+  Map<String, String> queryCropCategoryKeysAndValues();
+
+  Map<String, String> queryCropTypeKeysAndValues();
+
   PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode});
 
   List<DealerLocationMasterDB> queryDealerByNameInMaster(
@@ -859,6 +863,28 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     List<String> options =
         listOfCropType.map((element) => element.name).toList();
     return options;
+  }
+
+  @override
+  Map<String, String> queryCropCategoryKeysAndValues() {
+    List<CropCategoryMasterDB> listOfCropCategory =
+        _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
+    Map<String, String> map = {};
+    for (final item in listOfCropCategory) {
+      map[item.key] = item.name;
+    }
+    return map;
+  }
+
+  @override
+  Map<String, String> queryCropTypeKeysAndValues() {
+    List<CropTypeMasterDB> listOfCropType =
+        _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+    Map<String, String> map = {};
+    for (final item in listOfCropType) {
+      map[item.key] = item.name;
+    }
+    return map;
   }
 
   @override
