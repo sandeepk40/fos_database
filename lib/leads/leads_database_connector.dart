@@ -184,6 +184,10 @@ abstract class LeadsDatabaseConnector {
       ChangeRequestOfferDB changeRequestOfferDB);
 
   Future<ChangeRequestOfferDB?> fetchChangeRequestOffer(String offerId);
+
+  String queryCustomerId({required String leadId});
+
+  String queryApplicantId({required String leadId});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -293,6 +297,22 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       {required String leadId, required String applicantId}) {
     return _realm.query<LeadApplicationDB>(
         "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+  }
+
+  @override
+  String queryCustomerId({required String leadId}) {
+    final applicationData =
+        _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
+    return queryLeadByApplicantId(
+            leadId: leadId, applicantId: applicationData.applicantId)
+        .customerUUID;
+  }
+
+  @override
+  String queryApplicantId({required String leadId}) {
+    final applicationData =
+        _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
+    return applicationData.applicantId;
   }
 
   @override
