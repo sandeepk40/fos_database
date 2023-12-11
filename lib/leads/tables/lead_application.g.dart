@@ -3293,8 +3293,8 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   NudgeHeaderDB(
     String uniqueId,
     String label,
-    String? date,
-    String? path,
+    String date,
+    String path,
     String jsonKey,
     String stage,
   ) {
