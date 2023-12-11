@@ -153,6 +153,18 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  List<DealerMasterDB> queryDealersByCodeSmartSearch(
+      {required String searchString}) {
+    final dealerCodes = _realm.query<DealerMasterDB>(
+        "code BEGINSWITH[c] \$0", [searchString]).toList()
+      ..sort((a, b) {
+        return (a.name ?? "").compareTo((b.name ?? ""));
+      });
+
+    return dealerCodes;
+  }
+
+  @override
   String queryDealerLocationCodeInMaster({required String locationName}) {
     List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
 
@@ -211,6 +223,20 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     }
     return dealerLocations
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+  }
+
+  @override
+  DealerMasterDB queryDealersBasedOnCodeFromMaster(
+      {required String dealerCode}) {
+    DealerMasterDB dealer =
+    DealerMasterDB("", name: "");
+    try {
+      if (dealerCode.isNotEmpty) {
+        dealer = _realm
+            .query<DealerMasterDB>("code == \$0", [dealerCode]).first;
+      }
+    } catch (_) {}
+    return dealer;
   }
 
   @override

@@ -23,6 +23,9 @@ abstract class MasterDatabaseConnector {
   List<DealerLocationMasterDB> queryDealerByCodeInMaster(
       {required String searchString});
 
+  List<DealerMasterDB> queryDealersByCodeSmartSearch(
+      {required String searchString});
+
   List<String> queryDealerLocationInMaster({required String dealerCode});
 
   String queryDealerLocationCodeInMaster({required String locationName});
@@ -31,6 +34,9 @@ abstract class MasterDatabaseConnector {
 
   List<String> queryDealerDetailsBasedOnNameInMaster(
       {required String searchString, required String code});
+
+  DealerMasterDB queryDealersBasedOnCodeFromMaster(
+      {required String dealerCode});
 
   DealerLocationMasterDB queryDealersListFromMaster(
       {required String dealerCode});
