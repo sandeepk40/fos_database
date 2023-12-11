@@ -57,3 +57,85 @@ class DistrictMasterDB extends _DistrictMasterDB
     ]);
   }
 }
+
+class DistrictMasterDB1 extends _DistrictMasterDB1
+    with RealmEntity, RealmObjectBase, RealmObject {
+  DistrictMasterDB1(
+    String? id, {
+    String? districtAbbreviation,
+    String? districtCode,
+    String? districtName,
+    int? state,
+    String? status,
+  }) {
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'districtAbbreviation', districtAbbreviation);
+    RealmObjectBase.set(this, 'districtCode', districtCode);
+    RealmObjectBase.set(this, 'districtName', districtName);
+    RealmObjectBase.set(this, 'state', state);
+    RealmObjectBase.set(this, 'status', status);
+  }
+
+  DistrictMasterDB1._();
+
+  @override
+  String? get id => RealmObjectBase.get<String>(this, 'id') as String?;
+  @override
+  set id(String? value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  String? get districtAbbreviation =>
+      RealmObjectBase.get<String>(this, 'districtAbbreviation') as String?;
+  @override
+  set districtAbbreviation(String? value) =>
+      RealmObjectBase.set(this, 'districtAbbreviation', value);
+
+  @override
+  String? get districtCode =>
+      RealmObjectBase.get<String>(this, 'districtCode') as String?;
+  @override
+  set districtCode(String? value) =>
+      RealmObjectBase.set(this, 'districtCode', value);
+
+  @override
+  String? get districtName =>
+      RealmObjectBase.get<String>(this, 'districtName') as String?;
+  @override
+  set districtName(String? value) =>
+      RealmObjectBase.set(this, 'districtName', value);
+
+  @override
+  int? get state => RealmObjectBase.get<int>(this, 'state') as int?;
+  @override
+  set state(int? value) => RealmObjectBase.set(this, 'state', value);
+
+  @override
+  String? get status => RealmObjectBase.get<String>(this, 'status') as String?;
+  @override
+  set status(String? value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
+  Stream<RealmObjectChanges<DistrictMasterDB1>> get changes =>
+      RealmObjectBase.getChanges<DistrictMasterDB1>(this);
+
+  @override
+  DistrictMasterDB1 freeze() =>
+      RealmObjectBase.freezeObject<DistrictMasterDB1>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(DistrictMasterDB1._);
+    return const SchemaObject(
+        ObjectType.realmObject, DistrictMasterDB1, 'DistrictMasterDB1', [
+      SchemaProperty('id', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('districtAbbreviation', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('districtCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('districtName', RealmPropertyType.string, optional: true),
+      SchemaProperty('state', RealmPropertyType.int, optional: true),
+      SchemaProperty('status', RealmPropertyType.string, optional: true),
+    ]);
+  }
+}

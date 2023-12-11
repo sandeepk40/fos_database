@@ -1,4 +1,3 @@
-import "package:database/master/tables/pincode_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -9,6 +8,8 @@ import "tables/charge_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/district_master.dart";
+import "tables/state_master.dart";
+import "tables/pincode_master.dart";
 import "tables/area_taluk_distric_state_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/residency_type_master.dart";
@@ -32,7 +33,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DealerLocationMasterDB.schema,
           AreaTalukDistricStateMaster.schema,
           PinCodeMasterDB1.schema,
-          TalukMasterDB.schema
+          TalukMasterDB.schema,
+          DistrictMasterDB1.schema,
+          StateMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -59,6 +62,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     if (areaTalukMaster == false) return areaTalukMaster;
     final talukMaster = _realm.all<TalukMasterDB>().isNotEmpty;
     if (talukMaster == false) return talukMaster;
+    final districtMaster = _realm.all<DistrictMasterDB1>().isNotEmpty;
+    if (districtMaster == false) return districtMaster;
+    final stateMaster = _realm.all<StateMasterDB>().isNotEmpty;
+    if (stateMaster == false) return stateMaster;
     return true;
   }
 

@@ -9,3 +9,14 @@ class _DistrictMasterDB {
   late int code;
   late String name;
 }
+
+@RealmModel()
+class _DistrictMasterDB1 {
+  @PrimaryKey()
+  String? id;
+  String? districtAbbreviation;
+  String? districtCode;
+  String? districtName;
+  int? state;
+  String? status;
+}
