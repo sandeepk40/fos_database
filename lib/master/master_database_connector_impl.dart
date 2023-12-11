@@ -31,7 +31,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DealerMasterDB.schema,
           DealerLocationMasterDB.schema,
           AreaTalukDistricStateMaster.schema,
-          PinCodeMasterDB1.schema
+          PinCodeMasterDB1.schema,
+          TalukMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
