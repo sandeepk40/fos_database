@@ -3291,12 +3291,14 @@ class TabFieldsDB extends _TabFieldsDB
 class NudgeHeaderDB extends _NudgeHeaderDB
     with RealmEntity, RealmObjectBase, RealmObject {
   NudgeHeaderDB(
+    String uniqueId,
     String label,
-    String date,
-    String path,
+    String? date,
+    String? path,
     String jsonKey,
     String stage,
   ) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'label', label);
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
@@ -3305,6 +3307,12 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   }
 
   NudgeHeaderDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
 
   @override
   String get label => RealmObjectBase.get<String>(this, 'label') as String;
@@ -3344,6 +3352,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.registerFactory(NudgeHeaderDB._);
     return const SchemaObject(
         ObjectType.realmObject, NudgeHeaderDB, 'NudgeHeaderDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('label', RealmPropertyType.string),
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),

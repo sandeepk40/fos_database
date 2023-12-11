@@ -496,6 +496,8 @@ class _TabFieldsDB {
 
 @RealmModel()
 class _NudgeHeaderDB {
+  @PrimaryKey()
+  late String uniqueId;
   late String label;
   late String date;
   late String path;
