@@ -254,14 +254,15 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  DealerLocationMasterDB? queryDealerLocationFromMaster({required String dealerLocationName}) {
+  DealerLocationMasterDB? queryDealerLocationFromMaster(
+      {required String dealerLocationName}) {
     if (dealerLocationName.isEmpty) {
       return null;
     }
     try {
-     final dealerLocation =  _realm.query<DealerLocationMasterDB>(
+      final dealerLocation = _realm.query<DealerLocationMasterDB>(
           "name == \$0", [dealerLocationName]).toList();
-     return dealerLocation.first;
+      return dealerLocation.first;
     } catch (_) {}
     return null;
   }
