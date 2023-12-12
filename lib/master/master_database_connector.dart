@@ -41,6 +41,8 @@ abstract class MasterDatabaseConnector {
   DealerLocationMasterDB queryDealersListFromMaster(
       {required String dealerCode});
 
+  DealerLocationMasterDB? queryDealerLocationFromMaster({required String dealerLocationName});
+
   // Master data sync - Storing to Database
   void storeMasterData({required List<RealmObject> masterData});
 
