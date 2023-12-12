@@ -499,10 +499,10 @@ class _NudgeHeaderDB {
   @PrimaryKey()
   late String uniqueId;
   late String label;
+  late String jsonKey;
   late String date;
   late String path;
-  late String jsonKey;
-  late String stage;
+  late String stage = "";
 }
 
 // @RealmModel()

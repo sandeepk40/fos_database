@@ -3290,19 +3290,26 @@ class TabFieldsDB extends _TabFieldsDB
 
 class NudgeHeaderDB extends _NudgeHeaderDB
     with RealmEntity, RealmObjectBase, RealmObject {
+  static var _defaultsSet = false;
+
   NudgeHeaderDB(
     String uniqueId,
     String label,
-    String date,
-    String path,
     String jsonKey,
-    String stage,
-  ) {
+    String date,
+    String path, {
+    String stage = "",
+  }) {
+    if (!_defaultsSet) {
+      _defaultsSet = RealmObjectBase.setDefaults<NudgeHeaderDB>({
+        'stage': "",
+      });
+    }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'label', label);
+    RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
-    RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'stage', stage);
   }
 
@@ -3320,6 +3327,11 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   set label(String value) => RealmObjectBase.set(this, 'label', value);
 
   @override
+  String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
+  @override
+  set jsonKey(String value) => RealmObjectBase.set(this, 'jsonKey', value);
+
+  @override
   String get date => RealmObjectBase.get<String>(this, 'date') as String;
   @override
   set date(String value) => RealmObjectBase.set(this, 'date', value);
@@ -3328,11 +3340,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   String get path => RealmObjectBase.get<String>(this, 'path') as String;
   @override
   set path(String value) => RealmObjectBase.set(this, 'path', value);
-
-  @override
-  String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
-  @override
-  set jsonKey(String value) => RealmObjectBase.set(this, 'jsonKey', value);
 
   @override
   String get stage => RealmObjectBase.get<String>(this, 'stage') as String;
@@ -3354,9 +3361,9 @@ class NudgeHeaderDB extends _NudgeHeaderDB
         ObjectType.realmObject, NudgeHeaderDB, 'NudgeHeaderDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('label', RealmPropertyType.string),
+      SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
-      SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('stage', RealmPropertyType.string),
     ]);
   }
