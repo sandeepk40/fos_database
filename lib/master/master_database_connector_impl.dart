@@ -57,9 +57,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     if (dealerStata == false) return dealerStata;
     final pincode = _realm.all<PinCodeMasterDB1>().isNotEmpty;
     if (pincode == false) return pincode;
-    final areaTalukMaster =
-        _realm.all<AreaTalukDistricStateMaster>().isNotEmpty;
-    if (areaTalukMaster == false) return areaTalukMaster;
+    // final areaTalukMaster =
+    //     _realm.all<AreaTalukDistricStateMaster>().isNotEmpty;
+    // if (areaTalukMaster == false) return areaTalukMaster;
     final talukMaster = _realm.all<TalukMasterDB>().isNotEmpty;
     if (talukMaster == false) return talukMaster;
     final districtMaster = _realm.all<DistrictMasterDB1>().isNotEmpty;
@@ -228,12 +228,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   DealerMasterDB queryDealersBasedOnCodeFromMaster(
       {required String dealerCode}) {
-    DealerMasterDB dealer =
-    DealerMasterDB("", name: "");
+    DealerMasterDB dealer = DealerMasterDB("", name: "");
     try {
       if (dealerCode.isNotEmpty) {
-        dealer = _realm
-            .query<DealerMasterDB>("code == \$0", [dealerCode]).first;
+        dealer =
+            _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
       }
     } catch (_) {}
     return dealer;
