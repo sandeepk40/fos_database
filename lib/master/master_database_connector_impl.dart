@@ -341,4 +341,26 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
     return id;
   }
+
+  @override
+  Future<List<String>> queryCashFlowOptionsInChargeMaster() {
+    List<ChargeMasterDB> cashFlowOptionsList =
+        _realm.query<ChargeMasterDB>("isCashFlow == true").toList();
+    List<String> options = cashFlowOptionsList
+        .map((element) => element.displayName ?? "")
+        .toList();
+    return Future(() => options);
+  }
+
+  @override
+  String queryChargeIdInChargeMaster({required String displayName}) {
+    RealmResults<ChargeMasterDB> chargeMaster =
+        _realm.query<ChargeMasterDB>("displayName == '$displayName'");
+    for (var result in chargeMaster) {
+      if (result.displayName == displayName) {
+        return result.chargeId ?? "";
+      }
+    }
+    return "";
+  }
 }

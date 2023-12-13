@@ -4,6 +4,11 @@ import "tables/dealer_location_master.dart";
 import "tables/asset_master.dart";
 
 abstract class MasterDatabaseConnector {
+  // Master data sync - Storing to Database
+  void storeMasterData({required List<RealmObject> masterData});
+
+  bool isMasterDataSynced();
+
   List<String> queryzipcodePlaceNameInMaster({required String searchString});
 
   List<String> queryDistrictNameInMaster({required String searchString});
@@ -44,11 +49,6 @@ abstract class MasterDatabaseConnector {
   DealerLocationMasterDB? queryDealerLocationFromMaster(
       {required String dealerLocationName});
 
-  // Master data sync - Storing to Database
-  void storeMasterData({required List<RealmObject> masterData});
-
-  bool isMasterDataSynced();
-
   String queryNEFTCodeFromMasterWithUUID({required String uuid});
 
   Future<List<String>> queryNEFTCodeInBankMaster(
@@ -60,4 +60,8 @@ abstract class MasterDatabaseConnector {
       {required String searchString});
 
   String queryIdInBankMaster({required String neftCode});
+
+  String queryChargeIdInChargeMaster({required String displayName});
+
+  Future<List<String>> queryCashFlowOptionsInChargeMaster();
 }

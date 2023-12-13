@@ -53,8 +53,6 @@ abstract class LeadsDatabaseConnector {
 
   Future<void> addRelationshipsDataToMasterDB();
 
-  Future<List<String>> queryCashFlowOptions();
-
   List<RelationshipMasterDB> queryRelationshipsDataFromMasterDB();
 
   Future<void> addGenderDataToMasterDB();
@@ -97,8 +95,6 @@ abstract class LeadsDatabaseConnector {
   List<String> querySalesmanInMaster({required String searchString});
 
   String querySalesmanNameInMaster({required String salesmanCode});
-
-  String queryChargeIdInChargeMaster({required String displayName});
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -1275,16 +1271,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  Future<List<String>> queryCashFlowOptions() {
-    List<ChargeMasterDB> cashFlowOptionsList =
-        _realm.query<ChargeMasterDB>("isCashFlow == true").toList();
-    List<String> options = cashFlowOptionsList
-        .map((element) => element.displayName ?? "")
-        .toList();
-    return Future(() => options);
-  }
-
-  @override
   List<String> queryAllDeferralReasonsInMaster() {
     List<DeferralReasonMasterDB> deferralReasonDB =
         _realm.all<DeferralReasonMasterDB>().toList();
@@ -1332,18 +1318,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     _realm.write(() {
       _realm.delete(deferredImageInfoDB);
     });
-  }
-
-  @override
-  String queryChargeIdInChargeMaster({required String displayName}) {
-    RealmResults<ChargeMasterDB> chargeMaster =
-        _realm.query<ChargeMasterDB>("displayName == '$displayName'");
-    for (var result in chargeMaster) {
-      if (result.displayName == displayName) {
-        return result.chargeId ?? "";
-      }
-    }
-    return "";
   }
 
   @override
