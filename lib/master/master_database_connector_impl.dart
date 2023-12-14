@@ -2,6 +2,7 @@ import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
 import "master_database_connector.dart";
+import "tables/add_on_products_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
 import "tables/charge_master.dart";
@@ -35,7 +36,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           PinCodeMasterDB1.schema,
           TalukMasterDB.schema,
           DistrictMasterDB1.schema,
-          StateMasterDB.schema
+          StateMasterDB.schema,
+          AddOnProductsMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -362,5 +364,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       }
     }
     return "";
+  }
+
+  @override
+  List<AddOnProductsMasterDB> queryAddOnProductListFromMaster() {
+    return _realm.all<AddOnProductsMasterDB>().toList();
   }
 }

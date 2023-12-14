@@ -109,10 +109,6 @@ abstract class LeadsDatabaseConnector {
 
   List<String> queryChangeOfBusinessUnitOptions();
 
-  List<String> queryAddOnProductListFromMaster();
-
-  Future<void> saveAddOnProductListToMasterDB();
-
   Future<void> addCustomerSegmentDataToMasterDB();
 
   List<String> querySubSegmentListFromMaster({required String customerSegment});
@@ -1041,30 +1037,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     List<String> businessUnitList =
         businessUnitModel.map((element) => element.name).toList();
     return businessUnitList;
-  }
-
-  @override
-  Future<void> saveAddOnProductListToMasterDB() async {
-    if (queryAddOnProductListFromMaster().isEmpty) {
-      _realm.write(() {
-        _realm.addAll([
-          AddOnProductOptionMasterDB("RTO", true),
-          AddOnProductOptionMasterDB("Insurance", true),
-          AddOnProductOptionMasterDB("Accessories", true),
-          AddOnProductOptionMasterDB("Lorem Ipsum", true),
-        ], update: true);
-      });
-    }
-  }
-
-  @override
-  List<String> queryAddOnProductListFromMaster() {
-    List<AddOnProductOptionMasterDB> listOfAddOnProductsModel =
-        _realm.all<AddOnProductOptionMasterDB>().toList();
-
-    List<String> listOfAddOnProducts =
-        listOfAddOnProductsModel.map((element) => element.name).toList();
-    return listOfAddOnProducts;
   }
 
   @override

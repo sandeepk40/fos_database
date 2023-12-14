@@ -1,5 +1,6 @@
 import "package:realm/realm.dart";
 
+import "tables/add_on_products_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/asset_master.dart";
 
@@ -64,4 +65,6 @@ abstract class MasterDatabaseConnector {
   String queryChargeIdInChargeMaster({required String displayName});
 
   Future<List<String>> queryCashFlowOptionsInChargeMaster();
+
+  List<AddOnProductsMasterDB> queryAddOnProductListFromMaster();
 }
