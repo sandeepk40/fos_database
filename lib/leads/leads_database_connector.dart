@@ -1,3 +1,4 @@
+import "package:database/leads/tables/generate_repayment_schedule.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -180,6 +181,12 @@ abstract class LeadsDatabaseConnector {
   String queryCustomerId({required String leadId});
 
   String queryApplicantId({required String leadId});
+
+  Future<void> addOfferToGenerateRepaymentScheduleDB(
+      GenerateRepaymentScheduleDB generateRepaymentScheduleDB);
+
+  Future<GenerateRepaymentScheduleDB?>
+      fetchOfferFromGenerateRepaymentScheduleDB(String offerId);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -242,7 +249,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           FieldsListDB.schema,
           NudgeHeaderDB.schema,
           DealerLocationMasterDB.schema,
-          ChangeRequestOfferDB.schema
+          ChangeRequestOfferDB.schema,
+          GenerateRepaymentScheduleDB.schema,
+          RepaymentScheduleDetailDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -1345,6 +1354,23 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     try {
       return _realm
           .query<ChangeRequestOfferDB>("offerId == \$0", [offerId]).first;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  @override
+  Future<void> addOfferToGenerateRepaymentScheduleDB(
+      GenerateRepaymentScheduleDB generateRepaymentScheduleDB) async {
+    _realm.write(() => _realm.add(generateRepaymentScheduleDB, update: true));
+  }
+
+  @override
+  Future<GenerateRepaymentScheduleDB?>
+      fetchOfferFromGenerateRepaymentScheduleDB(String offerId) async {
+    try {
+      return _realm.query<GenerateRepaymentScheduleDB>(
+          "offerId == \$0", [offerId]).first;
     } catch (e) {
       return null;
     }
