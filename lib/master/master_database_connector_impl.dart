@@ -269,7 +269,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryDealerDetailsBasedOnNameInMaster(
+  List<String> queryDealerDetailsBasedOnNameAndCodeInMaster(
       {required String searchString, required String code}) {
     final dealer = _realm
         .query<DealerMasterDB>(
