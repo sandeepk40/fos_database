@@ -27,6 +27,7 @@ class _LeadInfoDB {
   late int? createdAt;
   late int? updatedAt;
   late String? contractType;
+  late String vertical = "";
   // Maintainable field
   late bool isActive = false;
 }
