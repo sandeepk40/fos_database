@@ -10,3 +10,12 @@ class _SalesmanMasterDB {
   late String location;
   late String payoutAmount;
 }
+
+@RealmModel()
+class _SalesmanMasterDB1 {
+  @PrimaryKey()
+  String? id;
+  String? code;
+  String? name;
+  String? dealerCode;
+}

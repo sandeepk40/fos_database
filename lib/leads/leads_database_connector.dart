@@ -1,4 +1,4 @@
-import "package:database/leads/tables/generate_repayment_schedule.dart";
+import "tables/generate_repayment_schedule.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -24,7 +24,7 @@ import "tables/lead_info.dart";
 import "../master/tables/pincode_master.dart";
 import "tables/relationship_master.dart";
 import "tables/residence_ownership_master.dart";
-import "tables/salesman_master.dart";
+import "../master/tables/salesman_master.dart";
 import "tables/secondary_lead_source_details_master.dart";
 import "tables/secondary_lead_source_master.dart";
 import "tables/withdraw_reason.dart";
