@@ -11,6 +11,7 @@ import "tables/deferral_reason_master.dart";
 import "tables/district_master.dart";
 import "tables/state_master.dart";
 import "tables/pincode_master.dart";
+import "tables/salesman_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/taluk_master.dart";
@@ -36,6 +37,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DistrictMasterDB1.schema,
           StateMasterDB.schema,
           AddOnProductsMasterDB.schema,
+          SalesmanMasterDB1.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

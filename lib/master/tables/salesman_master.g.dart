@@ -66,3 +66,64 @@ class SalesmanMasterDB extends _SalesmanMasterDB
     ]);
   }
 }
+
+class SalesmanMasterDB1 extends _SalesmanMasterDB1
+    with RealmEntity, RealmObjectBase, RealmObject {
+  SalesmanMasterDB1(
+    String? id, {
+    String? code,
+    String? name,
+    String? dealerCode,
+  }) {
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'code', code);
+    RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'dealerCode', dealerCode);
+  }
+
+  SalesmanMasterDB1._();
+
+  @override
+  String? get id => RealmObjectBase.get<String>(this, 'id') as String?;
+  @override
+  set id(String? value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
+  @override
+  set code(String? value) => RealmObjectBase.set(this, 'code', value);
+
+  @override
+  String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
+  @override
+  set name(String? value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String? get dealerCode =>
+      RealmObjectBase.get<String>(this, 'dealerCode') as String?;
+  @override
+  set dealerCode(String? value) =>
+      RealmObjectBase.set(this, 'dealerCode', value);
+
+  @override
+  Stream<RealmObjectChanges<SalesmanMasterDB1>> get changes =>
+      RealmObjectBase.getChanges<SalesmanMasterDB1>(this);
+
+  @override
+  SalesmanMasterDB1 freeze() =>
+      RealmObjectBase.freezeObject<SalesmanMasterDB1>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(SalesmanMasterDB1._);
+    return const SchemaObject(
+        ObjectType.realmObject, SalesmanMasterDB1, 'SalesmanMasterDB1', [
+      SchemaProperty('id', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('code', RealmPropertyType.string, optional: true),
+      SchemaProperty('name', RealmPropertyType.string, optional: true),
+      SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
+    ]);
+  }
+}
