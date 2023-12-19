@@ -7,7 +7,6 @@ class _GenerateRepaymentScheduleDB {
   @PrimaryKey()
   late String offerId;
   late List<_RepaymentScheduleDetailDB> repaymentScheduleDetails;
-  late double? totalAmount;
 }
 
 @RealmModel()

@@ -10,11 +10,9 @@ class GenerateRepaymentScheduleDB extends _GenerateRepaymentScheduleDB
     with RealmEntity, RealmObjectBase, RealmObject {
   GenerateRepaymentScheduleDB(
     String offerId, {
-    double? totalAmount,
     Iterable<RepaymentScheduleDetailDB> repaymentScheduleDetails = const [],
   }) {
     RealmObjectBase.set(this, 'offerId', offerId);
-    RealmObjectBase.set(this, 'totalAmount', totalAmount);
     RealmObjectBase.set<RealmList<RepaymentScheduleDetailDB>>(
         this,
         'repaymentScheduleDetails',
@@ -39,13 +37,6 @@ class GenerateRepaymentScheduleDB extends _GenerateRepaymentScheduleDB
       throw RealmUnsupportedSetError();
 
   @override
-  double? get totalAmount =>
-      RealmObjectBase.get<double>(this, 'totalAmount') as double?;
-  @override
-  set totalAmount(double? value) =>
-      RealmObjectBase.set(this, 'totalAmount', value);
-
-  @override
   Stream<RealmObjectChanges<GenerateRepaymentScheduleDB>> get changes =>
       RealmObjectBase.getChanges<GenerateRepaymentScheduleDB>(this);
 
@@ -63,7 +54,6 @@ class GenerateRepaymentScheduleDB extends _GenerateRepaymentScheduleDB
       SchemaProperty('repaymentScheduleDetails', RealmPropertyType.object,
           linkTarget: 'RepaymentScheduleDetailDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('totalAmount', RealmPropertyType.double, optional: true),
     ]);
   }
 }
