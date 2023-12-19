@@ -1,3 +1,4 @@
+import "package:database/master/tables/bank_master.dart";
 import "package:realm/realm.dart";
 
 import "tables/add_on_products_master.dart";
@@ -57,7 +58,7 @@ abstract class MasterDatabaseConnector {
 
   String queryBankNameInBankMaster({required String neftCode});
 
-  String queryBranchNameInBankMaster(
+  BankMasterDB queryBankInBankMaster(
       {required String neftCode});
 
   Future<List<String>> queryBankNameListInMaster(

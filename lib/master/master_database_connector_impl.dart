@@ -319,15 +319,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  String queryBranchNameInBankMaster({required String neftCode}) {
-    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
-    String branchName = "";
-    for (var object in bankMasterData) {
-      if (object.neftCode == neftCode) {
-        branchName = object.bankBranch ?? "";
-      }
-    }
-    return branchName;
+  BankMasterDB queryBankInBankMaster({required String neftCode}) {
+    RealmResults<BankMasterDB> bankMasterData = _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
+    return bankMasterData.first;
   }
 
   @override
