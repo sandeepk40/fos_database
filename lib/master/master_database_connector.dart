@@ -11,9 +11,9 @@ abstract class MasterDatabaseConnector {
 
   bool isMasterDataSynced();
 
-  List<String> queryzipcodePlaceNameInMaster({required String searchString});
+  /*List<String> queryzipcodePlaceNameInMaster({required String searchString});
 
-  List<String> queryDistrictNameInMaster({required String searchString});
+  List<String> queryDistrictNameInMaster({required String searchString});*/
 
   List<DealerMasterDB> queryAllDealersFromMaster();
 
@@ -58,8 +58,7 @@ abstract class MasterDatabaseConnector {
 
   String queryBankNameInBankMaster({required String neftCode});
 
-  BankMasterDB queryBankInBankMaster(
-      {required String neftCode});
+  BankMasterDB queryBankInBankMaster({required String neftCode});
 
   Future<List<String>> queryBankNameListInMaster(
       {required String searchString});

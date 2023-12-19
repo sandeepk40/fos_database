@@ -8,22 +8,17 @@ import "tables/bank_master.dart";
 import "tables/charge_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
-import "tables/district_master.dart";
-import "tables/state_master.dart";
-import "tables/pincode_master.dart";
 import "tables/salesman_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/residency_type_master.dart";
-import "tables/taluk_master.dart";
-import "tables/zipcode_master.dart";
+import "tables/zipcode_taluk_master.dart";
 
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   final Realm _realm;
 
   MasterDatabaseConnectorImpl({required int buildNumber})
       : _realm = Realm(Configuration.local([
-          ZipCodeMasterDB.schema,
-          DistrictMasterDB.schema,
+          ZipCodeTalukMasterDB.schema,
           BankMasterDB.schema,
           ChargeMasterDB.schema,
           DeferralReasonMasterDB1.schema,
@@ -32,10 +27,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           AssetMasterDB.schema,
           DealerMasterDB.schema,
           DealerLocationMasterDB.schema,
-          PinCodeMasterDB1.schema,
-          TalukMasterDB.schema,
-          DistrictMasterDB1.schema,
-          StateMasterDB.schema,
           AddOnProductsMasterDB.schema,
           SalesmanMasterDB1.schema
         ], schemaVersion: buildNumber)) {
@@ -57,21 +48,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     if (assetsStatus == false) return assetsStatus;
     final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
     if (dealerStata == false) return dealerStata;
-    final pincode = _realm.all<PinCodeMasterDB1>().isNotEmpty;
-    if (pincode == false) return pincode;
-    // final areaTalukMaster =
-    //     _realm.all<AreaTalukDistricStateMaster>().isNotEmpty;
-    // if (areaTalukMaster == false) return areaTalukMaster;
-    final talukMaster = _realm.all<TalukMasterDB>().isNotEmpty;
-    if (talukMaster == false) return talukMaster;
-    final districtMaster = _realm.all<DistrictMasterDB1>().isNotEmpty;
-    if (districtMaster == false) return districtMaster;
-    final stateMaster = _realm.all<StateMasterDB>().isNotEmpty;
-    if (stateMaster == false) return stateMaster;
+    final zipMaster = _realm.all<ZipCodeTalukMasterDB>().isNotEmpty;
+    if (zipMaster == false) return zipMaster;
     return true;
   }
 
-  @override
+  /* @override
   List<String> queryzipcodePlaceNameInMaster({required String searchString}) {
     final zipcodeNamesList = _realm
         .query<ZipCodeMasterDB>("placename CONTAINS[c] \$0", [searchString])
@@ -91,7 +73,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
 
     return districtNamesList;
-  }
+  }*/
 
   @override
   List<DealerMasterDB> queryAllDealersFromMaster() {
@@ -320,7 +302,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   BankMasterDB queryBankInBankMaster({required String neftCode}) {
-    RealmResults<BankMasterDB> bankMasterData = _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
+    RealmResults<BankMasterDB> bankMasterData =
+        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
     return bankMasterData.first;
   }
 
