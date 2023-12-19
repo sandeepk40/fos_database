@@ -8,6 +8,7 @@ import "tables/bank_master.dart";
 import "tables/charge_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
+import "tables/city_district_state_master.dart";
 import "tables/salesman_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/residency_type_master.dart";
@@ -19,6 +20,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   MasterDatabaseConnectorImpl({required int buildNumber})
       : _realm = Realm(Configuration.local([
           ZipCodeTalukMasterDB.schema,
+          CityDistrictStateMasterDB.schema,
           BankMasterDB.schema,
           ChargeMasterDB.schema,
           DeferralReasonMasterDB1.schema,
@@ -48,8 +50,17 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     if (assetsStatus == false) return assetsStatus;
     final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
     if (dealerStata == false) return dealerStata;
-    final zipMaster = _realm.all<ZipCodeTalukMasterDB>().isNotEmpty;
-    if (zipMaster == false) return zipMaster;
+    final zipTalukMaster = _realm.all<ZipCodeTalukMasterDB>().isNotEmpty;
+    if (zipTalukMaster == false) return zipTalukMaster;
+    final cityDistrictStateMaster =
+        _realm.all<CityDistrictStateMasterDB>().isNotEmpty;
+    if (cityDistrictStateMaster == false) return cityDistrictStateMaster;
+    final salesManMaster = _realm.all<SalesmanMasterDB1>().isNotEmpty;
+    if (salesManMaster == false) return salesManMaster;
+    final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
+    if (documentMaster == false) return documentMaster;
+    final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
+    if (addonMaster == false) return addonMaster;
     return true;
   }
 
