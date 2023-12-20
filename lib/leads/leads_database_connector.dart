@@ -251,7 +251,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DealerLocationMasterDB.schema,
           ChangeRequestOfferDB.schema,
           GenerateRepaymentScheduleDB.schema,
-          RepaymentScheduleDetailDB.schema
+          RepaymentScheduleDetailDB.schema,
+          CpvObjectDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

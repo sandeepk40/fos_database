@@ -316,13 +316,22 @@ class _OfferDataDB {
   late double processingFee;
   late double documentCharges;
   late String emiDueDate;
+  late bool cpvWaiver;
   late double stampDutyCharges;
-
+  late _CpvObjectDB? cpvObjectDB;
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
 
   // Maintainable field
   late bool isActive;
+}
+
+@RealmModel()
+class _CpvObjectDB {
+  @PrimaryKey()
+  late ObjectId id;
+  late String status;
+  late String outcome;
 }
 
 @RealmModel()

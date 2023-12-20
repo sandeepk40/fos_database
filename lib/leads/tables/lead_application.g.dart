@@ -2036,9 +2036,11 @@ class OfferDataDB extends _OfferDataDB
     double processingFee,
     double documentCharges,
     String emiDueDate,
+    bool cpvWaiver,
     double stampDutyCharges,
-    bool isActive,
-  ) {
+    bool isActive, {
+    CpvObjectDB? cpvObjectDB,
+  }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'offerId', offerId);
     RealmObjectBase.set(this, 'amountSanctioned', amountSanctioned);
@@ -2051,7 +2053,9 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'processingFee', processingFee);
     RealmObjectBase.set(this, 'documentCharges', documentCharges);
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
+    RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
+    RealmObjectBase.set(this, 'cpvObjectDB', cpvObjectDB);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -2130,11 +2134,23 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'emiDueDate', value);
 
   @override
+  bool get cpvWaiver => RealmObjectBase.get<bool>(this, 'cpvWaiver') as bool;
+  @override
+  set cpvWaiver(bool value) => RealmObjectBase.set(this, 'cpvWaiver', value);
+
+  @override
   double get stampDutyCharges =>
       RealmObjectBase.get<double>(this, 'stampDutyCharges') as double;
   @override
   set stampDutyCharges(double value) =>
       RealmObjectBase.set(this, 'stampDutyCharges', value);
+
+  @override
+  CpvObjectDB? get cpvObjectDB =>
+      RealmObjectBase.get<CpvObjectDB>(this, 'cpvObjectDB') as CpvObjectDB?;
+  @override
+  set cpvObjectDB(covariant CpvObjectDB? value) =>
+      RealmObjectBase.set(this, 'cpvObjectDB', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -2174,12 +2190,64 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('processingFee', RealmPropertyType.double),
       SchemaProperty('documentCharges', RealmPropertyType.double),
       SchemaProperty('emiDueDate', RealmPropertyType.string),
+      SchemaProperty('cpvWaiver', RealmPropertyType.bool),
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
+      SchemaProperty('cpvObjectDB', RealmPropertyType.object,
+          optional: true, linkTarget: 'CpvObjectDB'),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
           collectionType: RealmCollectionType.list,
           linkTarget: 'LeadOfferCardsDB'),
+    ]);
+  }
+}
+
+class CpvObjectDB extends _CpvObjectDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  CpvObjectDB(
+    ObjectId id,
+    String status,
+    String outcome,
+  ) {
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'outcome', outcome);
+  }
+
+  CpvObjectDB._();
+
+  @override
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  @override
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  String get status => RealmObjectBase.get<String>(this, 'status') as String;
+  @override
+  set status(String value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
+  String get outcome => RealmObjectBase.get<String>(this, 'outcome') as String;
+  @override
+  set outcome(String value) => RealmObjectBase.set(this, 'outcome', value);
+
+  @override
+  Stream<RealmObjectChanges<CpvObjectDB>> get changes =>
+      RealmObjectBase.getChanges<CpvObjectDB>(this);
+
+  @override
+  CpvObjectDB freeze() => RealmObjectBase.freezeObject<CpvObjectDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(CpvObjectDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, CpvObjectDB, 'CpvObjectDB', [
+      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
+      SchemaProperty('status', RealmPropertyType.string),
+      SchemaProperty('outcome', RealmPropertyType.string),
     ]);
   }
 }
