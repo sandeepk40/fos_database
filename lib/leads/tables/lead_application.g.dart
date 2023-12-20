@@ -2040,6 +2040,8 @@ class OfferDataDB extends _OfferDataDB
     double stampDutyCharges,
     bool isActive, {
     CpvObjectDB? cpvObjectDB,
+    Iterable<DeviationsDB> offerDeviations = const [],
+    Iterable<ConditionsDB> offerConditions = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'offerId', offerId);
@@ -2057,6 +2059,10 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
     RealmObjectBase.set(this, 'cpvObjectDB', cpvObjectDB);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<DeviationsDB>>(
+        this, 'offerDeviations', RealmList<DeviationsDB>(offerDeviations));
+    RealmObjectBase.set<RealmList<ConditionsDB>>(
+        this, 'offerConditions', RealmList<ConditionsDB>(offerConditions));
   }
 
   OfferDataDB._();
@@ -2153,6 +2159,22 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'cpvObjectDB', value);
 
   @override
+  RealmList<DeviationsDB> get offerDeviations =>
+      RealmObjectBase.get<DeviationsDB>(this, 'offerDeviations')
+          as RealmList<DeviationsDB>;
+  @override
+  set offerDeviations(covariant RealmList<DeviationsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<ConditionsDB> get offerConditions =>
+      RealmObjectBase.get<ConditionsDB>(this, 'offerConditions')
+          as RealmList<ConditionsDB>;
+  @override
+  set offerConditions(covariant RealmList<ConditionsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -2194,6 +2216,10 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
       SchemaProperty('cpvObjectDB', RealmPropertyType.object,
           optional: true, linkTarget: 'CpvObjectDB'),
+      SchemaProperty('offerDeviations', RealmPropertyType.object,
+          linkTarget: 'DeviationsDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('offerConditions', RealmPropertyType.object,
+          linkTarget: 'ConditionsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
@@ -3442,6 +3468,196 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
       SchemaProperty('stage', RealmPropertyType.string),
+    ]);
+  }
+}
+
+class DeviationsDB extends _DeviationsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  DeviationsDB(
+    String referStatus,
+    String deviationCode,
+    String deviationDescription,
+    String deviationAuthority,
+    String remarks,
+    bool isActive, {
+    Iterable<String> docId = const [],
+  }) {
+    RealmObjectBase.set(this, 'referStatus', referStatus);
+    RealmObjectBase.set(this, 'deviationCode', deviationCode);
+    RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
+    RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
+    RealmObjectBase.set(this, 'remarks', remarks);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'docId', RealmList<String>(docId));
+  }
+
+  DeviationsDB._();
+
+  @override
+  String get referStatus =>
+      RealmObjectBase.get<String>(this, 'referStatus') as String;
+  @override
+  set referStatus(String value) =>
+      RealmObjectBase.set(this, 'referStatus', value);
+
+  @override
+  String get deviationCode =>
+      RealmObjectBase.get<String>(this, 'deviationCode') as String;
+  @override
+  set deviationCode(String value) =>
+      RealmObjectBase.set(this, 'deviationCode', value);
+
+  @override
+  String get deviationDescription =>
+      RealmObjectBase.get<String>(this, 'deviationDescription') as String;
+  @override
+  set deviationDescription(String value) =>
+      RealmObjectBase.set(this, 'deviationDescription', value);
+
+  @override
+  String get deviationAuthority =>
+      RealmObjectBase.get<String>(this, 'deviationAuthority') as String;
+  @override
+  set deviationAuthority(String value) =>
+      RealmObjectBase.set(this, 'deviationAuthority', value);
+
+  @override
+  String get remarks => RealmObjectBase.get<String>(this, 'remarks') as String;
+  @override
+  set remarks(String value) => RealmObjectBase.set(this, 'remarks', value);
+
+  @override
+  RealmList<String> get docId =>
+      RealmObjectBase.get<String>(this, 'docId') as RealmList<String>;
+  @override
+  set docId(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  RealmResults<OfferDataDB> get linkedOfferDataDB =>
+      RealmObjectBase.get<OfferDataDB>(this, 'linkedOfferDataDB')
+          as RealmResults<OfferDataDB>;
+  @override
+  set linkedOfferDataDB(covariant RealmResults<OfferDataDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<DeviationsDB>> get changes =>
+      RealmObjectBase.getChanges<DeviationsDB>(this);
+
+  @override
+  DeviationsDB freeze() => RealmObjectBase.freezeObject<DeviationsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(DeviationsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
+      SchemaProperty('referStatus', RealmPropertyType.string),
+      SchemaProperty('deviationCode', RealmPropertyType.string),
+      SchemaProperty('deviationDescription', RealmPropertyType.string),
+      SchemaProperty('deviationAuthority', RealmPropertyType.string),
+      SchemaProperty('remarks', RealmPropertyType.string),
+      SchemaProperty('docId', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('linkedOfferDataDB', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'offerDeviations',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'OfferDataDB'),
+    ]);
+  }
+}
+
+class ConditionsDB extends _ConditionsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  ConditionsDB(
+    String conditionKey,
+    String conditionValue,
+    String remarks,
+    bool isActive, {
+    Iterable<String> docId = const [],
+  }) {
+    RealmObjectBase.set(this, 'conditionKey', conditionKey);
+    RealmObjectBase.set(this, 'conditionValue', conditionValue);
+    RealmObjectBase.set(this, 'remarks', remarks);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'docId', RealmList<String>(docId));
+  }
+
+  ConditionsDB._();
+
+  @override
+  String get conditionKey =>
+      RealmObjectBase.get<String>(this, 'conditionKey') as String;
+  @override
+  set conditionKey(String value) =>
+      RealmObjectBase.set(this, 'conditionKey', value);
+
+  @override
+  String get conditionValue =>
+      RealmObjectBase.get<String>(this, 'conditionValue') as String;
+  @override
+  set conditionValue(String value) =>
+      RealmObjectBase.set(this, 'conditionValue', value);
+
+  @override
+  String get remarks => RealmObjectBase.get<String>(this, 'remarks') as String;
+  @override
+  set remarks(String value) => RealmObjectBase.set(this, 'remarks', value);
+
+  @override
+  RealmList<String> get docId =>
+      RealmObjectBase.get<String>(this, 'docId') as RealmList<String>;
+  @override
+  set docId(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  RealmResults<OfferDataDB> get linkedOfferDataDB =>
+      RealmObjectBase.get<OfferDataDB>(this, 'linkedOfferDataDB')
+          as RealmResults<OfferDataDB>;
+  @override
+  set linkedOfferDataDB(covariant RealmResults<OfferDataDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<ConditionsDB>> get changes =>
+      RealmObjectBase.getChanges<ConditionsDB>(this);
+
+  @override
+  ConditionsDB freeze() => RealmObjectBase.freezeObject<ConditionsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(ConditionsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, ConditionsDB, 'ConditionsDB', [
+      SchemaProperty('conditionKey', RealmPropertyType.string),
+      SchemaProperty('conditionValue', RealmPropertyType.string),
+      SchemaProperty('remarks', RealmPropertyType.string),
+      SchemaProperty('docId', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('linkedOfferDataDB', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'offerConditions',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'OfferDataDB'),
     ]);
   }
 }

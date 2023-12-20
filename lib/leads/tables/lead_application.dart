@@ -319,6 +319,9 @@ class _OfferDataDB {
   late bool cpvWaiver;
   late double stampDutyCharges;
   late _CpvObjectDB? cpvObjectDB;
+  late List<_DeviationsDB> offerDeviations;
+  late List<_ConditionsDB> offerConditions;
+
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
 
@@ -514,6 +517,36 @@ class _NudgeHeaderDB {
   late String date;
   late String path;
   late String stage = "";
+}
+
+@RealmModel()
+class _DeviationsDB {
+  late String referStatus;
+  late String deviationCode;
+  late String deviationDescription;
+  late String deviationAuthority;
+  late String remarks;
+  late List<String> docId;
+
+  @Backlink(#offerDeviations)
+  late Iterable<_OfferDataDB> linkedOfferDataDB;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _ConditionsDB {
+  late String conditionKey;
+  late String conditionValue;
+  late String remarks;
+  late List<String> docId;
+
+  @Backlink(#offerConditions)
+  late Iterable<_OfferDataDB> linkedOfferDataDB;
+
+  // Maintainable field
+  late bool isActive;
 }
 
 // @RealmModel()
