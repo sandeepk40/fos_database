@@ -2206,21 +2206,24 @@ class OfferDataDB extends _OfferDataDB
 class CpvObjectDB extends _CpvObjectDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CpvObjectDB(
-    ObjectId id,
+    String uniqueId,
     String status,
     String outcome,
+    bool isActive,
   ) {
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'outcome', outcome);
+    RealmObjectBase.set(this, 'isActive', isActive);
   }
 
   CpvObjectDB._();
 
   @override
-  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
   @override
-  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
 
   @override
   String get status => RealmObjectBase.get<String>(this, 'status') as String;
@@ -2231,6 +2234,11 @@ class CpvObjectDB extends _CpvObjectDB
   String get outcome => RealmObjectBase.get<String>(this, 'outcome') as String;
   @override
   set outcome(String value) => RealmObjectBase.set(this, 'outcome', value);
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
   Stream<RealmObjectChanges<CpvObjectDB>> get changes =>
@@ -2245,9 +2253,10 @@ class CpvObjectDB extends _CpvObjectDB
     RealmObjectBase.registerFactory(CpvObjectDB._);
     return const SchemaObject(
         ObjectType.realmObject, CpvObjectDB, 'CpvObjectDB', [
-      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('outcome', RealmPropertyType.string),
+      SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
 }

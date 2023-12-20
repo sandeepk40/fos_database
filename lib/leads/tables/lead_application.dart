@@ -329,9 +329,11 @@ class _OfferDataDB {
 @RealmModel()
 class _CpvObjectDB {
   @PrimaryKey()
-  late ObjectId id;
+  late String uniqueId;
   late String status;
   late String outcome;
+
+  late bool isActive;
 }
 
 @RealmModel()
