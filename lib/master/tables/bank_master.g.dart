@@ -14,28 +14,14 @@ class BankMasterDB extends _BankMasterDB
     String? bankGroup,
     String? bankName,
     String? bankBranch,
-    int? micrCode,
-    int? bankNameCode,
-    int? bankBranchCode,
-    String? userid,
-    DateTime? modifyDate,
-    String? recStatus,
-    String? paymentType,
-    int? accLenNo,
+    String? branchCode,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'neftCode', neftCode);
     RealmObjectBase.set(this, 'bankGroup', bankGroup);
     RealmObjectBase.set(this, 'bankName', bankName);
     RealmObjectBase.set(this, 'bankBranch', bankBranch);
-    RealmObjectBase.set(this, 'micrCode', micrCode);
-    RealmObjectBase.set(this, 'bankNameCode', bankNameCode);
-    RealmObjectBase.set(this, 'bankBranchCode', bankBranchCode);
-    RealmObjectBase.set(this, 'userid', userid);
-    RealmObjectBase.set(this, 'modifyDate', modifyDate);
-    RealmObjectBase.set(this, 'recStatus', recStatus);
-    RealmObjectBase.set(this, 'paymentType', paymentType);
-    RealmObjectBase.set(this, 'accLenNo', accLenNo);
+    RealmObjectBase.set(this, 'branchCode', branchCode);
   }
 
   BankMasterDB._();
@@ -71,53 +57,11 @@ class BankMasterDB extends _BankMasterDB
       RealmObjectBase.set(this, 'bankBranch', value);
 
   @override
-  int? get micrCode => RealmObjectBase.get<int>(this, 'micrCode') as int?;
+  String? get branchCode =>
+      RealmObjectBase.get<String>(this, 'branchCode') as String?;
   @override
-  set micrCode(int? value) => RealmObjectBase.set(this, 'micrCode', value);
-
-  @override
-  int? get bankNameCode =>
-      RealmObjectBase.get<int>(this, 'bankNameCode') as int?;
-  @override
-  set bankNameCode(int? value) =>
-      RealmObjectBase.set(this, 'bankNameCode', value);
-
-  @override
-  int? get bankBranchCode =>
-      RealmObjectBase.get<int>(this, 'bankBranchCode') as int?;
-  @override
-  set bankBranchCode(int? value) =>
-      RealmObjectBase.set(this, 'bankBranchCode', value);
-
-  @override
-  String? get userid => RealmObjectBase.get<String>(this, 'userid') as String?;
-  @override
-  set userid(String? value) => RealmObjectBase.set(this, 'userid', value);
-
-  @override
-  DateTime? get modifyDate =>
-      RealmObjectBase.get<DateTime>(this, 'modifyDate') as DateTime?;
-  @override
-  set modifyDate(DateTime? value) =>
-      RealmObjectBase.set(this, 'modifyDate', value);
-
-  @override
-  String? get recStatus =>
-      RealmObjectBase.get<String>(this, 'recStatus') as String?;
-  @override
-  set recStatus(String? value) => RealmObjectBase.set(this, 'recStatus', value);
-
-  @override
-  String? get paymentType =>
-      RealmObjectBase.get<String>(this, 'paymentType') as String?;
-  @override
-  set paymentType(String? value) =>
-      RealmObjectBase.set(this, 'paymentType', value);
-
-  @override
-  int? get accLenNo => RealmObjectBase.get<int>(this, 'accLenNo') as int?;
-  @override
-  set accLenNo(int? value) => RealmObjectBase.set(this, 'accLenNo', value);
+  set branchCode(String? value) =>
+      RealmObjectBase.set(this, 'branchCode', value);
 
   @override
   Stream<RealmObjectChanges<BankMasterDB>> get changes =>
@@ -138,14 +82,7 @@ class BankMasterDB extends _BankMasterDB
       SchemaProperty('bankGroup', RealmPropertyType.string, optional: true),
       SchemaProperty('bankName', RealmPropertyType.string, optional: true),
       SchemaProperty('bankBranch', RealmPropertyType.string, optional: true),
-      SchemaProperty('micrCode', RealmPropertyType.int, optional: true),
-      SchemaProperty('bankNameCode', RealmPropertyType.int, optional: true),
-      SchemaProperty('bankBranchCode', RealmPropertyType.int, optional: true),
-      SchemaProperty('userid', RealmPropertyType.string, optional: true),
-      SchemaProperty('modifyDate', RealmPropertyType.timestamp, optional: true),
-      SchemaProperty('recStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('paymentType', RealmPropertyType.string, optional: true),
-      SchemaProperty('accLenNo', RealmPropertyType.int, optional: true),
+      SchemaProperty('branchCode', RealmPropertyType.string, optional: true),
     ]);
   }
 }

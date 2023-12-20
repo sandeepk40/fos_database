@@ -7,10 +7,10 @@ part of 'assets_master_model.dart';
 // **************************************************************************
 
 AssetMaster _$AssetMasterFromJson(Map<String, dynamic> json) => AssetMaster(
-      name: json['name'] as String,
-      code: json['code'] as String,
-      cost: (json['cost'] as num).toDouble(),
-      isActive: json['isActive'] as bool,
+      name: json['name'] as String?,
+      code: json['code'] as String?,
+      cost: (json['cost'] as num?)?.toDouble(),
+      isActive: json['isActive'] as bool?,
     );
 
 Map<String, dynamic> _$AssetMasterToJson(AssetMaster instance) =>

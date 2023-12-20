@@ -7,13 +7,13 @@ part "assets_master_model.g.dart";
 @JsonSerializable()
 class AssetMaster {
   @JsonKey(name: "name")
-  String name;
+  String? name;
   @JsonKey(name: "code")
-  String code;
+  String? code;
   @JsonKey(name: "cost")
-  double cost;
+  double? cost;
   @JsonKey(name: "isActive")
-  bool isActive;
+  bool? isActive;
 
   AssetMaster(
       {required this.name,

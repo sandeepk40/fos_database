@@ -7,13 +7,13 @@ part "add_on_products_master.g.dart";
 @JsonSerializable()
 class AddOnProductsMaster {
   @JsonKey(name: "id")
-  final String id;
+  final String? id;
 
   @JsonKey(name: "productCode")
-  final String productCode;
+  final String? productCode;
 
   @JsonKey(name: "name")
-  final String name;
+  final String? name;
 
   AddOnProductsMaster({
     required this.id,
@@ -28,7 +28,7 @@ class AddOnProductsMaster {
 
   AddOnProductsMasterDB get dbObject => AddOnProductsMasterDB(
         id,
-        productCode,
-        name,
+        productCode: productCode,
+        name: name,
       );
 }
