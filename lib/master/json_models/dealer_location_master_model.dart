@@ -7,11 +7,11 @@ part "dealer_location_master_model.g.dart";
 @JsonSerializable()
 class DealerMaster {
   @JsonKey(name: "id")
-  final String id;
+  final String? id;
   @JsonKey(name: "code")
-  final String code;
+  final String? code;
   @JsonKey(name: "name")
-  final String name;
+  final String? name;
   @JsonKey(name: "locations")
   final List<DealerLocationMaster> locations;
 

@@ -6,25 +6,25 @@ part "city_district_state_model.g.dart";
 @JsonSerializable()
 class CityDistrictStateModel {
   @JsonKey(name: "id")
-  final String id;
+  final String? id;
 
   @JsonKey(name: "cityCode")
-  final String cityCode;
+  final String? cityCode;
 
   @JsonKey(name: "cityName")
-  final String cityName;
+  final String? cityName;
 
   @JsonKey(name: "districtCode")
-  final String districtCode;
+  final String? districtCode;
 
   @JsonKey(name: "districtName")
-  final String districtName;
+  final String? districtName;
 
   @JsonKey(name: "stateCode")
-  final String stateCode;
+  final String? stateCode;
 
   @JsonKey(name: "stateName")
-  final String stateName;
+  final String? stateName;
 
   CityDistrictStateModel(
       {required this.id,

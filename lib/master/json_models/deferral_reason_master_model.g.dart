@@ -9,9 +9,9 @@ part of 'deferral_reason_master_model.dart';
 DeferralReasonsMaster _$DeferralReasonsMasterFromJson(
         Map<String, dynamic> json) =>
     DeferralReasonsMaster(
-      id: json['id'] as String,
-      code: json['code'] as String,
-      deferralDescription: json['deferralDescription'] as String,
+      id: json['id'] as String?,
+      code: json['code'] as String?,
+      deferralDescription: json['deferralDescription'] as String?,
     );
 
 Map<String, dynamic> _$DeferralReasonsMasterToJson(

@@ -8,11 +8,11 @@ part of 'residency_type_master_model.dart';
 
 ResidencyTypeMaster _$ResidencyTypeMasterFromJson(Map<String, dynamic> json) =>
     ResidencyTypeMaster(
-      id: json['id'] as String,
-      dtype: json['dtype'] as String,
-      code: json['code'] as String,
-      name: json['name'] as String,
-      description: json['description'] as String,
+      id: json['id'] as String?,
+      dtype: json['dtype'] as String?,
+      code: json['code'] as String?,
+      name: json['name'] as String?,
+      description: json['description'] as String?,
     );
 
 Map<String, dynamic> _$ResidencyTypeMasterToJson(

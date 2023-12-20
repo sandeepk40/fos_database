@@ -7,19 +7,19 @@ part "zipcode_taluk_model.g.dart";
 @JsonSerializable()
 class ZipCodeTalukModel {
   @JsonKey(name: "id")
-  final int id;
+  final int? id;
 
   @JsonKey(name: "zipcode")
-  final String zipcode;
+  final String? zipcode;
 
   @JsonKey(name: "talukCode")
-  final String talukCode;
+  final String? talukCode;
 
   @JsonKey(name: "talukName")
-  final String talukName;
+  final String? talukName;
 
   @JsonKey(name: "cityCode")
-  final String cityCode;
+  final String? cityCode;
 
   ZipCodeTalukModel(
       {required this.id,

@@ -7,9 +7,9 @@ part of 'dealer_location_master_model.dart';
 // **************************************************************************
 
 DealerMaster _$DealerMasterFromJson(Map<String, dynamic> json) => DealerMaster(
-      id: json['id'] as String,
-      code: json['code'] as String,
-      name: json['name'] as String,
+      id: json['id'] as String?,
+      code: json['code'] as String?,
+      name: json['name'] as String?,
       locations: (json['locations'] as List<dynamic>)
           .map((e) => DealerLocationMaster.fromJson(e as Map<String, dynamic>))
           .toList(),

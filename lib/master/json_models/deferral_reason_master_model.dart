@@ -7,11 +7,11 @@ part "deferral_reason_master_model.g.dart";
 @JsonSerializable()
 class DeferralReasonsMaster {
   @JsonKey(name: "id")
-  String id;
+  String? id;
   @JsonKey(name: "code")
-  String code;
+  String? code;
   @JsonKey(name: "deferralDescription")
-  String deferralDescription;
+  String? deferralDescription;
 
   DeferralReasonsMaster({
     required this.id,

@@ -7,15 +7,15 @@ part "residency_type_master_model.g.dart";
 @JsonSerializable()
 class ResidencyTypeMaster {
   @JsonKey(name: "id")
-  String id;
+  String? id;
   @JsonKey(name: "dtype")
-  String dtype;
+  String? dtype;
   @JsonKey(name: "code")
-  String code;
+  String? code;
   @JsonKey(name: "name")
-  String name;
+  String? name;
   @JsonKey(name: "description")
-  String description;
+  String? description;
 
   ResidencyTypeMaster({
     required this.id,

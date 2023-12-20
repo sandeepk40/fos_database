@@ -8,11 +8,11 @@ part of 'zipcode_taluk_model.dart';
 
 ZipCodeTalukModel _$ZipCodeTalukModelFromJson(Map<String, dynamic> json) =>
     ZipCodeTalukModel(
-      id: json['id'] as int,
-      zipcode: json['zipcode'] as String,
-      talukCode: json['talukCode'] as String,
-      talukName: json['talukName'] as String,
-      cityCode: json['cityCode'] as String,
+      id: json['id'] as int?,
+      zipcode: json['zipcode'] as String?,
+      talukCode: json['talukCode'] as String?,
+      talukName: json['talukName'] as String?,
+      cityCode: json['cityCode'] as String?,
     );
 
 Map<String, dynamic> _$ZipCodeTalukModelToJson(ZipCodeTalukModel instance) =>

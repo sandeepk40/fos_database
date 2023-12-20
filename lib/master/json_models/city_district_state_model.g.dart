@@ -9,13 +9,13 @@ part of 'city_district_state_model.dart';
 CityDistrictStateModel _$CityDistrictStateModelFromJson(
         Map<String, dynamic> json) =>
     CityDistrictStateModel(
-      id: json['id'] as String,
-      cityCode: json['cityCode'] as String,
-      cityName: json['cityName'] as String,
-      districtCode: json['districtCode'] as String,
-      districtName: json['districtName'] as String,
-      stateCode: json['stateCode'] as String,
-      stateName: json['stateName'] as String,
+      id: json['id'] as String?,
+      cityCode: json['cityCode'] as String?,
+      cityName: json['cityName'] as String?,
+      districtCode: json['districtCode'] as String?,
+      districtName: json['districtName'] as String?,
+      stateCode: json['stateCode'] as String?,
+      stateName: json['stateName'] as String?,
     );
 
 Map<String, dynamic> _$CityDistrictStateModelToJson(
