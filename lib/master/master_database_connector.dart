@@ -1,9 +1,9 @@
-import "package:database/master/tables/bank_master.dart";
 import "package:realm/realm.dart";
 
 import "tables/add_on_products_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/asset_master.dart";
+import "tables/bank_master.dart";
 
 abstract class MasterDatabaseConnector {
   // Master data sync - Storing to Database

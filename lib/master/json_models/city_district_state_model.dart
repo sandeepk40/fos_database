@@ -43,7 +43,8 @@ class CityDistrictStateModel {
   CityDistrictStateMasterDB get dbObject => CityDistrictStateMasterDB(id,
       cityCode: cityCode,
       cityName: cityName,
-      districtCode: districtName,
+      districtCode: districtCode,
+      districtName: districtName,
       stateCode: stateCode,
       stateName: stateName);
 }
