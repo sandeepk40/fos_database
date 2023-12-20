@@ -10,5 +10,5 @@ class _BankMasterDB {
   late String? bankGroup;
   late String? bankName;
   late String? bankBranch;
-  late String? branchCode;
+  late String? bankBranchCode;
 }

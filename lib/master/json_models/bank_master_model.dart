@@ -21,8 +21,8 @@ class BankMasterModel {
   @JsonKey(name: "bankBranch")
   String? bankBranch;
 
-  @JsonKey(name: "branchCode")
-  String? branchCode;
+  @JsonKey(name: "bankBranchCode")
+  String? bankBranchCode;
 
   BankMasterModel(
       {required this.id,
@@ -30,7 +30,7 @@ class BankMasterModel {
       required this.bankGroup,
       required this.bankName,
       required this.bankBranch,
-      required this.branchCode});
+      required this.bankBranchCode});
 
   factory BankMasterModel.fromJson(Map<String, dynamic> json) =>
       _$BankMasterModelFromJson(json);
@@ -41,5 +41,6 @@ class BankMasterModel {
       neftCode: neftCode,
       bankGroup: bankGroup,
       bankName: bankName,
-      bankBranch: bankBranch);
+      bankBranch: bankBranch,
+      bankBranchCode: bankBranchCode);
 }

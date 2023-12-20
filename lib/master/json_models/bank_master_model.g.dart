@@ -13,7 +13,7 @@ BankMasterModel _$BankMasterModelFromJson(Map<String, dynamic> json) =>
       bankGroup: json['bankGroup'] as String?,
       bankName: json['bankName'] as String?,
       bankBranch: json['bankBranch'] as String?,
-      branchCode: json['branchCode'] as String?,
+      bankBranchCode: json['bankBranchCode'] as String?,
     );
 
 Map<String, dynamic> _$BankMasterModelToJson(BankMasterModel instance) =>
@@ -23,5 +23,5 @@ Map<String, dynamic> _$BankMasterModelToJson(BankMasterModel instance) =>
       'bankGroup': instance.bankGroup,
       'bankName': instance.bankName,
       'bankBranch': instance.bankBranch,
-      'branchCode': instance.branchCode,
+      'bankBranchCode': instance.bankBranchCode,
     };

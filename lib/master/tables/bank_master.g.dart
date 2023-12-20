@@ -14,14 +14,14 @@ class BankMasterDB extends _BankMasterDB
     String? bankGroup,
     String? bankName,
     String? bankBranch,
-    String? branchCode,
+    String? bankBranchCode,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'neftCode', neftCode);
     RealmObjectBase.set(this, 'bankGroup', bankGroup);
     RealmObjectBase.set(this, 'bankName', bankName);
     RealmObjectBase.set(this, 'bankBranch', bankBranch);
-    RealmObjectBase.set(this, 'branchCode', branchCode);
+    RealmObjectBase.set(this, 'bankBranchCode', bankBranchCode);
   }
 
   BankMasterDB._();
@@ -57,11 +57,11 @@ class BankMasterDB extends _BankMasterDB
       RealmObjectBase.set(this, 'bankBranch', value);
 
   @override
-  String? get branchCode =>
-      RealmObjectBase.get<String>(this, 'branchCode') as String?;
+  String? get bankBranchCode =>
+      RealmObjectBase.get<String>(this, 'bankBranchCode') as String?;
   @override
-  set branchCode(String? value) =>
-      RealmObjectBase.set(this, 'branchCode', value);
+  set bankBranchCode(String? value) =>
+      RealmObjectBase.set(this, 'bankBranchCode', value);
 
   @override
   Stream<RealmObjectChanges<BankMasterDB>> get changes =>
@@ -82,7 +82,8 @@ class BankMasterDB extends _BankMasterDB
       SchemaProperty('bankGroup', RealmPropertyType.string, optional: true),
       SchemaProperty('bankName', RealmPropertyType.string, optional: true),
       SchemaProperty('bankBranch', RealmPropertyType.string, optional: true),
-      SchemaProperty('branchCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('bankBranchCode', RealmPropertyType.string,
+          optional: true),
     ]);
   }
 }
