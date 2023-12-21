@@ -43,7 +43,7 @@ abstract class MasterDatabaseConnector {
   List<String> queryDealerDetailsBasedOnNameAndCodeInMaster(
       {required String searchString, required String code});
 
-  DealerMasterDB queryDealersBasedOnCodeFromMaster(
+  DealerMasterDB? queryDealerBasedOnCodeFromMaster(
       {required String dealerCode});
 
   DealerLocationMasterDB queryDealersListFromMaster(
@@ -78,5 +78,6 @@ abstract class MasterDatabaseConnector {
 
   List<String> queryCityByTaluk({required String taluk});
 
-  CityDistrictStateMasterDB? queryStateAndDistrictByCity({required String city});
+  CityDistrictStateMasterDB? queryStateAndDistrictByCity(
+      {required String city});
 }

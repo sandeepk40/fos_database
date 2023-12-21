@@ -221,16 +221,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  DealerMasterDB queryDealersBasedOnCodeFromMaster(
+  DealerMasterDB? queryDealerBasedOnCodeFromMaster(
       {required String dealerCode}) {
-    DealerMasterDB dealer = DealerMasterDB("", name: "");
-    try {
-      if (dealerCode.isNotEmpty) {
-        dealer =
-            _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
-      }
-    } catch (_) {}
-    return dealer;
+    if (dealerCode.isNotEmpty) {
+      DealerMasterDB dealer =
+          _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
+      return dealer;
+    }
+    return null;
   }
 
   @override
@@ -373,7 +371,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<String> queryPinCodeInMaster({required String searchString}) {
-
     final pinCodeList = _realm
         .query<ZipCodeTalukMasterDB>(
             "zipcode BEGINSWITH[c] \$0", [searchString])
@@ -386,7 +383,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<String> queryTalukByPinCode({required String pinCode}) {
-    if(pinCode.isEmpty){
+    if (pinCode.isEmpty) {
       return [];
     }
     final talukList = _realm
@@ -401,7 +398,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<String> queryCityByTaluk({required String taluk}) {
-    if(taluk.isEmpty){
+    if (taluk.isEmpty) {
       return [];
     }
     final cityCodeList = _realm
