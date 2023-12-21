@@ -187,6 +187,8 @@ abstract class LeadsDatabaseConnector {
 
   Future<GenerateRepaymentScheduleDB?>
       fetchOfferFromGenerateRepaymentScheduleDB(String offerId);
+
+  String getOthersDocumentReferenceIdFromDocumentsReferenceMaster();
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -1329,6 +1331,21 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       return filteredDocumentCheckList;
     } catch (e) {
       return [];
+    }
+  }
+
+  @override
+  String getOthersDocumentReferenceIdFromDocumentsReferenceMaster() {
+    try {
+      List<DocumentsReferenceMaster> documentReferenceList = _realm
+          .query<DocumentsReferenceMaster>("category == 'Others'")
+          .toList();
+      if (documentReferenceList.isNotEmpty) {
+        return documentReferenceList.first.referenceId;
+      }
+      return "";
+    } catch (e) {
+      return "";
     }
   }
 
