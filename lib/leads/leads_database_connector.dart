@@ -1323,9 +1323,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           .toList();
       List<DocumentsReferenceMaster> filteredDocumentCheckList = [];
       for (DocumentsReferenceMaster item in documentCheckList) {
-        if (!item.autoDeferral) {
-          filteredDocumentCheckList.add(item);
-        }
+        filteredDocumentCheckList.add(item);
       }
 
       return filteredDocumentCheckList;
