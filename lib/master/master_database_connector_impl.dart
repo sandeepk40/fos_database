@@ -370,4 +370,68 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   List<AddOnProductsMasterDB> queryAddOnProductListFromMaster() {
     return _realm.all<AddOnProductsMasterDB>().toList();
   }
+
+  @override
+  List<String> queryPinCodeInMaster({required String searchString}) {
+
+    final pinCodeList = _realm
+        .query<ZipCodeTalukMasterDB>(
+            "zipcode BEGINSWITH[c] \$0", [searchString])
+        .map((item) => item.zipcode ?? "")
+        .toSet()
+        .toList()
+      ..sort();
+    return pinCodeList;
+  }
+
+  @override
+  List<String> queryTalukByPinCode({required String pinCode}) {
+    if(pinCode.isEmpty){
+      return [];
+    }
+    final talukList = _realm
+        .query<ZipCodeTalukMasterDB>("zipcode == \$0", [pinCode])
+        .map((item) => item.talukName ?? "")
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return talukList;
+  }
+
+  @override
+  List<String> queryCityByTaluk({required String taluk}) {
+    if(taluk.isEmpty){
+      return [];
+    }
+    final cityCodeList = _realm
+        .query<ZipCodeTalukMasterDB>("talukName == \$0", [taluk])
+        .map((item) => item.cityCode ?? "")
+        .toSet()
+        .toList()
+      ..sort();
+
+    final cityNameList = _realm
+        .query<CityDistrictStateMasterDB>("cityCode == \$0", cityCodeList)
+        .map((item) => item.cityName ?? "")
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return cityNameList;
+  }
+
+  @override
+  CityDistrictStateMasterDB? queryStateAndDistrictByCity(
+      {required String city}) {
+    if (city.isEmpty) {
+      return null;
+    }
+    try {
+      final cityData = _realm
+          .query<CityDistrictStateMasterDB>("cityName == \$0", [city]).first;
+
+      return cityData;
+    } catch (_) {}
+    return null;
+  }
 }

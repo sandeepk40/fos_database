@@ -1,6 +1,7 @@
 import "package:realm/realm.dart";
 
 import "tables/add_on_products_master.dart";
+import "tables/city_district_state_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
@@ -70,4 +71,12 @@ abstract class MasterDatabaseConnector {
   Future<List<String>> queryCashFlowOptionsInChargeMaster();
 
   List<AddOnProductsMasterDB> queryAddOnProductListFromMaster();
+
+  List<String> queryPinCodeInMaster({required String searchString});
+
+  List<String> queryTalukByPinCode({required String pinCode});
+
+  List<String> queryCityByTaluk({required String taluk});
+
+  CityDistrictStateMasterDB? queryStateAndDistrictByCity({required String city});
 }
