@@ -5,6 +5,7 @@ import "tables/city_district_state_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
+import "tables/zipcode_taluk_master.dart";
 
 abstract class MasterDatabaseConnector {
   // Master data sync - Storing to Database
@@ -74,10 +75,8 @@ abstract class MasterDatabaseConnector {
 
   List<String> queryPinCodeInMaster({required String searchString});
 
-  List<String> queryTalukByPinCode({required String pinCode});
+  List<ZipCodeTalukMasterDB> queryTalukByPinCode({required String pinCode});
 
-  List<String> queryCityByTaluk({required String taluk});
+  List<CityDistrictStateMasterDB> queryCityDataByCityCode({required List<String> cityCodeList});
 
-  CityDistrictStateMasterDB? queryStateAndDistrictByCity(
-      {required String city});
 }

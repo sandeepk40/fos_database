@@ -382,53 +382,29 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryTalukByPinCode({required String pinCode}) {
+  List<ZipCodeTalukMasterDB> queryTalukByPinCode({required String pinCode}) {
     if (pinCode.isEmpty) {
       return [];
     }
-    final talukList = _realm
+    final zipCodeDBList = _realm
         .query<ZipCodeTalukMasterDB>("zipcode == \$0", [pinCode])
-        .map((item) => item.talukName ?? "")
         .toSet()
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+        .toList();
 
-    return talukList;
+    return zipCodeDBList;
   }
 
   @override
-  List<String> queryCityByTaluk({required String taluk}) {
-    if (taluk.isEmpty) {
+  List<CityDistrictStateMasterDB> queryCityDataByCityCode(
+      {required List<String> cityCodeList}) {
+    if (cityCodeList.isEmpty) {
       return [];
     }
-    final cityCodeList = _realm
-        .query<ZipCodeTalukMasterDB>("talukName == \$0", [taluk])
-        .map((item) => item.cityCode ?? "")
-        .toSet()
-        .toList()
-      ..sort();
 
-    final cityNameList = _realm
+    final cityDataList = _realm
         .query<CityDistrictStateMasterDB>("cityCode == \$0", cityCodeList)
-        .map((item) => item.cityName ?? "")
         .toSet()
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return cityNameList;
-  }
-
-  @override
-  CityDistrictStateMasterDB? queryStateAndDistrictByCity(
-      {required String city}) {
-    if (city.isEmpty) {
-      return null;
-    }
-    try {
-      final cityData = _realm
-          .query<CityDistrictStateMasterDB>("cityName == \$0", [city]).first;
-
-      return cityData;
-    } catch (_) {}
-    return null;
+        .toList();
+    return cityDataList;
   }
 }
