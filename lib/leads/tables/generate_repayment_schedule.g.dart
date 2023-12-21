@@ -64,7 +64,7 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
     ObjectId uniqueId,
     int installmentNo,
     String installmentDate,
-    String installmentAmount,
+    double installmentAmount,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'installmentNo', installmentNo);
@@ -95,10 +95,10 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
       RealmObjectBase.set(this, 'installmentDate', value);
 
   @override
-  String get installmentAmount =>
-      RealmObjectBase.get<String>(this, 'installmentAmount') as String;
+  double get installmentAmount =>
+      RealmObjectBase.get<double>(this, 'installmentAmount') as double;
   @override
-  set installmentAmount(String value) =>
+  set installmentAmount(double value) =>
       RealmObjectBase.set(this, 'installmentAmount', value);
 
   @override
@@ -129,7 +129,7 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
       SchemaProperty('uniqueId', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('installmentNo', RealmPropertyType.int),
       SchemaProperty('installmentDate', RealmPropertyType.string),
-      SchemaProperty('installmentAmount', RealmPropertyType.string),
+      SchemaProperty('installmentAmount', RealmPropertyType.double),
       SchemaProperty(
           'linkedGenerateRepaymentSchedule', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'repaymentScheduleDetails',
