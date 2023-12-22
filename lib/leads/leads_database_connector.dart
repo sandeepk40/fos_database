@@ -1,5 +1,3 @@
-import "../master/tables/pincode_master.dart";
-import "tables/generate_repayment_schedule.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -8,7 +6,9 @@ import "../master/tables/charge_master.dart";
 import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
+import "../master/tables/pincode_master.dart";
 import "../master/tables/residency_type_master.dart";
+import "../master/tables/salesman_master.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
@@ -18,13 +18,13 @@ import "tables/customer_detail.dart";
 import "tables/customer_segment_master.dart";
 import "tables/deferred_image_info.dart";
 import "tables/gender_master.dart";
+import "tables/generate_repayment_schedule.dart";
 import "tables/insurance_combo_option_master.dart";
 import "tables/insurance_family_construct_master.dart";
 import "tables/lead_application.dart";
 import "tables/lead_info.dart";
 import "tables/relationship_master.dart";
 import "tables/residence_ownership_master.dart";
-import "../master/tables/salesman_master.dart";
 import "tables/secondary_lead_source_details_master.dart";
 import "tables/secondary_lead_source_master.dart";
 import "tables/withdraw_reason.dart";
@@ -319,6 +319,15 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     final applicationData =
         _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
     return applicationData.applicantId;
+  }
+
+  @override
+  SecondaryApplicantsDB queryCoApplicant(
+      {required String leadId, required String mobileNumber}) {
+    String uniqueId = "$leadId.$mobileNumber";
+    final SecondaryApplicantsDB lead = _realm
+        .query<SecondaryApplicantsDB>("uniqueId == \$0", [uniqueId]).first;
+    return lead;
   }
 
   @override

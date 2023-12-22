@@ -77,6 +77,6 @@ abstract class MasterDatabaseConnector {
 
   List<ZipCodeTalukMasterDB> queryTalukByPinCode({required String pinCode});
 
-  List<CityDistrictStateMasterDB> queryCityDataByCityCode({required List<String> cityCodeList});
-
+  List<CityDistrictStateMasterDB> queryCityDataByCityCode(
+      {required List<String> cityCodeList});
 }
