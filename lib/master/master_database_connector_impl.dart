@@ -30,7 +30,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DealerMasterDB.schema,
           DealerLocationMasterDB.schema,
           AddOnProductsMasterDB.schema,
-          SalesmanMasterDB1.schema
+          SalesmanMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -55,7 +55,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     final cityDistrictStateMaster =
         _realm.all<CityDistrictStateMasterDB>().isNotEmpty;
     if (cityDistrictStateMaster == false) return cityDistrictStateMaster;
-    final salesManMaster = _realm.all<SalesmanMasterDB1>().isNotEmpty;
+    final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
     if (salesManMaster == false) return salesManMaster;
     final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
     if (documentMaster == false) return documentMaster;
@@ -235,7 +235,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   DealerLocationMasterDB queryDealersListFromMaster(
       {required String dealerCode}) {
     DealerLocationMasterDB dealer =
-        DealerLocationMasterDB("", name: "", cost: 0);
+        DealerLocationMasterDB("", name: "", salesmanCappingAmt: 0);
     try {
       if (dealerCode.isNotEmpty) {
         dealer = _realm
@@ -406,5 +406,35 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         .toSet()
         .toList();
     return cityDataList;
+  }
+
+  @override
+  Future<List<SalesmanMasterDB>> querySalesmanMaster(
+      String searchString, String salesmanCode, String dealerCode) async {
+    List<SalesmanMasterDB> salesman = [];
+
+    if (searchString.isNotEmpty &&
+        salesmanCode.isNotEmpty &&
+        dealerCode.isNotEmpty) {
+      final nameSearch = _realm.query<SalesmanMasterDB>(
+          "name BEGINSWITH[c] \$0 && dealerCode == \$1",
+          [searchString, dealerCode]).toList();
+      final codeSearch = _realm.query<SalesmanMasterDB>(
+          "code BEGINSWITH[c] \$0 && dealerCode == \$1",
+          [salesmanCode, dealerCode]).toList();
+      salesman = [...nameSearch, ...codeSearch];
+    } else if (searchString.isNotEmpty && dealerCode.isNotEmpty) {
+      salesman = _realm.query<SalesmanMasterDB>(
+          "name BEGINSWITH[c] \$0 && dealerCode == \$1",
+          [searchString, dealerCode]).toList();
+    } else if (salesmanCode.isNotEmpty) {
+      salesman = _realm.query<SalesmanMasterDB>(
+          "code BEGINSWITH[c] \$0", [salesmanCode]).toList();
+    } else if (searchString.isNotEmpty) {
+      salesman = _realm.query<SalesmanMasterDB>(
+          "name BEGINSWITH[c] \$0", [searchString]).toList();
+    }
+
+    return salesman;
   }
 }

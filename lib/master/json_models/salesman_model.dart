@@ -25,6 +25,6 @@ class SalesmanModel {
 
   Map<String, dynamic> toJson() => _$SalesmanModelToJson(this);
 
-  SalesmanMasterDB1 get dbObject =>
-      SalesmanMasterDB1(id, code: code, name: name, dealerCode: dealerCode);
+  SalesmanMasterDB get dbObject =>
+      SalesmanMasterDB(id, code: code, name: name, dealerCode: dealerCode);
 }

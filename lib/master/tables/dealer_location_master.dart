@@ -16,5 +16,5 @@ class _DealerLocationMasterDB {
   @PrimaryKey()
   String? code;
   String? name;
-  int? cost;
+  int? salesmanCappingAmt;
 }

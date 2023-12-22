@@ -48,8 +48,6 @@ abstract class LeadsDatabaseConnector {
 
   Future<void> addPinCodeDataToMasterDB();
 
-  Future<void> addSalesmanDataToMasterDB();
-
   Future<void> addResidenceOwnershipToMasterDB();
 
   Future<void> addRelationshipsDataToMasterDB();
@@ -92,10 +90,6 @@ abstract class LeadsDatabaseConnector {
   String queryLocationCodeInMaster({required String locationName});
 
   List<String> queryPinCodeInMaster({required String searchString});
-
-  List<String> querySalesmanInMaster({required String searchString});
-
-  String querySalesmanNameInMaster({required String salesmanCode});
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -210,7 +204,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DealerMasterDB.schema,
           ChargeMasterDB.schema,
           PinCodeMasterDB.schema,
-          SalesmanMasterDB.schema,
           RelationshipMasterDB.schema,
           GenderMasterDB.schema,
           WithdrawReasonDB.schema,
@@ -426,24 +419,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             "413216", "Basalegaon", "Akkalkot", "Solapur", "MAHARASHTRA"),
         PinCodeMasterDB(
             "571121", "Beeravalu", "Heggadadevankote", "Mysore", "KARNATAKA"),
-      ], update: true);
-    });
-  }
-
-  @override
-  Future<void> addSalesmanDataToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        SalesmanMasterDB("1", "Raju bhai", "Delhi", "5000"),
-        SalesmanMasterDB("2", "Mahesh Sharma", "Dehradun", "5000"),
-        SalesmanMasterDB("3", "Rajender Kumar", "Daman", "5000"),
-        SalesmanMasterDB("4", "Priya Mehta", "Mumbai", "5000"),
-        SalesmanMasterDB("5", "Aman Singh", "Pune", "5000"),
-        SalesmanMasterDB("6", "Kamal bhai", "Pune", "5000"),
-        SalesmanMasterDB("7", "Karan kundra", "Thane", "5000"),
-        SalesmanMasterDB("8", "Salman bhai", "Thane", "5000"),
-        SalesmanMasterDB("9", "Ritik Mehta", "Chennai", "5000"),
-        SalesmanMasterDB("10", "Mahinder Arora", "Chennai", "5000"),
       ], update: true);
     });
   }
@@ -1079,26 +1054,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     PinCodeMasterDB? pinCodeData =
         _realm.query<PinCodeMasterDB>("pincode == \$0", [pinCode]).first;
     return pinCodeData;
-  }
-
-  @override
-  List<String> querySalesmanInMaster({required String searchString}) {
-    final salesmanList = _realm
-        .query<SalesmanMasterDB>("name BEGINSWITH[c] \$0", [searchString])
-        .map((item) => "${item.name} - ${item.code}")
-        .toSet()
-        .toList()
-      ..sort();
-
-    return salesmanList;
-  }
-
-  @override
-  String querySalesmanNameInMaster({required String salesmanCode}) {
-    return _realm
-        .query<SalesmanMasterDB>("code BEGINSWITH[c] \$0", [salesmanCode])
-        .first
-        .name;
   }
 
   @override

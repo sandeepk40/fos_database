@@ -75,11 +75,11 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   DealerLocationMasterDB(
     String? code, {
     String? name,
-    int? cost,
+    int? salesmanCappingAmt,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
-    RealmObjectBase.set(this, 'cost', cost);
+    RealmObjectBase.set(this, 'salesmanCappingAmt', salesmanCappingAmt);
   }
 
   DealerLocationMasterDB._();
@@ -95,9 +95,11 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
-  int? get cost => RealmObjectBase.get<int>(this, 'cost') as int?;
+  int? get salesmanCappingAmt =>
+      RealmObjectBase.get<int>(this, 'salesmanCappingAmt') as int?;
   @override
-  set cost(int? value) => RealmObjectBase.set(this, 'cost', value);
+  set salesmanCappingAmt(int? value) =>
+      RealmObjectBase.set(this, 'salesmanCappingAmt', value);
 
   @override
   Stream<RealmObjectChanges<DealerLocationMasterDB>> get changes =>
@@ -116,7 +118,8 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
-      SchemaProperty('cost', RealmPropertyType.int, optional: true),
+      SchemaProperty('salesmanCappingAmt', RealmPropertyType.int,
+          optional: true),
     ]);
   }
 }

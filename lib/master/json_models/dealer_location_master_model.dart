@@ -51,5 +51,5 @@ class DealerLocationMaster {
   Map<String, dynamic> toJson() => _$DealerLocationMasterToJson(this);
 
   DealerLocationMasterDB get dbObject =>
-      DealerLocationMasterDB(code, name: name, cost: cost);
+      DealerLocationMasterDB(code, name: name, salesmanCappingAmt: cost);
 }
