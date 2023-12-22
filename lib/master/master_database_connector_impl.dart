@@ -317,6 +317,20 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  Future<List<BankMasterDB>> queryBankBranchAndCodeListInMaster(
+      {required String searchString}) {
+    final bankBranchAndCodeList = _realm
+        .query<BankMasterDB>(
+            "bankBranch BEGINSWITH[c] \$0 || bankBranchCode BEGINSWITH[c] \$0",
+            [searchString])
+        .toSet()
+        .toList()
+      ..sort((a, b) => (a.bankBranch?.toLowerCase() ?? "")
+          .compareTo(b.bankBranch?.toLowerCase() ?? ""));
+    return Future(() => bankBranchAndCodeList);
+  }
+
+  @override
   Future<List<String>> queryBankNameListInMaster(
       {required String searchString}) {
     final bankNamesList = _realm
