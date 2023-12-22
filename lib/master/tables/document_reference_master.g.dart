@@ -9,15 +9,15 @@ part of 'document_reference_master.dart';
 class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     with RealmEntity, RealmObjectBase, RealmObject {
   DocumentsReferenceMaster(
-    String referenceId,
-    String category,
-    String subCategory,
-    bool eligibleForDeferral,
-    bool autoDeferral,
-    bool displayOnDocUploadScreen,
-    String applicationStage,
-    String customerStage,
-  ) {
+    String? referenceId, {
+    String? category,
+    String? subCategory,
+    bool? eligibleForDeferral,
+    bool? autoDeferral,
+    bool? displayOnDocUploadScreen,
+    String? applicationStage,
+    String? customerStage,
+  }) {
     RealmObjectBase.set(this, 'referenceId', referenceId);
     RealmObjectBase.set(this, 'category', category);
     RealmObjectBase.set(this, 'subCategory', subCategory);
@@ -32,58 +32,58 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
   DocumentsReferenceMaster._();
 
   @override
-  String get referenceId =>
-      RealmObjectBase.get<String>(this, 'referenceId') as String;
+  String? get referenceId =>
+      RealmObjectBase.get<String>(this, 'referenceId') as String?;
   @override
-  set referenceId(String value) =>
+  set referenceId(String? value) =>
       RealmObjectBase.set(this, 'referenceId', value);
 
   @override
-  String get category =>
-      RealmObjectBase.get<String>(this, 'category') as String;
+  String? get category =>
+      RealmObjectBase.get<String>(this, 'category') as String?;
   @override
-  set category(String value) => RealmObjectBase.set(this, 'category', value);
+  set category(String? value) => RealmObjectBase.set(this, 'category', value);
 
   @override
-  String get subCategory =>
-      RealmObjectBase.get<String>(this, 'subCategory') as String;
+  String? get subCategory =>
+      RealmObjectBase.get<String>(this, 'subCategory') as String?;
   @override
-  set subCategory(String value) =>
+  set subCategory(String? value) =>
       RealmObjectBase.set(this, 'subCategory', value);
 
   @override
-  bool get eligibleForDeferral =>
-      RealmObjectBase.get<bool>(this, 'eligibleForDeferral') as bool;
+  bool? get eligibleForDeferral =>
+      RealmObjectBase.get<bool>(this, 'eligibleForDeferral') as bool?;
   @override
-  set eligibleForDeferral(bool value) =>
+  set eligibleForDeferral(bool? value) =>
       RealmObjectBase.set(this, 'eligibleForDeferral', value);
 
   @override
-  bool get autoDeferral =>
-      RealmObjectBase.get<bool>(this, 'autoDeferral') as bool;
+  bool? get autoDeferral =>
+      RealmObjectBase.get<bool>(this, 'autoDeferral') as bool?;
   @override
-  set autoDeferral(bool value) =>
+  set autoDeferral(bool? value) =>
       RealmObjectBase.set(this, 'autoDeferral', value);
 
   @override
-  bool get displayOnDocUploadScreen =>
-      RealmObjectBase.get<bool>(this, 'displayOnDocUploadScreen') as bool;
+  bool? get displayOnDocUploadScreen =>
+      RealmObjectBase.get<bool>(this, 'displayOnDocUploadScreen') as bool?;
   @override
-  set displayOnDocUploadScreen(bool value) =>
+  set displayOnDocUploadScreen(bool? value) =>
       RealmObjectBase.set(this, 'displayOnDocUploadScreen', value);
 
   @override
-  String get applicationStage =>
-      RealmObjectBase.get<String>(this, 'applicationStage') as String;
+  String? get applicationStage =>
+      RealmObjectBase.get<String>(this, 'applicationStage') as String?;
   @override
-  set applicationStage(String value) =>
+  set applicationStage(String? value) =>
       RealmObjectBase.set(this, 'applicationStage', value);
 
   @override
-  String get customerStage =>
-      RealmObjectBase.get<String>(this, 'customerStage') as String;
+  String? get customerStage =>
+      RealmObjectBase.get<String>(this, 'customerStage') as String?;
   @override
-  set customerStage(String value) =>
+  set customerStage(String? value) =>
       RealmObjectBase.set(this, 'customerStage', value);
 
   @override
@@ -100,14 +100,18 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     RealmObjectBase.registerFactory(DocumentsReferenceMaster._);
     return const SchemaObject(ObjectType.realmObject, DocumentsReferenceMaster,
         'DocumentsReferenceMaster', [
-      SchemaProperty('referenceId', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('category', RealmPropertyType.string),
-      SchemaProperty('subCategory', RealmPropertyType.string),
-      SchemaProperty('eligibleForDeferral', RealmPropertyType.bool),
-      SchemaProperty('autoDeferral', RealmPropertyType.bool),
-      SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool),
-      SchemaProperty('applicationStage', RealmPropertyType.string),
-      SchemaProperty('customerStage', RealmPropertyType.string),
+      SchemaProperty('referenceId', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('category', RealmPropertyType.string, optional: true),
+      SchemaProperty('subCategory', RealmPropertyType.string, optional: true),
+      SchemaProperty('eligibleForDeferral', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('autoDeferral', RealmPropertyType.bool, optional: true),
+      SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('applicationStage', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('customerStage', RealmPropertyType.string, optional: true),
     ]);
   }
 }

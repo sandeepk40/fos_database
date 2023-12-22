@@ -1304,7 +1304,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           .query<DocumentsReferenceMaster>("category == 'Others'")
           .toList();
       if (documentReferenceList.isNotEmpty) {
-        return documentReferenceList.first.referenceId;
+        return documentReferenceList.first.referenceId ?? "";
       }
       return "";
     } catch (e) {
@@ -1316,11 +1316,19 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   String queryDocumentRefIdUsingCategoryAndSubCategory(
       String category, String subCategory) {
     var docRefId = _realm.all<DocumentsReferenceMaster>().firstWhere(
-        (element) =>
-            element.category == category.trim() &&
-            element.subCategory == subCategory.trim(), orElse: () {
-      return DocumentsReferenceMaster("", "", "", false, false, false, "", "");
-    }).referenceId;
+            (element) =>
+                element.category == category.trim() &&
+                element.subCategory == subCategory.trim(), orElse: () {
+          return DocumentsReferenceMaster("",
+              category: "",
+              subCategory: "",
+              eligibleForDeferral: false,
+              autoDeferral: false,
+              displayOnDocUploadScreen: false,
+              applicationStage: "",
+              customerStage: "");
+        }).referenceId ??
+        "";
     return docRefId;
   }
 
