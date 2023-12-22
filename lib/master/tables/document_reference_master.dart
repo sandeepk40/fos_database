@@ -11,5 +11,6 @@ class _DocumentsReferenceMaster {
   late bool eligibleForDeferral;
   late bool autoDeferral;
   late bool displayOnDocUploadScreen;
-  late String stage;
+  late String applicationStage;
+  late String customerStage;
 }

@@ -8,7 +8,6 @@ import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/residency_type_master.dart";
-import "../master/tables/salesman_master.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
@@ -1320,7 +1319,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         (element) =>
             element.category == category.trim() &&
             element.subCategory == subCategory.trim(), orElse: () {
-      return DocumentsReferenceMaster("", "", "", false, false, false, "");
+      return DocumentsReferenceMaster("", "", "", false, false, false, "", "");
     }).referenceId;
     return docRefId;
   }

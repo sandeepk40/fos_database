@@ -15,7 +15,8 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     bool eligibleForDeferral,
     bool autoDeferral,
     bool displayOnDocUploadScreen,
-    String stage,
+    String applicationStage,
+    String customerStage,
   ) {
     RealmObjectBase.set(this, 'referenceId', referenceId);
     RealmObjectBase.set(this, 'category', category);
@@ -24,7 +25,8 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     RealmObjectBase.set(this, 'autoDeferral', autoDeferral);
     RealmObjectBase.set(
         this, 'displayOnDocUploadScreen', displayOnDocUploadScreen);
-    RealmObjectBase.set(this, 'stage', stage);
+    RealmObjectBase.set(this, 'applicationStage', applicationStage);
+    RealmObjectBase.set(this, 'customerStage', customerStage);
   }
 
   DocumentsReferenceMaster._();
@@ -71,9 +73,18 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       RealmObjectBase.set(this, 'displayOnDocUploadScreen', value);
 
   @override
-  String get stage => RealmObjectBase.get<String>(this, 'stage') as String;
+  String get applicationStage =>
+      RealmObjectBase.get<String>(this, 'applicationStage') as String;
   @override
-  set stage(String value) => RealmObjectBase.set(this, 'stage', value);
+  set applicationStage(String value) =>
+      RealmObjectBase.set(this, 'applicationStage', value);
+
+  @override
+  String get customerStage =>
+      RealmObjectBase.get<String>(this, 'customerStage') as String;
+  @override
+  set customerStage(String value) =>
+      RealmObjectBase.set(this, 'customerStage', value);
 
   @override
   Stream<RealmObjectChanges<DocumentsReferenceMaster>> get changes =>
@@ -95,7 +106,8 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       SchemaProperty('eligibleForDeferral', RealmPropertyType.bool),
       SchemaProperty('autoDeferral', RealmPropertyType.bool),
       SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool),
-      SchemaProperty('stage', RealmPropertyType.string),
+      SchemaProperty('applicationStage', RealmPropertyType.string),
+      SchemaProperty('customerStage', RealmPropertyType.string),
     ]);
   }
 }
