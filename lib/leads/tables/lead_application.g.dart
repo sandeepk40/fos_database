@@ -3159,6 +3159,7 @@ class TabFieldsDB extends _TabFieldsDB
     String validation,
     String defaultOption,
     String defaultSubOption,
+    String masterCode,
     bool isChecked,
     bool isVerified,
     String suffixHelperText,
@@ -3183,6 +3184,7 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'validation', validation);
     RealmObjectBase.set(this, 'defaultOption', defaultOption);
     RealmObjectBase.set(this, 'defaultSubOption', defaultSubOption);
+    RealmObjectBase.set(this, 'masterCode', masterCode);
     RealmObjectBase.set(this, 'isChecked', isChecked);
     RealmObjectBase.set(this, 'isVerified', isVerified);
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
@@ -3309,6 +3311,13 @@ class TabFieldsDB extends _TabFieldsDB
       RealmObjectBase.set(this, 'defaultSubOption', value);
 
   @override
+  String get masterCode =>
+      RealmObjectBase.get<String>(this, 'masterCode') as String;
+  @override
+  set masterCode(String value) =>
+      RealmObjectBase.set(this, 'masterCode', value);
+
+  @override
   bool get isChecked => RealmObjectBase.get<bool>(this, 'isChecked') as bool;
   @override
   set isChecked(bool value) => RealmObjectBase.set(this, 'isChecked', value);
@@ -3378,6 +3387,7 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('subOptions', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
       SchemaProperty('defaultSubOption', RealmPropertyType.string),
+      SchemaProperty('masterCode', RealmPropertyType.string),
       SchemaProperty('isChecked', RealmPropertyType.bool),
       SchemaProperty('isVerified', RealmPropertyType.bool),
       SchemaProperty('suffixHelperText', RealmPropertyType.string),
