@@ -45,8 +45,6 @@ abstract class LeadsDatabaseConnector {
 
   List<SecondaryApplicantsDB>? queryGuarantors({required String leadId});
 
-  Future<void> addPinCodeDataToMasterDB();
-
   Future<void> addResidenceOwnershipToMasterDB();
 
   Future<void> addRelationshipsDataToMasterDB();
@@ -75,8 +73,6 @@ abstract class LeadsDatabaseConnector {
 
   Map<String, String> queryCropTypeKeysAndValues();
 
-  PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode});
-
   List<DealerLocationMasterDB> queryDealerByNameInMaster(
       {required String searchString});
 
@@ -87,8 +83,6 @@ abstract class LeadsDatabaseConnector {
       {required String searchString, required String dealerCode});
 
   String queryLocationCodeInMaster({required String locationName});
-
-  List<String> queryPinCodeInMaster({required String searchString});
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -398,27 +392,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           true,
         ),
       ]);
-    });
-  }
-
-  @override
-  Future<void> addPinCodeDataToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        PinCodeMasterDB("110086", "Begumpur", "North West Delhi",
-            "North West Delhi", "DELHI"),
-        PinCodeMasterDB("509210", "Abhangapur", "Mahabub Nagar",
-            "Mahabub Nagar", "ANDHRA PRADESH"),
-        PinCodeMasterDB("786181", "Alubari", "Margherita", "Tinsukia", "ASSAM"),
-        PinCodeMasterDB("403704", "Calem", "Sanguem", "South Goa", "GOA"),
-        PinCodeMasterDB(
-            "678601", "Alanallur", "Mannarkad", "Palakkad", "KERALA"),
-        PinCodeMasterDB("639001", "Karur West", "Karur", "Karur", "TAMIL NADU"),
-        PinCodeMasterDB(
-            "413216", "Basalegaon", "Akkalkot", "Solapur", "MAHARASHTRA"),
-        PinCodeMasterDB(
-            "571121", "Beeravalu", "Heggadadevankote", "Mysore", "KARNATAKA"),
-      ], update: true);
     });
   }
 
@@ -1034,25 +1007,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     List<String> businessUnitList =
         businessUnitModel.map((element) => element.name).toList();
     return businessUnitList;
-  }
-
-  @override
-  List<String> queryPinCodeInMaster({required String searchString}) {
-    final pinCodeList = _realm
-        .query<PinCodeMasterDB>("pincode BEGINSWITH[c] \$0", [searchString])
-        .map((item) => item.pincode)
-        .toSet()
-        .toList()
-      ..sort();
-
-    return pinCodeList;
-  }
-
-  @override
-  PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode}) {
-    PinCodeMasterDB? pinCodeData =
-        _realm.query<PinCodeMasterDB>("pincode == \$0", [pinCode]).first;
-    return pinCodeData;
   }
 
   @override
