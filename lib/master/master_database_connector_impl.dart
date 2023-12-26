@@ -226,9 +226,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   DealerMasterDB? queryDealerBasedOnCodeFromMaster(
       {required String dealerCode}) {
     if (dealerCode.isNotEmpty) {
-      DealerMasterDB dealer =
-          _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
-      return dealer;
+      try {
+        DealerMasterDB dealer =
+            _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
+        return dealer;
+      } catch (_) {
+        return null;
+      }
     }
     return null;
   }
@@ -421,7 +425,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       final codeSearch = _realm.query<SalesmanMasterDB>(
           "code BEGINSWITH[c] \$0 && dealerCode == \$1",
           [salesmanCode, dealerCode]).toList();
-      salesman = [...nameSearch, ...codeSearch];
+
+      final salesmanSearchList = [
+        ...nameSearch,
+        ...codeSearch,
+      ];
+
+      final codes = salesmanSearchList.map((e) => e.code).toSet();
+      salesmanSearchList.retainWhere((element) => codes.remove(element.code));
+
+      salesman = salesmanSearchList;
     } else if (searchString.isNotEmpty && dealerCode.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
           "name BEGINSWITH[c] \$0 && dealerCode == \$1",
