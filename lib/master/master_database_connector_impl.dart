@@ -188,7 +188,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     for (var element in locations) {
       for (var element in element) {
         if (element.code.toString() == locationCode) {
-          return element.name == null ? "" : "${element.name}";
+          return element.name == null
+              ? ""
+              : "${element.name} _break_ ${element.code}";
         }
       }
     }
@@ -260,15 +262,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryDealerDetailsBasedOnNameAndCodeInMaster(
+  List<DealerMasterDB> queryDealerDetailsBasedOnNameAndCodeInMaster(
       {required String searchString, required String code}) {
-    final dealer = _realm
-        .query<DealerMasterDB>(
-            "name == \$0 AND code == \$1", [searchString, code])
-        .map((item) =>
-            "${item.name} _break_ ${item.code} _break_ ${item.locations.where((element) => element.name != null).map((e) => e.name ?? "")}")
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    final dealer = _realm.query<DealerMasterDB>(
+        "name == \$0 AND code == \$1", [searchString, code]).toList()
+      ..sort((a, b) =>
+          a.name?.toLowerCase().compareTo(b.name?.toLowerCase() ?? "") ?? 0);
     return dealer;
   }
 
