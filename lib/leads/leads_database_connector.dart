@@ -8,8 +8,8 @@ import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/residency_type_master.dart";
-import "tables/auto_save_db.dart";
 import "tables/add_on_product_option_master.dart";
+import "tables/auto_save_db.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
 import "tables/crop_category_master.dart";
@@ -177,6 +177,10 @@ abstract class LeadsDatabaseConnector {
       fetchOfferFromGenerateRepaymentScheduleDB(String offerId);
 
   String getOthersDocumentReferenceIdFromDocumentsReferenceMaster();
+
+  bool autoSaveValue(AutoSaveDB autoSaveDB);
+
+  AutoSaveDB? getAutoSaveValue({required String uniqueId});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -1319,5 +1323,25 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     } catch (e) {
       return null;
     }
+  }
+
+  @override
+  bool autoSaveValue(AutoSaveDB autoSaveDB) {
+    try {
+      _realm.write<AutoSaveDB>(() {
+        return _realm.add(
+          autoSaveDB,
+          update: true,
+        );
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  @override
+  AutoSaveDB? getAutoSaveValue({required String uniqueId}) {
+    return _realm.find<AutoSaveDB>(uniqueId);
   }
 }
