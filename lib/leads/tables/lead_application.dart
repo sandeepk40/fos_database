@@ -496,6 +496,7 @@ class _TabFieldsDB {
   late String defaultOption;
   late List<String> subOptions;
   late String defaultSubOption;
+  late String masterCode;
   late bool isChecked;
   late bool isVerified;
   late String suffixHelperText;

@@ -7,21 +7,21 @@ part "document_reference_model.g.dart";
 @JsonSerializable()
 class DocumentReferenceMaster {
   @JsonKey(name: "referenceId")
-  String referenceId;
+  final String? referenceId;
   @JsonKey(name: "category")
-  String category;
+  final String? category;
   @JsonKey(name: "subCategory")
-  String subCategory;
+  final String? subCategory;
   @JsonKey(name: "eligibleForDeferral")
-  bool eligibleForDeferral;
+  final bool? eligibleForDeferral;
   @JsonKey(name: "autoDeferral")
-  bool autoDeferral;
+  final bool? autoDeferral;
   @JsonKey(name: "displayOnDocUploadScreen")
-  bool displayOnDocUploadScreen;
+  final bool? displayOnDocUploadScreen;
   @JsonKey(name: "applicationStage")
-  String applicationStage;
+  final String? applicationStage;
   @JsonKey(name: "customerStage")
-  String customerStage;
+  final String? customerStage;
 
   DocumentReferenceMaster(
       {required this.referenceId,
@@ -40,12 +40,12 @@ class DocumentReferenceMaster {
 
   DocumentsReferenceMaster get dbObject => DocumentsReferenceMaster(
         referenceId,
-        category,
-        subCategory,
-        eligibleForDeferral,
-        autoDeferral,
-        displayOnDocUploadScreen,
-        applicationStage,
-        customerStage,
+        category: category,
+        subCategory: subCategory,
+        eligibleForDeferral: eligibleForDeferral,
+        autoDeferral: autoDeferral,
+        displayOnDocUploadScreen: displayOnDocUploadScreen,
+        applicationStage: applicationStage,
+        customerStage: customerStage,
       );
 }
