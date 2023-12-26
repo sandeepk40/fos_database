@@ -1,3 +1,4 @@
+import "package:database/leads/tables/notification_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -181,6 +182,10 @@ abstract class LeadsDatabaseConnector {
   bool autoSaveValue(AutoSaveDB autoSaveDB);
 
   AutoSaveDB? getAutoSaveValue({required String uniqueId});
+
+  List<NotificationMasterDB> get queryAllNotification;
+
+  Future<void> addNotificationInDB(NotificationMasterDB notificationMasterDB);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -249,6 +254,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CpvObjectDB.schema,
           DeviationsDB.schema,
           ConditionsDB.schema,
+          NotificationMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -1343,5 +1349,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   AutoSaveDB? getAutoSaveValue({required String uniqueId}) {
     return _realm.find<AutoSaveDB>(uniqueId);
+  }
+
+   @override
+  List<NotificationMasterDB> get queryAllNotification {
+    final notifications = _realm.all<NotificationMasterDB>();
+    return notifications.toList();
+  }
+
+  @override
+  Future<void> addNotificationInDB(NotificationMasterDB notificationMasterDB) async {
+    _realm.write(() => _realm.add(notificationMasterDB, update: true));
   }
 }
