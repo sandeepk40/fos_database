@@ -63,7 +63,7 @@ abstract class MasterDatabaseConnector {
 
   BankMasterDB queryBankInBankMaster({required String neftCode});
 
-  Future<List<BankMasterDB>> queryBankBranchAndCodeListInMaster(
+  List<BankMasterDB> queryBankBranchAndCodeListInMaster(
       {required String searchString});
 
   Future<List<String>> queryBankNameListInMaster(
