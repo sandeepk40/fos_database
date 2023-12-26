@@ -8,6 +8,7 @@ import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/residency_type_master.dart";
+import "tables/auto_save_db.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
@@ -184,6 +185,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   LeadsDatabaseConnectorImpl({required int buildNumber})
       : _realm = Realm(Configuration.local([
           LeadInfoDB.schema,
+          AutoSaveDB.schema,
           LeadApplicationDB.schema,
           LeadHeaderCardDB.schema,
           PrimaryApplicantDB.schema,
