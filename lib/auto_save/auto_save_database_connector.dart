@@ -1,6 +1,5 @@
+import "tables/auto_save_db.dart";
 import "package:realm/realm.dart";
-
-import "../leads/tables/auto_save_db.dart";
 
 abstract class AutoSaveDatabaseConnector {
   bool autoSaveValue(AutoSaveDB autoSaveDB);

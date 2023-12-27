@@ -1,4 +1,4 @@
-import "package:database/leads/tables/notification_master.dart";
+import "tables/notification_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -10,7 +10,6 @@ import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/residency_type_master.dart";
 import "tables/add_on_product_option_master.dart";
-import "tables/auto_save_db.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
 import "tables/crop_category_master.dart";
@@ -179,10 +178,6 @@ abstract class LeadsDatabaseConnector {
 
   String getOthersDocumentReferenceIdFromDocumentsReferenceMaster();
 
-  bool autoSaveValue(AutoSaveDB autoSaveDB);
-
-  AutoSaveDB? getAutoSaveValue({required String uniqueId});
-
   List<NotificationMasterDB> get queryAllNotification;
 
   Future<void> addNotificationInDB(NotificationMasterDB notificationMasterDB);
@@ -194,7 +189,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   LeadsDatabaseConnectorImpl({required int buildNumber})
       : _realm = Realm(Configuration.local([
           LeadInfoDB.schema,
-          AutoSaveDB.schema,
           LeadApplicationDB.schema,
           LeadHeaderCardDB.schema,
           PrimaryApplicantDB.schema,
@@ -1332,26 +1326,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  bool autoSaveValue(AutoSaveDB autoSaveDB) {
-    try {
-      _realm.write<AutoSaveDB>(() {
-        return _realm.add(
-          autoSaveDB,
-          update: true,
-        );
-      });
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  @override
-  AutoSaveDB? getAutoSaveValue({required String uniqueId}) {
-    return _realm.find<AutoSaveDB>(uniqueId);
-  }
-
-   @override
   List<NotificationMasterDB> get queryAllNotification {
     return [];
     // final notifications = _realm.all<NotificationMasterDB>();
@@ -1359,7 +1333,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  Future<void> addNotificationInDB(NotificationMasterDB notificationMasterDB) async {
+  Future<void> addNotificationInDB(
+      NotificationMasterDB notificationMasterDB) async {
     _realm.write(() => _realm.add(notificationMasterDB, update: true));
   }
 }
