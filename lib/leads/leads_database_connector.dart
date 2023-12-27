@@ -1353,8 +1353,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
    @override
   List<NotificationMasterDB> get queryAllNotification {
-    final notifications = _realm.all<NotificationMasterDB>();
-    return notifications.toList();
+    return [];
+    // final notifications = _realm.all<NotificationMasterDB>();
+    // return notifications.toList();
   }
 
   @override
