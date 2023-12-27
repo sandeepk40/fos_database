@@ -1,10 +1,14 @@
-import "tables/auto_save_db.dart";
 import "package:realm/realm.dart";
+
+import "tables/auto_save_db.dart";
 
 abstract class AutoSaveDatabaseConnector {
   bool autoSaveValue(AutoSaveDB autoSaveDB);
 
   AutoSaveDB? getAutoSaveValue({required String uniqueId});
+
+  List<AutoSaveDB> getAutoSaveValuesByStage(
+      {required String applicantId, required String stage});
 }
 
 class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
@@ -32,5 +36,12 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
   @override
   AutoSaveDB? getAutoSaveValue({required String uniqueId}) {
     return _realm.find<AutoSaveDB>(uniqueId);
+  }
+
+  @override
+  List<AutoSaveDB> getAutoSaveValuesByStage(
+      {required String applicantId, required String stage}) {
+    return _realm.all<AutoSaveDB>().query(
+        "applicantId == \$0 && stage == \$1", [applicantId, stage]).toList();
   }
 }
