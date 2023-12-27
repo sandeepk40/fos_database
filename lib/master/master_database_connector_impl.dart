@@ -188,7 +188,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     for (var element in locations) {
       for (var element in element) {
         if (element.code.toString() == locationCode) {
-          return element.name == null ? "" : "${element.name}";
+          return element.name == null
+              ? ""
+              : "${element.name} _break_ ${element.code}";
         }
       }
     }
@@ -224,9 +226,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   DealerMasterDB? queryDealerBasedOnCodeFromMaster(
       {required String dealerCode}) {
     if (dealerCode.isNotEmpty) {
-      DealerMasterDB dealer =
-          _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
-      return dealer;
+      try {
+        DealerMasterDB dealer =
+            _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
+        return dealer;
+      } catch (_) {
+        return null;
+      }
     }
     return null;
   }
@@ -260,15 +266,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryDealerDetailsBasedOnNameAndCodeInMaster(
+  List<DealerMasterDB> queryDealerDetailsBasedOnNameAndCodeInMaster(
       {required String searchString, required String code}) {
-    final dealer = _realm
-        .query<DealerMasterDB>(
-            "name == \$0 AND code == \$1", [searchString, code])
-        .map((item) =>
-            "${item.name} _break_ ${item.code} _break_ ${item.locations.where((element) => element.name != null).map((e) => e.name ?? "")}")
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    final dealer = _realm.query<DealerMasterDB>(
+        "name == \$0 AND code == \$1", [searchString, code]).toList()
+      ..sort((a, b) =>
+          a.name?.toLowerCase().compareTo(b.name?.toLowerCase() ?? "") ?? 0);
     return dealer;
   }
 
@@ -436,7 +439,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       final codeSearch = _realm.query<SalesmanMasterDB>(
           "code BEGINSWITH[c] \$0 && dealerCode == \$1",
           [salesmanCode, dealerCode]).toList();
-      salesman = [...nameSearch, ...codeSearch];
+
+      final salesmanSearchList = [
+        ...nameSearch,
+        ...codeSearch,
+      ];
+
+      final codes = salesmanSearchList.map((e) => e.code).toSet();
+      salesmanSearchList.retainWhere((element) => codes.remove(element.code));
+
+      salesman = salesmanSearchList;
     } else if (searchString.isNotEmpty && dealerCode.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
           "name BEGINSWITH[c] \$0 && dealerCode == \$1",

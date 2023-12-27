@@ -1,3 +1,4 @@
+import "tables/notification_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -45,8 +46,6 @@ abstract class LeadsDatabaseConnector {
 
   List<SecondaryApplicantsDB>? queryGuarantors({required String leadId});
 
-  Future<void> addPinCodeDataToMasterDB();
-
   Future<void> addResidenceOwnershipToMasterDB();
 
   Future<void> addRelationshipsDataToMasterDB();
@@ -75,8 +74,6 @@ abstract class LeadsDatabaseConnector {
 
   Map<String, String> queryCropTypeKeysAndValues();
 
-  PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode});
-
   List<DealerLocationMasterDB> queryDealerByNameInMaster(
       {required String searchString});
 
@@ -87,8 +84,6 @@ abstract class LeadsDatabaseConnector {
       {required String searchString, required String dealerCode});
 
   String queryLocationCodeInMaster({required String locationName});
-
-  List<String> queryPinCodeInMaster({required String searchString});
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -182,6 +177,10 @@ abstract class LeadsDatabaseConnector {
       fetchOfferFromGenerateRepaymentScheduleDB(String offerId);
 
   String getOthersDocumentReferenceIdFromDocumentsReferenceMaster();
+
+  List<NotificationMasterDB> get queryAllNotification;
+
+  Future<void> addNotificationInDB(NotificationMasterDB notificationMasterDB);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -249,6 +248,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CpvObjectDB.schema,
           DeviationsDB.schema,
           ConditionsDB.schema,
+          NotificationMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -398,27 +398,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           true,
         ),
       ]);
-    });
-  }
-
-  @override
-  Future<void> addPinCodeDataToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        PinCodeMasterDB("110086", "Begumpur", "North West Delhi",
-            "North West Delhi", "DELHI"),
-        PinCodeMasterDB("509210", "Abhangapur", "Mahabub Nagar",
-            "Mahabub Nagar", "ANDHRA PRADESH"),
-        PinCodeMasterDB("786181", "Alubari", "Margherita", "Tinsukia", "ASSAM"),
-        PinCodeMasterDB("403704", "Calem", "Sanguem", "South Goa", "GOA"),
-        PinCodeMasterDB(
-            "678601", "Alanallur", "Mannarkad", "Palakkad", "KERALA"),
-        PinCodeMasterDB("639001", "Karur West", "Karur", "Karur", "TAMIL NADU"),
-        PinCodeMasterDB(
-            "413216", "Basalegaon", "Akkalkot", "Solapur", "MAHARASHTRA"),
-        PinCodeMasterDB(
-            "571121", "Beeravalu", "Heggadadevankote", "Mysore", "KARNATAKA"),
-      ], update: true);
     });
   }
 
@@ -1037,25 +1016,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<String> queryPinCodeInMaster({required String searchString}) {
-    final pinCodeList = _realm
-        .query<PinCodeMasterDB>("pincode BEGINSWITH[c] \$0", [searchString])
-        .map((item) => item.pincode)
-        .toSet()
-        .toList()
-      ..sort();
-
-    return pinCodeList;
-  }
-
-  @override
-  PinCodeMasterDB? queryPinCodeDataFromMaster({required String pinCode}) {
-    PinCodeMasterDB? pinCodeData =
-        _realm.query<PinCodeMasterDB>("pincode == \$0", [pinCode]).first;
-    return pinCodeData;
-  }
-
-  @override
   List<String> getResidenceOwnershipListFromMaster() {
     RealmResults<ResidenceOwnershipMasterDB> residenceOwnershipMasterDBList =
         _realm.all<ResidenceOwnershipMasterDB>();
@@ -1363,5 +1323,18 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     } catch (e) {
       return null;
     }
+  }
+
+  @override
+  List<NotificationMasterDB> get queryAllNotification {
+    return [];
+    // final notifications = _realm.all<NotificationMasterDB>();
+    // return notifications.toList();
+  }
+
+  @override
+  Future<void> addNotificationInDB(
+      NotificationMasterDB notificationMasterDB) async {
+    _realm.write(() => _realm.add(notificationMasterDB, update: true));
   }
 }
