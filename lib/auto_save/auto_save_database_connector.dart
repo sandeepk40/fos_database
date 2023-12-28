@@ -9,6 +9,9 @@ abstract class AutoSaveDatabaseConnector {
 
   List<AutoSaveDB> getAutoSaveValuesByStage(
       {required String applicantId, required String stage});
+
+  bool deleteAutoSavedValuesByStage(
+      {required String applicantId, required String stage});
 }
 
 class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
@@ -41,7 +44,30 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
   @override
   List<AutoSaveDB> getAutoSaveValuesByStage(
       {required String applicantId, required String stage}) {
-    return _realm.all<AutoSaveDB>().query(
-        "applicantId == \$0 && stage == \$1", [applicantId, stage]).toList();
+    return _getAutoSaveValuesByStage(applicantId: applicantId, stage: stage)
+        .toList();
+  }
+
+  RealmResults<AutoSaveDB> _getAutoSaveValuesByStage(
+      {required String applicantId, required String stage}) {
+    return _realm
+        .all<AutoSaveDB>()
+        .query("applicantId == \$0 && stage == \$1", [applicantId, stage]);
+  }
+
+  @override
+  bool deleteAutoSavedValuesByStage(
+      {required String applicantId, required String stage}) {
+    try {
+      final autoSavedValuesByStage =
+          _getAutoSaveValuesByStage(applicantId: applicantId, stage: stage);
+      _realm.write(() => {
+            if (autoSavedValuesByStage.isNotEmpty)
+              _realm.deleteMany(autoSavedValuesByStage),
+          });
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 }
