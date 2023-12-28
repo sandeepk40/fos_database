@@ -1,0 +1,436 @@
+import "package:json_annotation/json_annotation.dart";
+
+part "static_masters_model.g.dart";
+
+@JsonSerializable()
+class StaticMastersModel {
+  @JsonKey(name: "residence_type")
+  List<ResidenceTypeModel>? residenceType;
+
+  @JsonKey(name: "residence_ownership")
+  List<ResidenceOwnerShipModel>? residenceOwnerShip;
+
+  @JsonKey(name: "customer_segment")
+  List<CustomerSegmentModel>? customerSegment;
+
+  @JsonKey(name: "relationship")
+  List<RelationShipModel>? relationShip;
+
+  @JsonKey(name: "gender")
+  List<GenderModel>? gender;
+
+  @JsonKey(name: "coverage")
+  List<CoverageModel>? coverage;
+
+  @JsonKey(name: "family_construct")
+  List<FamilyConstructModel>? familyConstruct;
+
+  @JsonKey(name: "insurance_combo_option")
+  List<InsuranceComboOptionModel>? insuranceComboOption;
+
+  @JsonKey(name: "crop_category")
+  List<CropCategoryModel>? cropCategory;
+
+  @JsonKey(name: "crop_type")
+  List<CropTypeModel>? cropType;
+
+  @JsonKey(name: "withdraw_reason")
+  List<WithdrawReasonModel>? withdrawReason;
+
+  @JsonKey(name: "deferral_reason")
+  List<DeferralReasonModel>? deferralReason;
+
+  @JsonKey(name: "change_of_business_unit")
+  List<ChangeOfBusinessUnitModel>? changeOfBusinessUnit;
+
+  @JsonKey(name: "constitution")
+  List<ConstitutionModel>? constitution;
+
+  @JsonKey(name: "educational_qualification")
+  List<EducationalQualificationModel>? educationalQualification;
+
+  @JsonKey(name: "marital_status")
+  List<MaritalStatusModel>? maritalStatus;
+
+  @JsonKey(name: "employment_type")
+  List<EmploymentTypeModel>? employmentType;
+
+  @JsonKey(name: "nationality")
+  List<NationalityModel>? nationality;
+
+  @JsonKey(name: "installment_frequency")
+  List<InstallmentFrequencyModel>? installmentFrequency;
+
+  @JsonKey(name: "poi_type")
+  List<PoiTypeModel>? poiType;
+
+  @JsonKey(name: "poa_type")
+  List<PoaTypeModel>? poaType;
+
+  StaticMastersModel(
+      {this.residenceType,
+      this.residenceOwnerShip,
+      this.customerSegment,
+      this.relationShip,
+      this.gender,
+      this.coverage,
+      this.familyConstruct,
+      this.insuranceComboOption,
+      this.cropCategory,
+      this.cropType,
+      this.withdrawReason,
+      this.deferralReason,
+      this.changeOfBusinessUnit,
+      this.constitution,
+      this.educationalQualification,
+      this.maritalStatus,
+      this.employmentType,
+      this.nationality,
+      this.installmentFrequency,
+      this.poiType,
+      this.poaType});
+
+  factory StaticMastersModel.fromJson(Map<String, dynamic> json) =>
+      _$StaticMastersModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$StaticMastersModelToJson(this);
+}
+
+@JsonSerializable()
+class ResidenceTypeModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  ResidenceTypeModel({this.code, this.name});
+
+  factory ResidenceTypeModel.fromJson(Map<String, dynamic> json) =>
+      _$ResidenceTypeModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ResidenceTypeModelToJson(this);
+}
+
+@JsonSerializable()
+class ResidenceOwnerShipModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  ResidenceOwnerShipModel({this.code, this.name});
+
+  factory ResidenceOwnerShipModel.fromJson(Map<String, dynamic> json) =>
+      _$ResidenceOwnerShipModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ResidenceOwnerShipModelToJson(this);
+}
+
+@JsonSerializable()
+class CustomerSegmentModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  CustomerSegmentModel({this.code, this.name});
+
+  factory CustomerSegmentModel.fromJson(Map<String, dynamic> json) =>
+      _$CustomerSegmentModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CustomerSegmentModelToJson(this);
+}
+
+@JsonSerializable()
+class RelationShipModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  RelationShipModel({this.code, this.name});
+
+  factory RelationShipModel.fromJson(Map<String, dynamic> json) =>
+      _$RelationShipModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$RelationShipModelToJson(this);
+}
+
+@JsonSerializable()
+class GenderModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  GenderModel({this.code, this.name});
+
+  factory GenderModel.fromJson(Map<String, dynamic> json) =>
+      _$GenderModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GenderModelToJson(this);
+}
+
+@JsonSerializable()
+class CoverageModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  CoverageModel({this.code, this.name});
+
+  factory CoverageModel.fromJson(Map<String, dynamic> json) =>
+      _$CoverageModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CoverageModelToJson(this);
+}
+
+@JsonSerializable()
+class FamilyConstructModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  FamilyConstructModel({this.code, this.name});
+
+  factory FamilyConstructModel.fromJson(Map<String, dynamic> json) =>
+      _$FamilyConstructModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$FamilyConstructModelToJson(this);
+}
+
+@JsonSerializable()
+class InsuranceComboOptionModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  @JsonKey(name: "construct_code")
+  String? constructCode;
+
+  InsuranceComboOptionModel({this.code, this.name, this.constructCode});
+
+  factory InsuranceComboOptionModel.fromJson(Map<String, dynamic> json) =>
+      _$InsuranceComboOptionModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InsuranceComboOptionModelToJson(this);
+}
+
+@JsonSerializable()
+class CropCategoryModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  CropCategoryModel({this.code, this.name});
+
+  factory CropCategoryModel.fromJson(Map<String, dynamic> json) =>
+      _$CropCategoryModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CropCategoryModelToJson(this);
+}
+
+@JsonSerializable()
+class CropTypeModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  CropTypeModel({this.code, this.name});
+
+  factory CropTypeModel.fromJson(Map<String, dynamic> json) =>
+      _$CropTypeModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CropTypeModelToJson(this);
+}
+
+@JsonSerializable()
+class WithdrawReasonModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  WithdrawReasonModel({this.code, this.name});
+
+  factory WithdrawReasonModel.fromJson(Map<String, dynamic> json) =>
+      _$WithdrawReasonModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$WithdrawReasonModelToJson(this);
+}
+
+@JsonSerializable()
+class DeferralReasonModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  DeferralReasonModel({this.code, this.name});
+
+  factory DeferralReasonModel.fromJson(Map<String, dynamic> json) =>
+      _$DeferralReasonModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeferralReasonModelToJson(this);
+}
+
+@JsonSerializable()
+class ChangeOfBusinessUnitModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  ChangeOfBusinessUnitModel({this.code, this.name});
+
+  factory ChangeOfBusinessUnitModel.fromJson(Map<String, dynamic> json) =>
+      _$ChangeOfBusinessUnitModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ChangeOfBusinessUnitModelToJson(this);
+}
+
+@JsonSerializable()
+class ConstitutionModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  ConstitutionModel({this.code, this.name});
+
+  factory ConstitutionModel.fromJson(Map<String, dynamic> json) =>
+      _$ConstitutionModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ConstitutionModelToJson(this);
+}
+
+@JsonSerializable()
+class EducationalQualificationModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  EducationalQualificationModel({this.code, this.name});
+
+  factory EducationalQualificationModel.fromJson(Map<String, dynamic> json) =>
+      _$EducationalQualificationModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$EducationalQualificationModelToJson(this);
+}
+
+@JsonSerializable()
+class MaritalStatusModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  MaritalStatusModel({this.code, this.name});
+
+  factory MaritalStatusModel.fromJson(Map<String, dynamic> json) =>
+      _$MaritalStatusModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MaritalStatusModelToJson(this);
+}
+
+@JsonSerializable()
+class EmploymentTypeModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  EmploymentTypeModel({this.code, this.name});
+
+  factory EmploymentTypeModel.fromJson(Map<String, dynamic> json) =>
+      _$EmploymentTypeModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$EmploymentTypeModelToJson(this);
+}
+
+@JsonSerializable()
+class NationalityModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  NationalityModel({this.code, this.name});
+
+  factory NationalityModel.fromJson(Map<String, dynamic> json) =>
+      _$NationalityModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$NationalityModelToJson(this);
+}
+
+@JsonSerializable()
+class InstallmentFrequencyModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  InstallmentFrequencyModel({this.code, this.name});
+
+  factory InstallmentFrequencyModel.fromJson(Map<String, dynamic> json) =>
+      _$InstallmentFrequencyModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InstallmentFrequencyModelToJson(this);
+}
+
+@JsonSerializable()
+class PoiTypeModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  PoiTypeModel({this.code, this.name});
+
+  factory PoiTypeModel.fromJson(Map<String, dynamic> json) =>
+      _$PoiTypeModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PoiTypeModelToJson(this);
+}
+
+@JsonSerializable()
+class PoaTypeModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  PoaTypeModel({this.code, this.name});
+
+  factory PoaTypeModel.fromJson(Map<String, dynamic> json) =>
+      _$PoaTypeModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PoaTypeModelToJson(this);
+}
