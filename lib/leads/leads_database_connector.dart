@@ -180,7 +180,7 @@ abstract class LeadsDatabaseConnector {
 
   List<NotificationMasterDB> get queryAllNotification;
 
-  Future<void> addNotificationInDB(NotificationMasterDB notificationMasterDB);
+  void addNotificationInDB(List<NotificationMasterDB> notificationMasterDB);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -1327,13 +1327,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<NotificationMasterDB> get queryAllNotification {
-     final notifications = _realm.all<NotificationMasterDB>();
-     return notifications.toList();
+    final notifications = _realm.all<NotificationMasterDB>();
+    return notifications.toList();
   }
 
   @override
-  Future<void> addNotificationInDB(
-      NotificationMasterDB notificationMasterDB) async {
-    _realm.write(() => _realm.add(notificationMasterDB, update: true));
+  void addNotificationInDB(List<NotificationMasterDB> notificationMasterDB) {
+    _realm.write(() => _realm.addAll(notificationMasterDB, update: true));
   }
 }
