@@ -181,6 +181,8 @@ abstract class LeadsDatabaseConnector {
   List<NotificationMasterDB> get queryAllNotification;
 
   void addNotificationInDB(List<NotificationMasterDB> notificationMasterDB);
+
+  void markNotificationIsReadInDB(String notificationId, bool isRead);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -1334,5 +1336,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   void addNotificationInDB(List<NotificationMasterDB> notificationMasterDB) {
     _realm.write(() => _realm.addAll(notificationMasterDB, update: true));
+  }
+
+  @override
+  void markNotificationIsReadInDB(String notificationId, bool isRead) {
+    NotificationMasterDB notificationMasterDB = _realm
+        .query<NotificationMasterDB>(
+            "notificationId == \$0", [notificationId]).first;
+    _realm.write(() {
+      notificationMasterDB.isRead = isRead;
+      _realm.add(notificationMasterDB,update: true);
+    });
   }
 }
