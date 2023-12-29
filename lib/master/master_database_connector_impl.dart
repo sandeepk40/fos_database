@@ -6,12 +6,14 @@ import "tables/add_on_products_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
 import "tables/charge_master.dart";
+import "tables/city_district_state_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
-import "tables/city_district_state_master.dart";
-import "tables/salesman_master.dart";
 import "tables/document_reference_master.dart";
+import "tables/poa_type_master.dart";
+import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
+import "tables/salesman_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
@@ -31,6 +33,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           AddOnProductsMasterDB.schema,
           SalesmanMasterDB.schema,
           ResidencyTypeMasterDB.schema,
+          ResidenceOwnershipMasterDB.schema,
+          ResidenceOwnershipMasterDB.schema,
+          PoaTypeMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -473,5 +478,18 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       debugPrint("Residency Type not found");
     }
     return residencyTypeList;
+  }
+
+  @override
+  List<ResidenceOwnershipMasterDB> getResidenceOwnershipListFromMaster() {
+    final residenceOwnershipMasterDBList =
+        _realm.all<ResidenceOwnershipMasterDB>();
+    return residenceOwnershipMasterDBList.toList();
+  }
+
+  @override
+  List<PoaTypeMasterDB> queryAddressProofTypeListFromMaster() {
+    final addressProofTypeList = _realm.all<PoaTypeMasterDB>();
+    return addressProofTypeList.toList();
   }
 }

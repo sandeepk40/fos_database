@@ -1,4 +1,3 @@
-import "tables/notification_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -22,8 +21,8 @@ import "tables/insurance_combo_option_master.dart";
 import "tables/insurance_family_construct_master.dart";
 import "tables/lead_application.dart";
 import "tables/lead_info.dart";
+import "tables/notification_master.dart";
 import "tables/relationship_master.dart";
-import "tables/residence_ownership_master.dart";
 import "tables/secondary_lead_source_details_master.dart";
 import "tables/secondary_lead_source_master.dart";
 import "tables/withdraw_reason.dart";
@@ -44,8 +43,6 @@ abstract class LeadsDatabaseConnector {
   List<SecondaryApplicantsDB>? queryCoApplicants({required String leadId});
 
   List<SecondaryApplicantsDB>? queryGuarantors({required String leadId});
-
-  Future<void> addResidenceOwnershipToMasterDB();
 
   Future<void> addRelationshipsDataToMasterDB();
 
@@ -103,11 +100,6 @@ abstract class LeadsDatabaseConnector {
 
   Map<String, String> querySubSegmentKeysAndValuesFromMaster(
       {required String customerSegment});
-
-  List<String> getResidenceOwnershipListFromMaster();
-
-  List<String> queryAddressProofTypeListFromMaster(
-      {required String residenceOwnership});
 
   List<String> queryCustomerSegmentListFromMaster();
 
@@ -206,7 +198,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerSegmentMasterDB.schema,
           SecondaryLeadSourceMasterDB.schema,
           SecondaryLeadSourceDetailsMasterDB.schema,
-          ResidenceOwnershipMasterDB.schema,
           ChangeOfBusinessUnitMasterDB.schema,
           LeadOfferCardsDB.schema,
           OfferDataDB.schema,
@@ -349,36 +340,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     _realm.write(() => {
           if (allLeads.isNotEmpty) _realm.deleteMany(allLeads),
         });
-  }
-
-  @override
-  Future<void> addResidenceOwnershipToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        ResidenceOwnershipMasterDB(ObjectId(), "Self-owned", addressProofType: [
-          "Aadhaar Card(Preferred)",
-          "Passport",
-          "Driving License",
-          "Voter ID",
-          "NREGA Card"
-        ]),
-        ResidenceOwnershipMasterDB(ObjectId(), "Rented", addressProofType: [
-          "Aadhaar Card(Preferred)",
-          "Passport",
-          "Driving License",
-          "Voter ID",
-          "NREGA Card"
-        ]),
-        ResidenceOwnershipMasterDB(ObjectId(), "Family owned",
-            addressProofType: [
-              "Aadhaar Card(Preferred)",
-              "Passport",
-              "Driving License",
-              "Voter ID",
-              "NREGA Card"
-            ]),
-      ], update: true);
-    });
   }
 
   @override
@@ -963,28 +924,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     List<String> businessUnitList =
         businessUnitModel.map((element) => element.name).toList();
     return businessUnitList;
-  }
-
-  @override
-  List<String> getResidenceOwnershipListFromMaster() {
-    RealmResults<ResidenceOwnershipMasterDB> residenceOwnershipMasterDBList =
-        _realm.all<ResidenceOwnershipMasterDB>();
-    List<String> residenceOwnershipList = [];
-    for (var item in residenceOwnershipMasterDBList) {
-      residenceOwnershipList.add(item.residenceOwnership);
-    }
-    return residenceOwnershipList.toSet().toList();
-  }
-
-  @override
-  List<String> queryAddressProofTypeListFromMaster(
-      {required String residenceOwnership}) {
-    final addressProofTypeList = _realm
-        .query<ResidenceOwnershipMasterDB>(
-            "residenceOwnership == \$0", [residenceOwnership])
-        .first
-        .addressProofType;
-    return addressProofTypeList;
   }
 
   @override

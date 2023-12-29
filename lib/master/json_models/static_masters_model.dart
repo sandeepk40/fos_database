@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/poa_type_master.dart";
+import "../tables/residence_ownership_master.dart";
 import "../tables/residency_type_master.dart";
 
 part "static_masters_model.g.dart";
@@ -7,7 +9,7 @@ part "static_masters_model.g.dart";
 @JsonSerializable()
 class StaticMastersModel {
   @JsonKey(name: "residence_type")
-  List<ResidenceTypeModel>? residenceType;
+  List<ResidenceTypeModel>? residenceType; // Done
 
   @JsonKey(name: "residence_ownership")
   List<ResidenceOwnerShipModel>? residenceOwnerShip;
@@ -130,6 +132,9 @@ class ResidenceOwnerShipModel {
       _$ResidenceOwnerShipModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ResidenceOwnerShipModelToJson(this);
+
+  ResidenceOwnershipMasterDB get dbObject =>
+      ResidenceOwnershipMasterDB(code, name: name);
 }
 
 @JsonSerializable()
@@ -437,4 +442,6 @@ class PoaTypeModel {
       _$PoaTypeModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PoaTypeModelToJson(this);
+
+  PoaTypeMasterDB get dbObject => PoaTypeMasterDB(code, name: name);
 }

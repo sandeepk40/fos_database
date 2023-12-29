@@ -1,7 +1,7 @@
-import "user_profile_db.dart";
+import "package:realm/realm.dart";
 
 import "user_account_database_connector.dart";
-import "package:realm/realm.dart";
+import "user_profile_db.dart";
 
 class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
   final Realm _realm;
