@@ -11,16 +11,16 @@ class LeadInfoDB extends _LeadInfoDB
   static var _defaultsSet = false;
 
   LeadInfoDB(
-    String uniqueId, {
-    String leadId = "",
-    String userId = "",
-    String mobileNumber = "",
-    String firstName = "",
-    String lastName = "",
-    String customerUUID = "",
-    String applicationId = "",
-    String applicantId = "",
-    String middleName = "",
+    String? uniqueId, {
+    String? leadId,
+    String? userId,
+    String? mobileNumber,
+    String? firstName,
+    String? lastName,
+    String? customerUUID,
+    String? applicationId,
+    String? applicantId,
+    String? middleName,
     String? constitution,
     String? emailId,
     String? leadStatus,
@@ -33,21 +33,11 @@ class LeadInfoDB extends _LeadInfoDB
     int? createdAt,
     int? updatedAt,
     String? contractType,
-    String vertical = "",
+    String? vertical,
     bool isActive = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadInfoDB>({
-        'leadId': "",
-        'userId': "",
-        'mobileNumber': "",
-        'firstName': "",
-        'lastName': "",
-        'customerUUID': "",
-        'applicationId': "",
-        'applicantId': "",
-        'middleName': "",
-        'vertical': "",
         'isActive': false,
       });
     }
@@ -80,66 +70,66 @@ class LeadInfoDB extends _LeadInfoDB
   LeadInfoDB._();
 
   @override
-  String get uniqueId =>
-      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  String? get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String?;
   @override
-  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+  set uniqueId(String? value) => RealmObjectBase.set(this, 'uniqueId', value);
 
   @override
-  String get leadId => RealmObjectBase.get<String>(this, 'leadId') as String;
+  String? get leadId => RealmObjectBase.get<String>(this, 'leadId') as String?;
   @override
-  set leadId(String value) => RealmObjectBase.set(this, 'leadId', value);
+  set leadId(String? value) => RealmObjectBase.set(this, 'leadId', value);
 
   @override
-  String get userId => RealmObjectBase.get<String>(this, 'userId') as String;
+  String? get userId => RealmObjectBase.get<String>(this, 'userId') as String?;
   @override
-  set userId(String value) => RealmObjectBase.set(this, 'userId', value);
+  set userId(String? value) => RealmObjectBase.set(this, 'userId', value);
 
   @override
-  String get mobileNumber =>
-      RealmObjectBase.get<String>(this, 'mobileNumber') as String;
+  String? get mobileNumber =>
+      RealmObjectBase.get<String>(this, 'mobileNumber') as String?;
   @override
-  set mobileNumber(String value) =>
+  set mobileNumber(String? value) =>
       RealmObjectBase.set(this, 'mobileNumber', value);
 
   @override
-  String get firstName =>
-      RealmObjectBase.get<String>(this, 'firstName') as String;
+  String? get firstName =>
+      RealmObjectBase.get<String>(this, 'firstName') as String?;
   @override
-  set firstName(String value) => RealmObjectBase.set(this, 'firstName', value);
+  set firstName(String? value) => RealmObjectBase.set(this, 'firstName', value);
 
   @override
-  String get lastName =>
-      RealmObjectBase.get<String>(this, 'lastName') as String;
+  String? get lastName =>
+      RealmObjectBase.get<String>(this, 'lastName') as String?;
   @override
-  set lastName(String value) => RealmObjectBase.set(this, 'lastName', value);
+  set lastName(String? value) => RealmObjectBase.set(this, 'lastName', value);
 
   @override
-  String get customerUUID =>
-      RealmObjectBase.get<String>(this, 'customerUUID') as String;
+  String? get customerUUID =>
+      RealmObjectBase.get<String>(this, 'customerUUID') as String?;
   @override
-  set customerUUID(String value) =>
+  set customerUUID(String? value) =>
       RealmObjectBase.set(this, 'customerUUID', value);
 
   @override
-  String get applicationId =>
-      RealmObjectBase.get<String>(this, 'applicationId') as String;
+  String? get applicationId =>
+      RealmObjectBase.get<String>(this, 'applicationId') as String?;
   @override
-  set applicationId(String value) =>
+  set applicationId(String? value) =>
       RealmObjectBase.set(this, 'applicationId', value);
 
   @override
-  String get applicantId =>
-      RealmObjectBase.get<String>(this, 'applicantId') as String;
+  String? get applicantId =>
+      RealmObjectBase.get<String>(this, 'applicantId') as String?;
   @override
-  set applicantId(String value) =>
+  set applicantId(String? value) =>
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
-  String get middleName =>
-      RealmObjectBase.get<String>(this, 'middleName') as String;
+  String? get middleName =>
+      RealmObjectBase.get<String>(this, 'middleName') as String?;
   @override
-  set middleName(String value) =>
+  set middleName(String? value) =>
       RealmObjectBase.set(this, 'middleName', value);
 
   @override
@@ -221,10 +211,10 @@ class LeadInfoDB extends _LeadInfoDB
       RealmObjectBase.set(this, 'contractType', value);
 
   @override
-  String get vertical =>
-      RealmObjectBase.get<String>(this, 'vertical') as String;
+  String? get vertical =>
+      RealmObjectBase.get<String>(this, 'vertical') as String?;
   @override
-  set vertical(String value) => RealmObjectBase.set(this, 'vertical', value);
+  set vertical(String? value) => RealmObjectBase.set(this, 'vertical', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -244,16 +234,17 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.registerFactory(LeadInfoDB._);
     return const SchemaObject(
         ObjectType.realmObject, LeadInfoDB, 'LeadInfoDB', [
-      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('leadId', RealmPropertyType.string),
-      SchemaProperty('userId', RealmPropertyType.string),
-      SchemaProperty('mobileNumber', RealmPropertyType.string),
-      SchemaProperty('firstName', RealmPropertyType.string),
-      SchemaProperty('lastName', RealmPropertyType.string),
-      SchemaProperty('customerUUID', RealmPropertyType.string),
-      SchemaProperty('applicationId', RealmPropertyType.string),
-      SchemaProperty('applicantId', RealmPropertyType.string),
-      SchemaProperty('middleName', RealmPropertyType.string),
+      SchemaProperty('uniqueId', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('leadId', RealmPropertyType.string, optional: true),
+      SchemaProperty('userId', RealmPropertyType.string, optional: true),
+      SchemaProperty('mobileNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('firstName', RealmPropertyType.string, optional: true),
+      SchemaProperty('lastName', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerUUID', RealmPropertyType.string, optional: true),
+      SchemaProperty('applicationId', RealmPropertyType.string, optional: true),
+      SchemaProperty('applicantId', RealmPropertyType.string, optional: true),
+      SchemaProperty('middleName', RealmPropertyType.string, optional: true),
       SchemaProperty('constitution', RealmPropertyType.string, optional: true),
       SchemaProperty('emailId', RealmPropertyType.string, optional: true),
       SchemaProperty('leadStatus', RealmPropertyType.string, optional: true),
@@ -269,7 +260,7 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('createdAt', RealmPropertyType.int, optional: true),
       SchemaProperty('updatedAt', RealmPropertyType.int, optional: true),
       SchemaProperty('contractType', RealmPropertyType.string, optional: true),
-      SchemaProperty('vertical', RealmPropertyType.string),
+      SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
