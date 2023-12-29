@@ -1,5 +1,4 @@
 import "package:realm/realm.dart";
-
 part "notification_master.g.dart";
 
 @RealmModel()
