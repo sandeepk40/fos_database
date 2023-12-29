@@ -1205,7 +1205,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<NotificationMasterDB> get queryAllNotification {
-    final notifications = _realm.all<NotificationMasterDB>().toList()..sort((b, a) => a.createdAt.compareTo(b.createdAt));
+    final notifications = _realm.all<NotificationMasterDB>().toList()
+      ..sort((b, a) => a.createdAt.compareTo(b.createdAt));
     return notifications;
   }
 
