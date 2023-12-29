@@ -24,13 +24,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           BankMasterDB.schema,
           ChargeMasterDB.schema,
           DeferralReasonMasterDB1.schema,
-          ResidencyTypeMasterDB1.schema,
           DocumentsReferenceMaster.schema,
           AssetMasterDB.schema,
           DealerMasterDB.schema,
           DealerLocationMasterDB.schema,
           AddOnProductsMasterDB.schema,
-          SalesmanMasterDB.schema
+          SalesmanMasterDB.schema,
+          ResidencyTypeMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -462,5 +462,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     }
 
     return salesman;
+  }
+
+  @override
+  List<ResidencyTypeMasterDB> queryResidencyTypeDataFromMasterDB() {
+    List<ResidencyTypeMasterDB> residencyTypeList = [];
+    try {
+      residencyTypeList = _realm.all<ResidencyTypeMasterDB>().toList();
+    } catch (e) {
+      debugPrint("Residency Type not found");
+    }
+    return residencyTypeList;
   }
 }

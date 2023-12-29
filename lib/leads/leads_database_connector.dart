@@ -8,7 +8,6 @@ import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
-import "../master/tables/residency_type_master.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
@@ -157,10 +156,6 @@ abstract class LeadsDatabaseConnector {
       required String applicantId,
       required String imageCategory});
 
-  Future<void> addResidencyTypeToMasterDB();
-
-  List<ResidencyTypeMasterDB> queryResidencyTypeDataFromMasterDB();
-
   Future<void> addChangeRequestOfferToMasterDB(
       ChangeRequestOfferDB changeRequestOfferDB);
 
@@ -233,7 +228,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerAddressesDB.schema,
           DeferralReasonMasterDB.schema,
           DeferredImageInfoDB.schema,
-          ResidencyTypeMasterDB.schema,
           CropCategoryMasterDB.schema,
           CropTypeMasterDB.schema,
           DocumentsReferenceMaster.schema,
@@ -316,15 +310,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  SecondaryApplicantsDB queryCoApplicant(
-      {required String leadId, required String mobileNumber}) {
-    String uniqueId = "$leadId.$mobileNumber";
-    final SecondaryApplicantsDB lead = _realm
-        .query<SecondaryApplicantsDB>("uniqueId == \$0", [uniqueId]).first;
-    return lead;
-  }
-
-  @override
   List<SecondaryApplicantsDB>? queryCoApplicants({required String leadId}) {
     final LeadApplicationDB lead =
         _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
@@ -364,43 +349,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     _realm.write(() => {
           if (allLeads.isNotEmpty) _realm.deleteMany(allLeads),
         });
-  }
-
-  @override
-  Future<void> addResidencyTypeToMasterDB() async {
-    _realm.write(() {
-      _realm.deleteAll<ResidencyTypeMasterDB>();
-      _realm.addAll([
-        ResidencyTypeMasterDB(
-          "Flat",
-          "ResidenceType",
-          "Flat",
-          "Flat",
-          true,
-        ),
-        ResidencyTypeMasterDB(
-          "Row House",
-          "ResidenceType",
-          "Row House",
-          "Row House",
-          true,
-        ),
-        ResidencyTypeMasterDB(
-          "Bungalow",
-          "ResidenceType",
-          "Bungalow/Independent House",
-          "Bungalow/Independent House",
-          true,
-        ),
-        ResidencyTypeMasterDB(
-          "Chawl",
-          "ResidenceType",
-          "Chawl",
-          "Chawl",
-          true,
-        ),
-      ]);
-    });
   }
 
   @override
@@ -1232,17 +1180,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<ResidencyTypeMasterDB> queryResidencyTypeDataFromMasterDB() {
-    List<ResidencyTypeMasterDB> residencyTypeList = [];
-    try {
-      residencyTypeList = _realm.all<ResidencyTypeMasterDB>().toList();
-    } catch (e) {
-      debugPrint("Residency Type not found");
-    }
-    return residencyTypeList;
-  }
-
-  @override
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster() {
     try {
       List<DocumentsReferenceMaster> documentCheckList = _realm
@@ -1345,7 +1282,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             "notificationId == \$0", [notificationId]).first;
     _realm.write(() {
       notificationMasterDB.isRead = isRead;
-      _realm.add(notificationMasterDB,update: true);
+      _realm.add(notificationMasterDB, update: true);
     });
   }
 }

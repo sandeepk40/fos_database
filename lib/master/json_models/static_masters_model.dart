@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/residency_type_master.dart";
+
 part "static_masters_model.g.dart";
 
 @JsonSerializable()
@@ -110,6 +112,8 @@ class ResidenceTypeModel {
       _$ResidenceTypeModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ResidenceTypeModelToJson(this);
+
+  ResidencyTypeMasterDB get dbObject => ResidencyTypeMasterDB(code, name: name);
 }
 
 @JsonSerializable()

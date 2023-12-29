@@ -5,6 +5,7 @@ import "tables/city_district_state_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
+import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
@@ -86,4 +87,7 @@ abstract class MasterDatabaseConnector {
 
   Future<List<SalesmanMasterDB>> querySalesmanMaster(
       String searchString, String salesmanCode, String dealerCode);
+
+  // Query static masters
+  List<ResidencyTypeMasterDB> queryResidencyTypeDataFromMasterDB();
 }
