@@ -34,7 +34,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           SalesmanMasterDB.schema,
           ResidencyTypeMasterDB.schema,
           ResidenceOwnershipMasterDB.schema,
-          ResidenceOwnershipMasterDB.schema,
           PoaTypeMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
