@@ -491,4 +491,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     final addressProofTypeList = _realm.all<PoaTypeMasterDB>();
     return addressProofTypeList.toList();
   }
+
+  @override
+  DealerMasterDB queryDealerNameFromMaster({required String dealerCode}) {
+    RealmResults<DealerMasterDB> dealer =
+        _realm.query<DealerMasterDB>("code == \$0", [dealerCode]);
+    return dealer.isNotEmpty ? dealer.first : DealerMasterDB("");
+  }
 }

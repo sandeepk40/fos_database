@@ -54,6 +54,9 @@ abstract class MasterDatabaseConnector {
   DealerLocationMasterDB queryDealersListFromMaster(
       {required String dealerCode});
 
+       DealerMasterDB queryDealerNameFromMaster(
+      {required String dealerCode});
+
   DealerLocationMasterDB? queryDealerLocationFromMaster(
       {required String dealerLocationName});
 
