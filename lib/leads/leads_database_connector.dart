@@ -3,7 +3,6 @@ import "package:realm/realm.dart";
 
 import "../master/tables/bank_master.dart";
 import "../master/tables/charge_master.dart";
-import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
@@ -69,17 +68,6 @@ abstract class LeadsDatabaseConnector {
   Map<String, String> queryCropCategoryKeysAndValues();
 
   Map<String, String> queryCropTypeKeysAndValues();
-
-  List<DealerLocationMasterDB> queryDealerByNameInMaster(
-      {required String searchString});
-
-  List<DealerLocationMasterDB> queryDealerByCodeInMaster(
-      {required String searchString});
-
-  List<String> queryDealerLocationInMaster(
-      {required String searchString, required String dealerCode});
-
-  String queryLocationCodeInMaster({required String locationName});
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -188,7 +176,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           FieldsDB.schema,
           TabsDB.schema,
           TabFieldsDB.schema,
-          DealerMasterDB.schema,
           ChargeMasterDB.schema,
           PinCodeMasterDB.schema,
           RelationshipMasterDB.schema,
@@ -228,7 +215,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DoIssuanceDB.schema,
           FieldsListDB.schema,
           NudgeHeaderDB.schema,
-          DealerLocationMasterDB.schema,
           ChangeRequestOfferDB.schema,
           GenerateRepaymentScheduleDB.schema,
           RepaymentScheduleDetailDB.schema,
@@ -804,84 +790,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         DeferralReasonMasterDB("4", "Others", true),
       ], update: true);
     });
-  }
-
-  @override
-  List<DealerLocationMasterDB> queryDealerByNameInMaster(
-      {required String searchString}) {
-    final dealerNamesList = _realm.query<DealerLocationMasterDB>(
-        "name BEGINSWITH[c] \$0", [searchString]).toList()
-      ..sort((a, b) =>
-          (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
-
-    return dealerNamesList;
-  }
-
-  @override
-  List<DealerLocationMasterDB> queryDealerByCodeInMaster(
-      {required String searchString}) {
-    final dealerCodes = _realm.query<DealerLocationMasterDB>(
-        "code BEGINSWITH[c] \$0", [searchString]).toList()
-      ..sort((a, b) {
-        return (a.name ?? "").compareTo((b.name ?? ""));
-      });
-
-    return dealerCodes;
-  }
-
-  @override
-  String queryLocationCodeInMaster({required String locationName}) {
-    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
-
-    final List<List<DealerLocationMasterDB>> locations =
-        dealerDB.map((item) => item.locations).toList();
-
-    for (var element in locations) {
-      for (var element in element) {
-        if (element.name == locationName) {
-          return element.code == null ? "" : "${element.code}";
-        }
-      }
-    }
-
-    return "";
-  }
-
-  @override
-  List<String> queryDealerLocationInMaster(
-      {required String searchString, required String dealerCode}) {
-    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
-
-    final List<List<DealerLocationMasterDB>> locations = dealerDB
-        .where((element) => element.code == dealerCode)
-        .map((item) => item.locations)
-        .toList();
-    List<String> dealerLocations = [];
-
-    for (var element in locations) {
-      for (var element in element) {
-        if (!dealerLocations.contains(element)) {
-          final name = element.name;
-          if (name != null) {
-            dealerLocations.add(name);
-          }
-        }
-      }
-    }
-
-    int index;
-    List<String> dealerLocationsWithSearchString = [];
-    for (var element in dealerLocations) {
-      index = element.toLowerCase().contains(searchString.toLowerCase())
-          ? element.toLowerCase().indexOf(searchString.toLowerCase())
-          : -1;
-      if (index == 0) {
-        dealerLocationsWithSearchString.add(element);
-      }
-    }
-
-    return dealerLocationsWithSearchString
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
   }
 
   @override
