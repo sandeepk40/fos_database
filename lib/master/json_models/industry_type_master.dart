@@ -12,7 +12,6 @@ class IndustryTypeMaster {
   @JsonKey(name: "value")
   final String? value;
 
-
   IndustryTypeMaster({
     required this.key,
     required this.value,
@@ -23,7 +22,5 @@ class IndustryTypeMaster {
 
   Map<String, dynamic> toJson() => _$IndustryTypeMasterToJson(this);
 
-  IndustryTypeMasterDB get dbObject => IndustryTypeMasterDB(
-    key,value: value
-  );
+  IndustryTypeMasterDB get dbObject => IndustryTypeMasterDB(key, value: value);
 }

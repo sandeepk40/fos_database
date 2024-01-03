@@ -514,7 +514,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryCropCategoryDataFromMasterDB() {
     List<CropCategoryMasterDB> listOfCropCategory =
-    _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
+        _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
     List<String> options = listOfCropCategory
         .where((element) => element.name != null && element.name != "")
         .map((element) => element.name ?? "")
@@ -525,7 +525,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryCropTypeDataFromMasterDB() {
     List<CropTypeMasterDB> listOfCropType =
-    _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+        _realm.all<CropTypeMasterDB>().map((item) => item).toList();
     List<String> options = listOfCropType
         .where((element) => element.name != null && element.name != "")
         .map((element) => element.name ?? "")
@@ -536,7 +536,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   Map<String, String> queryCropCategoryKeysAndValues() {
     List<CropCategoryMasterDB> listOfCropCategory =
-    _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
+        _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
     Map<String, String> map = {};
     for (final item in listOfCropCategory) {
       if (item.code?.isNotEmpty == true && item.name?.isNotEmpty == true) {
@@ -549,7 +549,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   Map<String, String> queryCropTypeKeysAndValues() {
     List<CropTypeMasterDB> listOfCropType =
-    _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+        _realm.all<CropTypeMasterDB>().map((item) => item).toList();
     Map<String, String> map = {};
     for (final item in listOfCropType) {
       if (item.code?.isNotEmpty == true && item.name?.isNotEmpty == true) {
@@ -558,5 +558,4 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     }
     return map;
   }
-
 }
