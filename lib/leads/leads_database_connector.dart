@@ -3,14 +3,14 @@ import "package:realm/realm.dart";
 
 import "../master/tables/bank_master.dart";
 import "../master/tables/charge_master.dart";
+import "../master/tables/crop_category_master.dart";
+import "../master/tables/crop_type_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
-import "tables/crop_category_master.dart";
-import "tables/crop_type_master.dart";
 import "tables/customer_detail.dart";
 import "tables/customer_segment_master.dart";
 import "tables/deferred_image_info.dart";
@@ -56,18 +56,6 @@ abstract class LeadsDatabaseConnector {
   Future<void> addComboDataOptionsToMasterDB();
 
   Future<void> addDeferralReasonDataToMasterDB();
-
-  Future<void> addCropNameToMasterDB();
-
-  Future<void> addCropTypeToMasterDB();
-
-  List<String> queryCropCategoryDataFromMasterDB();
-
-  List<String> queryCropTypeDataFromMasterDB();
-
-  Map<String, String> queryCropCategoryKeysAndValues();
-
-  Map<String, String> queryCropTypeKeysAndValues();
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -709,67 +697,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             "48", "2A+2C", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true)
       ], update: true);
     });
-  }
-
-  @override
-  Future<void> addCropNameToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        CropCategoryMasterDB("VEGETABLES", "Vegetables", true),
-        CropCategoryMasterDB("FRUITS", "Fruits", true),
-      ], update: true);
-    });
-  }
-
-  @override
-  Future<void> addCropTypeToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        CropTypeMasterDB("FOOD_CROPS", "Food Crops", true),
-        CropTypeMasterDB("OIL_SEEDS", "Oil Seeds", true),
-        CropTypeMasterDB("ANNUAL_CROPS", "Annual Crops", true),
-      ], update: true);
-    });
-  }
-
-  @override
-  List<String> queryCropCategoryDataFromMasterDB() {
-    List<CropCategoryMasterDB> listOfCropCategory =
-        _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
-    List<String> options =
-        listOfCropCategory.map((element) => element.name).toList();
-    return options;
-  }
-
-  @override
-  List<String> queryCropTypeDataFromMasterDB() {
-    List<CropTypeMasterDB> listOfCropType =
-        _realm.all<CropTypeMasterDB>().map((item) => item).toList();
-    List<String> options =
-        listOfCropType.map((element) => element.name).toList();
-    return options;
-  }
-
-  @override
-  Map<String, String> queryCropCategoryKeysAndValues() {
-    List<CropCategoryMasterDB> listOfCropCategory =
-        _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
-    Map<String, String> map = {};
-    for (final item in listOfCropCategory) {
-      map[item.key] = item.name;
-    }
-    return map;
-  }
-
-  @override
-  Map<String, String> queryCropTypeKeysAndValues() {
-    List<CropTypeMasterDB> listOfCropType =
-        _realm.all<CropTypeMasterDB>().map((item) => item).toList();
-    Map<String, String> map = {};
-    for (final item in listOfCropType) {
-      map[item.key] = item.name;
-    }
-    return map;
   }
 
   @override

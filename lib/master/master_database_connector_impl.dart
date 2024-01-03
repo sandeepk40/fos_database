@@ -7,6 +7,8 @@ import "tables/asset_master.dart";
 import "tables/bank_master.dart";
 import "tables/charge_master.dart";
 import "tables/city_district_state_master.dart";
+import "tables/crop_category_master.dart";
+import "tables/crop_type_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
@@ -36,7 +38,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           ResidencyTypeMasterDB.schema,
           ResidenceOwnershipMasterDB.schema,
           PoaTypeMasterDB.schema,
-          IndustryTypeMasterDB.schema
+          IndustryTypeMasterDB.schema,
+          CropCategoryMasterDB.schema,
+          CropTypeMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -500,4 +504,53 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         _realm.query<DealerMasterDB>("code == \$0", [dealerCode]);
     return dealer.isNotEmpty ? dealer.first : DealerMasterDB("");
   }
+
+  @override
+  List<String> queryCropCategoryDataFromMasterDB() {
+    List<CropCategoryMasterDB> listOfCropCategory =
+    _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
+    List<String> options = listOfCropCategory
+        .where((element) => element.name != null && element.name != "")
+        .map((element) => element.name ?? "")
+        .toList();
+    return options;
+  }
+
+  @override
+  List<String> queryCropTypeDataFromMasterDB() {
+    List<CropTypeMasterDB> listOfCropType =
+    _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+    List<String> options = listOfCropType
+        .where((element) => element.name != null && element.name != "")
+        .map((element) => element.name ?? "")
+        .toList();
+    return options;
+  }
+
+  @override
+  Map<String, String> queryCropCategoryKeysAndValues() {
+    List<CropCategoryMasterDB> listOfCropCategory =
+    _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
+    Map<String, String> map = {};
+    for (final item in listOfCropCategory) {
+      if (item.code?.isNotEmpty == true && item.name?.isNotEmpty == true) {
+        map[item.code!] = item.name!;
+      }
+    }
+    return map;
+  }
+
+  @override
+  Map<String, String> queryCropTypeKeysAndValues() {
+    List<CropTypeMasterDB> listOfCropType =
+    _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+    Map<String, String> map = {};
+    for (final item in listOfCropType) {
+      if (item.code?.isNotEmpty == true && item.name?.isNotEmpty == true) {
+        map[item.code!] = item.name!;
+      }
+    }
+    return map;
+  }
+
 }

@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import '../tables/crop_category_master.dart';
+import '../tables/crop_type_master.dart';
 import "../tables/poa_type_master.dart";
 import "../tables/residence_ownership_master.dart";
 import "../tables/residency_type_master.dart";
@@ -250,6 +252,8 @@ class CropCategoryModel {
       _$CropCategoryModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$CropCategoryModelToJson(this);
+
+  CropCategoryMasterDB get dbObject => CropCategoryMasterDB(code, name: name);
 }
 
 @JsonSerializable()
@@ -266,6 +270,8 @@ class CropTypeModel {
       _$CropTypeModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$CropTypeModelToJson(this);
+
+  CropTypeMasterDB get dbObject => CropTypeMasterDB(code, name: name);
 }
 
 @JsonSerializable()

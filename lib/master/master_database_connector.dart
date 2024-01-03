@@ -54,8 +54,7 @@ abstract class MasterDatabaseConnector {
   DealerLocationMasterDB queryDealersListFromMaster(
       {required String dealerCode});
 
-       DealerMasterDB queryDealerNameFromMaster(
-      {required String dealerCode});
+  DealerMasterDB queryDealerNameFromMaster({required String dealerCode});
 
   DealerLocationMasterDB? queryDealerLocationFromMaster(
       {required String dealerLocationName});
@@ -99,4 +98,12 @@ abstract class MasterDatabaseConnector {
   List<ResidenceOwnershipMasterDB> getResidenceOwnershipListFromMaster();
 
   List<PoaTypeMasterDB> queryAddressProofTypeListFromMaster();
+
+  List<String> queryCropCategoryDataFromMasterDB();
+
+  List<String> queryCropTypeDataFromMasterDB();
+
+  Map<String, String> queryCropCategoryKeysAndValues();
+
+  Map<String, String> queryCropTypeKeysAndValues();
 }

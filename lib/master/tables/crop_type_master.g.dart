@@ -9,31 +9,24 @@ part of 'crop_type_master.dart';
 class CropTypeMasterDB extends _CropTypeMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CropTypeMasterDB(
-    String key,
-    String name,
-    bool isActive,
-  ) {
-    RealmObjectBase.set(this, 'key', key);
+    String? code, {
+    String? name,
+  }) {
+    RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
-    RealmObjectBase.set(this, 'isActive', isActive);
   }
 
   CropTypeMasterDB._();
 
   @override
-  String get key => RealmObjectBase.get<String>(this, 'key') as String;
+  String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
   @override
-  set key(String value) => RealmObjectBase.set(this, 'key', value);
+  set code(String? value) => RealmObjectBase.set(this, 'code', value);
 
   @override
-  String get name => RealmObjectBase.get<String>(this, 'name') as String;
+  String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
   @override
-  set name(String value) => RealmObjectBase.set(this, 'name', value);
-
-  @override
-  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
-  @override
-  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+  set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
   Stream<RealmObjectChanges<CropTypeMasterDB>> get changes =>
@@ -49,9 +42,9 @@ class CropTypeMasterDB extends _CropTypeMasterDB
     RealmObjectBase.registerFactory(CropTypeMasterDB._);
     return const SchemaObject(
         ObjectType.realmObject, CropTypeMasterDB, 'CropTypeMasterDB', [
-      SchemaProperty('key', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('name', RealmPropertyType.string),
-      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('code', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('name', RealmPropertyType.string, optional: true),
     ]);
   }
 }
