@@ -4,6 +4,8 @@ import "tables/add_on_products_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
 import "tables/city_district_state_master.dart";
+import "tables/crop_category_master.dart";
+import "tables/crop_type_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/poa_type_master.dart";
@@ -102,11 +104,7 @@ abstract class MasterDatabaseConnector {
 
   List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster();
 
-  List<String> queryCropCategoryDataFromMasterDB();
+  List<CropCategoryMasterDB> queryCropCategoryDataFromMasterDB();
 
-  List<String> queryCropTypeDataFromMasterDB();
-
-  Map<String, String> queryCropCategoryKeysAndValues();
-
-  Map<String, String> queryCropTypeKeysAndValues();
+  List<CropTypeMasterDB> queryCropTypeDataFromMasterDB();
 }
