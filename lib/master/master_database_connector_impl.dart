@@ -499,16 +499,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  Map<String, String> queryIndustryTypeKeysAndValues() {
-    List<IndustryTypeMasterDB> industryTypeList =
-        _realm.all<IndustryTypeMasterDB>().map((item) => item).toList();
-    Map<String, String> map = {};
-    for (final item in industryTypeList) {
-      if (item.key?.isNotEmpty == true && item.value?.isNotEmpty == true) {
-        map[item.key!] = item.value!;
-      }
-    }
-    return map;
+  List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster() {
+    final industryTypeList = _realm.all<IndustryTypeMasterDB>();
+    return industryTypeList.toList();
   }
 
   @override

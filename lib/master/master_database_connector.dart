@@ -100,7 +100,7 @@ abstract class MasterDatabaseConnector {
 
   List<PoaTypeMasterDB> queryAddressProofTypeListFromMaster();
 
-  Map<String,String> queryIndustryTypeKeysAndValues();
+  List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster();
 
   List<String> queryCropCategoryDataFromMasterDB();
 
