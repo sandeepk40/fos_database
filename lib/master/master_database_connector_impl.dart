@@ -10,6 +10,7 @@ import "tables/city_district_state_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
+import "tables/industry_type_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
@@ -34,7 +35,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           SalesmanMasterDB.schema,
           ResidencyTypeMasterDB.schema,
           ResidenceOwnershipMasterDB.schema,
-          PoaTypeMasterDB.schema
+          PoaTypeMasterDB.schema,
+          IndustryTypeMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
