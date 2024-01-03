@@ -499,6 +499,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster() {
+    final industryTypeList = _realm.all<IndustryTypeMasterDB>();
+    return industryTypeList.toList();
+  }
+
+  @override
   DealerMasterDB queryDealerNameFromMaster({required String dealerCode}) {
     RealmResults<DealerMasterDB> dealer =
         _realm.query<DealerMasterDB>("code == \$0", [dealerCode]);

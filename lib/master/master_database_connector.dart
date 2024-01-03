@@ -5,6 +5,7 @@ import "tables/asset_master.dart";
 import "tables/bank_master.dart";
 import "tables/city_district_state_master.dart";
 import "tables/dealer_location_master.dart";
+import "tables/industry_type_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
@@ -98,6 +99,8 @@ abstract class MasterDatabaseConnector {
   List<ResidenceOwnershipMasterDB> getResidenceOwnershipListFromMaster();
 
   List<PoaTypeMasterDB> queryAddressProofTypeListFromMaster();
+
+  List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster();
 
   List<String> queryCropCategoryDataFromMasterDB();
 
