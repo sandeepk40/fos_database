@@ -1,7 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
-import '../tables/crop_category_master.dart';
-import '../tables/crop_type_master.dart';
+import "../tables/crop_category_master.dart";
+import "../tables/crop_type_master.dart";
 import "../tables/poa_type_master.dart";
 import "../tables/residence_ownership_master.dart";
 import "../tables/residency_type_master.dart";
