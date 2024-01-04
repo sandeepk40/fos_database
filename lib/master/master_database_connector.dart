@@ -7,6 +7,7 @@ import "tables/city_district_state_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
 import "tables/dealer_location_master.dart";
+import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
@@ -107,4 +108,6 @@ abstract class MasterDatabaseConnector {
   List<CropCategoryMasterDB> queryCropCategoryDataFromMasterDB();
 
   List<CropTypeMasterDB> queryCropTypeDataFromMasterDB();
+
+  List<EducationalQualificationMasterDB> queryEducationalQualification();
 }

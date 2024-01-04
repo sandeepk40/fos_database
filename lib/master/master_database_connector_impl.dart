@@ -12,6 +12,7 @@ import "tables/crop_type_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
+import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
@@ -40,13 +41,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           PoaTypeMasterDB.schema,
           IndustryTypeMasterDB.schema,
           CropCategoryMasterDB.schema,
-          CropTypeMasterDB.schema
+          CropTypeMasterDB.schema,
+          EducationalQualificationMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
     }
   }
-
   @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
@@ -518,4 +519,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<CropTypeMasterDB> queryCropTypeDataFromMasterDB() =>
       _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+
+  @override
+  List<EducationalQualificationMasterDB> queryEducationalQualification() =>
+      _realm
+          .all<EducationalQualificationMasterDB>()
+          .map((item) => item)
+          .toList();
 }
