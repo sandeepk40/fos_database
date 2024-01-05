@@ -3,6 +3,7 @@ import "package:json_annotation/json_annotation.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
 import "../tables/educational_qualification_master.dart";
+import "../tables/marital_status_master.dart";
 import "../tables/poa_type_master.dart";
 import "../tables/residence_ownership_master.dart";
 import "../tables/residency_type_master.dart";
@@ -372,6 +373,9 @@ class MaritalStatusModel {
       _$MaritalStatusModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$MaritalStatusModelToJson(this);
+
+  MaritalStatusMasterDB get dbObject =>
+      MaritalStatusMasterDB(code, name: name);
 }
 
 @JsonSerializable()

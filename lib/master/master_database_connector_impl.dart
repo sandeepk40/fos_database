@@ -14,6 +14,7 @@ import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
+import "tables/marital_status_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
@@ -42,12 +43,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           IndustryTypeMasterDB.schema,
           CropCategoryMasterDB.schema,
           CropTypeMasterDB.schema,
+          MaritalStatusMasterDB.schema,
           EducationalQualificationMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
     }
   }
+
   @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
@@ -514,16 +517,17 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<CropCategoryMasterDB> queryCropCategoryDataFromMasterDB() =>
-      _realm.all<CropCategoryMasterDB>().map((item) => item).toList();
+      _realm.all<CropCategoryMasterDB>().toList();
 
   @override
   List<CropTypeMasterDB> queryCropTypeDataFromMasterDB() =>
-      _realm.all<CropTypeMasterDB>().map((item) => item).toList();
+      _realm.all<CropTypeMasterDB>().toList();
+
+  @override
+  List<MaritalStatusMasterDB> queryMaritalStatusMasterDB() =>
+      _realm.all<MaritalStatusMasterDB>().toList();
 
   @override
   List<EducationalQualificationMasterDB> queryEducationalQualification() =>
-      _realm
-          .all<EducationalQualificationMasterDB>()
-          .map((item) => item)
-          .toList();
+      _realm.all<EducationalQualificationMasterDB>().toList();
 }
