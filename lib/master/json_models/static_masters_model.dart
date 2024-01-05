@@ -374,8 +374,7 @@ class MaritalStatusModel {
 
   Map<String, dynamic> toJson() => _$MaritalStatusModelToJson(this);
 
-  MaritalStatusMasterDB get dbObject =>
-      MaritalStatusMasterDB(code, name: name);
+  MaritalStatusMasterDB get dbObject => MaritalStatusMasterDB(code, name: name);
 }
 
 @JsonSerializable()
