@@ -346,6 +346,7 @@ class _BreStatusDB {
   late String title;
   late String subTitle;
   late String status;
+  late int breNumber;
 
   @Backlink(#breStatus)
   late Iterable<_PrimaryStagesDB> linkedStages;

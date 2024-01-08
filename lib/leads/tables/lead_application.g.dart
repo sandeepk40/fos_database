@@ -2294,11 +2294,13 @@ class BreStatusDB extends _BreStatusDB
     String title,
     String subTitle,
     String status,
+    int breNumber,
   ) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
     RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'breNumber', breNumber);
   }
 
   BreStatusDB._();
@@ -2325,6 +2327,11 @@ class BreStatusDB extends _BreStatusDB
   set status(String value) => RealmObjectBase.set(this, 'status', value);
 
   @override
+  int get breNumber => RealmObjectBase.get<int>(this, 'breNumber') as int;
+  @override
+  set breNumber(int value) => RealmObjectBase.set(this, 'breNumber', value);
+
+  @override
   RealmResults<PrimaryStagesDB> get linkedStages =>
       RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
           as RealmResults<PrimaryStagesDB>;
@@ -2349,6 +2356,7 @@ class BreStatusDB extends _BreStatusDB
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('subTitle', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
+      SchemaProperty('breNumber', RealmPropertyType.int),
       SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'breStatus',
           collectionType: RealmCollectionType.list,
