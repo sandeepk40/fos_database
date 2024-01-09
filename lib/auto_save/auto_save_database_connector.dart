@@ -1,8 +1,9 @@
 import "package:realm/realm.dart";
 
+import "../utils/core_db_util.dart";
 import "tables/auto_save_db.dart";
 
-abstract class AutoSaveDatabaseConnector {
+abstract class AutoSaveDatabaseConnector with CoreDBUtil {
   bool autoSaveValue(AutoSaveDB autoSaveDB);
 
   AutoSaveDB? getAutoSaveValue({required String uniqueId});
@@ -20,6 +21,11 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
   AutoSaveDatabaseConnectorImpl({required int buildNumber})
       : _realm = Realm(Configuration.local([AutoSaveDB.schema],
             schemaVersion: buildNumber));
+
+  @override
+  void close() {
+    _realm.close();
+  }
 
   @override
   bool autoSaveValue(AutoSaveDB autoSaveDB) {

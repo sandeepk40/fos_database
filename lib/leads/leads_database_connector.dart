@@ -8,6 +8,7 @@ import "../master/tables/crop_type_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
+import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
@@ -26,7 +27,7 @@ import "tables/secondary_lead_source_details_master.dart";
 import "tables/secondary_lead_source_master.dart";
 import "tables/withdraw_reason.dart";
 
-abstract class LeadsDatabaseConnector {
+abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
@@ -214,6 +215,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     if (kDebugMode) {
       print(_realm.config.path);
     }
+  }
+
+  @override
+  void close() {
+    _realm.close();
   }
 
   @override

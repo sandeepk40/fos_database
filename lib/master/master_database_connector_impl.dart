@@ -52,6 +52,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  void close() {
+    _realm.close();
+  }
+
+  @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
       _realm.addAll(masterData, update: true);

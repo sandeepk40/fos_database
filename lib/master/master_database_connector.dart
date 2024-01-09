@@ -1,5 +1,6 @@
 import "package:realm/realm.dart";
 
+import "../utils/core_db_util.dart";
 import "tables/add_on_products_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
@@ -16,7 +17,7 @@ import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
-abstract class MasterDatabaseConnector {
+abstract class MasterDatabaseConnector with CoreDBUtil {
   // Master data sync - Storing to Database
   void storeMasterData({required List<RealmObject> masterData});
 

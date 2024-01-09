@@ -11,6 +11,11 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
             schemaVersion: buildNumber));
 
   @override
+  void close() {
+    _realm.close();
+  }
+
+  @override
   UserProfileDB? storeUserInfoToDatabase(
       {required UserProfileDB? userProfileDB}) {
     _realm.write(() {
