@@ -365,7 +365,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerSegmentMasterDB(
               "13_SALARIED",
               "Salaried",
-              "Salary proof not available but salary credits in bank statement ",
+              "Salary proof not available but salary credits in bank statement",
               "SALARIED",
               "SALARY_PROOF_NOT_AVAILABLE_BUT_SALARY_CREDITS_IN_BANK_STATEMENT"),
 
@@ -447,7 +447,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerSegmentMasterDB(
               "7_SELF_EMPLOYED_BUSINESS",
               "Self-Employed Business",
-              "Tours and Travel operator",
+              "Tours and travel operator",
               "SELF_EMPLOYED_BUSINESS",
               "TOURS_AND_TRAVEL_OPERATOR"),
           CustomerSegmentMasterDB(
@@ -473,7 +473,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerSegmentMasterDB(
               "12_SELF_EMPLOYED_BUSINESS",
               "Self-Employed Business",
-              "Mining",
+              "Minning",
               "SELF_EMPLOYED_BUSINESS",
               "MINING"),
           CustomerSegmentMasterDB(
