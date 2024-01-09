@@ -317,6 +317,7 @@ class _OfferDataDB {
   late double documentCharges;
   late String emiDueDate;
   late bool cpvWaiver;
+  late bool uwApprovalStatus;
   late double stampDutyCharges;
   late _CpvObjectDB? cpvObjectDB;
   late List<_DeviationsDB> offerDeviations;

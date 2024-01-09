@@ -2037,6 +2037,7 @@ class OfferDataDB extends _OfferDataDB
     double documentCharges,
     String emiDueDate,
     bool cpvWaiver,
+    bool uwApprovalStatus,
     double stampDutyCharges,
     bool isActive, {
     CpvObjectDB? cpvObjectDB,
@@ -2056,6 +2057,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'documentCharges', documentCharges);
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
+    RealmObjectBase.set(this, 'uwApprovalStatus', uwApprovalStatus);
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
     RealmObjectBase.set(this, 'cpvObjectDB', cpvObjectDB);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -2145,6 +2147,13 @@ class OfferDataDB extends _OfferDataDB
   set cpvWaiver(bool value) => RealmObjectBase.set(this, 'cpvWaiver', value);
 
   @override
+  bool get uwApprovalStatus =>
+      RealmObjectBase.get<bool>(this, 'uwApprovalStatus') as bool;
+  @override
+  set uwApprovalStatus(bool value) =>
+      RealmObjectBase.set(this, 'uwApprovalStatus', value);
+
+  @override
   double get stampDutyCharges =>
       RealmObjectBase.get<double>(this, 'stampDutyCharges') as double;
   @override
@@ -2213,6 +2222,7 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('documentCharges', RealmPropertyType.double),
       SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('cpvWaiver', RealmPropertyType.bool),
+      SchemaProperty('uwApprovalStatus', RealmPropertyType.bool),
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
       SchemaProperty('cpvObjectDB', RealmPropertyType.object,
           optional: true, linkTarget: 'CpvObjectDB'),
