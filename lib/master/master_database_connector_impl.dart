@@ -308,27 +308,21 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   String queryNEFTCodeFromMasterWithUUID({required String uuid}) {
-    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
-    String neftCode = "";
-
-    for (var object in bankMasterData) {
-      if (object.id == uuid) {
-        neftCode = object.neftCode ?? "";
-      }
+    RealmResults<BankMasterDB> bankMasterData =
+        _realm.query<BankMasterDB>("id == \$0", [uuid]);
+    if (bankMasterData.isNotEmpty) {
+      return bankMasterData.first.neftCode ?? "";
+    } else {
+      return "";
     }
-    return neftCode;
   }
 
   @override
   String queryBankNameInBankMaster({required String neftCode}) {
-    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
-    String bankName = "";
-    for (var object in bankMasterData) {
-      if (object.neftCode == neftCode) {
-        bankName = object.bankName ?? "";
-      }
-    }
-    return bankName;
+    RealmResults<BankMasterDB> bankMasterData =
+        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
+
+    return bankMasterData.first.bankName ?? "";
   }
 
   @override
@@ -366,16 +360,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   String queryIdInBankMaster({required String neftCode}) {
-    RealmResults<BankMasterDB> bankMasterData = _realm.all<BankMasterDB>();
-    String id = "";
+    RealmResults<BankMasterDB> bankMasterData =
+        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
 
-    for (var object in bankMasterData) {
-      if (object.neftCode == neftCode) {
-        id = object.id ?? "";
-      }
-    }
-
-    return id;
+    return bankMasterData.first.id ?? "";
   }
 
   @override
@@ -390,14 +378,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   String queryChargeIdInChargeMaster({required String displayName}) {
-    RealmResults<ChargeMasterDB> chargeMaster =
-        _realm.query<ChargeMasterDB>("displayName == '$displayName'");
-    for (var result in chargeMaster) {
-      if (result.displayName == displayName) {
-        return result.chargeId ?? "";
-      }
-    }
-    return "";
+    RealmResults<ChargeMasterDB> chargeMasterData =
+        _realm.query<ChargeMasterDB>("displayName == \$0", [displayName]);
+
+    return chargeMasterData.first.chargeId ?? "";
   }
 
   @override

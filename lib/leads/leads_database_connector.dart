@@ -965,12 +965,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       List<DocumentsReferenceMaster> documentCheckList = _realm
           .query<DocumentsReferenceMaster>("displayOnDocUploadScreen == true")
           .toList();
-      List<DocumentsReferenceMaster> filteredDocumentCheckList = [];
-      for (DocumentsReferenceMaster item in documentCheckList) {
-        filteredDocumentCheckList.add(item);
-      }
 
-      return filteredDocumentCheckList;
+      return documentCheckList;
     } catch (e) {
       return [];
     }
