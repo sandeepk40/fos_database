@@ -60,6 +60,9 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
+  List<DocumentsReferenceMaster> getDocumentCheckListForCategoryFromMaster(
+      String category, String subCategory);
+
   String queryDocumentRefIdUsingCategoryAndSubCategory(
       String category, String subCategory);
 
@@ -966,6 +969,23 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           .query<DocumentsReferenceMaster>("displayOnDocUploadScreen == true")
           .toList();
 
+      return documentCheckList;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsReferenceMaster> getDocumentCheckListForCategoryFromMaster(
+      String category, String subCategory) {
+    try {
+      List<DocumentsReferenceMaster> documentCheckList = _realm
+          .all<DocumentsReferenceMaster>()
+          .where((element) =>
+              element.category == category.trim() &&
+              element.subCategory == subCategory.trim() &&
+              element.displayOnDocUploadScreen == true)
+          .toList();
       return documentCheckList;
     } catch (e) {
       return [];
