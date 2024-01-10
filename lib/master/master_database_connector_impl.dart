@@ -295,15 +295,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  Future<List<String>> queryNEFTCodeInBankMaster(
-      {required String searchString}) {
+  List<String> queryNEFTCodeInBankMaster({required String searchString}) {
     final neftCodeList = _realm
         .query<BankMasterDB>("neftCode BEGINSWITH[c] \$0", [searchString])
         .map((item) => item.neftCode ?? "")
         .toSet()
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return Future(() => neftCodeList);
+    return neftCodeList;
   }
 
   @override
@@ -347,15 +346,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  Future<List<String>> queryBankNameListInMaster(
-      {required String searchString}) {
+  List<String> queryBankNameListInMaster({required String searchString}) {
     final bankNamesList = _realm
         .query<BankMasterDB>("bankName BEGINSWITH[c] \$0", [searchString])
         .map((item) => item.bankName ?? "")
         .toSet()
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return Future(() => bankNamesList);
+    return bankNamesList;
   }
 
   @override
@@ -367,13 +365,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  Future<List<String>> queryCashFlowOptionsInChargeMaster() {
+  List<String> queryCashFlowOptionsInChargeMaster() {
     List<ChargeMasterDB> cashFlowOptionsList =
         _realm.query<ChargeMasterDB>("isCashFlow == true").toList();
     List<String> options = cashFlowOptionsList
         .map((element) => element.displayName ?? "")
         .toList();
-    return Future(() => options);
+    return options;
   }
 
   @override

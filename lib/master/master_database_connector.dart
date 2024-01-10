@@ -67,8 +67,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   String queryNEFTCodeFromMasterWithUUID({required String uuid});
 
-  Future<List<String>> queryNEFTCodeInBankMaster(
-      {required String searchString});
+  List<String> queryNEFTCodeInBankMaster({required String searchString});
 
   String queryBankNameInBankMaster({required String neftCode});
 
@@ -77,14 +76,13 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<BankMasterDB> queryBankBranchAndCodeListInMaster(
       {required String searchString});
 
-  Future<List<String>> queryBankNameListInMaster(
-      {required String searchString});
+  List<String> queryBankNameListInMaster({required String searchString});
 
   String queryIdInBankMaster({required String neftCode});
 
   String queryChargeIdInChargeMaster({required String displayName});
 
-  Future<List<String>> queryCashFlowOptionsInChargeMaster();
+  List<String> queryCashFlowOptionsInChargeMaster();
 
   List<AddOnProductsMasterDB> queryAddOnProductListFromMaster();
 
