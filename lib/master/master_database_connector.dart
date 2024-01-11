@@ -8,6 +8,7 @@ import "tables/bank_master.dart";
 import "tables/city_district_state_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
+import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
@@ -115,4 +116,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<MaritalStatusMasterDB> queryMaritalStatusMasterDB();
 
   List<ConstitutionMasterDB> queryConstitutionMasterDB();
+
+  List<CustomerSegmentMasterOGDB> queryCustomerSegmentMasterDB();
+
+  List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegment(String customerSegment);
 }

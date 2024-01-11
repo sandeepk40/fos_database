@@ -3,6 +3,7 @@ import "package:json_annotation/json_annotation.dart";
 import "../tables/constitution_master.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
+import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
 import "../tables/marital_status_master.dart";
 import "../tables/poa_type_master.dart";
@@ -150,12 +151,38 @@ class CustomerSegmentModel {
   @JsonKey(name: "name")
   String? name;
 
-  CustomerSegmentModel({this.code, this.name});
+  @JsonKey(name: "subSegment")
+  List<CustomerSubSegmentModel>? subSegments;
+
+  CustomerSegmentModel({this.code, this.name, this.subSegments});
 
   factory CustomerSegmentModel.fromJson(Map<String, dynamic> json) =>
       _$CustomerSegmentModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$CustomerSegmentModelToJson(this);
+
+  CustomerSegmentMasterOGDB get dbObject =>
+      CustomerSegmentMasterOGDB(code, name: name, subSegments: subSegments
+          ?.map((e) => e.dbObject).toList() ?? []);
+}
+
+@JsonSerializable()
+class CustomerSubSegmentModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  CustomerSubSegmentModel({this.code, this.name});
+
+  factory CustomerSubSegmentModel.fromJson(Map<String, dynamic> json) =>
+      _$CustomerSubSegmentModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CustomerSubSegmentModelToJson(this);
+
+  CustomerSubSegmentMasterDB get dbObject =>
+      CustomerSubSegmentMasterDB(code, name: name);
 }
 
 @JsonSerializable()
