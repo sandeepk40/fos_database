@@ -1,3 +1,4 @@
+import "package:database/master/tables/constitution_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -112,4 +113,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<EducationalQualificationMasterDB> queryEducationalQualification();
 
   List<MaritalStatusMasterDB> queryMaritalStatusMasterDB();
+
+  List<ConstitutionMasterDB> queryConstitutionMasterDB();
 }
