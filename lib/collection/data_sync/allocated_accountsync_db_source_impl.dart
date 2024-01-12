@@ -6,6 +6,9 @@ abstract class AllocatedAccountSyncDBSource {
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
 
   bool clearAllocatedAccountsOldThan(DateTime date);
+
+  List<AllocatedAccountDB> getAllocatedAccounts(String query,
+      [List<Object?> args = const []]);
 }
 
 class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
@@ -53,5 +56,11 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     } catch (err) {
       return false;
     }
+  }
+
+  @override
+  List<AllocatedAccountDB> getAllocatedAccounts(String query,
+      [List<Object?> args = const []]) {
+    return realm.query<AllocatedAccountDB>(query, args).toList();
   }
 }
