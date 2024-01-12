@@ -5,7 +5,6 @@ import "tables/collect_payment_receipt_no_db.dart";
 import "tables/ptp_mom_config_collections_data_db.dart";
 import "tables/ptp_mom_disposition_data_db.dart";
 
-
 abstract class PTPMOMMasterDataDBSource {
   bool storeDispositionData(List<PTPMOMDispositionDataDB> dispositionDb);
 
@@ -83,11 +82,14 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   }
 
   @override
-  Future<bool> addAllAutoFinReceiptNo({required List<String> allReceiptNo}) async {
+  Future<bool> addAllAutoFinReceiptNo(
+      {required List<String> allReceiptNo}) async {
     try {
       await realm.writeAsync(() => realm.addAll<CollectPaymentReceiptNoDB>(
           allReceiptNo.map((e) => CollectPaymentReceiptNoDB(
-              e, DatabaseConstants.autoFin, DatabaseConstants.unassigned))));
+              e,
+              InboundSyncEventDBConstants.autoFin,
+              InboundSyncEventDBConstants.unassigned))));
       return true;
     } catch (_) {
       return false;
@@ -95,11 +97,14 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   }
 
   @override
-  Future<bool> addAllFinnOneReceiptNo({required List<String> allReceiptNo}) async {
+  Future<bool> addAllFinnOneReceiptNo(
+      {required List<String> allReceiptNo}) async {
     try {
       await realm.writeAsync(() => realm.addAll<CollectPaymentReceiptNoDB>(
           allReceiptNo.map((e) => CollectPaymentReceiptNoDB(
-              e, DatabaseConstants.finnOne, DatabaseConstants.unassigned))));
+              e,
+              InboundSyncEventDBConstants.finnOne,
+              InboundSyncEventDBConstants.unassigned))));
       return true;
     } catch (_) {
       return false;
@@ -109,26 +114,31 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   @override
   List<CollectPaymentReceiptNoDB> getAllAutoFinUnassignedReceiptNo() {
     return realm.query<CollectPaymentReceiptNoDB>(
-        "status == \$0 AND accountType == \$1 LIMIT(6)",
-        [DatabaseConstants.unassigned, DatabaseConstants.autoFin]).toList();
+        "status == \$0 AND accountType == \$1 LIMIT(6)", [
+      InboundSyncEventDBConstants.unassigned,
+      InboundSyncEventDBConstants.autoFin
+    ]).toList();
   }
 
   @override
   List<CollectPaymentReceiptNoDB> getAllFinnOneUnassignedReceiptNo() {
     return realm.query<CollectPaymentReceiptNoDB>(
-        "status == \$0 AND accountType == \$1 LIMIT(6)",
-        [DatabaseConstants.unassigned, DatabaseConstants.finnOne]).toList();
+        "status == \$0 AND accountType == \$1 LIMIT(6)", [
+      InboundSyncEventDBConstants.unassigned,
+      InboundSyncEventDBConstants.finnOne
+    ]).toList();
   }
 
   @override
-  Future<bool> updateReceiptNumbersAssigned({required String receiptNumber}) async {
+  Future<bool> updateReceiptNumbersAssigned(
+      {required String receiptNumber}) async {
     var receiptObj = realm.find<CollectPaymentReceiptNoDB>(receiptNumber);
     try {
       await realm.writeAsync(() {
-        receiptObj?.status = DatabaseConstants.assigned;
+        receiptObj?.status = InboundSyncEventDBConstants.assigned;
       });
       return true;
-    }catch(_){
+    } catch (_) {
       return false;
     }
   }

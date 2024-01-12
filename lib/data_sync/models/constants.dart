@@ -1,9 +1,12 @@
-class DatabaseConstants {
+class OutboundSyncEventDBConstants {
   static const String created = "Created";
   static const String failed = "Failed";
   static const String completed = "Completed";
   static const String ptp = "Ptp";
   static const String payment = "Payment";
+}
+
+class InboundSyncEventDBConstants {
   static const String assigned = "Assigned";
   static const String unassigned = "Unassigned";
   static const String finnOne = "FINNONE";
