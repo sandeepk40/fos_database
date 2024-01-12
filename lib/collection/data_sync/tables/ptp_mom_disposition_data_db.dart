@@ -1,4 +1,5 @@
 import "package:realm/realm.dart";
+
 part "ptp_mom_disposition_data_db.g.dart";
 
 @RealmModel()
