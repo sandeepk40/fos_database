@@ -161,8 +161,8 @@ class CustomerSegmentModel {
 
   Map<String, dynamic> toJson() => _$CustomerSegmentModelToJson(this);
 
-  CustomerSegmentMasterOGDB get dbObject =>
-      CustomerSegmentMasterOGDB(code, name: name, subSegments: subSegments
+  CustomerSegmentMasterDB get dbObject =>
+      CustomerSegmentMasterDB(code, name: name, subSegments: subSegments
           ?.map((e) => e.dbObject).toList() ?? []);
 }
 

@@ -6,9 +6,9 @@ part of 'customer_segment_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
-class CustomerSegmentMasterOGDB extends _CustomerSegmentMasterOGDB
+class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  CustomerSegmentMasterOGDB(
+  CustomerSegmentMasterDB(
     String? code, {
     String? name,
     Iterable<CustomerSubSegmentMasterDB> subSegments = const [],
@@ -19,7 +19,7 @@ class CustomerSegmentMasterOGDB extends _CustomerSegmentMasterOGDB
         'subSegments', RealmList<CustomerSubSegmentMasterDB>(subSegments));
   }
 
-  CustomerSegmentMasterOGDB._();
+  CustomerSegmentMasterDB._();
 
   @override
   String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
@@ -40,19 +40,19 @@ class CustomerSegmentMasterOGDB extends _CustomerSegmentMasterOGDB
       throw RealmUnsupportedSetError();
 
   @override
-  Stream<RealmObjectChanges<CustomerSegmentMasterOGDB>> get changes =>
-      RealmObjectBase.getChanges<CustomerSegmentMasterOGDB>(this);
+  Stream<RealmObjectChanges<CustomerSegmentMasterDB>> get changes =>
+      RealmObjectBase.getChanges<CustomerSegmentMasterDB>(this);
 
   @override
-  CustomerSegmentMasterOGDB freeze() =>
-      RealmObjectBase.freezeObject<CustomerSegmentMasterOGDB>(this);
+  CustomerSegmentMasterDB freeze() =>
+      RealmObjectBase.freezeObject<CustomerSegmentMasterDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(CustomerSegmentMasterOGDB._);
-    return const SchemaObject(ObjectType.realmObject, CustomerSegmentMasterOGDB,
-        'CustomerSegmentMasterOGDB', [
+    RealmObjectBase.registerFactory(CustomerSegmentMasterDB._);
+    return const SchemaObject(ObjectType.realmObject, CustomerSegmentMasterDB,
+        'CustomerSegmentMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
@@ -86,13 +86,13 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
-  RealmResults<CustomerSegmentMasterOGDB> get linkedCustomerSegment =>
-      RealmObjectBase.get<CustomerSegmentMasterOGDB>(
+  RealmResults<CustomerSegmentMasterDB> get linkedCustomerSegment =>
+      RealmObjectBase.get<CustomerSegmentMasterDB>(
               this, 'linkedCustomerSegment')
-          as RealmResults<CustomerSegmentMasterOGDB>;
+          as RealmResults<CustomerSegmentMasterDB>;
   @override
   set linkedCustomerSegment(
-          covariant RealmResults<CustomerSegmentMasterOGDB> value) =>
+          covariant RealmResults<CustomerSegmentMasterDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -115,7 +115,7 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
       SchemaProperty('linkedCustomerSegment', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'subSegments',
           collectionType: RealmCollectionType.list,
-          linkTarget: 'CustomerSegmentMasterOGDB'),
+          linkTarget: 'CustomerSegmentMasterDB'),
     ]);
   }
 }

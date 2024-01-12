@@ -117,7 +117,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<ConstitutionMasterDB> queryConstitutionMasterDB();
 
-  List<CustomerSegmentMasterOGDB> queryCustomerSegmentMasterDB();
+  List<CustomerSegmentMasterDB> queryCustomerSegmentMasterDB();
 
   List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentName(String customerSegmentName);
 

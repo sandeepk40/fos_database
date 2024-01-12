@@ -2,7 +2,7 @@ import "package:realm/realm.dart";
 part "customer_segment_master.g.dart";
 
 @RealmModel()
-class _CustomerSegmentMasterOGDB {
+class _CustomerSegmentMasterDB {
   @PrimaryKey()
   String? code;
   String? name;
@@ -16,5 +16,5 @@ class _CustomerSubSegmentMasterDB {
   String? name;
 
   @Backlink(#subSegments)
-  late Iterable<_CustomerSegmentMasterOGDB> linkedCustomerSegment;
+  late Iterable<_CustomerSegmentMasterDB> linkedCustomerSegment;
 }
