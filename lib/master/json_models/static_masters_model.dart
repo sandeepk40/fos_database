@@ -1,5 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/constitution_master.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
 import "../tables/educational_qualification_master.dart";
@@ -338,6 +339,8 @@ class ConstitutionModel {
       _$ConstitutionModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ConstitutionModelToJson(this);
+
+  ConstitutionMasterDB get dbObject => ConstitutionMasterDB(code, name: name);
 }
 
 @JsonSerializable()
