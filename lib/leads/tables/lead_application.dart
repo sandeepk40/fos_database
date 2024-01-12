@@ -519,6 +519,7 @@ class _NudgeHeaderDB {
   late String jsonKey;
   late String date;
   late String path;
+  late String? caseHistoryPath;
   late String stage = "";
 }
 

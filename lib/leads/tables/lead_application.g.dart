@@ -3429,6 +3429,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     String jsonKey,
     String date,
     String path, {
+    String? caseHistoryPath,
     String stage = "",
   }) {
     if (!_defaultsSet) {
@@ -3441,6 +3442,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
+    RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'stage', stage);
   }
 
@@ -3473,6 +3475,13 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   set path(String value) => RealmObjectBase.set(this, 'path', value);
 
   @override
+  String? get caseHistoryPath =>
+      RealmObjectBase.get<String>(this, 'caseHistoryPath') as String?;
+  @override
+  set caseHistoryPath(String? value) =>
+      RealmObjectBase.set(this, 'caseHistoryPath', value);
+
+  @override
   String get stage => RealmObjectBase.get<String>(this, 'stage') as String;
   @override
   set stage(String value) => RealmObjectBase.set(this, 'stage', value);
@@ -3495,6 +3504,8 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
+      SchemaProperty('caseHistoryPath', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('stage', RealmPropertyType.string),
     ]);
   }
