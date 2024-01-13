@@ -400,6 +400,7 @@ class _FieldsDB {
   late List<_TabsDB> tabs;
   late List<_AddOnDB> addOns;
   late _SalesmanPayoutDB? salesmanPayout;
+  late String docId;
 
   @Backlink(#fields)
   late Iterable<_SubStagesDB> linkedSubStages;
