@@ -16,6 +16,7 @@ class _LeadApplicationDB {
   late String customerUUID = "";
   late String applicationId = "";
   late String applicantId = "";
+  late String? caseHistoryPath;
   late _LeadHeaderCardDB? header;
   late List<_PrimaryStagesDB> stages;
   late List<_SecondaryApplicantsDB> coApplicants;
@@ -520,7 +521,6 @@ class _NudgeHeaderDB {
   late String jsonKey;
   late String date;
   late String path;
-  late String? caseHistoryPath;
   late String stage = "";
 }
 

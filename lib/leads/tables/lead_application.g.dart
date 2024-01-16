@@ -22,6 +22,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String customerUUID = "",
     String applicationId = "",
     String applicantId = "",
+    String? caseHistoryPath,
     LeadHeaderCardDB? header,
     bool isActive = false,
     Iterable<PrimaryStagesDB> stages = const [],
@@ -55,6 +56,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'customerUUID', customerUUID);
     RealmObjectBase.set(this, 'applicationId', applicationId);
     RealmObjectBase.set(this, 'applicantId', applicantId);
+    RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
@@ -136,6 +138,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
+  String? get caseHistoryPath =>
+      RealmObjectBase.get<String>(this, 'caseHistoryPath') as String?;
+  @override
+  set caseHistoryPath(String? value) =>
+      RealmObjectBase.set(this, 'caseHistoryPath', value);
+
+  @override
   LeadHeaderCardDB? get header =>
       RealmObjectBase.get<LeadHeaderCardDB>(this, 'header')
           as LeadHeaderCardDB?;
@@ -205,6 +214,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('customerUUID', RealmPropertyType.string),
       SchemaProperty('applicationId', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
+      SchemaProperty('caseHistoryPath', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('header', RealmPropertyType.object,
           optional: true, linkTarget: 'LeadHeaderCardDB'),
       SchemaProperty('stages', RealmPropertyType.object,
@@ -3437,7 +3448,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     String jsonKey,
     String date,
     String path, {
-    String? caseHistoryPath,
     String stage = "",
   }) {
     if (!_defaultsSet) {
@@ -3450,7 +3460,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
-    RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'stage', stage);
   }
 
@@ -3483,13 +3492,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   set path(String value) => RealmObjectBase.set(this, 'path', value);
 
   @override
-  String? get caseHistoryPath =>
-      RealmObjectBase.get<String>(this, 'caseHistoryPath') as String?;
-  @override
-  set caseHistoryPath(String? value) =>
-      RealmObjectBase.set(this, 'caseHistoryPath', value);
-
-  @override
   String get stage => RealmObjectBase.get<String>(this, 'stage') as String;
   @override
   set stage(String value) => RealmObjectBase.set(this, 'stage', value);
@@ -3512,8 +3514,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
-      SchemaProperty('caseHistoryPath', RealmPropertyType.string,
-          optional: true),
       SchemaProperty('stage', RealmPropertyType.string),
     ]);
   }
