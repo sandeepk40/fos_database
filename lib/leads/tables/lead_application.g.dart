@@ -22,6 +22,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String customerUUID = "",
     String applicationId = "",
     String applicantId = "",
+    String? caseHistoryPath,
     LeadHeaderCardDB? header,
     bool isActive = false,
     Iterable<PrimaryStagesDB> stages = const [],
@@ -55,6 +56,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'customerUUID', customerUUID);
     RealmObjectBase.set(this, 'applicationId', applicationId);
     RealmObjectBase.set(this, 'applicantId', applicantId);
+    RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
@@ -136,6 +138,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
+  String? get caseHistoryPath =>
+      RealmObjectBase.get<String>(this, 'caseHistoryPath') as String?;
+  @override
+  set caseHistoryPath(String? value) =>
+      RealmObjectBase.set(this, 'caseHistoryPath', value);
+
+  @override
   LeadHeaderCardDB? get header =>
       RealmObjectBase.get<LeadHeaderCardDB>(this, 'header')
           as LeadHeaderCardDB?;
@@ -205,6 +214,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('customerUUID', RealmPropertyType.string),
       SchemaProperty('applicationId', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
+      SchemaProperty('caseHistoryPath', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('header', RealmPropertyType.object,
           optional: true, linkTarget: 'LeadHeaderCardDB'),
       SchemaProperty('stages', RealmPropertyType.object,
@@ -2496,6 +2507,7 @@ class FieldsDB extends _FieldsDB
     bool isVerified,
     String suffixHelperText,
     String iconTemplate,
+    String docId,
     bool isActive, {
     SalesmanPayoutDB? salesmanPayout,
     Iterable<String> fieldRules = const [],
@@ -2526,6 +2538,7 @@ class FieldsDB extends _FieldsDB
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
     RealmObjectBase.set(this, 'salesmanPayout', salesmanPayout);
+    RealmObjectBase.set(this, 'docId', docId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<String>>(
         this, 'fieldRules', RealmList<String>(fieldRules));
@@ -2715,6 +2728,11 @@ class FieldsDB extends _FieldsDB
       RealmObjectBase.set(this, 'salesmanPayout', value);
 
   @override
+  String get docId => RealmObjectBase.get<String>(this, 'docId') as String;
+  @override
+  set docId(String value) => RealmObjectBase.set(this, 'docId', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -2773,6 +2791,7 @@ class FieldsDB extends _FieldsDB
           linkTarget: 'AddOnDB', collectionType: RealmCollectionType.list),
       SchemaProperty('salesmanPayout', RealmPropertyType.object,
           optional: true, linkTarget: 'SalesmanPayoutDB'),
+      SchemaProperty('docId', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedSubStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'fields',

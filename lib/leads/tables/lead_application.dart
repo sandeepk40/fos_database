@@ -16,6 +16,7 @@ class _LeadApplicationDB {
   late String customerUUID = "";
   late String applicationId = "";
   late String applicantId = "";
+  late String? caseHistoryPath;
   late _LeadHeaderCardDB? header;
   late List<_PrimaryStagesDB> stages;
   late List<_SecondaryApplicantsDB> coApplicants;
@@ -400,6 +401,7 @@ class _FieldsDB {
   late List<_TabsDB> tabs;
   late List<_AddOnDB> addOns;
   late _SalesmanPayoutDB? salesmanPayout;
+  late String docId;
 
   @Backlink(#fields)
   late Iterable<_SubStagesDB> linkedSubStages;
