@@ -30,7 +30,8 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   List<CollectionsNotificationsDB> fetchReceivedNotifications(
       DateTime nDaysBeforeDate) {
     final notificationData = realm.query<CollectionsNotificationsDB>(
-        r'notificationTime >= $0 SORT (notificationTime DESC)', [nDaysBeforeDate]).toList();
+        r'notificationTime >= $0 SORT (notificationTime DESC)',
+        [nDaysBeforeDate]).toList();
     return notificationData;
   }
 
