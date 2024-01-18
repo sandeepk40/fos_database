@@ -1,11 +1,12 @@
 import "package:realm/realm.dart";
 
+import "../../utils/core_db_util.dart";
 import "models/constants.dart";
 import "tables/collect_payment_receipt_no_db.dart";
 import "tables/ptp_mom_config_collections_data_db.dart";
 import "tables/ptp_mom_disposition_data_db.dart";
 
-abstract class PTPMOMMasterDataDBSource {
+abstract class PTPMOMMasterDataDBSource with CoreDBUtil {
   bool storeDispositionData(List<PTPMOMDispositionDataDB> dispositionDb);
 
   bool storeConfigCollectionsData(
@@ -27,11 +28,10 @@ abstract class PTPMOMMasterDataDBSource {
 }
 
 class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
-  late Realm realm;
+  final Realm _realm;
 
-  PTPMOMMasterDataDBSourceImpl({Realm? realm, required int buildNumber}) {
-    this.realm = realm ??
-        Realm(Configuration.local(
+  PTPMOMMasterDataDBSourceImpl({required int buildNumber})
+      : _realm = Realm(Configuration.local(
           [
             PTPMOMDispositionDataDB.schema,
             PTPMOMSubDispositionDataDB.schema,
@@ -41,13 +41,17 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
           ],
           schemaVersion: buildNumber,
         ));
+
+  @override
+  void close() {
+    _realm.close();
   }
 
   @override
   bool storeDispositionData(List<PTPMOMDispositionDataDB> dispositionDb) {
     try {
-      realm.write(() {
-        realm.addAll(dispositionDb, update: true);
+      _realm.write(() {
+        _realm.addAll(dispositionDb, update: true);
       });
       return true;
     } catch (err) {
@@ -59,8 +63,8 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   bool storeConfigCollectionsData(
       List<PTPMOMConfigCollectionsDataDB> configCollectionsDb) {
     try {
-      realm.write(() {
-        realm.addAll(configCollectionsDb, update: true);
+      _realm.write(() {
+        _realm.addAll(configCollectionsDb, update: true);
       });
       return true;
     } catch (err) {
@@ -70,14 +74,14 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
 
   @override
   List<PTPMOMDispositionDataDB> getDispositionData() {
-    var dispositionList = realm.all<PTPMOMDispositionDataDB>().toList();
+    var dispositionList = _realm.all<PTPMOMDispositionDataDB>().toList();
     return dispositionList;
   }
 
   @override
   List<PTPMOMConfigCollectionsDataDB> getConfigCollectionsData() {
     var configCollectionsList =
-        realm.all<PTPMOMConfigCollectionsDataDB>().toList();
+        _realm.all<PTPMOMConfigCollectionsDataDB>().toList();
     return configCollectionsList;
   }
 
@@ -85,7 +89,7 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   Future<bool> addAllAutoFinReceiptNo(
       {required List<String> allReceiptNo}) async {
     try {
-      await realm.writeAsync(() => realm.addAll<CollectPaymentReceiptNoDB>(
+      await _realm.writeAsync(() => _realm.addAll<CollectPaymentReceiptNoDB>(
           allReceiptNo.map((e) => CollectPaymentReceiptNoDB(
               e,
               InboundSyncEventDBConstants.autoFin,
@@ -100,7 +104,7 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   Future<bool> addAllFinnOneReceiptNo(
       {required List<String> allReceiptNo}) async {
     try {
-      await realm.writeAsync(() => realm.addAll<CollectPaymentReceiptNoDB>(
+      await _realm.writeAsync(() => _realm.addAll<CollectPaymentReceiptNoDB>(
           allReceiptNo.map((e) => CollectPaymentReceiptNoDB(
               e,
               InboundSyncEventDBConstants.finnOne,
@@ -113,7 +117,7 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
 
   @override
   List<CollectPaymentReceiptNoDB> getAllAutoFinUnassignedReceiptNo() {
-    return realm.query<CollectPaymentReceiptNoDB>(
+    return _realm.query<CollectPaymentReceiptNoDB>(
         "status == \$0 AND accountType == \$1 LIMIT(6)", [
       InboundSyncEventDBConstants.unassigned,
       InboundSyncEventDBConstants.autoFin
@@ -122,7 +126,7 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
 
   @override
   List<CollectPaymentReceiptNoDB> getAllFinnOneUnassignedReceiptNo() {
-    return realm.query<CollectPaymentReceiptNoDB>(
+    return _realm.query<CollectPaymentReceiptNoDB>(
         "status == \$0 AND accountType == \$1 LIMIT(6)", [
       InboundSyncEventDBConstants.unassigned,
       InboundSyncEventDBConstants.finnOne
@@ -132,9 +136,9 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   @override
   Future<bool> updateReceiptNumbersAssigned(
       {required String receiptNumber}) async {
-    var receiptObj = realm.find<CollectPaymentReceiptNoDB>(receiptNumber);
+    var receiptObj = _realm.find<CollectPaymentReceiptNoDB>(receiptNumber);
     try {
-      await realm.writeAsync(() {
+      await _realm.writeAsync(() {
         receiptObj?.status = InboundSyncEventDBConstants.assigned;
       });
       return true;

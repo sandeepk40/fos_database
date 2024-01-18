@@ -1,8 +1,9 @@
 import "package:realm/realm.dart";
 
+import "../../utils/core_db_util.dart";
 import "tables/allocated_account_db.dart";
 
-abstract class AllocatedAccountSyncDBSource {
+abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
 
   bool clearAllocatedAccountsOldThan(DateTime date);
@@ -12,11 +13,10 @@ abstract class AllocatedAccountSyncDBSource {
 }
 
 class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
-  late Realm realm;
+  final Realm _realm;
 
-  AllocatedAccountSyncDBSourceImpl({Realm? realm, required int buildNumber}) {
-    this.realm = realm ??
-        Realm(Configuration.local(
+  AllocatedAccountSyncDBSourceImpl({required int buildNumber})
+      : _realm = Realm(Configuration.local(
           [
             AllocatedAccountDB.schema,
             ContactNumberListDB.schema,
@@ -25,6 +25,10 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
           ],
           schemaVersion: buildNumber,
         ));
+
+  @override
+  void close() {
+    _realm.close();
   }
 
   @override
@@ -34,8 +38,8 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     }
 
     try {
-      realm.write(() {
-        realm.addAll(accounts, update: true);
+      _realm.write(() {
+        _realm.addAll(accounts, update: true);
       });
       return true;
     } catch (err) {
@@ -47,10 +51,10 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   bool clearAllocatedAccountsOldThan(DateTime date) {
     try {
       List<AllocatedAccountDB> oldAccounts =
-          realm.query<AllocatedAccountDB>(r"syncDate < $0", [date]).toList();
+          _realm.query<AllocatedAccountDB>(r"syncDate < $0", [date]).toList();
       // print("Deleted: ${oldAccounts.map((e) => "${e.hpaNumber}=>${e.accountStatus}")}");
-      realm.write(() {
-        realm.deleteMany(oldAccounts);
+      _realm.write(() {
+        _realm.deleteMany(oldAccounts);
       });
       return true;
     } catch (err) {
@@ -61,6 +65,6 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   @override
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]) {
-    return realm.query<AllocatedAccountDB>(query, args).toList();
+    return _realm.query<AllocatedAccountDB>(query, args).toList();
   }
 }

@@ -1,7 +1,9 @@
 import "package:realm/realm.dart";
+
+import "../../utils/core_db_util.dart";
 import "tables/allocated_accounts_filters_db.dart";
 
-abstract class AllocatedAccountsFiltersDbDataSource {
+abstract class AllocatedAccountsFiltersDbDataSource with CoreDBUtil {
   bool saveFilters(List<AllocatedAccountsFilterDB> filterData);
 
   List<AllocatedAccountsFilterDB> fetchFilters();
@@ -9,26 +11,28 @@ abstract class AllocatedAccountsFiltersDbDataSource {
 
 class AllocatedAccountsFiltersDbDataSourceImpl
     extends AllocatedAccountsFiltersDbDataSource {
-  late Realm realm;
+  final Realm _realm;
 
-  AllocatedAccountsFiltersDbDataSourceImpl(
-      {Realm? realm, required int buildNumber}) {
-    this.realm = realm ??
-        Realm(Configuration.local(
+  AllocatedAccountsFiltersDbDataSourceImpl({required int buildNumber})
+      : _realm = Realm(Configuration.local(
           [
             AllocatedAccountsFilterDB.schema,
           ],
           schemaVersion: buildNumber,
         ));
+
+  @override
+  void close() {
+    _realm.close();
   }
 
   @override
   bool saveFilters(List<AllocatedAccountsFilterDB> filterData) {
     if (filterData.isNotEmpty) {
       try {
-        realm.write(() {
-          realm.deleteAll<AllocatedAccountsFilterDB>();
-          realm.addAll(filterData, update: true);
+        _realm.write(() {
+          _realm.deleteAll<AllocatedAccountsFilterDB>();
+          _realm.addAll(filterData, update: true);
         });
         return true;
       } catch (e) {
@@ -40,6 +44,6 @@ class AllocatedAccountsFiltersDbDataSourceImpl
 
   @override
   List<AllocatedAccountsFilterDB> fetchFilters() {
-    return realm.all<AllocatedAccountsFilterDB>().toList();
+    return _realm.all<AllocatedAccountsFilterDB>().toList();
   }
 }

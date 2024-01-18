@@ -1,12 +1,13 @@
 import "package:realm/realm.dart";
 
+import "../../utils/core_db_util.dart";
 import "models/constants.dart";
 import "tables/collect_payment_db.dart";
 import "tables/collect_payment_receipt_no_db.dart";
 import "tables/outbound_sync_event_db.dart";
 import "tables/record_ptp_db.dart";
 
-abstract class OutboundSyncEventDBSource {
+abstract class OutboundSyncEventDBSource with CoreDBUtil {
   // Future<bool> deleteAllOutboundSyncEvent();
 
   List<OutboundSyncEventDB> getPendingSyncEvents();
@@ -32,11 +33,10 @@ abstract class OutboundSyncEventDBSource {
 }
 
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
-  late Realm realm;
+  final Realm _realm;
 
-  OutboundSyncEventDBSourceImpl({Realm? realm, required int buildNumber}) {
-    this.realm = realm ??
-        Realm(Configuration.local(
+  OutboundSyncEventDBSourceImpl({required int buildNumber})
+      : _realm = Realm(Configuration.local(
           [
             OutboundSyncEventDB.schema,
             RecordPtpDB.schema,
@@ -48,6 +48,10 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
           ],
           schemaVersion: buildNumber,
         ));
+
+  @override
+  void close() {
+    _realm.close();
   }
 
   // @override
@@ -104,7 +108,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
 
   @override
   List<OutboundSyncEventDB> getPendingSyncEvents() {
-    return realm.query<OutboundSyncEventDB>(
+    return _realm.query<OutboundSyncEventDB>(
         "syncStatus == \$0", [OutboundSyncEventDBConstants.created]).toList();
   }
 
@@ -114,9 +118,9 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
       required String syncStatus,
       String? syncError}) async {
     try {
-      OutboundSyncEventDB? event = realm.find<OutboundSyncEventDB>(id);
+      OutboundSyncEventDB? event = _realm.find<OutboundSyncEventDB>(id);
       if (event != null) {
-        await realm.writeAsync(() {
+        await _realm.writeAsync(() {
           event.syncStatus = syncStatus;
           event.syncError = syncError;
         });
@@ -131,15 +135,15 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
 
   @override
   RecordPtpDB? getPtpRecord({required String id}) {
-    return realm.find<RecordPtpDB>(id);
+    return _realm.find<RecordPtpDB>(id);
   }
 
   @override
   Future<bool> addPtpRecord({required RecordPtpDB dbModel}) async {
     try {
-      await realm.writeAsync(() {
-        realm.add(dbModel);
-        realm.add(OutboundSyncEventDB(
+      await _realm.writeAsync(() {
+        _realm.add(dbModel);
+        _realm.add(OutboundSyncEventDB(
             dbModel.id,
             OutboundSyncEventDBConstants.ptp,
             OutboundSyncEventDBConstants.created));
@@ -171,15 +175,15 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
 
   @override
   CollectPaymentDB? getCollectPayment({required String id}) {
-    return realm.find<CollectPaymentDB>(id);
+    return _realm.find<CollectPaymentDB>(id);
   }
 
   @override
   Future<bool> addCollectPayment({required CollectPaymentDB dbModel}) async {
     try {
-      await realm.writeAsync(() {
-        realm.add(dbModel);
-        realm.add(OutboundSyncEventDB(
+      await _realm.writeAsync(() {
+        _realm.add(dbModel);
+        _realm.add(OutboundSyncEventDB(
             dbModel.id,
             OutboundSyncEventDBConstants.payment,
             OutboundSyncEventDBConstants.created));
@@ -192,11 +196,11 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
 
   @override
   List<CollectPaymentDB> unSyncCollectPayments() {
-    List<OutboundSyncEventDB> events = realm.query<OutboundSyncEventDB>(
+    List<OutboundSyncEventDB> events = _realm.query<OutboundSyncEventDB>(
         r"syncStatus == $0", [OutboundSyncEventDBConstants.created]).toList();
     List<CollectPaymentDB> collectPayments = [];
     for (var event in events) {
-      var collectPayment = realm.find<CollectPaymentDB>(event.id);
+      var collectPayment = _realm.find<CollectPaymentDB>(event.id);
       if (collectPayment != null) {
         collectPayments.add(collectPayment);
       }
@@ -224,9 +228,9 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   Future<bool> updateReceiptNoToAssigned({required String receiptNo}) async {
     try {
       CollectPaymentReceiptNoDB? dbModel =
-          realm.find<CollectPaymentReceiptNoDB>(receiptNo);
+          _realm.find<CollectPaymentReceiptNoDB>(receiptNo);
       if (dbModel != null) {
-        await realm.writeAsync(() {
+        await _realm.writeAsync(() {
           dbModel.status = InboundSyncEventDBConstants.assigned;
         });
       }

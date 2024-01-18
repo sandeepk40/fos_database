@@ -1,8 +1,9 @@
-import "dart:core";
 import "package:realm/realm.dart";
+
+import "../../utils/core_db_util.dart";
 import "tables/collections_notifications_db.dart";
 
-abstract class NotificationsDbDataSource {
+abstract class NotificationsDbDataSource with CoreDBUtil {
   List<CollectionsNotificationsDB> fetchReceivedNotifications(
       DateTime nDaysBeforeDate);
 
@@ -16,21 +17,25 @@ abstract class NotificationsDbDataSource {
 }
 
 class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
-  late Realm realm;
+  final Realm _realm;
 
-  NotificationsDbDataSourceImpl({Realm? realm, required int buildNumber}) {
-    this.realm = realm ??
-        Realm(Configuration.local(
+  NotificationsDbDataSourceImpl({required int buildNumber})
+      : _realm = Realm(Configuration.local(
           [CollectionsNotificationsDB.schema],
           schemaVersion: buildNumber,
         ));
+
+  @override
+  void close() {
+    _realm.close();
   }
 
   @override
   List<CollectionsNotificationsDB> fetchReceivedNotifications(
       DateTime nDaysBeforeDate) {
-    final notificationData = realm.query<CollectionsNotificationsDB>(
-        r'notificationTime >= $0 SORT (notificationTime DESC)', [nDaysBeforeDate]).toList();
+    final notificationData = _realm.query<CollectionsNotificationsDB>(
+        r'notificationTime >= $0 SORT (notificationTime DESC)',
+        [nDaysBeforeDate]).toList();
     return notificationData;
   }
 
@@ -41,8 +46,8 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
 
     try {
-      realm.write(() {
-        realm.addAll(notifications, update: true);
+      _realm.write(() {
+        _realm.addAll(notifications, update: true);
       });
       return true;
     } catch (err) {
@@ -53,10 +58,10 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   @override
   Future<bool> markNotificationsAsRead(String notificationId) async {
     CollectionsNotificationsDB? event =
-        realm.find<CollectionsNotificationsDB>(notificationId);
+        _realm.find<CollectionsNotificationsDB>(notificationId);
     try {
       if (event != null) {
-        await realm.writeAsync(() {
+        await _realm.writeAsync(() {
           event.isNotificationRead = true;
         });
       }
@@ -69,11 +74,11 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   @override
   bool deleteOldNotifications(DateTime lastNDays) {
     try {
-      List<CollectionsNotificationsDB> oldNotifications = realm
+      List<CollectionsNotificationsDB> oldNotifications = _realm
           .query<CollectionsNotificationsDB>(
               r"notificationTime < $0", [lastNDays]).toList();
-      realm.write(() {
-        realm.deleteMany(oldNotifications);
+      _realm.write(() {
+        _realm.deleteMany(oldNotifications);
       });
       return true;
     } catch (err) {
@@ -86,7 +91,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     var formedQuery = "isNotificationRead == false";
     if (formedQuery.isNotEmpty) {
       final notificationCount =
-          realm.query<CollectionsNotificationsDB>(formedQuery).toList().length;
+          _realm.query<CollectionsNotificationsDB>(formedQuery).toList().length;
       return notificationCount;
     }
     return null;
