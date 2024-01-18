@@ -119,7 +119,5 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<CustomerSegmentMasterDB> queryCustomerSegmentMasterDB();
 
-  List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentName(String customerSegmentName);
-
   List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(String customerSegmentCode);
 }
