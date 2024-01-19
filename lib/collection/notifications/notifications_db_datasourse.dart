@@ -23,7 +23,9 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       : _realm = Realm(Configuration.local(
           [CollectionsNotificationsDB.schema],
           schemaVersion: buildNumber,
-        ));
+        )) {
+    openRealms.add(_realm);
+  }
 
   @override
   void close() {

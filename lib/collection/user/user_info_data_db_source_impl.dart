@@ -18,7 +18,9 @@ class UserInfoDataDBSourceImpl implements UserInfoDataDBSource {
             UserInfoData.schema,
           ],
           schemaVersion: buildNumber,
-        ));
+        )) {
+    openRealms.add(_realm);
+  }
 
   @override
   void close() {

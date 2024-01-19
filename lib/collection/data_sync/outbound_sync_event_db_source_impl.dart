@@ -47,7 +47,9 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             CollectPaymentReceiptNoDB.schema,
           ],
           schemaVersion: buildNumber,
-        ));
+        )) {
+    openRealms.add(_realm);
+  }
 
   @override
   void close() {

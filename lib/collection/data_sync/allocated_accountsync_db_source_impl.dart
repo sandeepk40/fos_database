@@ -24,7 +24,9 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
             PaymentHistoryListDB.schema
           ],
           schemaVersion: buildNumber,
-        ));
+        )) {
+    openRealms.add(_realm);
+  }
 
   @override
   void close() {

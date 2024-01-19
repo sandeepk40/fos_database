@@ -40,7 +40,9 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
             CollectPaymentReceiptNoDB.schema,
           ],
           schemaVersion: buildNumber,
-        ));
+        )) {
+    openRealms.add(_realm);
+  }
 
   @override
   void close() {

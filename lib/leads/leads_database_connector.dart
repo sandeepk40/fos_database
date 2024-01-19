@@ -218,6 +218,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     if (kDebugMode) {
       print(_realm.config.path);
     }
+    openRealms.add(_realm);
   }
 
   @override
