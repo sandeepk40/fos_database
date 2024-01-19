@@ -304,8 +304,8 @@ class _LeadOfferCardsDB {
 
 @RealmModel()
 class _OfferDataDB {
-  @PrimaryKey()
   late ObjectId id;
+  @PrimaryKey()
   late String offerId;
   late double amountSanctioned;
   late double availUpto;

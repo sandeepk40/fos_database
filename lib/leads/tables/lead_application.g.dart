@@ -2220,8 +2220,8 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.registerFactory(OfferDataDB._);
     return const SchemaObject(
         ObjectType.realmObject, OfferDataDB, 'OfferDataDB', [
-      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('offerId', RealmPropertyType.string),
+      SchemaProperty('id', RealmPropertyType.objectid),
+      SchemaProperty('offerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('amountSanctioned', RealmPropertyType.double),
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
