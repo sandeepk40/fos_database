@@ -41,15 +41,13 @@ class DocumentReferenceMaster {
 
   Map<String, dynamic> toJson() => _$DocumentReferenceMasterToJson(this);
 
-  DocumentsReferenceMaster get dbObject => DocumentsReferenceMaster(
-        referenceId,
-        category: category,
-        subCategory: subCategory,
-        eligibleForDeferral: eligibleForDeferral,
-        autoDeferral: autoDeferral,
-        displayOnDocUploadScreen: displayOnDocUploadScreen,
-        applicationStage: applicationStage,
-        customerStage: customerStage,
-        isSystemGenerated: isSystemGenerated
-      );
+  DocumentsReferenceMaster get dbObject => DocumentsReferenceMaster(referenceId,
+      category: category,
+      subCategory: subCategory,
+      eligibleForDeferral: eligibleForDeferral,
+      autoDeferral: autoDeferral,
+      displayOnDocUploadScreen: displayOnDocUploadScreen,
+      applicationStage: applicationStage,
+      customerStage: customerStage,
+      isSystemGenerated: isSystemGenerated);
 }

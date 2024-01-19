@@ -2045,6 +2045,7 @@ class OfferDataDB extends _OfferDataDB
     double instalment,
     String assetCode,
     double processingFee,
+    double serviceCharges,
     double documentCharges,
     String emiDueDate,
     bool cpvWaiver,
@@ -2065,6 +2066,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'instalment', instalment);
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'processingFee', processingFee);
+    RealmObjectBase.set(this, 'serviceCharges', serviceCharges);
     RealmObjectBase.set(this, 'documentCharges', documentCharges);
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
@@ -2137,6 +2139,13 @@ class OfferDataDB extends _OfferDataDB
   @override
   set processingFee(double value) =>
       RealmObjectBase.set(this, 'processingFee', value);
+
+  @override
+  double get serviceCharges =>
+      RealmObjectBase.get<double>(this, 'serviceCharges') as double;
+  @override
+  set serviceCharges(double value) =>
+      RealmObjectBase.set(this, 'serviceCharges', value);
 
   @override
   double get documentCharges =>
@@ -2230,6 +2239,7 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('instalment', RealmPropertyType.double),
       SchemaProperty('assetCode', RealmPropertyType.string),
       SchemaProperty('processingFee', RealmPropertyType.double),
+      SchemaProperty('serviceCharges', RealmPropertyType.double),
       SchemaProperty('documentCharges', RealmPropertyType.double),
       SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('cpvWaiver', RealmPropertyType.bool),
