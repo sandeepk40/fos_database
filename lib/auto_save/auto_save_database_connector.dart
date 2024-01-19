@@ -14,8 +14,7 @@ abstract class AutoSaveDatabaseConnector with CoreDBUtil {
   bool deleteAutoSavedValuesByStage(
       {required String applicantId, required String stage});
 
-  bool deleteAutoSavedValuesByUniqueId(
-      {required String uniqueId});
+  bool deleteAutoSavedValuesByUniqueId({required String uniqueId});
 }
 
 class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
@@ -23,7 +22,9 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
 
   AutoSaveDatabaseConnectorImpl({required int buildNumber})
       : _realm = Realm(Configuration.local([AutoSaveDB.schema],
-      schemaVersion: buildNumber));
+            schemaVersion: buildNumber)) {
+    openRealms.add(_realm);
+  }
 
   @override
   void close() {
@@ -69,11 +70,11 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
       {required String applicantId, required String stage}) {
     try {
       final autoSavedValuesByStage =
-      _getAutoSaveValuesByStage(applicantId: applicantId, stage: stage);
+          _getAutoSaveValuesByStage(applicantId: applicantId, stage: stage);
       _realm.write(() => {
-        if (autoSavedValuesByStage.isNotEmpty)
-          _realm.deleteMany(autoSavedValuesByStage),
-      });
+            if (autoSavedValuesByStage.isNotEmpty)
+              _realm.deleteMany(autoSavedValuesByStage),
+          });
       return true;
     } catch (e) {
       return false;
@@ -81,15 +82,12 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
   }
 
   @override
-  bool deleteAutoSavedValuesByUniqueId(
-      {required String uniqueId}) {
+  bool deleteAutoSavedValuesByUniqueId({required String uniqueId}) {
     try {
       AutoSaveDB? autoSavedValue = getAutoSaveValue(uniqueId: uniqueId);
       _realm.write(() => {
-        if (autoSavedValue != null){
-          _realm.delete(autoSavedValue)
-        }
-      });
+            if (autoSavedValue != null) {_realm.delete(autoSavedValue)}
+          });
       return true;
     } catch (e) {
       return false;
