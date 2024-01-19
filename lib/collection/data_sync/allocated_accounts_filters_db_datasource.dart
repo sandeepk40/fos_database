@@ -19,7 +19,9 @@ class AllocatedAccountsFiltersDbDataSourceImpl
             AllocatedAccountsFilterDB.schema,
           ],
           schemaVersion: buildNumber,
-        ));
+        )) {
+    openRealms.add(_realm);
+  }
 
   @override
   void close() {
