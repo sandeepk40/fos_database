@@ -90,9 +90,11 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   @override
   int? getUnReadNotificationCount(DateTime lastNDays) {
-    return _realm.query<CollectionsNotificationsDB>(
-        r'notificationTime >= $0 AND isNotificationRead == $1 ',
-        [lastNDays, false]).toList().length;
+    return _realm
+        .query<CollectionsNotificationsDB>(
+            r'notificationTime >= $0 AND isNotificationRead == $1 ',
+            [lastNDays, false])
+        .toList()
+        .length;
   }
-
 }
