@@ -315,6 +315,7 @@ class _OfferDataDB {
   late double instalment;
   late String assetCode;
   late double processingFee;
+  late double serviceCharges;
   late double documentCharges;
   late String emiDueDate;
   late bool cpvWaiver;

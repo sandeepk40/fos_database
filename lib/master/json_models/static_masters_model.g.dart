@@ -135,10 +135,29 @@ CustomerSegmentModel _$CustomerSegmentModelFromJson(
     CustomerSegmentModel(
       code: json['code'] as String?,
       name: json['name'] as String?,
+      subSegments: (json['subSegment'] as List<dynamic>?)
+          ?.map((e) =>
+              CustomerSubSegmentModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$CustomerSegmentModelToJson(
         CustomerSegmentModel instance) =>
+    <String, dynamic>{
+      'code': instance.code,
+      'name': instance.name,
+      'subSegment': instance.subSegments,
+    };
+
+CustomerSubSegmentModel _$CustomerSubSegmentModelFromJson(
+        Map<String, dynamic> json) =>
+    CustomerSubSegmentModel(
+      code: json['code'] as String?,
+      name: json['name'] as String?,
+    );
+
+Map<String, dynamic> _$CustomerSubSegmentModelToJson(
+        CustomerSubSegmentModel instance) =>
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,

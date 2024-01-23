@@ -13,7 +13,7 @@ abstract class NotificationsDbDataSource with CoreDBUtil {
 
   bool deleteOldNotifications(DateTime lastNDays);
 
-  int? getUnReadNotificationCount();
+  int? getUnReadNotificationCount(DateTime lastNDays);
 }
 
 class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
@@ -23,7 +23,9 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       : _realm = Realm(Configuration.local(
           [CollectionsNotificationsDB.schema],
           schemaVersion: buildNumber,
-        ));
+        )) {
+    openRealms.add(_realm);
+  }
 
   @override
   void close() {
@@ -87,13 +89,12 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   }
 
   @override
-  int? getUnReadNotificationCount() {
-    var formedQuery = "isNotificationRead == false";
-    if (formedQuery.isNotEmpty) {
-      final notificationCount =
-          _realm.query<CollectionsNotificationsDB>(formedQuery).toList().length;
-      return notificationCount;
-    }
-    return null;
+  int? getUnReadNotificationCount(DateTime lastNDays) {
+    return _realm
+        .query<CollectionsNotificationsDB>(
+            r'notificationTime >= $0 AND isNotificationRead == $1 ',
+            [lastNDays, false])
+        .toList()
+        .length;
   }
 }
