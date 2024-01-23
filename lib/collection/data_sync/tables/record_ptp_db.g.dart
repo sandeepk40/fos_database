@@ -348,13 +348,13 @@ class RecordPtpDB extends $RecordPtpDB
 class RecordPtpFileDB extends _RecordPtpFileDB
     with RealmEntity, RealmObjectBase, RealmObject {
   RecordPtpFileDB(
-    String filePath,
-    String fileName, {
-    String? fileUrl,
+    String filePath, {
+    String? fileName,
+    String? s3Key,
   }) {
     RealmObjectBase.set(this, 'filePath', filePath);
     RealmObjectBase.set(this, 'fileName', fileName);
-    RealmObjectBase.set(this, 'fileUrl', fileUrl);
+    RealmObjectBase.set(this, 's3Key', s3Key);
   }
 
   RecordPtpFileDB._();
@@ -366,16 +366,15 @@ class RecordPtpFileDB extends _RecordPtpFileDB
   set filePath(String value) => RealmObjectBase.set(this, 'filePath', value);
 
   @override
-  String get fileName =>
-      RealmObjectBase.get<String>(this, 'fileName') as String;
+  String? get fileName =>
+      RealmObjectBase.get<String>(this, 'fileName') as String?;
   @override
-  set fileName(String value) => RealmObjectBase.set(this, 'fileName', value);
+  set fileName(String? value) => RealmObjectBase.set(this, 'fileName', value);
 
   @override
-  String? get fileUrl =>
-      RealmObjectBase.get<String>(this, 'fileUrl') as String?;
+  String? get s3Key => RealmObjectBase.get<String>(this, 's3Key') as String?;
   @override
-  set fileUrl(String? value) => RealmObjectBase.set(this, 'fileUrl', value);
+  set s3Key(String? value) => RealmObjectBase.set(this, 's3Key', value);
 
   @override
   Stream<RealmObjectChanges<RecordPtpFileDB>> get changes =>
@@ -392,8 +391,8 @@ class RecordPtpFileDB extends _RecordPtpFileDB
     return const SchemaObject(
         ObjectType.realmObject, RecordPtpFileDB, 'RecordPtpFileDB', [
       SchemaProperty('filePath', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('fileName', RealmPropertyType.string),
-      SchemaProperty('fileUrl', RealmPropertyType.string, optional: true),
+      SchemaProperty('fileName', RealmPropertyType.string, optional: true),
+      SchemaProperty('s3Key', RealmPropertyType.string, optional: true),
     ]);
   }
 }
