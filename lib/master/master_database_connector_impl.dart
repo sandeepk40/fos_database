@@ -11,6 +11,7 @@ import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
+import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
@@ -47,7 +48,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           CropTypeMasterDB.schema,
           ConstitutionMasterDB.schema,
           MaritalStatusMasterDB.schema,
-          EducationalQualificationMasterDB.schema
+          EducationalQualificationMasterDB.schema,
+          CustomerSegmentMasterDB.schema,
+          CustomerSubSegmentMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -525,4 +528,20 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<ConstitutionMasterDB> queryConstitutionMasterDB() =>
       _realm.all<ConstitutionMasterDB>().toList();
+
+  @override
+  List<CustomerSegmentMasterDB> queryCustomerSegmentMasterDB() =>
+      _realm.all<CustomerSegmentMasterDB>().toList();
+
+  @override
+  List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
+      String customerSegmentCode) {
+    var customerSegments = _realm
+        .query<CustomerSegmentMasterDB>("code == \$0", [customerSegmentCode]);
+
+    if (customerSegments.isNotEmpty) {
+      return customerSegments.first.subSegments;
+    }
+    return [];
+  }
 }

@@ -5,9 +5,11 @@ import "tables/allocated_account_db.dart";
 
 abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
-
   bool clearAllocatedAccountsOldThan(DateTime date);
-
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus});
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]);
 }
@@ -68,5 +70,28 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]) {
     return _realm.query<AllocatedAccountDB>(query, args).toList();
+  }
+
+  @override
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus}) async {
+    try {
+      AllocatedAccountDB? allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(hpaNumber);
+      await _realm.writeAsync(() {
+        if (contactNumberId != null) {
+          for (var e in allocatedAccountDB?.contactNumberDBList ?? []) {
+            if (e.primaryBorrowerContactNumberId == contactNumberId) {
+              e.invalidContactNumber = invalidContactNumberStatus;
+            }
+          }
+        }
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 }
