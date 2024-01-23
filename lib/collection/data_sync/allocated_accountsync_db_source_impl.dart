@@ -10,6 +10,10 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]);
+
+  Future<bool> updatePaymentHistory(PaymentHistoryDataDB paymentHistoryData);
+
+  List<String> getHPANumbersWithNoPaymentHistory();
 }
 
 class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
@@ -21,7 +25,10 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
             AllocatedAccountDB.schema,
             ContactNumberListDB.schema,
             ContactAddressListDB.schema,
-            PaymentHistoryListDB.schema
+            PaymentHistoryDataDB.schema,
+            PaymentHistoryDB.schema,
+            DenominationDB.schema,
+            TransactionDetailDB.schema,
           ],
           schemaVersion: buildNumber,
         ));
@@ -66,5 +73,28 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]) {
     return _realm.query<AllocatedAccountDB>(query, args).toList();
+  }
+
+  @override
+  Future<bool> updatePaymentHistory(
+      PaymentHistoryDataDB paymentHistoryData) async {
+    try {
+      final allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(paymentHistoryData.hpaNo);
+      await _realm.writeAsync(() {
+        allocatedAccountDB?.paymentHistoryDataDB = paymentHistoryData;
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  List<String> getHPANumbersWithNoPaymentHistory() {
+    return _realm
+        .query<AllocatedAccountDB>("paymentHistoryDataDB == \$0", [null])
+        .map((e) => e.hpaNumber)
+        .toList();
   }
 }
