@@ -161,9 +161,9 @@ class CustomerSegmentModel {
 
   Map<String, dynamic> toJson() => _$CustomerSegmentModelToJson(this);
 
-  CustomerSegmentMasterDB get dbObject =>
-      CustomerSegmentMasterDB(code, name: name, subSegments: subSegments
-          ?.map((e) => e.dbObject).toList() ?? []);
+  CustomerSegmentMasterDB get dbObject => CustomerSegmentMasterDB(code,
+      name: name,
+      subSegments: subSegments?.map((e) => e.dbObject).toList() ?? []);
 }
 
 @JsonSerializable()

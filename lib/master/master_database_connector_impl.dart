@@ -534,14 +534,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<CustomerSegmentMasterDB>().toList();
 
   @override
-  List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode
-      (String customerSegmentCode) {
-    var customerSegments = _realm.query<CustomerSegmentMasterDB>("code == \$0", [customerSegmentCode]);
+  List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
+      String customerSegmentCode) {
+    var customerSegments = _realm
+        .query<CustomerSegmentMasterDB>("code == \$0", [customerSegmentCode]);
 
-    if(customerSegments.isNotEmpty){
+    if (customerSegments.isNotEmpty) {
       return customerSegments.first.subSegments;
     }
     return [];
-
   }
 }
