@@ -113,13 +113,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }*/
 
   @override
-  List<DealerMasterDB> queryAllDealersFromMaster() {
-    final dealers = _realm.all<DealerMasterDB>();
-    return dealers.toList();
-  }
-
-  @override
-  List<String> queryAssetNameInMaster({required String searchString}) {
+  List<String> queryAssetByNameSmartSearch({required String searchString}) {
     final assetNamesList = _realm
         .query<AssetMasterDB>("name BEGINSWITH[c] \$0", [searchString])
         .map((item) => item.name ?? "")
@@ -151,7 +145,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<DealerMasterDB> queryDealerByNameInMaster(
+  List<DealerMasterDB> queryDealersByNameSmartSearch(
       {required String searchString}) {
     final dealerNamesList = _realm.query<DealerMasterDB>(
         "name BEGINSWITH[c] \$0", [searchString]).toList()
@@ -159,18 +153,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
 
     return dealerNamesList;
-  }
-
-  @override
-  List<DealerLocationMasterDB> queryDealerByCodeInMaster(
-      {required String searchString}) {
-    final dealerCodes = _realm.query<DealerLocationMasterDB>(
-        "code BEGINSWITH[c] \$0", [searchString]).toList()
-      ..sort((a, b) {
-        return (a.name ?? "").compareTo((b.name ?? ""));
-      });
-
-    return dealerCodes;
   }
 
   @override
@@ -183,24 +165,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       });
 
     return dealerCodes;
-  }
-
-  @override
-  String queryDealerLocationCodeInMaster({required String locationName}) {
-    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
-
-    final List<List<DealerLocationMasterDB>> locations =
-        dealerDB.map((item) => item.locations).toList();
-
-    for (var element in locations) {
-      for (var element in element) {
-        if (element.name == locationName) {
-          return element.code == null ? "" : "${element.code}";
-        }
-      }
-    }
-
-    return "";
   }
 
   @override
@@ -225,7 +189,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryDealerLocationInMaster({required String dealerCode}) {
+  List<String> queryDealerLocationsListInMaster({required String dealerCode}) {
     List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
 
     final List<List<DealerLocationMasterDB>> locations = dealerDB
@@ -264,21 +228,21 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  DealerLocationMasterDB queryDealersListFromMaster(
-      {required String dealerCode}) {
+  DealerLocationMasterDB queryDealerLocationFromLocationCode(
+      {required String locationCode}) {
     DealerLocationMasterDB dealer =
         DealerLocationMasterDB("", name: "", salesmanCappingAmt: 0);
     try {
-      if (dealerCode.isNotEmpty) {
+      if (locationCode.isNotEmpty) {
         dealer = _realm
-            .query<DealerLocationMasterDB>("code == \$0", [dealerCode]).first;
+            .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;
       }
     } catch (_) {}
     return dealer;
   }
 
   @override
-  DealerLocationMasterDB? queryDealerLocationFromMaster(
+  DealerLocationMasterDB? queryDealerLocationFromLocationName(
       {required String dealerLocationName}) {
     if (dealerLocationName.isEmpty) {
       return null;
@@ -500,13 +464,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster() {
     final industryTypeList = _realm.all<IndustryTypeMasterDB>();
     return industryTypeList.toList();
-  }
-
-  @override
-  DealerMasterDB queryDealerNameFromMaster({required String dealerCode}) {
-    RealmResults<DealerMasterDB> dealer =
-        _realm.query<DealerMasterDB>("code == \$0", [dealerCode]);
-    return dealer.isNotEmpty ? dealer.first : DealerMasterDB("");
   }
 
   @override

@@ -1,4 +1,3 @@
-import "package:database/master/tables/constitution_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -6,6 +5,7 @@ import "tables/add_on_products_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
 import "tables/city_district_state_master.dart";
+import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
 import "tables/customer_segment_master.dart";
@@ -29,27 +29,20 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<String> queryDistrictNameInMaster({required String searchString});*/
 
-  List<DealerMasterDB> queryAllDealersFromMaster();
-
   AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
       {required String searchString});
 
-  List<String> queryAssetNameInMaster({required String searchString});
+  List<String> queryAssetByNameSmartSearch({required String searchString});
 
   String queryAssetNameWithCodeInMaster({required String assetCode});
 
-  List<DealerMasterDB> queryDealerByNameInMaster(
-      {required String searchString});
-
-  List<DealerLocationMasterDB> queryDealerByCodeInMaster(
+  List<DealerMasterDB> queryDealersByNameSmartSearch(
       {required String searchString});
 
   List<DealerMasterDB> queryDealersByCodeSmartSearch(
       {required String searchString});
 
-  List<String> queryDealerLocationInMaster({required String dealerCode});
-
-  String queryDealerLocationCodeInMaster({required String locationName});
+  List<String> queryDealerLocationsListInMaster({required String dealerCode});
 
   String queryDealerLocationBasedOnCodeInMaster({required String locationCode});
 
@@ -59,12 +52,10 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   DealerMasterDB? queryDealerBasedOnCodeFromMaster(
       {required String dealerCode});
 
-  DealerLocationMasterDB queryDealersListFromMaster(
-      {required String dealerCode});
+  DealerLocationMasterDB queryDealerLocationFromLocationCode(
+      {required String locationCode});
 
-  DealerMasterDB queryDealerNameFromMaster({required String dealerCode});
-
-  DealerLocationMasterDB? queryDealerLocationFromMaster(
+  DealerLocationMasterDB? queryDealerLocationFromLocationName(
       {required String dealerLocationName});
 
   String queryNEFTCodeFromMasterWithUUID({required String uuid});
