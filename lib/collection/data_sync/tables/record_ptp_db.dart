@@ -52,6 +52,6 @@ class _RecordPtpFileDB {
   @PrimaryKey()
   late String filePath;
 
-  late String fileName;
-  late String? fileUrl;
+  late String? fileName;
+  late String? s3Key;
 }

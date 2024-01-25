@@ -15,6 +15,9 @@ abstract class OutboundSyncEventDBSource with CoreDBUtil {
   Future<bool> updateSyncEvent(
       {required String id, required String syncStatus, String? syncError});
 
+  Future<bool> updateFileDB(
+      {required String filePath, String? fileName, String? s3Key});
+
   RecordPtpDB? getPtpRecord({required String id});
 
   Future<bool> addPtpRecord({required RecordPtpDB dbModel});
@@ -238,6 +241,23 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
       }
       return true;
     } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> updateFileDB(
+      {required String filePath, String? fileName, String? s3Key}) async {
+    try {
+      RecordPtpFileDB? ptpFileDB = _realm.find<RecordPtpFileDB>(filePath);
+      if (ptpFileDB != null) {
+        await _realm.writeAsync(() {
+          ptpFileDB.fileName = fileName;
+          ptpFileDB.s3Key = s3Key;
+        });
+      }
+      return true;
+    } catch (err) {
       return false;
     }
   }
