@@ -63,6 +63,7 @@ class _AllocatedAccountDB {
   late double? totalOverdue;
   late bool? isIndividual;
   late String? entityName;
+  late String? superVisorVisitStatus;
   late List<_ContactNumberListDB> contactNumberDBList;
   late List<_ContactAddressListDB> contactAddressDBList;
   late _PaymentHistoryDataDB? paymentHistoryDataDB;

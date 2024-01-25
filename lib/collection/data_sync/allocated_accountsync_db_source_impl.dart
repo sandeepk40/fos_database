@@ -9,7 +9,8 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
-      bool? invalidContactNumberStatus});
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus});
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]);
 
@@ -83,7 +84,8 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
-      bool? invalidContactNumberStatus}) async {
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) async {
     try {
       AllocatedAccountDB? allocatedAccountDB =
           _realm.find<AllocatedAccountDB>(hpaNumber);
@@ -94,6 +96,9 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
               e.invalidContactNumber = invalidContactNumberStatus;
             }
           }
+        }
+        if (superVisorVisitStatus != null) {
+          allocatedAccountDB?.superVisorVisitStatus = superVisorVisitStatus;
         }
       });
       return true;
