@@ -320,6 +320,8 @@ class _OfferDataDB {
   late String emiDueDate;
   late bool cpvWaiver;
   late bool uwApprovalStatus;
+  late bool isDeviationConditionsSubmitted;
+  late bool needsUnderwriterApproval;
   late double stampDutyCharges;
   late _CpvObjectDB? cpvObjectDB;
   late List<_DeviationsDB> offerDeviations;

@@ -2050,6 +2050,8 @@ class OfferDataDB extends _OfferDataDB
     String emiDueDate,
     bool cpvWaiver,
     bool uwApprovalStatus,
+    bool isDeviationConditionsSubmitted,
+    bool needsUnderwriterApproval,
     double stampDutyCharges,
     bool isActive, {
     CpvObjectDB? cpvObjectDB,
@@ -2071,6 +2073,10 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
     RealmObjectBase.set(this, 'uwApprovalStatus', uwApprovalStatus);
+    RealmObjectBase.set(
+        this, 'isDeviationConditionsSubmitted', isDeviationConditionsSubmitted);
+    RealmObjectBase.set(
+        this, 'needsUnderwriterApproval', needsUnderwriterApproval);
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
     RealmObjectBase.set(this, 'cpvObjectDB', cpvObjectDB);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -2174,6 +2180,20 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'uwApprovalStatus', value);
 
   @override
+  bool get isDeviationConditionsSubmitted =>
+      RealmObjectBase.get<bool>(this, 'isDeviationConditionsSubmitted') as bool;
+  @override
+  set isDeviationConditionsSubmitted(bool value) =>
+      RealmObjectBase.set(this, 'isDeviationConditionsSubmitted', value);
+
+  @override
+  bool get needsUnderwriterApproval =>
+      RealmObjectBase.get<bool>(this, 'needsUnderwriterApproval') as bool;
+  @override
+  set needsUnderwriterApproval(bool value) =>
+      RealmObjectBase.set(this, 'needsUnderwriterApproval', value);
+
+  @override
   double get stampDutyCharges =>
       RealmObjectBase.get<double>(this, 'stampDutyCharges') as double;
   @override
@@ -2244,6 +2264,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('cpvWaiver', RealmPropertyType.bool),
       SchemaProperty('uwApprovalStatus', RealmPropertyType.bool),
+      SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
+      SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
       SchemaProperty('cpvObjectDB', RealmPropertyType.object,
           optional: true, linkTarget: 'CpvObjectDB'),
