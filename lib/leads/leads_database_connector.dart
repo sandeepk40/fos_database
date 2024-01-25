@@ -160,7 +160,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           TabFieldsDB.schema,
           ChargeMasterDB.schema,
           PinCodeMasterDB.schema,
-          RelationshipMasterDB.schema,
           GenderMasterDB.schema,
           WithdrawReasonDB.schema,
           AddOnProductOptionMasterDB.schema,
@@ -200,6 +199,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           GenerateRepaymentScheduleDB.schema,
           RepaymentScheduleDetailDB.schema,
           CpvObjectDB.schema,
+          RelationshipMasterDB.schema,
           DeviationsDB.schema,
           ConditionsDB.schema,
           NotificationMasterDB.schema
@@ -785,8 +785,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<NotificationMasterDB> get queryAllNotification {
-    final notifications = _realm.all<NotificationMasterDB>().toList()
-      ..sort((b, a) => a.createdAt.compareTo(b.createdAt));
+    final List<NotificationMasterDB> notifications = _realm
+        .all<NotificationMasterDB>()
+        .toList()
+      ..sort((b, a) => a.createdAt!.compareTo(b.createdAt!));
     return notifications;
   }
 
