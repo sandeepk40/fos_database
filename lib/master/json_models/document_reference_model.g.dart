@@ -17,7 +17,7 @@ DocumentReferenceMaster _$DocumentReferenceMasterFromJson(
       displayOnDocUploadScreen: json['displayOnDocUploadScreen'] as bool?,
       applicationStage: json['applicationStage'] as String?,
       customerStage: json['customerStage'] as String?,
-      isSystemGenerated: json['isSystemGenerated'] as bool?,
+      systemGenerated: json['systemGenerated'] as bool?,
     );
 
 Map<String, dynamic> _$DocumentReferenceMasterToJson(
@@ -31,5 +31,5 @@ Map<String, dynamic> _$DocumentReferenceMasterToJson(
       'displayOnDocUploadScreen': instance.displayOnDocUploadScreen,
       'applicationStage': instance.applicationStage,
       'customerStage': instance.customerStage,
-      'isSystemGenerated': instance.isSystemGenerated,
+      'systemGenerated': instance.systemGenerated,
     };
