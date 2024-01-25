@@ -65,7 +65,7 @@ class _AllocatedAccountDB {
   late String? entityName;
   late List<_ContactNumberListDB> contactNumberDBList;
   late List<_ContactAddressListDB> contactAddressDBList;
-  late List<_PaymentHistoryListDB> paymentHistoryDBList;
+  late _PaymentHistoryDataDB? paymentHistoryDataDB;
 }
 
 @RealmModel()
@@ -92,12 +92,51 @@ class _ContactAddressListDB {
 }
 
 @RealmModel()
-class _PaymentHistoryListDB {
+class _PaymentHistoryDataDB {
+  @PrimaryKey()
+  late String? hpaNo;
+
+  late bool? natchStatus;
+  late String? principalPlaceForBusiness;
+  late List<_PaymentHistoryDB> paymentHistory;
+  late String? mahindraFinanceBranchAddress;
+  late String? branch;
+  late String? state;
+  late String? gstinnumber;
+}
+
+@RealmModel()
+class _PaymentHistoryDB {
   @PrimaryKey()
   late int? paymentId;
+
   late String? receiptNo;
-  late String? paymentDate;
   late double? amount;
+  late String? paymentDate;
   late String? paymentMode;
+  late List<_DenominationDB> denominationList;
   late String? mobileNo;
+  late String? instrumentNo;
+  late String? instrumentDate;
+  late String? ifscCode;
+  late List<_TransactionDetailDB> transactionDetails;
+}
+
+@RealmModel()
+class _DenominationDB {
+  @PrimaryKey()
+  late ObjectId id;
+  late String? denominationValue;
+  late int? quantity;
+  late double? total;
+}
+
+@RealmModel()
+class _TransactionDetailDB {
+  @PrimaryKey()
+  late ObjectId id;
+
+  late String? transactionType;
+  late double? transactionAmount;
+  late String? insurance;
 }
