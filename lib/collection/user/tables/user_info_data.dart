@@ -13,4 +13,5 @@ class _UserInfoData {
   late String mobileNo;
   late String reportingTo;
   late String userRole;
+  late String verticalCode;
 }

@@ -17,6 +17,7 @@ class UserInfoData extends _UserInfoData
     String mobileNo,
     String reportingTo,
     String userRole,
+    String verticalCode,
   ) {
     RealmObjectBase.set(this, 'empCode', empCode);
     RealmObjectBase.set(this, 'name', name);
@@ -26,6 +27,7 @@ class UserInfoData extends _UserInfoData
     RealmObjectBase.set(this, 'mobileNo', mobileNo);
     RealmObjectBase.set(this, 'reportingTo', reportingTo);
     RealmObjectBase.set(this, 'userRole', userRole);
+    RealmObjectBase.set(this, 'verticalCode', verticalCode);
   }
 
   UserInfoData._();
@@ -79,6 +81,13 @@ class UserInfoData extends _UserInfoData
   set userRole(String value) => RealmObjectBase.set(this, 'userRole', value);
 
   @override
+  String get verticalCode =>
+      RealmObjectBase.get<String>(this, 'verticalCode') as String;
+  @override
+  set verticalCode(String value) =>
+      RealmObjectBase.set(this, 'verticalCode', value);
+
+  @override
   Stream<RealmObjectChanges<UserInfoData>> get changes =>
       RealmObjectBase.getChanges<UserInfoData>(this);
 
@@ -99,6 +108,7 @@ class UserInfoData extends _UserInfoData
       SchemaProperty('mobileNo', RealmPropertyType.string),
       SchemaProperty('reportingTo', RealmPropertyType.string),
       SchemaProperty('userRole', RealmPropertyType.string),
+      SchemaProperty('verticalCode', RealmPropertyType.string),
     ]);
   }
 }
