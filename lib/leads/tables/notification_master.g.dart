@@ -9,23 +9,23 @@ part of 'notification_master.dart';
 class NotificationMasterDB extends _NotificationMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   NotificationMasterDB(
-    String notificationId,
-    String userId,
-    String leadId,
-    String applicantId,
-    String applicationId,
-    String customerType,
-    String notificationMessage,
-    String notificationTitle,
-    String callBackType,
-    String cpcName,
-    String cpcCode,
-    String customerName,
-    DateTime createdAt,
-    bool isRead,
-    bool isActionAble,
-    String timeElapsed,
-  ) {
+    String? notificationId, {
+    String? userId,
+    String? leadId,
+    String? applicantId,
+    String? applicationId,
+    String? customerType,
+    String? notificationMessage,
+    String? notificationTitle,
+    String? callBackType,
+    String? cpcName,
+    String? cpcCode,
+    String? customerName,
+    DateTime? createdAt,
+    bool? isRead,
+    bool? isActionAble,
+    String? timeElapsed,
+  }) {
     RealmObjectBase.set(this, 'notificationId', notificationId);
     RealmObjectBase.set(this, 'userId', userId);
     RealmObjectBase.set(this, 'leadId', leadId);
@@ -47,105 +47,107 @@ class NotificationMasterDB extends _NotificationMasterDB
   NotificationMasterDB._();
 
   @override
-  String get notificationId =>
-      RealmObjectBase.get<String>(this, 'notificationId') as String;
+  String? get notificationId =>
+      RealmObjectBase.get<String>(this, 'notificationId') as String?;
   @override
-  set notificationId(String value) =>
+  set notificationId(String? value) =>
       RealmObjectBase.set(this, 'notificationId', value);
 
   @override
-  String get userId => RealmObjectBase.get<String>(this, 'userId') as String;
+  String? get userId => RealmObjectBase.get<String>(this, 'userId') as String?;
   @override
-  set userId(String value) => RealmObjectBase.set(this, 'userId', value);
+  set userId(String? value) => RealmObjectBase.set(this, 'userId', value);
 
   @override
-  String get leadId => RealmObjectBase.get<String>(this, 'leadId') as String;
+  String? get leadId => RealmObjectBase.get<String>(this, 'leadId') as String?;
   @override
-  set leadId(String value) => RealmObjectBase.set(this, 'leadId', value);
+  set leadId(String? value) => RealmObjectBase.set(this, 'leadId', value);
 
   @override
-  String get applicantId =>
-      RealmObjectBase.get<String>(this, 'applicantId') as String;
+  String? get applicantId =>
+      RealmObjectBase.get<String>(this, 'applicantId') as String?;
   @override
-  set applicantId(String value) =>
+  set applicantId(String? value) =>
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
-  String get applicationId =>
-      RealmObjectBase.get<String>(this, 'applicationId') as String;
+  String? get applicationId =>
+      RealmObjectBase.get<String>(this, 'applicationId') as String?;
   @override
-  set applicationId(String value) =>
+  set applicationId(String? value) =>
       RealmObjectBase.set(this, 'applicationId', value);
 
   @override
-  String get customerType =>
-      RealmObjectBase.get<String>(this, 'customerType') as String;
+  String? get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String?;
   @override
-  set customerType(String value) =>
+  set customerType(String? value) =>
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
-  String get notificationMessage =>
-      RealmObjectBase.get<String>(this, 'notificationMessage') as String;
+  String? get notificationMessage =>
+      RealmObjectBase.get<String>(this, 'notificationMessage') as String?;
   @override
-  set notificationMessage(String value) =>
+  set notificationMessage(String? value) =>
       RealmObjectBase.set(this, 'notificationMessage', value);
 
   @override
-  String get notificationTitle =>
-      RealmObjectBase.get<String>(this, 'notificationTitle') as String;
+  String? get notificationTitle =>
+      RealmObjectBase.get<String>(this, 'notificationTitle') as String?;
   @override
-  set notificationTitle(String value) =>
+  set notificationTitle(String? value) =>
       RealmObjectBase.set(this, 'notificationTitle', value);
 
   @override
-  String get callBackType =>
-      RealmObjectBase.get<String>(this, 'callBackType') as String;
+  String? get callBackType =>
+      RealmObjectBase.get<String>(this, 'callBackType') as String?;
   @override
-  set callBackType(String value) =>
+  set callBackType(String? value) =>
       RealmObjectBase.set(this, 'callBackType', value);
 
   @override
-  String get cpcName => RealmObjectBase.get<String>(this, 'cpcName') as String;
+  String? get cpcName =>
+      RealmObjectBase.get<String>(this, 'cpcName') as String?;
   @override
-  set cpcName(String value) => RealmObjectBase.set(this, 'cpcName', value);
+  set cpcName(String? value) => RealmObjectBase.set(this, 'cpcName', value);
 
   @override
-  String get cpcCode => RealmObjectBase.get<String>(this, 'cpcCode') as String;
+  String? get cpcCode =>
+      RealmObjectBase.get<String>(this, 'cpcCode') as String?;
   @override
-  set cpcCode(String value) => RealmObjectBase.set(this, 'cpcCode', value);
+  set cpcCode(String? value) => RealmObjectBase.set(this, 'cpcCode', value);
 
   @override
-  String get customerName =>
-      RealmObjectBase.get<String>(this, 'customerName') as String;
+  String? get customerName =>
+      RealmObjectBase.get<String>(this, 'customerName') as String?;
   @override
-  set customerName(String value) =>
+  set customerName(String? value) =>
       RealmObjectBase.set(this, 'customerName', value);
 
   @override
-  DateTime get createdAt =>
-      RealmObjectBase.get<DateTime>(this, 'createdAt') as DateTime;
+  DateTime? get createdAt =>
+      RealmObjectBase.get<DateTime>(this, 'createdAt') as DateTime?;
   @override
-  set createdAt(DateTime value) =>
+  set createdAt(DateTime? value) =>
       RealmObjectBase.set(this, 'createdAt', value);
 
   @override
-  bool get isRead => RealmObjectBase.get<bool>(this, 'isRead') as bool;
+  bool? get isRead => RealmObjectBase.get<bool>(this, 'isRead') as bool?;
   @override
-  set isRead(bool value) => RealmObjectBase.set(this, 'isRead', value);
+  set isRead(bool? value) => RealmObjectBase.set(this, 'isRead', value);
 
   @override
-  bool get isActionAble =>
-      RealmObjectBase.get<bool>(this, 'isActionAble') as bool;
+  bool? get isActionAble =>
+      RealmObjectBase.get<bool>(this, 'isActionAble') as bool?;
   @override
-  set isActionAble(bool value) =>
+  set isActionAble(bool? value) =>
       RealmObjectBase.set(this, 'isActionAble', value);
 
   @override
-  String get timeElapsed =>
-      RealmObjectBase.get<String>(this, 'timeElapsed') as String;
+  String? get timeElapsed =>
+      RealmObjectBase.get<String>(this, 'timeElapsed') as String?;
   @override
-  set timeElapsed(String value) =>
+  set timeElapsed(String? value) =>
       RealmObjectBase.set(this, 'timeElapsed', value);
 
   @override
@@ -163,22 +165,24 @@ class NotificationMasterDB extends _NotificationMasterDB
     return const SchemaObject(
         ObjectType.realmObject, NotificationMasterDB, 'NotificationMasterDB', [
       SchemaProperty('notificationId', RealmPropertyType.string,
-          primaryKey: true),
-      SchemaProperty('userId', RealmPropertyType.string),
-      SchemaProperty('leadId', RealmPropertyType.string),
-      SchemaProperty('applicantId', RealmPropertyType.string),
-      SchemaProperty('applicationId', RealmPropertyType.string),
-      SchemaProperty('customerType', RealmPropertyType.string),
-      SchemaProperty('notificationMessage', RealmPropertyType.string),
-      SchemaProperty('notificationTitle', RealmPropertyType.string),
-      SchemaProperty('callBackType', RealmPropertyType.string),
-      SchemaProperty('cpcName', RealmPropertyType.string),
-      SchemaProperty('cpcCode', RealmPropertyType.string),
-      SchemaProperty('customerName', RealmPropertyType.string),
-      SchemaProperty('createdAt', RealmPropertyType.timestamp),
-      SchemaProperty('isRead', RealmPropertyType.bool),
-      SchemaProperty('isActionAble', RealmPropertyType.bool),
-      SchemaProperty('timeElapsed', RealmPropertyType.string),
+          optional: true, primaryKey: true),
+      SchemaProperty('userId', RealmPropertyType.string, optional: true),
+      SchemaProperty('leadId', RealmPropertyType.string, optional: true),
+      SchemaProperty('applicantId', RealmPropertyType.string, optional: true),
+      SchemaProperty('applicationId', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerType', RealmPropertyType.string, optional: true),
+      SchemaProperty('notificationMessage', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('notificationTitle', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('callBackType', RealmPropertyType.string, optional: true),
+      SchemaProperty('cpcName', RealmPropertyType.string, optional: true),
+      SchemaProperty('cpcCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerName', RealmPropertyType.string, optional: true),
+      SchemaProperty('createdAt', RealmPropertyType.timestamp, optional: true),
+      SchemaProperty('isRead', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isActionAble', RealmPropertyType.bool, optional: true),
+      SchemaProperty('timeElapsed', RealmPropertyType.string, optional: true),
     ]);
   }
 }
