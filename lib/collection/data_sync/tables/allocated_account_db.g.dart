@@ -23,14 +23,19 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     int? openingDpd,
     int? currentDpd,
     bool? ccReferred,
+    DateTime? lastEmiDate,
     double? legalCharges,
     bool? forwardFlow,
+    bool? normalised,
     String? lineOfBusiness,
     String? customerName,
+    String? accountType,
     String? superVisorVisitStatus,
+    bool? fullyPaid,
     String? repoStatus,
     bool? unpaidThisMonth,
     double? totalOverdue,
+    PaymentHistoryDataDB? paymentHistoryDataDB,
     bool? preApprovedSettlementOffer,
     bool? stabilised,
     bool? thirtyPlusSixtyOnBooks,
@@ -39,27 +44,22 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     String? contractStatus,
     String? entityName,
     bool? partiallyPaid,
-    String? accountType,
-    PaymentHistoryDataDB? paymentHistoryDataDB,
-    bool? supervisorVisitNeeded,
-    bool? normalised,
-    bool? assetClassificationNPA,
-    bool? nachActive,
-    bool? isIndividual,
-    bool? fullyPaid,
-    DateTime? lastEmiDate,
     bool? lastTwoMonthNoMovement,
     String? frequency,
     bool? lastThreeMonthNoMovement,
+    bool? assetClassificationNPA,
+    bool? supervisorVisitNeeded,
     int? ageing,
     bool? approvedSettlement,
     int? dDay,
     bool? legalInitiated,
     String? clusterId,
+    bool? nachActive,
     bool? openPTP,
     bool? monthOnBook36,
     bool? brokenPTP,
     double? aic,
+    bool? isIndividual,
     double? chequeReturnCharges,
     bool? newAllocation,
     double? vehicleReleaseCharges,
@@ -82,7 +82,6 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'openingDpd', openingDpd);
     RealmObjectBase.set(this, 'currentDpd', currentDpd);
     RealmObjectBase.set(this, 'ccReferred', ccReferred);
-    RealmObjectBase.set(this, 'paymentHistoryDataDB', paymentHistoryDataDB);
     RealmObjectBase.set(this, 'lastEmiDate', lastEmiDate);
     RealmObjectBase.set(this, 'legalCharges', legalCharges);
     RealmObjectBase.set(this, 'forwardFlow', forwardFlow);
@@ -96,6 +95,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'repoStatus', repoStatus);
     RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
     RealmObjectBase.set(this, 'totalOverdue', totalOverdue);
+    RealmObjectBase.set(this, 'paymentHistoryDataDB', paymentHistoryDataDB);
     RealmObjectBase.set(
         this, 'preApprovedSettlementOffer', preApprovedSettlementOffer);
     RealmObjectBase.set(this, 'stabilised', stabilised);
@@ -585,10 +585,10 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('contactNumberDBList', RealmPropertyType.object,
           linkTarget: 'ContactNumberListDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('preApprovedSettlementOffer', RealmPropertyType.bool,
-          optional: true),
       SchemaProperty('paymentHistoryDataDB', RealmPropertyType.object,
           optional: true, linkTarget: 'PaymentHistoryDataDB'),
+      SchemaProperty('preApprovedSettlementOffer', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('stabilised', RealmPropertyType.bool, optional: true),
       SchemaProperty('thirtyPlusSixtyOnBooks', RealmPropertyType.bool,
           optional: true),
