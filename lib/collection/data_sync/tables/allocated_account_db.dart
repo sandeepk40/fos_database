@@ -114,16 +114,16 @@ class _PaymentHistoryDB {
   late double? amount;
   late String? paymentDate;
   late String? paymentMode;
-  late List<_DenominationDB> denominationList;
+  late List<_PaymentDenominationDB> denominationList;
   late String? mobileNo;
   late String? instrumentNo;
   late String? instrumentDate;
   late String? ifscCode;
-  late List<_TransactionDetailDB> transactionDetails;
+  late List<_PaymentTransactionDetailDB> transactionDetails;
 }
 
 @RealmModel()
-class _DenominationDB {
+class _PaymentDenominationDB {
   @PrimaryKey()
   late ObjectId id;
   late String? denominationValue;
@@ -132,7 +132,7 @@ class _DenominationDB {
 }
 
 @RealmModel()
-class _TransactionDetailDB {
+class _PaymentTransactionDetailDB {
   @PrimaryKey()
   late ObjectId id;
 

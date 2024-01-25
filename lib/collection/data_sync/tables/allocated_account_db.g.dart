@@ -919,8 +919,8 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     String? instrumentNo,
     String? instrumentDate,
     String? ifscCode,
-    Iterable<DenominationDB> denominationList = const [],
-    Iterable<TransactionDetailDB> transactionDetails = const [],
+    Iterable<PaymentDenominationDB> denominationList = const [],
+    Iterable<PaymentTransactionDetailDB> transactionDetails = const [],
   }) {
     RealmObjectBase.set(this, 'paymentId', paymentId);
     RealmObjectBase.set(this, 'receiptNo', receiptNo);
@@ -931,12 +931,12 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     RealmObjectBase.set(this, 'instrumentNo', instrumentNo);
     RealmObjectBase.set(this, 'instrumentDate', instrumentDate);
     RealmObjectBase.set(this, 'ifscCode', ifscCode);
-    RealmObjectBase.set<RealmList<DenominationDB>>(
-        this, 'denominationList', RealmList<DenominationDB>(denominationList));
-    RealmObjectBase.set<RealmList<TransactionDetailDB>>(
+    RealmObjectBase.set<RealmList<PaymentDenominationDB>>(this,
+        'denominationList', RealmList<PaymentDenominationDB>(denominationList));
+    RealmObjectBase.set<RealmList<PaymentTransactionDetailDB>>(
         this,
         'transactionDetails',
-        RealmList<TransactionDetailDB>(transactionDetails));
+        RealmList<PaymentTransactionDetailDB>(transactionDetails));
   }
 
   PaymentHistoryDB._();
@@ -972,11 +972,11 @@ class PaymentHistoryDB extends _PaymentHistoryDB
       RealmObjectBase.set(this, 'paymentMode', value);
 
   @override
-  RealmList<DenominationDB> get denominationList =>
-      RealmObjectBase.get<DenominationDB>(this, 'denominationList')
-          as RealmList<DenominationDB>;
+  RealmList<PaymentDenominationDB> get denominationList =>
+      RealmObjectBase.get<PaymentDenominationDB>(this, 'denominationList')
+          as RealmList<PaymentDenominationDB>;
   @override
-  set denominationList(covariant RealmList<DenominationDB> value) =>
+  set denominationList(covariant RealmList<PaymentDenominationDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -1006,11 +1006,12 @@ class PaymentHistoryDB extends _PaymentHistoryDB
   set ifscCode(String? value) => RealmObjectBase.set(this, 'ifscCode', value);
 
   @override
-  RealmList<TransactionDetailDB> get transactionDetails =>
-      RealmObjectBase.get<TransactionDetailDB>(this, 'transactionDetails')
-          as RealmList<TransactionDetailDB>;
+  RealmList<PaymentTransactionDetailDB> get transactionDetails =>
+      RealmObjectBase.get<PaymentTransactionDetailDB>(
+          this, 'transactionDetails') as RealmList<PaymentTransactionDetailDB>;
   @override
-  set transactionDetails(covariant RealmList<TransactionDetailDB> value) =>
+  set transactionDetails(
+          covariant RealmList<PaymentTransactionDetailDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -1034,7 +1035,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
       SchemaProperty('paymentDate', RealmPropertyType.string, optional: true),
       SchemaProperty('paymentMode', RealmPropertyType.string, optional: true),
       SchemaProperty('denominationList', RealmPropertyType.object,
-          linkTarget: 'DenominationDB',
+          linkTarget: 'PaymentDenominationDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('mobileNo', RealmPropertyType.string, optional: true),
       SchemaProperty('instrumentNo', RealmPropertyType.string, optional: true),
@@ -1042,15 +1043,15 @@ class PaymentHistoryDB extends _PaymentHistoryDB
           optional: true),
       SchemaProperty('ifscCode', RealmPropertyType.string, optional: true),
       SchemaProperty('transactionDetails', RealmPropertyType.object,
-          linkTarget: 'TransactionDetailDB',
+          linkTarget: 'PaymentTransactionDetailDB',
           collectionType: RealmCollectionType.list),
     ]);
   }
 }
 
-class DenominationDB extends _DenominationDB
+class PaymentDenominationDB extends _PaymentDenominationDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  DenominationDB(
+  PaymentDenominationDB(
     ObjectId id, {
     String? denominationValue,
     int? quantity,
@@ -1062,7 +1063,7 @@ class DenominationDB extends _DenominationDB
     RealmObjectBase.set(this, 'total', total);
   }
 
-  DenominationDB._();
+  PaymentDenominationDB._();
 
   @override
   ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
@@ -1087,18 +1088,19 @@ class DenominationDB extends _DenominationDB
   set total(double? value) => RealmObjectBase.set(this, 'total', value);
 
   @override
-  Stream<RealmObjectChanges<DenominationDB>> get changes =>
-      RealmObjectBase.getChanges<DenominationDB>(this);
+  Stream<RealmObjectChanges<PaymentDenominationDB>> get changes =>
+      RealmObjectBase.getChanges<PaymentDenominationDB>(this);
 
   @override
-  DenominationDB freeze() => RealmObjectBase.freezeObject<DenominationDB>(this);
+  PaymentDenominationDB freeze() =>
+      RealmObjectBase.freezeObject<PaymentDenominationDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(DenominationDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, DenominationDB, 'DenominationDB', [
+    RealmObjectBase.registerFactory(PaymentDenominationDB._);
+    return const SchemaObject(ObjectType.realmObject, PaymentDenominationDB,
+        'PaymentDenominationDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('denominationValue', RealmPropertyType.string,
           optional: true),
@@ -1108,9 +1110,9 @@ class DenominationDB extends _DenominationDB
   }
 }
 
-class TransactionDetailDB extends _TransactionDetailDB
+class PaymentTransactionDetailDB extends _PaymentTransactionDetailDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  TransactionDetailDB(
+  PaymentTransactionDetailDB(
     ObjectId id, {
     String? transactionType,
     double? transactionAmount,
@@ -1122,7 +1124,7 @@ class TransactionDetailDB extends _TransactionDetailDB
     RealmObjectBase.set(this, 'insurance', insurance);
   }
 
-  TransactionDetailDB._();
+  PaymentTransactionDetailDB._();
 
   @override
   ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
@@ -1150,19 +1152,19 @@ class TransactionDetailDB extends _TransactionDetailDB
   set insurance(String? value) => RealmObjectBase.set(this, 'insurance', value);
 
   @override
-  Stream<RealmObjectChanges<TransactionDetailDB>> get changes =>
-      RealmObjectBase.getChanges<TransactionDetailDB>(this);
+  Stream<RealmObjectChanges<PaymentTransactionDetailDB>> get changes =>
+      RealmObjectBase.getChanges<PaymentTransactionDetailDB>(this);
 
   @override
-  TransactionDetailDB freeze() =>
-      RealmObjectBase.freezeObject<TransactionDetailDB>(this);
+  PaymentTransactionDetailDB freeze() =>
+      RealmObjectBase.freezeObject<PaymentTransactionDetailDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(TransactionDetailDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, TransactionDetailDB, 'TransactionDetailDB', [
+    RealmObjectBase.registerFactory(PaymentTransactionDetailDB._);
+    return const SchemaObject(ObjectType.realmObject,
+        PaymentTransactionDetailDB, 'PaymentTransactionDetailDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('transactionType', RealmPropertyType.string,
           optional: true),
