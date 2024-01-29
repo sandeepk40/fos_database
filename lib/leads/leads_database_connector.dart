@@ -119,6 +119,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   String queryApplicantId({required String leadId});
 
+  String queryVertical({required String leadId});
+
   Future<void> addOfferToGenerateRepaymentScheduleDB(
       GenerateRepaymentScheduleDB generateRepaymentScheduleDB);
 
@@ -263,6 +265,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     final applicationData =
         _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
     return applicationData.applicantId;
+  }
+
+  @override
+  String queryVertical({required String leadId}) {
+    final applicationData =
+        _realm.query<LeadInfoDB>("leadId == \$0", [leadId]).first;
+    return applicationData.vertical ?? "";
   }
 
   @override
