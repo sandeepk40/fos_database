@@ -112,4 +112,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
       String customerSegmentCode);
+
+  List<String> queryWithdrawOptions();
+
+  List<String> queryChangeOfBusinessUnitOptions();
 }

@@ -6,6 +6,7 @@ import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
+import "tables/change_of_business_unit_master.dart";
 import "tables/charge_master.dart";
 import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
@@ -22,6 +23,7 @@ import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
+import "tables/withdraw_reason_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
@@ -50,7 +52,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           MaritalStatusMasterDB.schema,
           EducationalQualificationMasterDB.schema,
           CustomerSegmentMasterDB.schema,
-          CustomerSubSegmentMasterDB.schema
+          CustomerSubSegmentMasterDB.schema,
+          WithdrawReasonMasterDB.schema,
+          ChangeOfBusinessUnitMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -500,5 +504,26 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       return customerSegments.first.subSegments;
     }
     return [];
+  }
+
+  @override
+  List<String> queryChangeOfBusinessUnitOptions() {
+    List<ChangeOfBusinessUnitMasterDB> withdrawDB =
+        _realm.all<ChangeOfBusinessUnitMasterDB>().toList();
+
+    List<String> changeOfBusinessUnitList =
+        withdrawDB.map((option) => option.name).whereType<String>().toList();
+    return changeOfBusinessUnitList;
+  }
+
+  @override
+  List<String> queryWithdrawOptions() {
+    List<WithdrawReasonMasterDB> withdrawDB =
+        _realm.all<WithdrawReasonMasterDB>().toList();
+
+    List<String> withdrawOptionsList =
+        withdrawDB.map((option) => option.name).whereType<String>().toList();
+
+    return withdrawOptionsList;
   }
 }

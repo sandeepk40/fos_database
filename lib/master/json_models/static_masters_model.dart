@@ -1,5 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/change_of_business_unit_master.dart";
 import "../tables/constitution_master.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
@@ -9,6 +10,7 @@ import "../tables/marital_status_master.dart";
 import "../tables/poa_type_master.dart";
 import "../tables/residence_ownership_master.dart";
 import "../tables/residency_type_master.dart";
+import "../tables/withdraw_reason_master.dart";
 
 part "static_masters_model.g.dart";
 
@@ -318,6 +320,9 @@ class WithdrawReasonModel {
       _$WithdrawReasonModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$WithdrawReasonModelToJson(this);
+
+  WithdrawReasonMasterDB get dbObject =>
+      WithdrawReasonMasterDB(code, name: name);
 }
 
 @JsonSerializable()
@@ -350,6 +355,9 @@ class ChangeOfBusinessUnitModel {
       _$ChangeOfBusinessUnitModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChangeOfBusinessUnitModelToJson(this);
+
+  ChangeOfBusinessUnitMasterDB get dbObject =>
+      ChangeOfBusinessUnitMasterDB(code, name: name);
 }
 
 @JsonSerializable()

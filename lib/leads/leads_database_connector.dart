@@ -2,15 +2,16 @@ import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
 import "../master/tables/bank_master.dart";
+import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
 import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
+import "../master/tables/withdraw_reason_master.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
-import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
 import "tables/customer_detail.dart";
 import "tables/deferred_image_info.dart";
@@ -24,7 +25,6 @@ import "tables/notification_master.dart";
 import "tables/relationship_master.dart";
 import "tables/secondary_lead_source_details_master.dart";
 import "tables/secondary_lead_source_master.dart";
-import "tables/withdraw_reason.dart";
 
 abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
@@ -64,14 +64,6 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   String queryDocumentRefIdUsingCategoryAndSubCategory(
       String category, String subCategory);
-
-  void addWithdrawOptionsToDB();
-
-  List<WithdrawReasonDB> queryWithdrawOptions();
-
-  void addChangeOfBusinessUnitOptionsToDB();
-
-  List<String> queryChangeOfBusinessUnitOptions();
 
   InsuranceComboOptionMasterDB queryComboOptionFromPremiumId(String premiumId);
 
@@ -161,11 +153,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ChargeMasterDB.schema,
           PinCodeMasterDB.schema,
           GenderMasterDB.schema,
-          WithdrawReasonDB.schema,
           AddOnProductOptionMasterDB.schema,
           SecondaryLeadSourceMasterDB.schema,
           SecondaryLeadSourceDetailsMasterDB.schema,
-          ChangeOfBusinessUnitMasterDB.schema,
           LeadOfferCardsDB.schema,
           OfferDataDB.schema,
           DocumentCardDB.schema,
@@ -188,6 +178,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DeferredImageInfoDB.schema,
           CropCategoryMasterDB.schema,
           CropTypeMasterDB.schema,
+          WithdrawReasonMasterDB.schema,
+          ChangeOfBusinessUnitMasterDB.schema,
           DocumentsReferenceMaster.schema,
           BreStatusDB.schema,
           NoOfferDataDB.schema,
@@ -487,48 +479,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         DeferralReasonMasterDB("4", "Others", true),
       ], update: true);
     });
-  }
-
-  @override
-  void addWithdrawOptionsToDB() {
-    if (queryWithdrawOptions().isEmpty) {
-      _realm.write(() {
-        _realm.addAll([
-          WithdrawReasonDB("1", "Lost to Competition"),
-          WithdrawReasonDB("2", "Not Satisfied with ROI"),
-          WithdrawReasonDB("3", "Need Higher Loan Amount"),
-          WithdrawReasonDB("4", "Change of Business Unit"),
-        ], update: true);
-      });
-    }
-  }
-
-  @override
-  List<WithdrawReasonDB> queryWithdrawOptions() {
-    List<WithdrawReasonDB> withdrawOptionsList =
-        _realm.all<WithdrawReasonDB>().toList();
-    return withdrawOptionsList;
-  }
-
-  @override
-  void addChangeOfBusinessUnitOptionsToDB() {
-    if (queryChangeOfBusinessUnitOptions().isEmpty) {
-      _realm.write(() {
-        _realm.addAll([
-          ChangeOfBusinessUnitMasterDB(ObjectId(), "BLM"),
-          ChangeOfBusinessUnitMasterDB(ObjectId(), "BAU")
-        ]);
-      });
-    }
-  }
-
-  @override
-  List<String> queryChangeOfBusinessUnitOptions() {
-    List<ChangeOfBusinessUnitMasterDB> businessUnitModel =
-        _realm.all<ChangeOfBusinessUnitMasterDB>().toList();
-    List<String> businessUnitList =
-        businessUnitModel.map((element) => element.name).toList();
-    return businessUnitList;
   }
 
   @override
