@@ -1,25 +1,23 @@
 import "package:realm/realm.dart";
+import "../../utils/core_db_util.dart";
 import "tables/undeposited_payments_db.dart";
 
-abstract class UnDepositedPaymentsDbDataSource {
+abstract class UnDepositedPaymentsDbDataSource with CoreDBUtil {
   bool saveUnDepositedPayments(List<UnDepositedPaymentsDB> unDepositedPayments);
 
   List<UnDepositedPaymentsDB> fetchUnDepositedPayments();
 }
 
 class UnDepositedPaymentsDbDataSourceImpl
-    extends UnDepositedPaymentsDbDataSource {
-  late Realm realm;
+    implements UnDepositedPaymentsDbDataSource {
+  final Realm _realm;
 
-  UnDepositedPaymentsDbDataSourceImpl(
-      {Realm? realm, required int buildNumber}) {
-    this.realm = realm ??
-        Realm(Configuration.local(
-          [
-            UnDepositedPaymentsDB.schema,
-          ],
+  UnDepositedPaymentsDbDataSourceImpl({required int buildNumber})
+      : _realm = Realm(Configuration.local(
+          [UnDepositedPaymentsDB.schema],
           schemaVersion: buildNumber,
-        ));
+        )) {
+    openRealms.add(_realm);
   }
 
   @override
@@ -27,9 +25,9 @@ class UnDepositedPaymentsDbDataSourceImpl
       List<UnDepositedPaymentsDB> unDepositedPayments) {
     if (unDepositedPayments.isNotEmpty) {
       try {
-        realm.write(() {
-          realm.deleteAll<UnDepositedPaymentsDB>();
-          realm.addAll(unDepositedPayments, update: true);
+        _realm.write(() {
+          _realm.deleteAll<UnDepositedPaymentsDB>();
+          _realm.addAll(unDepositedPayments, update: true);
         });
         return true;
       } catch (e) {
@@ -41,6 +39,11 @@ class UnDepositedPaymentsDbDataSourceImpl
 
   @override
   List<UnDepositedPaymentsDB> fetchUnDepositedPayments() {
-    return realm.all<UnDepositedPaymentsDB>().toList();
+    return _realm.all<UnDepositedPaymentsDB>().toList();
+  }
+
+  @override
+  void close() {
+    _realm.close();
   }
 }
