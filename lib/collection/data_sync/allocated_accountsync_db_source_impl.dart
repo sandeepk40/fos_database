@@ -81,21 +81,6 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   }
 
   @override
-  Future<bool> updatePaymentHistory(
-      PaymentHistoryDataDB paymentHistoryData) async {
-    try {
-      final allocatedAccountDB =
-          _realm.find<AllocatedAccountDB>(paymentHistoryData.hpaNo);
-      await _realm.writeAsync(() {
-        allocatedAccountDB?.paymentHistoryDataDB = paymentHistoryData;
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  @override
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
@@ -115,6 +100,21 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         if (superVisorVisitStatus != null) {
           allocatedAccountDB?.superVisorVisitStatus = superVisorVisitStatus;
         }
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> updatePaymentHistory(
+      PaymentHistoryDataDB paymentHistoryData) async {
+    try {
+      final allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(paymentHistoryData.hpaNo);
+      await _realm.writeAsync(() {
+        allocatedAccountDB?.paymentHistoryDataDB = paymentHistoryData;
       });
       return true;
     } catch (err) {
