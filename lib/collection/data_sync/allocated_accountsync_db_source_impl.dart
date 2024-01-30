@@ -4,7 +4,7 @@ import "../../utils/core_db_util.dart";
 import "tables/allocated_account_db.dart";
 
 abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
-  bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
+  Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
   bool clearAllocatedAccountsOldThan(DateTime date);
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
@@ -44,15 +44,49 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   }
 
   @override
-  bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts) {
+  Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts) async {
     if (accounts.isEmpty) {
       return false;
     }
 
     try {
-      _realm.write(() {
+      final allocatedAccountList = _getAllocatedAccountFromHPANumbers(
+          accounts.map((e) => e.hpaNumber).toList());
+      await _clearPaymentHistoryDataDB(allocatedAccountList);
+      await _realm.writeAsync(() {
         _realm.addAll(accounts, update: true);
       });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  List<AllocatedAccountDB> _getAllocatedAccountFromHPANumbers(
+      List<String> hpaNumbers) {
+    List<AllocatedAccountDB> allocatedAccounts = [];
+    for (var hpaNumber in hpaNumbers) {
+      final allocatedAccountDB = _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (allocatedAccountDB != null) {
+        allocatedAccounts.add(allocatedAccountDB);
+      }
+    }
+    return allocatedAccounts;
+  }
+
+  Future<bool> _clearPaymentHistoryDataDB(
+      List<AllocatedAccountDB> accounts) async {
+    try {
+      for (var account in accounts) {
+        for (var paymentHistoryDB
+            in account.paymentHistoryDataDB?.paymentHistory ?? []) {
+          await _realm.writeAsync(() {
+            _realm.deleteMany(paymentHistoryDB.denominationList);
+            _realm.deleteMany(paymentHistoryDB.transactionDetails);
+            _realm.deleteMany(paymentHistoryDB);
+          });
+        }
+      }
       return true;
     } catch (err) {
       return false;
