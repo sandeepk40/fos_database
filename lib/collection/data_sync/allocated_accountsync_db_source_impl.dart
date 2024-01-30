@@ -5,12 +5,15 @@ import "tables/allocated_account_db.dart";
 
 abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
-  bool clearAllocatedAccountsOldThan(DateTime date);
+
+  Future<bool> clearAllocatedAccountsOldThan(DateTime date);
+
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
       bool? invalidContactNumberStatus,
       String? superVisorVisitStatus});
+
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]);
 
@@ -48,11 +51,8 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     if (accounts.isEmpty) {
       return false;
     }
-
     try {
-      final allocatedAccountList = _getAllocatedAccountFromHPANumbers(
-          accounts.map((e) => e.hpaNumber).toList());
-      await _clearPaymentHistoryDataDB(allocatedAccountList);
+      await _clearPaymentHistoryDataDB(accounts.map((e) => e.hpaNumber).toList());
       await _realm.writeAsync(() {
         _realm.addAll(accounts, update: true);
       });
@@ -62,29 +62,26 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     }
   }
 
-  List<AllocatedAccountDB> _getAllocatedAccountFromHPANumbers(
-      List<String> hpaNumbers) {
-    List<AllocatedAccountDB> allocatedAccounts = [];
-    for (var hpaNumber in hpaNumbers) {
-      final allocatedAccountDB = _realm.find<AllocatedAccountDB>(hpaNumber);
-      if (allocatedAccountDB != null) {
-        allocatedAccounts.add(allocatedAccountDB);
-      }
-    }
-    return allocatedAccounts;
-  }
-
   Future<bool> _clearPaymentHistoryDataDB(
-      List<AllocatedAccountDB> accounts) async {
+      List<String> hpaNumbers) async {
     try {
-      for (var account in accounts) {
-        for (var paymentHistoryDB
-            in account.paymentHistoryDataDB?.paymentHistory ?? []) {
+      for (var hpaNumber in hpaNumbers) {
+        final allocatedAccount = _realm.find<AllocatedAccountDB>(hpaNumber);
+        var paymentHistoryDataDB = allocatedAccount?.paymentHistoryDataDB;
+        if (paymentHistoryDataDB != null) {
+          for (var paymentHistoryDB
+              in paymentHistoryDataDB.paymentHistory.toList()) {
+            await _realm.writeAsync(() {
+              _realm.deleteMany(paymentHistoryDB.denominationList);
+              _realm.deleteMany(paymentHistoryDB.transactionDetails);
+              _realm.delete(paymentHistoryDB);
+            });
+          }
           await _realm.writeAsync(() {
-            _realm.deleteMany(paymentHistoryDB.denominationList);
-            _realm.deleteMany(paymentHistoryDB.transactionDetails);
-            _realm.deleteMany(paymentHistoryDB);
+            _realm.delete(paymentHistoryDataDB);
           });
+        } else {
+          // new records or no paymentHistoryData
         }
       }
       return true;
@@ -94,12 +91,13 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   }
 
   @override
-  bool clearAllocatedAccountsOldThan(DateTime date) {
+  Future<bool> clearAllocatedAccountsOldThan(DateTime date) async {
     try {
       List<AllocatedAccountDB> oldAccounts =
           _realm.query<AllocatedAccountDB>(r"syncDate < $0", [date]).toList();
       // print("Deleted: ${oldAccounts.map((e) => "${e.hpaNumber}=>${e.accountStatus}")}");
-      _realm.write(() {
+      await _clearPaymentHistoryDataDB(oldAccounts.map((e) => e.hpaNumber).toList());
+      await _realm.writeAsync(() {
         _realm.deleteMany(oldAccounts);
       });
       return true;
