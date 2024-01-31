@@ -9,10 +9,10 @@ part of 'undeposited_payments_db.dart';
 class UnDepositedPaymentsDB extends _UnDepositedPaymentsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   UnDepositedPaymentsDB(
-      String? receiptNo, {
-        String? paymentMode,
-        String? receiptDate,
-      }) {
+    String? receiptNo, {
+    String? paymentMode,
+    String? receiptDate,
+  }) {
     RealmObjectBase.set(this, 'receiptNo', receiptNo);
     RealmObjectBase.set(this, 'paymentMode', paymentMode);
     RealmObjectBase.set(this, 'receiptDate', receiptDate);
@@ -54,10 +54,10 @@ class UnDepositedPaymentsDB extends _UnDepositedPaymentsDB
     RealmObjectBase.registerFactory(UnDepositedPaymentsDB._);
     return const SchemaObject(ObjectType.realmObject, UnDepositedPaymentsDB,
         'UnDepositedPaymentsDB', [
-          SchemaProperty('receiptNo', RealmPropertyType.string,
-              optional: true, primaryKey: true),
-          SchemaProperty('paymentMode', RealmPropertyType.string, optional: true),
-          SchemaProperty('receiptDate', RealmPropertyType.string, optional: true),
-        ]);
+      SchemaProperty('receiptNo', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('paymentMode', RealmPropertyType.string, optional: true),
+      SchemaProperty('receiptDate', RealmPropertyType.string, optional: true),
+    ]);
   }
 }
