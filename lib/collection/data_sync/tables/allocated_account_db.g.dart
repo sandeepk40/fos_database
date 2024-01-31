@@ -921,8 +921,8 @@ class PaymentHistoryDataDB extends _PaymentHistoryDataDB
 class PaymentHistoryDB extends _PaymentHistoryDB
     with RealmEntity, RealmObjectBase, RealmObject {
   PaymentHistoryDB(
-    int? paymentId, {
-    String? receiptNo,
+    String? receiptNo, {
+    int? paymentId,
     double? amount,
     String? paymentDate,
     String? paymentMode,
@@ -933,8 +933,8 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     Iterable<PaymentDenominationDB> denominationList = const [],
     Iterable<PaymentTransactionDetailDB> transactionDetails = const [],
   }) {
-    RealmObjectBase.set(this, 'paymentId', paymentId);
     RealmObjectBase.set(this, 'receiptNo', receiptNo);
+    RealmObjectBase.set(this, 'paymentId', paymentId);
     RealmObjectBase.set(this, 'amount', amount);
     RealmObjectBase.set(this, 'paymentDate', paymentDate);
     RealmObjectBase.set(this, 'paymentMode', paymentMode);
@@ -953,15 +953,15 @@ class PaymentHistoryDB extends _PaymentHistoryDB
   PaymentHistoryDB._();
 
   @override
-  int? get paymentId => RealmObjectBase.get<int>(this, 'paymentId') as int?;
-  @override
-  set paymentId(int? value) => RealmObjectBase.set(this, 'paymentId', value);
-
-  @override
   String? get receiptNo =>
       RealmObjectBase.get<String>(this, 'receiptNo') as String?;
   @override
   set receiptNo(String? value) => RealmObjectBase.set(this, 'receiptNo', value);
+
+  @override
+  int? get paymentId => RealmObjectBase.get<int>(this, 'paymentId') as int?;
+  @override
+  set paymentId(int? value) => RealmObjectBase.set(this, 'paymentId', value);
 
   @override
   double? get amount => RealmObjectBase.get<double>(this, 'amount') as double?;
@@ -1039,9 +1039,9 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     RealmObjectBase.registerFactory(PaymentHistoryDB._);
     return const SchemaObject(
         ObjectType.realmObject, PaymentHistoryDB, 'PaymentHistoryDB', [
-      SchemaProperty('paymentId', RealmPropertyType.int,
+      SchemaProperty('receiptNo', RealmPropertyType.string,
           optional: true, primaryKey: true),
-      SchemaProperty('receiptNo', RealmPropertyType.string, optional: true),
+      SchemaProperty('paymentId', RealmPropertyType.int, optional: true),
       SchemaProperty('amount', RealmPropertyType.double, optional: true),
       SchemaProperty('paymentDate', RealmPropertyType.string, optional: true),
       SchemaProperty('paymentMode', RealmPropertyType.string, optional: true),

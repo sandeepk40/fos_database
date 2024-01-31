@@ -4,6 +4,8 @@ import "../../utils/core_db_util.dart";
 import "tables/allocated_account_db.dart";
 
 abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
+  AllocatedAccountDB? findAllocatedAccount(String hpaNumber);
+
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
   bool clearAllocatedAccountsOldThan(DateTime date);
   Future<bool> updateAllocatedAccounts(
@@ -13,6 +15,11 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
       String? superVisorVisitStatus});
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]);
+
+  Future<bool> addPaymentHistory({
+    required AllocatedAccountDB allocatedAccount,
+    required PaymentHistoryDB paymentHistoryDB,
+  });
 
   Future<bool> updatePaymentHistory(PaymentHistoryDataDB paymentHistoryData);
 
@@ -42,6 +49,10 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   void close() {
     _realm.close();
   }
+
+  @override
+  AllocatedAccountDB? findAllocatedAccount(String hpaNumber) =>
+      _realm.find<AllocatedAccountDB>(hpaNumber);
 
   @override
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts) {
@@ -87,8 +98,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       bool? invalidContactNumberStatus,
       String? superVisorVisitStatus}) async {
     try {
-      AllocatedAccountDB? allocatedAccountDB =
-          _realm.find<AllocatedAccountDB>(hpaNumber);
+      AllocatedAccountDB? allocatedAccountDB = findAllocatedAccount(hpaNumber);
       await _realm.writeAsync(() {
         if (contactNumberId != null) {
           for (var e in allocatedAccountDB?.contactNumberDBList ?? []) {
@@ -100,6 +110,21 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         if (superVisorVisitStatus != null) {
           allocatedAccountDB?.superVisorVisitStatus = superVisorVisitStatus;
         }
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> addPaymentHistory(
+      {required AllocatedAccountDB allocatedAccount,
+      required PaymentHistoryDB paymentHistoryDB}) async {
+    try {
+      await _realm.writeAsync(() {
+        allocatedAccount.paymentHistoryDataDB?.paymentHistory
+            .add(paymentHistoryDB);
       });
       return true;
     } catch (err) {
