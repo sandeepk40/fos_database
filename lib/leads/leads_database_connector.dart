@@ -2,18 +2,18 @@ import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
 import "../master/tables/bank_master.dart";
+import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
 import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
+import "../master/tables/withdraw_reason_master.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
-import "tables/change_of_business_unit_option_master.dart";
 import "tables/change_request_offer.dart";
 import "tables/customer_detail.dart";
-import "tables/customer_segment_master.dart";
 import "tables/deferred_image_info.dart";
 import "tables/gender_master.dart";
 import "tables/generate_repayment_schedule.dart";
@@ -25,7 +25,6 @@ import "tables/notification_master.dart";
 import "tables/relationship_master.dart";
 import "tables/secondary_lead_source_details_master.dart";
 import "tables/secondary_lead_source_master.dart";
-import "tables/withdraw_reason.dart";
 
 abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
@@ -65,23 +64,6 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   String queryDocumentRefIdUsingCategoryAndSubCategory(
       String category, String subCategory);
-
-  void addWithdrawOptionsToDB();
-
-  List<WithdrawReasonDB> queryWithdrawOptions();
-
-  void addChangeOfBusinessUnitOptionsToDB();
-
-  List<String> queryChangeOfBusinessUnitOptions();
-
-  Future<void> addCustomerSegmentDataToMasterDB();
-
-  List<String> querySubSegmentListFromMaster({required String customerSegment});
-
-  Map<String, String> querySubSegmentKeysAndValuesFromMaster(
-      {required String customerSegment});
-
-  List<String> queryCustomerSegmentListFromMaster();
 
   InsuranceComboOptionMasterDB queryComboOptionFromPremiumId(String premiumId);
 
@@ -137,6 +119,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   String queryApplicantId({required String leadId});
 
+  String queryVertical({required String leadId});
+
   Future<void> addOfferToGenerateRepaymentScheduleDB(
       GenerateRepaymentScheduleDB generateRepaymentScheduleDB);
 
@@ -171,12 +155,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ChargeMasterDB.schema,
           PinCodeMasterDB.schema,
           GenderMasterDB.schema,
-          WithdrawReasonDB.schema,
           AddOnProductOptionMasterDB.schema,
-          CustomerSegmentMasterDB.schema,
           SecondaryLeadSourceMasterDB.schema,
           SecondaryLeadSourceDetailsMasterDB.schema,
-          ChangeOfBusinessUnitMasterDB.schema,
           LeadOfferCardsDB.schema,
           OfferDataDB.schema,
           DocumentCardDB.schema,
@@ -199,6 +180,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DeferredImageInfoDB.schema,
           CropCategoryMasterDB.schema,
           CropTypeMasterDB.schema,
+          WithdrawReasonMasterDB.schema,
+          ChangeOfBusinessUnitMasterDB.schema,
           DocumentsReferenceMaster.schema,
           BreStatusDB.schema,
           NoOfferDataDB.schema,
@@ -285,6 +268,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
+  String queryVertical({required String leadId}) {
+    final applicationData =
+        _realm.query<LeadInfoDB>("leadId == \$0", [leadId]).first;
+    return applicationData.vertical ?? "";
+  }
+
+  @override
   List<SecondaryApplicantsDB>? queryCoApplicants({required String leadId}) {
     final LeadApplicationDB lead =
         _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
@@ -324,235 +314,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     _realm.write(() => {
           if (allLeads.isNotEmpty) _realm.deleteMany(allLeads),
         });
-  }
-
-  @override
-  Future<void> addCustomerSegmentDataToMasterDB() async {
-    if (queryCustomerSegmentListFromMaster().isEmpty) {
-      _realm.write(() {
-        _realm.addAll([
-          /// Salaried
-          CustomerSegmentMasterDB("1_SALARIED", "Salaried", "Govt Employee",
-              "SALARIED", "GOVT_EMPLOYEE"),
-          CustomerSegmentMasterDB(
-              "2_SALARIED",
-              "Salaried",
-              "Corporate/Private Employee",
-              "SALARIED",
-              "CORPORATE_OR_PRIVATE_EMPLOYEE"),
-          CustomerSegmentMasterDB(
-              "3_SALARIED", "Salaried", "Pensioner", "SALARIED", "PENSIONER"),
-          CustomerSegmentMasterDB(
-              "4_SALARIED", "Salaried", "Others", "SALARIED", "OTHERS"),
-          CustomerSegmentMasterDB(
-              "5_SALARIED", "Salaried", "Police", "SALARIED", "POLICE"),
-          CustomerSegmentMasterDB("6_SALARIED", "Salaried",
-              "Post Office Employee", "SALARIED", "POST_OFFICE_EMPLOYEE"),
-          CustomerSegmentMasterDB(
-              "7_SALARIED",
-              "Salaried",
-              "Unorganised Sector Employee",
-              "SALARIED",
-              "UNORGANISED_SECTOR_EMPLOYEE"),
-          CustomerSegmentMasterDB("8_SALARIED", "Salaried", "Dealer Employee",
-              "SALARIED", "DEALER_EMPLOYEE"),
-          CustomerSegmentMasterDB("9_SALARIED", "Salaried",
-              "M&M Group Employee", "SALARIED", "MM_GROUP_EMPLOYEE"),
-          CustomerSegmentMasterDB("10_SALARIED", "Salaried", "MMFSL Employee",
-              "SALARIED", "MMFSL_EMPLOYEE"),
-          CustomerSegmentMasterDB("11_SALARIED", "Salaried",
-              "Trust/NGO Employee", "SALARIED", "TRUST_NGO_EMPLOYEE"),
-          CustomerSegmentMasterDB("11_SALARIED", "Salaried", "Cash Salaried",
-              "SALARIED", "CASH_SALARIED"),
-          CustomerSegmentMasterDB("12_SALARIED", "Salaried",
-              "Salary Certificate", "SALARIED", "SALARY_CERTIFICATE"),
-          CustomerSegmentMasterDB(
-              "13_SALARIED",
-              "Salaried",
-              "Salary proof not available but salary credits in bank statement",
-              "SALARIED",
-              "SALARY_PROOF_NOT_AVAILABLE_BUT_SALARY_CREDITS_IN_BANK_STATEMENT"),
-
-          /// Self-Employed Professional
-          CustomerSegmentMasterDB(
-              "1_SELF_EMPLOYED_PROFESSIONAL",
-              "Self-Employed Professional",
-              "Doctor",
-              "SELF_EMPLOYED_PROFESSIONAL",
-              "DOCTOR"),
-          CustomerSegmentMasterDB(
-              "2_SELF_EMPLOYED_PROFESSIONAL",
-              "Self-Employed Professional",
-              "CA/CS/ICWA",
-              "SELF_EMPLOYED_PROFESSIONAL",
-              "CA_CS_ICWA"),
-          CustomerSegmentMasterDB(
-              "3_SELF_EMPLOYED_PROFESSIONAL",
-              "Self-Employed Professional",
-              "Engineer",
-              "SELF_EMPLOYED_PROFESSIONAL",
-              "ENGINEER"),
-          CustomerSegmentMasterDB(
-              "4_SELF_EMPLOYED_PROFESSIONAL",
-              "Self-Employed Professional",
-              "Advocate",
-              "SELF_EMPLOYED_PROFESSIONAL",
-              "ADVOCATE"),
-          CustomerSegmentMasterDB(
-              "5_SELF_EMPLOYED_PROFESSIONAL",
-              "Self-Employed Professional",
-              "Architect",
-              "SELF_EMPLOYED_PROFESSIONAL",
-              "ARCHITECT"),
-          CustomerSegmentMasterDB(
-              "6_SELF_EMPLOYED_PROFESSIONAL",
-              "Self-Employed Professional",
-              "Others Professional",
-              "SELF_EMPLOYED_PROFESSIONAL",
-              "OTHERS_PROFESSIONAL"),
-
-          /// Self-Employed Business
-          CustomerSegmentMasterDB(
-              "1_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Trader",
-              "SELF_EMPLOYED_BUSINESS",
-              "TRADER"),
-          CustomerSegmentMasterDB(
-              "2_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Manufacturer",
-              "SELF_EMPLOYED_BUSINESS",
-              "MANUFACTURER"),
-          CustomerSegmentMasterDB(
-              "3_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Service Provider",
-              "SELF_EMPLOYED_BUSINESS",
-              "SERVICE_PROVIDER"),
-          CustomerSegmentMasterDB(
-              "4_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Stock Broker",
-              "SELF_EMPLOYED_BUSINESS",
-              "STOCK_BROKER"),
-          CustomerSegmentMasterDB(
-              "5_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Building/Construction Material Supplier",
-              "SELF_EMPLOYED_BUSINESS",
-              "BUILDING_OR_CONSTRUCTION_MATERIAL_SUPPLIER"),
-          CustomerSegmentMasterDB(
-              "6_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Real Estate Builder/Agent",
-              "SELF_EMPLOYED_BUSINESS",
-              "REAL_ESTATE_BUILDER_OR_AGENT"),
-          CustomerSegmentMasterDB(
-              "7_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Tours and travel operator",
-              "SELF_EMPLOYED_BUSINESS",
-              "TOURS_AND_TRAVEL_OPERATOR"),
-          CustomerSegmentMasterDB(
-              "8_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Others",
-              "SELF_EMPLOYED_BUSINESS",
-              "OTHERS"),
-          CustomerSegmentMasterDB("9_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business", "NIP", "SELF_EMPLOYED_BUSINESS", "NIP"),
-          CustomerSegmentMasterDB(
-              "10_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Agency",
-              "SELF_EMPLOYED_BUSINESS",
-              "AGENCY"),
-          CustomerSegmentMasterDB(
-              "11_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Contractor",
-              "SELF_EMPLOYED_BUSINESS",
-              "CONTRACTOR"),
-          CustomerSegmentMasterDB(
-              "12_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Minning",
-              "SELF_EMPLOYED_BUSINESS",
-              "MINING"),
-          CustomerSegmentMasterDB(
-              "13_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Shop Owner",
-              "SELF_EMPLOYED_BUSINESS",
-              "SHOP_OWNER"),
-          CustomerSegmentMasterDB(
-              "14_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Transporter",
-              "SELF_EMPLOYED_BUSINESS",
-              "TRANSPORTER"),
-          CustomerSegmentMasterDB(
-              "15_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Rent Owner",
-              "SELF_EMPLOYED_BUSINESS",
-              "RENT_OWNER"),
-          CustomerSegmentMasterDB(
-              "16_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Money Lender",
-              "SELF_EMPLOYED_BUSINESS",
-              "MONEY_LENDER"),
-          CustomerSegmentMasterDB(
-              "17_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Housewife",
-              "SELF_EMPLOYED_BUSINESS",
-              "HOUSEWIFE"),
-          CustomerSegmentMasterDB(
-              "18_SELF_EMPLOYED_BUSINESS",
-              "Self-Employed Business",
-              "Student",
-              "SELF_EMPLOYED_BUSINESS",
-              "STUDENT"),
-
-          /// Agriculture
-          CustomerSegmentMasterDB("1_AGRICULTURE", "Agriculture",
-              "Farmer(Land Owner)", "AGRICULTURE", "FARMER_LAND_OWNER"),
-          CustomerSegmentMasterDB("2_AGRICULTURE", "Agriculture",
-              "Farmer(Rented Land)", "AGRICULTURE", "FARMER_RENTED_LAND"),
-          CustomerSegmentMasterDB(
-              "3_AGRICULTURE", "Agriculture", "Dairy", "AGRICULTURE", "DAIRY"),
-          CustomerSegmentMasterDB("4_AGRICULTURE", "Agriculture", "Fishery",
-              "AGRICULTURE", "FISHERY"),
-          CustomerSegmentMasterDB("5_AGRICULTURE", "Agriculture", "Poultry",
-              "AGRICULTURE", "POULTRY"),
-          CustomerSegmentMasterDB("6_AGRICULTURE", "Agriculture",
-              "Allied services", "AGRICULTURE", "ALLIED_SERVICES"),
-          CustomerSegmentMasterDB(
-              "7_AGRICULTURE",
-              "Agriculture",
-              "Live Stock (Animal) Farmer",
-              "AGRICULTURE",
-              "LIVE_STOCK_ANIMAL_FARMER"),
-          CustomerSegmentMasterDB("8_AGRICULTURE", "Agriculture",
-              "Others Agri Profile", "AGRICULTURE", "OTHERS_AGRI_PROFILE"),
-
-          /// Earn & Pay
-          CustomerSegmentMasterDB(
-              "1_EARN_PAY", "Earn & Pay", "DCO", "EARN_PAY", "DCO"),
-          CustomerSegmentMasterDB(
-              "2_EARN_PAY", "Earn & Pay", "FTB", "EARN_PAY", "FTB"),
-          CustomerSegmentMasterDB(
-              "3_EARN_PAY", "Earn & Pay", "Retail", "EARN_PAY", "RETAIL"),
-          CustomerSegmentMasterDB(
-              "4_EARN_PAY", "Earn & Pay", "Strategic", "EARN_PAY", "STRATEGIC"),
-          CustomerSegmentMasterDB(
-              "5_EARN_PAY", "Earn & Pay", "Others", "EARN_PAY", "OTHERS"),
-        ], update: true);
-      });
-    }
   }
 
   @override
@@ -727,86 +488,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         DeferralReasonMasterDB("4", "Others", true),
       ], update: true);
     });
-  }
-
-  @override
-  void addWithdrawOptionsToDB() {
-    if (queryWithdrawOptions().isEmpty) {
-      _realm.write(() {
-        _realm.addAll([
-          WithdrawReasonDB("1", "Lost to Competition"),
-          WithdrawReasonDB("2", "Not Satisfied with ROI"),
-          WithdrawReasonDB("3", "Need Higher Loan Amount"),
-          WithdrawReasonDB("4", "Change of Business Unit"),
-        ], update: true);
-      });
-    }
-  }
-
-  @override
-  List<WithdrawReasonDB> queryWithdrawOptions() {
-    List<WithdrawReasonDB> withdrawOptionsList =
-        _realm.all<WithdrawReasonDB>().toList();
-    return withdrawOptionsList;
-  }
-
-  @override
-  void addChangeOfBusinessUnitOptionsToDB() {
-    if (queryChangeOfBusinessUnitOptions().isEmpty) {
-      _realm.write(() {
-        _realm.addAll([
-          ChangeOfBusinessUnitMasterDB(ObjectId(), "BLM"),
-          ChangeOfBusinessUnitMasterDB(ObjectId(), "BAU")
-        ]);
-      });
-    }
-  }
-
-  @override
-  List<String> queryChangeOfBusinessUnitOptions() {
-    List<ChangeOfBusinessUnitMasterDB> businessUnitModel =
-        _realm.all<ChangeOfBusinessUnitMasterDB>().toList();
-    List<String> businessUnitList =
-        businessUnitModel.map((element) => element.name).toList();
-    return businessUnitList;
-  }
-
-  @override
-  List<String> queryCustomerSegmentListFromMaster() {
-    RealmResults<CustomerSegmentMasterDB> customerSegmentData =
-        _realm.all<CustomerSegmentMasterDB>();
-    List<String> customerSegmentTypeList = [];
-
-    for (var object in customerSegmentData) {
-      if (!customerSegmentTypeList.contains(object.segmentType)) {
-        customerSegmentTypeList.add(object.segmentType);
-      }
-    }
-    customerSegmentTypeList.sort();
-    return customerSegmentTypeList;
-  }
-
-  @override
-  List<String> querySubSegmentListFromMaster(
-      {required String customerSegment}) {
-    final subSegmentList = _realm
-        .query<CustomerSegmentMasterDB>("segmentType == \$0", [customerSegment])
-        .map((item) => item.subSegmentType)
-        .toSet()
-        .toList();
-    return subSegmentList;
-  }
-
-  @override
-  Map<String, String> querySubSegmentKeysAndValuesFromMaster(
-      {required String customerSegment}) {
-    final subSegmentList = _realm.query<CustomerSegmentMasterDB>(
-        "segmentType == \$0", [customerSegment]).toList();
-    Map<String, String> map = {};
-    for (final subSegment in subSegmentList) {
-      map[subSegment.subSegmentKey] = subSegment.subSegmentType;
-    }
-    return map;
   }
 
   @override

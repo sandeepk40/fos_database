@@ -17,7 +17,7 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     bool? displayOnDocUploadScreen,
     String? applicationStage,
     String? customerStage,
-    bool? isSystemGenerated,
+    bool? systemGenerated,
   }) {
     RealmObjectBase.set(this, 'referenceId', referenceId);
     RealmObjectBase.set(this, 'category', category);
@@ -28,7 +28,7 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
         this, 'displayOnDocUploadScreen', displayOnDocUploadScreen);
     RealmObjectBase.set(this, 'applicationStage', applicationStage);
     RealmObjectBase.set(this, 'customerStage', customerStage);
-    RealmObjectBase.set(this, 'isSystemGenerated', isSystemGenerated);
+    RealmObjectBase.set(this, 'systemGenerated', systemGenerated);
   }
 
   DocumentsReferenceMaster._();
@@ -89,11 +89,11 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       RealmObjectBase.set(this, 'customerStage', value);
 
   @override
-  bool? get isSystemGenerated =>
-      RealmObjectBase.get<bool>(this, 'isSystemGenerated') as bool?;
+  bool? get systemGenerated =>
+      RealmObjectBase.get<bool>(this, 'systemGenerated') as bool?;
   @override
-  set isSystemGenerated(bool? value) =>
-      RealmObjectBase.set(this, 'isSystemGenerated', value);
+  set systemGenerated(bool? value) =>
+      RealmObjectBase.set(this, 'systemGenerated', value);
 
   @override
   Stream<RealmObjectChanges<DocumentsReferenceMaster>> get changes =>
@@ -121,8 +121,7 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       SchemaProperty('applicationStage', RealmPropertyType.string,
           optional: true),
       SchemaProperty('customerStage', RealmPropertyType.string, optional: true),
-      SchemaProperty('isSystemGenerated', RealmPropertyType.bool,
-          optional: true),
+      SchemaProperty('systemGenerated', RealmPropertyType.bool, optional: true),
     ]);
   }
 }

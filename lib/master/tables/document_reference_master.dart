@@ -13,5 +13,5 @@ class _DocumentsReferenceMaster {
   bool? displayOnDocUploadScreen;
   String? applicationStage;
   String? customerStage;
-  bool? isSystemGenerated;
+  bool? systemGenerated;
 }

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'change_of_business_unit_option_master.dart';
+part of 'change_of_business_unit_master.dart';
 
 // **************************************************************************
 // RealmObjectGenerator
@@ -9,24 +9,24 @@ part of 'change_of_business_unit_option_master.dart';
 class ChangeOfBusinessUnitMasterDB extends _ChangeOfBusinessUnitMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ChangeOfBusinessUnitMasterDB(
-    ObjectId id,
-    String name,
-  ) {
-    RealmObjectBase.set(this, 'id', id);
+    String? code, {
+    String? name,
+  }) {
+    RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
   }
 
   ChangeOfBusinessUnitMasterDB._();
 
   @override
-  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
   @override
-  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+  set code(String? value) => RealmObjectBase.set(this, 'code', value);
 
   @override
-  String get name => RealmObjectBase.get<String>(this, 'name') as String;
+  String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
   @override
-  set name(String value) => RealmObjectBase.set(this, 'name', value);
+  set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
   Stream<RealmObjectChanges<ChangeOfBusinessUnitMasterDB>> get changes =>
@@ -42,8 +42,9 @@ class ChangeOfBusinessUnitMasterDB extends _ChangeOfBusinessUnitMasterDB
     RealmObjectBase.registerFactory(ChangeOfBusinessUnitMasterDB._);
     return const SchemaObject(ObjectType.realmObject,
         ChangeOfBusinessUnitMasterDB, 'ChangeOfBusinessUnitMasterDB', [
-      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('name', RealmPropertyType.string),
+      SchemaProperty('code', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('name', RealmPropertyType.string, optional: true),
     ]);
   }
 }
