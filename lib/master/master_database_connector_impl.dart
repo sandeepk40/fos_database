@@ -6,11 +6,13 @@ import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
+import "tables/change_of_business_unit_master.dart";
 import "tables/charge_master.dart";
 import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
+import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
@@ -21,6 +23,7 @@ import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
+import "tables/withdraw_reason_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
@@ -47,7 +50,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           CropTypeMasterDB.schema,
           ConstitutionMasterDB.schema,
           MaritalStatusMasterDB.schema,
-          EducationalQualificationMasterDB.schema
+          EducationalQualificationMasterDB.schema,
+          CustomerSegmentMasterDB.schema,
+          CustomerSubSegmentMasterDB.schema,
+          WithdrawReasonMasterDB.schema,
+          ChangeOfBusinessUnitMasterDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -110,13 +117,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }*/
 
   @override
-  List<DealerMasterDB> queryAllDealersFromMaster() {
-    final dealers = _realm.all<DealerMasterDB>();
-    return dealers.toList();
-  }
-
-  @override
-  List<String> queryAssetNameInMaster({required String searchString}) {
+  List<String> queryAssetByNameSmartSearch({required String searchString}) {
     final assetNamesList = _realm
         .query<AssetMasterDB>("name BEGINSWITH[c] \$0", [searchString])
         .map((item) => item.name ?? "")
@@ -148,7 +149,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<DealerMasterDB> queryDealerByNameInMaster(
+  List<DealerMasterDB> queryDealersByNameSmartSearch(
       {required String searchString}) {
     final dealerNamesList = _realm.query<DealerMasterDB>(
         "name BEGINSWITH[c] \$0", [searchString]).toList()
@@ -156,18 +157,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
 
     return dealerNamesList;
-  }
-
-  @override
-  List<DealerLocationMasterDB> queryDealerByCodeInMaster(
-      {required String searchString}) {
-    final dealerCodes = _realm.query<DealerLocationMasterDB>(
-        "code BEGINSWITH[c] \$0", [searchString]).toList()
-      ..sort((a, b) {
-        return (a.name ?? "").compareTo((b.name ?? ""));
-      });
-
-    return dealerCodes;
   }
 
   @override
@@ -180,24 +169,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       });
 
     return dealerCodes;
-  }
-
-  @override
-  String queryDealerLocationCodeInMaster({required String locationName}) {
-    List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
-
-    final List<List<DealerLocationMasterDB>> locations =
-        dealerDB.map((item) => item.locations).toList();
-
-    for (var element in locations) {
-      for (var element in element) {
-        if (element.name == locationName) {
-          return element.code == null ? "" : "${element.code}";
-        }
-      }
-    }
-
-    return "";
   }
 
   @override
@@ -222,7 +193,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryDealerLocationInMaster({required String dealerCode}) {
+  List<String> queryDealerLocationsListInMaster({required String dealerCode}) {
     List<DealerMasterDB> dealerDB = _realm.all<DealerMasterDB>().toList();
 
     final List<List<DealerLocationMasterDB>> locations = dealerDB
@@ -261,21 +232,21 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  DealerLocationMasterDB queryDealersListFromMaster(
-      {required String dealerCode}) {
+  DealerLocationMasterDB queryDealerLocationFromLocationCode(
+      {required String locationCode}) {
     DealerLocationMasterDB dealer =
         DealerLocationMasterDB("", name: "", salesmanCappingAmt: 0);
     try {
-      if (dealerCode.isNotEmpty) {
+      if (locationCode.isNotEmpty) {
         dealer = _realm
-            .query<DealerLocationMasterDB>("code == \$0", [dealerCode]).first;
+            .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;
       }
     } catch (_) {}
     return dealer;
   }
 
   @override
-  DealerLocationMasterDB? queryDealerLocationFromMaster(
+  DealerLocationMasterDB? queryDealerLocationFromLocationName(
       {required String dealerLocationName}) {
     if (dealerLocationName.isEmpty) {
       return null;
@@ -500,13 +471,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  DealerMasterDB queryDealerNameFromMaster({required String dealerCode}) {
-    RealmResults<DealerMasterDB> dealer =
-        _realm.query<DealerMasterDB>("code == \$0", [dealerCode]);
-    return dealer.isNotEmpty ? dealer.first : DealerMasterDB("");
-  }
-
-  @override
   List<CropCategoryMasterDB> queryCropCategoryDataFromMasterDB() =>
       _realm.all<CropCategoryMasterDB>().toList();
 
@@ -525,4 +489,41 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<ConstitutionMasterDB> queryConstitutionMasterDB() =>
       _realm.all<ConstitutionMasterDB>().toList();
+
+  @override
+  List<CustomerSegmentMasterDB> queryCustomerSegmentMasterDB() =>
+      _realm.all<CustomerSegmentMasterDB>().toList();
+
+  @override
+  List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
+      String customerSegmentCode) {
+    var customerSegments = _realm
+        .query<CustomerSegmentMasterDB>("code == \$0", [customerSegmentCode]);
+
+    if (customerSegments.isNotEmpty) {
+      return customerSegments.first.subSegments;
+    }
+    return [];
+  }
+
+  @override
+  List<String> queryChangeOfBusinessUnitOptions() {
+    List<ChangeOfBusinessUnitMasterDB> withdrawDB =
+        _realm.all<ChangeOfBusinessUnitMasterDB>().toList();
+
+    List<String> changeOfBusinessUnitList =
+        withdrawDB.map((option) => option.name).whereType<String>().toList();
+    return changeOfBusinessUnitList;
+  }
+
+  @override
+  List<String> queryWithdrawOptions() {
+    List<WithdrawReasonMasterDB> withdrawDB =
+        _realm.all<WithdrawReasonMasterDB>().toList();
+
+    List<String> withdrawOptionsList =
+        withdrawDB.map((option) => option.name).whereType<String>().toList();
+
+    return withdrawOptionsList;
+  }
 }

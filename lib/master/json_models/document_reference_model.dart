@@ -22,8 +22,8 @@ class DocumentReferenceMaster {
   final String? applicationStage;
   @JsonKey(name: "customerStage")
   final String? customerStage;
-  @JsonKey(name: "isSystemGenerated")
-  final bool? isSystemGenerated;
+  @JsonKey(name: "systemGenerated")
+  final bool? systemGenerated;
 
   DocumentReferenceMaster(
       {required this.referenceId,
@@ -34,7 +34,7 @@ class DocumentReferenceMaster {
       required this.displayOnDocUploadScreen,
       required this.applicationStage,
       required this.customerStage,
-      required this.isSystemGenerated});
+      required this.systemGenerated});
 
   factory DocumentReferenceMaster.fromJson(Map<String, dynamic> json) =>
       _$DocumentReferenceMasterFromJson(json);
@@ -49,5 +49,5 @@ class DocumentReferenceMaster {
       displayOnDocUploadScreen: displayOnDocUploadScreen,
       applicationStage: applicationStage,
       customerStage: customerStage,
-      isSystemGenerated: isSystemGenerated);
+      systemGenerated: systemGenerated);
 }
