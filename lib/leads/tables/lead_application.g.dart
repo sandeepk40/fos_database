@@ -2050,6 +2050,7 @@ class OfferDataDB extends _OfferDataDB
     String emiDueDate,
     bool cpvWaiver,
     bool uwApprovalStatus,
+    bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
     double stampDutyCharges,
@@ -2073,6 +2074,8 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
     RealmObjectBase.set(this, 'uwApprovalStatus', uwApprovalStatus);
+    RealmObjectBase.set(this, 'repaymentScheduleGeneratedStatus',
+        repaymentScheduleGeneratedStatus);
     RealmObjectBase.set(
         this, 'isDeviationConditionsSubmitted', isDeviationConditionsSubmitted);
     RealmObjectBase.set(
@@ -2180,6 +2183,14 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'uwApprovalStatus', value);
 
   @override
+  bool get repaymentScheduleGeneratedStatus =>
+      RealmObjectBase.get<bool>(this, 'repaymentScheduleGeneratedStatus')
+          as bool;
+  @override
+  set repaymentScheduleGeneratedStatus(bool value) =>
+      RealmObjectBase.set(this, 'repaymentScheduleGeneratedStatus', value);
+
+  @override
   bool get isDeviationConditionsSubmitted =>
       RealmObjectBase.get<bool>(this, 'isDeviationConditionsSubmitted') as bool;
   @override
@@ -2264,6 +2275,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('cpvWaiver', RealmPropertyType.bool),
       SchemaProperty('uwApprovalStatus', RealmPropertyType.bool),
+      SchemaProperty(
+          'repaymentScheduleGeneratedStatus', RealmPropertyType.bool),
       SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
       SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
