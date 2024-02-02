@@ -77,6 +77,7 @@ class _ContactNumberListDB {
   late String? primaryBorrowerContactNumberType;
   late String? contactNumber;
   late bool? invalidContactNumber;
+  late bool? isMobileNo;
 }
 
 @RealmModel()

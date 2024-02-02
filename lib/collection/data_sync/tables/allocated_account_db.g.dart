@@ -645,6 +645,7 @@ class ContactNumberListDB extends _ContactNumberListDB
     String? primaryBorrowerContactNumberType,
     String? contactNumber,
     bool? invalidContactNumber,
+    bool? isMobileNo,
   }) {
     RealmObjectBase.set(
         this, 'primaryBorrowerContactNumberId', primaryBorrowerContactNumberId);
@@ -652,6 +653,7 @@ class ContactNumberListDB extends _ContactNumberListDB
         primaryBorrowerContactNumberType);
     RealmObjectBase.set(this, 'contactNumber', contactNumber);
     RealmObjectBase.set(this, 'invalidContactNumber', invalidContactNumber);
+    RealmObjectBase.set(this, 'isMobileNo', isMobileNo);
   }
 
   ContactNumberListDB._();
@@ -686,6 +688,12 @@ class ContactNumberListDB extends _ContactNumberListDB
       RealmObjectBase.set(this, 'invalidContactNumber', value);
 
   @override
+  bool? get isMobileNo =>
+      RealmObjectBase.get<bool>(this, 'isMobileNo') as bool?;
+  @override
+  set isMobileNo(bool? value) => RealmObjectBase.set(this, 'isMobileNo', value);
+
+  @override
   Stream<RealmObjectChanges<ContactNumberListDB>> get changes =>
       RealmObjectBase.getChanges<ContactNumberListDB>(this);
 
@@ -707,6 +715,7 @@ class ContactNumberListDB extends _ContactNumberListDB
       SchemaProperty('contactNumber', RealmPropertyType.string, optional: true),
       SchemaProperty('invalidContactNumber', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('isMobileNo', RealmPropertyType.bool, optional: true),
     ]);
   }
 }
