@@ -110,9 +110,9 @@ class _PaymentHistoryDataDB {
 @RealmModel()
 class _PaymentHistoryDB {
   @PrimaryKey()
-  late int? paymentId;
-
   late String? receiptNo;
+
+  late int? paymentId;
   late double? amount;
   late String? paymentDate;
   late String? paymentMode;
