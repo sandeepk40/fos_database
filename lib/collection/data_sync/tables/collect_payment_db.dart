@@ -42,8 +42,8 @@ class _CollectPaymentDB {
 class _CollectPaymentTransactionDB {
   @PrimaryKey()
   late ObjectId id;
-  late String transactionTypeDesc;
-  late int transactionTypeCode;
+
+  late String transactionType;
   late double transactionAmount;
   late String? insuranceType;
 }

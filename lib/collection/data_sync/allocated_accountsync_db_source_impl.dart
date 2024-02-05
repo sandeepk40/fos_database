@@ -4,25 +4,15 @@ import "../../utils/core_db_util.dart";
 import "tables/allocated_account_db.dart";
 
 abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
-  AllocatedAccountDB? findAllocatedAccount(String hpaNumber);
-
-  Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
-
-  Future<bool> clearAllocatedAccountsOldThan(DateTime date);
-
+  bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
+  bool clearAllocatedAccountsOldThan(DateTime date);
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
       bool? invalidContactNumberStatus,
       String? superVisorVisitStatus});
-
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]);
-
-  Future<bool> addPaymentHistory({
-    required AllocatedAccountDB allocatedAccount,
-    required PaymentHistoryDB paymentHistoryDB,
-  });
 
   Future<bool> updatePaymentHistory(PaymentHistoryDataDB paymentHistoryData);
 
@@ -54,18 +44,13 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   }
 
   @override
-  AllocatedAccountDB? findAllocatedAccount(String hpaNumber) =>
-      _realm.find<AllocatedAccountDB>(hpaNumber);
-
-  @override
-  Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts) async {
+  bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts) {
     if (accounts.isEmpty) {
       return false;
     }
+
     try {
-      await _clearPaymentHistoryDataDB(
-          accounts.map((e) => e.hpaNumber).toList());
-      await _realm.writeAsync(() {
+      _realm.write(() {
         _realm.addAll(accounts, update: true);
       });
       return true;
@@ -74,42 +59,13 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     }
   }
 
-  Future<bool> _clearPaymentHistoryDataDB(List<String> hpaNumbers) async {
-    try {
-      for (var hpaNumber in hpaNumbers) {
-        final allocatedAccount = _realm.find<AllocatedAccountDB>(hpaNumber);
-        var paymentHistoryDataDB = allocatedAccount?.paymentHistoryDataDB;
-        if (paymentHistoryDataDB != null) {
-          for (var paymentHistoryDB
-              in paymentHistoryDataDB.paymentHistory.toList()) {
-            await _realm.writeAsync(() {
-              _realm.deleteMany(paymentHistoryDB.denominationList);
-              _realm.deleteMany(paymentHistoryDB.transactionDetails);
-              _realm.delete(paymentHistoryDB);
-            });
-          }
-          await _realm.writeAsync(() {
-            _realm.delete(paymentHistoryDataDB);
-          });
-        } else {
-          // new records or no paymentHistoryData
-        }
-      }
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
   @override
-  Future<bool> clearAllocatedAccountsOldThan(DateTime date) async {
+  bool clearAllocatedAccountsOldThan(DateTime date) {
     try {
       List<AllocatedAccountDB> oldAccounts =
           _realm.query<AllocatedAccountDB>(r"syncDate < $0", [date]).toList();
       // print("Deleted: ${oldAccounts.map((e) => "${e.hpaNumber}=>${e.accountStatus}")}");
-      await _clearPaymentHistoryDataDB(
-          oldAccounts.map((e) => e.hpaNumber).toList());
-      await _realm.writeAsync(() {
+      _realm.write(() {
         _realm.deleteMany(oldAccounts);
       });
       return true;
@@ -131,7 +87,8 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       bool? invalidContactNumberStatus,
       String? superVisorVisitStatus}) async {
     try {
-      AllocatedAccountDB? allocatedAccountDB = findAllocatedAccount(hpaNumber);
+      AllocatedAccountDB? allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(hpaNumber);
       await _realm.writeAsync(() {
         if (contactNumberId != null) {
           for (var e in allocatedAccountDB?.contactNumberDBList ?? []) {
@@ -143,21 +100,6 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         if (superVisorVisitStatus != null) {
           allocatedAccountDB?.superVisorVisitStatus = superVisorVisitStatus;
         }
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  @override
-  Future<bool> addPaymentHistory(
-      {required AllocatedAccountDB allocatedAccount,
-      required PaymentHistoryDB paymentHistoryDB}) async {
-    try {
-      await _realm.writeAsync(() {
-        allocatedAccount.paymentHistoryDataDB?.paymentHistory
-            .add(paymentHistoryDB);
       });
       return true;
     } catch (err) {
