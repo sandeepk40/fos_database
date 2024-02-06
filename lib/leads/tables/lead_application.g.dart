@@ -2440,6 +2440,7 @@ class SubStagesDB extends _SubStagesDB
     String jsonKey,
     String path,
     bool isActive, {
+    int? retries,
     Iterable<FieldsDB> fields = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -2447,6 +2448,7 @@ class SubStagesDB extends _SubStagesDB
     RealmObjectBase.set(this, 'isEditable', isEditable);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'path', path);
+    RealmObjectBase.set(this, 'retries', retries);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<FieldsDB>>(
         this, 'fields', RealmList<FieldsDB>(fields));
@@ -2479,6 +2481,11 @@ class SubStagesDB extends _SubStagesDB
   String get path => RealmObjectBase.get<String>(this, 'path') as String;
   @override
   set path(String value) => RealmObjectBase.set(this, 'path', value);
+
+  @override
+  int? get retries => RealmObjectBase.get<int>(this, 'retries') as int?;
+  @override
+  set retries(int? value) => RealmObjectBase.set(this, 'retries', value);
 
   @override
   RealmList<FieldsDB> get fields =>
@@ -2518,6 +2525,7 @@ class SubStagesDB extends _SubStagesDB
       SchemaProperty('isEditable', RealmPropertyType.bool),
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
+      SchemaProperty('retries', RealmPropertyType.int, optional: true),
       SchemaProperty('fields', RealmPropertyType.object,
           linkTarget: 'FieldsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('isActive', RealmPropertyType.bool),

@@ -366,6 +366,7 @@ class _SubStagesDB {
   late bool isEditable;
   late String jsonKey;
   late String path;
+  late int? retries;
   late List<_FieldsDB> fields;
 
   @Backlink(#subStages)
