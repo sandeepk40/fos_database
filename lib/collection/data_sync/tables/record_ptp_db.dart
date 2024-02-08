@@ -7,13 +7,13 @@ class $RecordPtpDB {
   @PrimaryKey()
   late String id;
 
-  late String hpaNumber;
-  late String contactMode;
-  late String disposition;
-  late String actionCode;
-  late String customerEmail;
-  late String clusterId;
-  late String customerName;
+  late String? hpaNumber;
+  late String? contactMode;
+  late String? disposition;
+  late String? actionCode;
+  late String? customerEmail;
+  late String? clusterId;
+  late String? customerName;
 
   late double? ptpAmount;
   late String? ptpDate;
@@ -45,6 +45,14 @@ class $RecordPtpDB {
 
   late String? latitude;
   late String? longitude;
+
+  late String? allocatedUser;
+  late int? autoFollowupDays;
+  late bool? autoFollowupUnpaid;
+  late bool? autoFollowupMonthEnd;
+  late bool? enableSupervisorVisitFlag;
+  late bool? enableSRVisit;
+  late List<_RecordPtpTransactionDetailDB> transactionDetails;
 }
 
 @RealmModel()
@@ -54,4 +62,13 @@ class _RecordPtpFileDB {
 
   late String? fileName;
   late String? s3Key;
+}
+
+@RealmModel()
+class _RecordPtpTransactionDetailDB {
+  @PrimaryKey()
+  late ObjectId id;
+
+  late String? transactionTypeDesc;
+  late double? transactionAmount;
 }

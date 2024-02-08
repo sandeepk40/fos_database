@@ -24,6 +24,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     String? chequeDate,
     String? ifscCode,
     String? bankName,
+    String? branchId,
     String? branchName,
     String? ddNumber,
     String? ddDate,
@@ -47,6 +48,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     RealmObjectBase.set(this, 'chequeDate', chequeDate);
     RealmObjectBase.set(this, 'ifscCode', ifscCode);
     RealmObjectBase.set(this, 'bankName', bankName);
+    RealmObjectBase.set(this, 'branchId', branchId);
     RealmObjectBase.set(this, 'branchName', branchName);
     RealmObjectBase.set(this, 'ddNumber', ddNumber);
     RealmObjectBase.set(this, 'ddDate', ddDate);
@@ -179,6 +181,12 @@ class CollectPaymentDB extends _CollectPaymentDB
   set bankName(String? value) => RealmObjectBase.set(this, 'bankName', value);
 
   @override
+  String? get branchId =>
+      RealmObjectBase.get<String>(this, 'branchId') as String?;
+  @override
+  set branchId(String? value) => RealmObjectBase.set(this, 'branchId', value);
+
+  @override
   String? get branchName =>
       RealmObjectBase.get<String>(this, 'branchName') as String?;
   @override
@@ -251,6 +259,7 @@ class CollectPaymentDB extends _CollectPaymentDB
       SchemaProperty('chequeDate', RealmPropertyType.string, optional: true),
       SchemaProperty('ifscCode', RealmPropertyType.string, optional: true),
       SchemaProperty('bankName', RealmPropertyType.string, optional: true),
+      SchemaProperty('branchId', RealmPropertyType.string, optional: true),
       SchemaProperty('branchName', RealmPropertyType.string, optional: true),
       SchemaProperty('ddNumber', RealmPropertyType.string, optional: true),
       SchemaProperty('ddDate', RealmPropertyType.string, optional: true),

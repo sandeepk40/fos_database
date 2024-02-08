@@ -44,6 +44,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             OutboundSyncEventDB.schema,
             RecordPtpDB.schema,
             RecordPtpFileDB.schema,
+            RecordPtpTransactionDetailDB.schema,
             CollectPaymentDB.schema,
             CollectPaymentTransactionDB.schema,
             CollectPaymentDenominationDB.schema,

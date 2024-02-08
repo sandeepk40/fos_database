@@ -31,6 +31,7 @@ class _CollectPaymentDB {
   late String? chequeDate;
   late String? ifscCode;
   late String? bankName;
+  late String? branchId;
   late String? branchName;
   late String? ddNumber;
   late String? ddDate;

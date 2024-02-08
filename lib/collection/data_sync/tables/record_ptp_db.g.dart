@@ -9,19 +9,20 @@ part of 'record_ptp_db.dart';
 class RecordPtpDB extends $RecordPtpDB
     with RealmEntity, RealmObjectBase, RealmObject {
   RecordPtpDB(
-    String id,
-    String hpaNumber,
-    String contactMode,
-    String disposition,
-    String actionCode,
-    String customerEmail,
-    String clusterId,
-    String customerName, {
+    String id, {
+    bool? autoFollowupMonthEnd,
+    String? hpaNumber,
+    String? contactMode,
+    String? disposition,
+    String? actionCode,
+    String? customerEmail,
+    String? clusterId,
+    String? customerName,
     double? ptpAmount,
     String? ptpDate,
     String? time,
     String? address,
-    String? comments,
+    bool? enableSRVisit,
     String? followUpDate,
     String? contactNumber,
     bool? isVehicleSeen,
@@ -29,18 +30,24 @@ class RecordPtpDB extends $RecordPtpDB
     String? personContacted,
     String? subDisposition,
     bool? isInsuranceClaimSeen,
-    bool? isFIRSeen,
+    bool? enableSupervisorVisitFlag,
     String? visitTypeProof,
     String? mentionText,
     String? latitude,
     String? longitude,
+    String? allocatedUser,
+    int? autoFollowupDays,
+    bool? autoFollowupUnpaid,
+    bool? isFIRSeen,
+    String? comments,
     Iterable<RecordPtpFileDB> vehicleImages = const [],
     Iterable<RecordPtpFileDB> insuranceClaimFormImages = const [],
     Iterable<RecordPtpFileDB> firImages = const [],
-    Iterable<RecordPtpFileDB> deathCertificateImages = const [],
+    Iterable<RecordPtpTransactionDetailDB> transactionDetails = const [],
     Iterable<RecordPtpFileDB> visitProofImages = const [],
+    Iterable<RecordPtpFileDB> deathCertificateImages = const [],
   }) {
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'autoFollowupMonthEnd', autoFollowupMonthEnd);
     RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'contactMode', contactMode);
     RealmObjectBase.set(this, 'disposition', disposition);
@@ -52,7 +59,7 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'ptpDate', ptpDate);
     RealmObjectBase.set(this, 'time', time);
     RealmObjectBase.set(this, 'address', address);
-    RealmObjectBase.set(this, 'comments', comments);
+    RealmObjectBase.set(this, 'enableSRVisit', enableSRVisit);
     RealmObjectBase.set(this, 'followUpDate', followUpDate);
     RealmObjectBase.set(this, 'contactNumber', contactNumber);
     RealmObjectBase.set(this, 'isVehicleSeen', isVehicleSeen);
@@ -60,11 +67,18 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'personContacted', personContacted);
     RealmObjectBase.set(this, 'subDisposition', subDisposition);
     RealmObjectBase.set(this, 'isInsuranceClaimSeen', isInsuranceClaimSeen);
-    RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
+    RealmObjectBase.set(
+        this, 'enableSupervisorVisitFlag', enableSupervisorVisitFlag);
     RealmObjectBase.set(this, 'visitTypeProof', visitTypeProof);
     RealmObjectBase.set(this, 'mentionText', mentionText);
     RealmObjectBase.set(this, 'latitude', latitude);
     RealmObjectBase.set(this, 'longitude', longitude);
+    RealmObjectBase.set(this, 'allocatedUser', allocatedUser);
+    RealmObjectBase.set(this, 'autoFollowupDays', autoFollowupDays);
+    RealmObjectBase.set(this, 'autoFollowupUnpaid', autoFollowupUnpaid);
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
+    RealmObjectBase.set(this, 'comments', comments);
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
         this, 'vehicleImages', RealmList<RecordPtpFileDB>(vehicleImages));
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
@@ -73,66 +87,72 @@ class RecordPtpDB extends $RecordPtpDB
         RealmList<RecordPtpFileDB>(insuranceClaimFormImages));
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
         this, 'firImages', RealmList<RecordPtpFileDB>(firImages));
+    RealmObjectBase.set<RealmList<RecordPtpTransactionDetailDB>>(
+        this,
+        'transactionDetails',
+        RealmList<RecordPtpTransactionDetailDB>(transactionDetails));
+    RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
+        this, 'visitProofImages', RealmList<RecordPtpFileDB>(visitProofImages));
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
         this,
         'deathCertificateImages',
         RealmList<RecordPtpFileDB>(deathCertificateImages));
-    RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
-        this, 'visitProofImages', RealmList<RecordPtpFileDB>(visitProofImages));
   }
 
   RecordPtpDB._();
 
   @override
-  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  bool? get autoFollowupMonthEnd =>
+      RealmObjectBase.get<bool>(this, 'autoFollowupMonthEnd') as bool?;
   @override
-  set id(String value) => RealmObjectBase.set(this, 'id', value);
+  set autoFollowupMonthEnd(bool? value) =>
+      RealmObjectBase.set(this, 'autoFollowupMonthEnd', value);
 
   @override
-  String get hpaNumber =>
-      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
+  String? get hpaNumber =>
+      RealmObjectBase.get<String>(this, 'hpaNumber') as String?;
   @override
-  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
+  set hpaNumber(String? value) => RealmObjectBase.set(this, 'hpaNumber', value);
 
   @override
-  String get contactMode =>
-      RealmObjectBase.get<String>(this, 'contactMode') as String;
+  String? get contactMode =>
+      RealmObjectBase.get<String>(this, 'contactMode') as String?;
   @override
-  set contactMode(String value) =>
+  set contactMode(String? value) =>
       RealmObjectBase.set(this, 'contactMode', value);
 
   @override
-  String get disposition =>
-      RealmObjectBase.get<String>(this, 'disposition') as String;
+  String? get disposition =>
+      RealmObjectBase.get<String>(this, 'disposition') as String?;
   @override
-  set disposition(String value) =>
+  set disposition(String? value) =>
       RealmObjectBase.set(this, 'disposition', value);
 
   @override
-  String get actionCode =>
-      RealmObjectBase.get<String>(this, 'actionCode') as String;
+  String? get actionCode =>
+      RealmObjectBase.get<String>(this, 'actionCode') as String?;
   @override
-  set actionCode(String value) =>
+  set actionCode(String? value) =>
       RealmObjectBase.set(this, 'actionCode', value);
 
   @override
-  String get customerEmail =>
-      RealmObjectBase.get<String>(this, 'customerEmail') as String;
+  String? get customerEmail =>
+      RealmObjectBase.get<String>(this, 'customerEmail') as String?;
   @override
-  set customerEmail(String value) =>
+  set customerEmail(String? value) =>
       RealmObjectBase.set(this, 'customerEmail', value);
 
   @override
-  String get clusterId =>
-      RealmObjectBase.get<String>(this, 'clusterId') as String;
+  String? get clusterId =>
+      RealmObjectBase.get<String>(this, 'clusterId') as String?;
   @override
-  set clusterId(String value) => RealmObjectBase.set(this, 'clusterId', value);
+  set clusterId(String? value) => RealmObjectBase.set(this, 'clusterId', value);
 
   @override
-  String get customerName =>
-      RealmObjectBase.get<String>(this, 'customerName') as String;
+  String? get customerName =>
+      RealmObjectBase.get<String>(this, 'customerName') as String?;
   @override
-  set customerName(String value) =>
+  set customerName(String? value) =>
       RealmObjectBase.set(this, 'customerName', value);
 
   @override
@@ -159,10 +179,11 @@ class RecordPtpDB extends $RecordPtpDB
   set address(String? value) => RealmObjectBase.set(this, 'address', value);
 
   @override
-  String? get comments =>
-      RealmObjectBase.get<String>(this, 'comments') as String?;
+  bool? get enableSRVisit =>
+      RealmObjectBase.get<bool>(this, 'enableSRVisit') as bool?;
   @override
-  set comments(String? value) => RealmObjectBase.set(this, 'comments', value);
+  set enableSRVisit(bool? value) =>
+      RealmObjectBase.set(this, 'enableSRVisit', value);
 
   @override
   String? get followUpDate =>
@@ -230,9 +251,11 @@ class RecordPtpDB extends $RecordPtpDB
       throw RealmUnsupportedSetError();
 
   @override
-  bool? get isFIRSeen => RealmObjectBase.get<bool>(this, 'isFIRSeen') as bool?;
+  bool? get enableSupervisorVisitFlag =>
+      RealmObjectBase.get<bool>(this, 'enableSupervisorVisitFlag') as bool?;
   @override
-  set isFIRSeen(bool? value) => RealmObjectBase.set(this, 'isFIRSeen', value);
+  set enableSupervisorVisitFlag(bool? value) =>
+      RealmObjectBase.set(this, 'enableSupervisorVisitFlag', value);
 
   @override
   RealmList<RecordPtpFileDB> get firImages =>
@@ -243,11 +266,13 @@ class RecordPtpDB extends $RecordPtpDB
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<RecordPtpFileDB> get deathCertificateImages =>
-      RealmObjectBase.get<RecordPtpFileDB>(this, 'deathCertificateImages')
-          as RealmList<RecordPtpFileDB>;
+  RealmList<RecordPtpTransactionDetailDB> get transactionDetails =>
+      RealmObjectBase.get<RecordPtpTransactionDetailDB>(
+              this, 'transactionDetails')
+          as RealmList<RecordPtpTransactionDetailDB>;
   @override
-  set deathCertificateImages(covariant RealmList<RecordPtpFileDB> value) =>
+  set transactionDetails(
+          covariant RealmList<RecordPtpTransactionDetailDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -285,6 +310,51 @@ class RecordPtpDB extends $RecordPtpDB
   set longitude(String? value) => RealmObjectBase.set(this, 'longitude', value);
 
   @override
+  String? get allocatedUser =>
+      RealmObjectBase.get<String>(this, 'allocatedUser') as String?;
+  @override
+  set allocatedUser(String? value) =>
+      RealmObjectBase.set(this, 'allocatedUser', value);
+
+  @override
+  int? get autoFollowupDays =>
+      RealmObjectBase.get<int>(this, 'autoFollowupDays') as int?;
+  @override
+  set autoFollowupDays(int? value) =>
+      RealmObjectBase.set(this, 'autoFollowupDays', value);
+
+  @override
+  bool? get autoFollowupUnpaid =>
+      RealmObjectBase.get<bool>(this, 'autoFollowupUnpaid') as bool?;
+  @override
+  set autoFollowupUnpaid(bool? value) =>
+      RealmObjectBase.set(this, 'autoFollowupUnpaid', value);
+
+  @override
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  @override
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  bool? get isFIRSeen => RealmObjectBase.get<bool>(this, 'isFIRSeen') as bool?;
+  @override
+  set isFIRSeen(bool? value) => RealmObjectBase.set(this, 'isFIRSeen', value);
+
+  @override
+  String? get comments =>
+      RealmObjectBase.get<String>(this, 'comments') as String?;
+  @override
+  set comments(String? value) => RealmObjectBase.set(this, 'comments', value);
+
+  @override
+  RealmList<RecordPtpFileDB> get deathCertificateImages =>
+      RealmObjectBase.get<RecordPtpFileDB>(this, 'deathCertificateImages')
+          as RealmList<RecordPtpFileDB>;
+  @override
+  set deathCertificateImages(covariant RealmList<RecordPtpFileDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
       RealmObjectBase.getChanges<RecordPtpDB>(this);
 
@@ -297,19 +367,20 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.registerFactory(RecordPtpDB._);
     return const SchemaObject(
         ObjectType.realmObject, RecordPtpDB, 'RecordPtpDB', [
-      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('hpaNumber', RealmPropertyType.string),
-      SchemaProperty('contactMode', RealmPropertyType.string),
-      SchemaProperty('disposition', RealmPropertyType.string),
-      SchemaProperty('actionCode', RealmPropertyType.string),
-      SchemaProperty('customerEmail', RealmPropertyType.string),
-      SchemaProperty('clusterId', RealmPropertyType.string),
-      SchemaProperty('customerName', RealmPropertyType.string),
+      SchemaProperty('autoFollowupMonthEnd', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('hpaNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('contactMode', RealmPropertyType.string, optional: true),
+      SchemaProperty('disposition', RealmPropertyType.string, optional: true),
+      SchemaProperty('actionCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerEmail', RealmPropertyType.string, optional: true),
+      SchemaProperty('clusterId', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerName', RealmPropertyType.string, optional: true),
       SchemaProperty('ptpAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('ptpDate', RealmPropertyType.string, optional: true),
       SchemaProperty('time', RealmPropertyType.string, optional: true),
       SchemaProperty('address', RealmPropertyType.string, optional: true),
-      SchemaProperty('comments', RealmPropertyType.string, optional: true),
+      SchemaProperty('enableSRVisit', RealmPropertyType.bool, optional: true),
       SchemaProperty('followUpDate', RealmPropertyType.string, optional: true),
       SchemaProperty('contactNumber', RealmPropertyType.string, optional: true),
       SchemaProperty('isVehicleSeen', RealmPropertyType.bool, optional: true),
@@ -326,12 +397,13 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('insuranceClaimFormImages', RealmPropertyType.object,
           linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('isFIRSeen', RealmPropertyType.bool, optional: true),
+      SchemaProperty('enableSupervisorVisitFlag', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('firImages', RealmPropertyType.object,
           linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('deathCertificateImages', RealmPropertyType.object,
-          linkTarget: 'RecordPtpFileDB',
+      SchemaProperty('transactionDetails', RealmPropertyType.object,
+          linkTarget: 'RecordPtpTransactionDetailDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('visitTypeProof', RealmPropertyType.string,
           optional: true),
@@ -341,6 +413,16 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('mentionText', RealmPropertyType.string, optional: true),
       SchemaProperty('latitude', RealmPropertyType.string, optional: true),
       SchemaProperty('longitude', RealmPropertyType.string, optional: true),
+      SchemaProperty('allocatedUser', RealmPropertyType.string, optional: true),
+      SchemaProperty('autoFollowupDays', RealmPropertyType.int, optional: true),
+      SchemaProperty('autoFollowupUnpaid', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('isFIRSeen', RealmPropertyType.bool, optional: true),
+      SchemaProperty('comments', RealmPropertyType.string, optional: true),
+      SchemaProperty('deathCertificateImages', RealmPropertyType.object,
+          linkTarget: 'RecordPtpFileDB',
+          collectionType: RealmCollectionType.list),
     ]);
   }
 }
@@ -393,6 +475,62 @@ class RecordPtpFileDB extends _RecordPtpFileDB
       SchemaProperty('filePath', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('fileName', RealmPropertyType.string, optional: true),
       SchemaProperty('s3Key', RealmPropertyType.string, optional: true),
+    ]);
+  }
+}
+
+class RecordPtpTransactionDetailDB extends _RecordPtpTransactionDetailDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  RecordPtpTransactionDetailDB(
+    ObjectId id, {
+    String? transactionTypeDesc,
+    double? transactionAmount,
+  }) {
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'transactionTypeDesc', transactionTypeDesc);
+    RealmObjectBase.set(this, 'transactionAmount', transactionAmount);
+  }
+
+  RecordPtpTransactionDetailDB._();
+
+  @override
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  @override
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  String? get transactionTypeDesc =>
+      RealmObjectBase.get<String>(this, 'transactionTypeDesc') as String?;
+  @override
+  set transactionTypeDesc(String? value) =>
+      RealmObjectBase.set(this, 'transactionTypeDesc', value);
+
+  @override
+  double? get transactionAmount =>
+      RealmObjectBase.get<double>(this, 'transactionAmount') as double?;
+  @override
+  set transactionAmount(double? value) =>
+      RealmObjectBase.set(this, 'transactionAmount', value);
+
+  @override
+  Stream<RealmObjectChanges<RecordPtpTransactionDetailDB>> get changes =>
+      RealmObjectBase.getChanges<RecordPtpTransactionDetailDB>(this);
+
+  @override
+  RecordPtpTransactionDetailDB freeze() =>
+      RealmObjectBase.freezeObject<RecordPtpTransactionDetailDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(RecordPtpTransactionDetailDB._);
+    return const SchemaObject(ObjectType.realmObject,
+        RecordPtpTransactionDetailDB, 'RecordPtpTransactionDetailDB', [
+      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
+      SchemaProperty('transactionTypeDesc', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('transactionAmount', RealmPropertyType.double,
+          optional: true),
     ]);
   }
 }
