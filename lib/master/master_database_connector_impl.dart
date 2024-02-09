@@ -75,7 +75,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  Future<void> deleteAllMasterData() async{
+  Future<void> deleteAllMasterData() async {
     _realm.write(() {
       _realm.deleteAll<ZipCodeTalukMasterDB>();
       _realm.deleteAll<CityDistrictStateMasterDB>();
