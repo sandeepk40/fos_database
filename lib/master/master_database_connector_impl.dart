@@ -75,6 +75,37 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  Future<void> deleteAllMasterData() async{
+    _realm.write(() {
+      _realm.deleteAll<ZipCodeTalukMasterDB>();
+      _realm.deleteAll<CityDistrictStateMasterDB>();
+      _realm.deleteAll<BankMasterDB>();
+      _realm.deleteAll<ChargeMasterDB>();
+      _realm.deleteAll<DeferralReasonMasterDB1>();
+      _realm.deleteAll<DocumentsReferenceMaster>();
+      _realm.deleteAll<AssetMasterDB>();
+      _realm.deleteAll<DealerMasterDB>();
+      _realm.deleteAll<DealerLocationMasterDB>();
+      _realm.deleteAll<AddOnProductsMasterDB>();
+      _realm.deleteAll<SalesmanMasterDB>();
+      _realm.deleteAll<ResidencyTypeMasterDB>();
+      _realm.deleteAll<ResidenceOwnershipMasterDB>();
+      _realm.deleteAll<PoaTypeMasterDB>();
+      _realm.deleteAll<IndustryTypeMasterDB>();
+      _realm.deleteAll<CropCategoryMasterDB>();
+      _realm.deleteAll<ConstitutionMasterDB>();
+      _realm.deleteAll<EducationalQualificationMasterDB>();
+      _realm.deleteAll<MaritalStatusMasterDB>();
+      _realm.deleteAll<ChangeOfBusinessUnitMasterDB>();
+      _realm.deleteAll<WithdrawReasonMasterDB>();
+      _realm.deleteAll<CustomerSubSegmentMasterDB>();
+      _realm.deleteAll<CustomerSegmentMasterDB>();
+      _realm.deleteAll<ConstitutionMasterDB>();
+      _realm.deleteAll<CropTypeMasterDB>();
+    });
+  }
+
+  @override
   bool isMasterDataSynced() {
     final assetsStatus = _realm.all<AssetMasterDB>().isNotEmpty;
     if (assetsStatus == false) return assetsStatus;

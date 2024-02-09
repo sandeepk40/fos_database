@@ -23,6 +23,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   // Master data sync - Storing to Database
   void storeMasterData({required List<RealmObject> masterData});
 
+  Future<void> deleteAllMasterData();
+
   bool isMasterDataSynced();
 
   /*List<String> queryzipcodePlaceNameInMaster({required String searchString});
