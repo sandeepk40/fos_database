@@ -36,7 +36,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   List<CollectionsNotificationsDB> fetchReceivedNotifications(
       DateTime nDaysBeforeDate) {
     final notificationData = _realm.query<CollectionsNotificationsDB>(
-        r'notificationTime >= $0 SORT (notificationTime DESC)',
+        r"notificationTime >= $0 SORT (notificationTime DESC)",
         [nDaysBeforeDate]).toList();
     return notificationData;
   }
@@ -92,7 +92,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   int? getUnReadNotificationCount(DateTime lastNDays) {
     return _realm
         .query<CollectionsNotificationsDB>(
-            r'notificationTime >= $0 AND isNotificationRead == $1 ',
+            r"notificationTime >= $0 AND isNotificationRead == $1 ",
             [lastNDays, false])
         .toList()
         .length;
