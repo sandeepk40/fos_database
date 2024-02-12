@@ -17,7 +17,8 @@ class LandingPageDataDBSourceImpl implements LandingPageDataDBSource {
           [
             LandingPageData.schema,
             CommonMetricDB.schema,
-            CollectionSummaryDB.schema
+            CollectionSummaryDB.schema,
+            ActivityDetailsDB.schema
           ],
           schemaVersion: buildNumber,
         )) {

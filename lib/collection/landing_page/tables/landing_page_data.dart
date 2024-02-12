@@ -15,12 +15,19 @@ class _LandingPageData {
 class _CollectionSummaryDB {
   late String type;
   late List<_CommonMetricDB> collectionSummaryMetricsDBList;
-  late List<_CommonMetricDB> activityDetailsDBList;
+  late List<_ActivityDetailsDB> activityDetailsDBList;
 }
 
 @RealmModel()
 class _CommonMetricDB {
   late String? unit;
   late double value;
+  late String type;
+}
+
+@RealmModel()
+class _ActivityDetailsDB {
+  late String? unit;
+  late String value;
   late String type;
 }

@@ -105,17 +105,17 @@ class CollectionSummaryDB extends _CollectionSummaryDB
   CollectionSummaryDB(
     String type, {
     Iterable<CommonMetricDB> collectionSummaryMetricsDBList = const [],
-    Iterable<CommonMetricDB> activityDetailsDBList = const [],
+    Iterable<ActivityDetailsDB> activityDetailsDBList = const [],
   }) {
     RealmObjectBase.set(this, 'type', type);
     RealmObjectBase.set<RealmList<CommonMetricDB>>(
         this,
         'collectionSummaryMetricsDBList',
         RealmList<CommonMetricDB>(collectionSummaryMetricsDBList));
-    RealmObjectBase.set<RealmList<CommonMetricDB>>(
+    RealmObjectBase.set<RealmList<ActivityDetailsDB>>(
         this,
         'activityDetailsDBList',
-        RealmList<CommonMetricDB>(activityDetailsDBList));
+        RealmList<ActivityDetailsDB>(activityDetailsDBList));
   }
 
   CollectionSummaryDB._();
@@ -135,11 +135,11 @@ class CollectionSummaryDB extends _CollectionSummaryDB
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<CommonMetricDB> get activityDetailsDBList =>
-      RealmObjectBase.get<CommonMetricDB>(this, 'activityDetailsDBList')
-          as RealmList<CommonMetricDB>;
+  RealmList<ActivityDetailsDB> get activityDetailsDBList =>
+      RealmObjectBase.get<ActivityDetailsDB>(this, 'activityDetailsDBList')
+          as RealmList<ActivityDetailsDB>;
   @override
-  set activityDetailsDBList(covariant RealmList<CommonMetricDB> value) =>
+  set activityDetailsDBList(covariant RealmList<ActivityDetailsDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -161,7 +161,7 @@ class CollectionSummaryDB extends _CollectionSummaryDB
           linkTarget: 'CommonMetricDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('activityDetailsDBList', RealmPropertyType.object,
-          linkTarget: 'CommonMetricDB',
+          linkTarget: 'ActivityDetailsDB',
           collectionType: RealmCollectionType.list),
     ]);
   }
@@ -211,6 +211,56 @@ class CommonMetricDB extends _CommonMetricDB
         ObjectType.realmObject, CommonMetricDB, 'CommonMetricDB', [
       SchemaProperty('unit', RealmPropertyType.string, optional: true),
       SchemaProperty('value', RealmPropertyType.double),
+      SchemaProperty('type', RealmPropertyType.string),
+    ]);
+  }
+}
+
+class ActivityDetailsDB extends _ActivityDetailsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  ActivityDetailsDB(
+    String value,
+    String type, {
+    String? unit,
+  }) {
+    RealmObjectBase.set(this, 'unit', unit);
+    RealmObjectBase.set(this, 'value', value);
+    RealmObjectBase.set(this, 'type', type);
+  }
+
+  ActivityDetailsDB._();
+
+  @override
+  String? get unit => RealmObjectBase.get<String>(this, 'unit') as String?;
+  @override
+  set unit(String? value) => RealmObjectBase.set(this, 'unit', value);
+
+  @override
+  String get value => RealmObjectBase.get<String>(this, 'value') as String;
+  @override
+  set value(String value) => RealmObjectBase.set(this, 'value', value);
+
+  @override
+  String get type => RealmObjectBase.get<String>(this, 'type') as String;
+  @override
+  set type(String value) => RealmObjectBase.set(this, 'type', value);
+
+  @override
+  Stream<RealmObjectChanges<ActivityDetailsDB>> get changes =>
+      RealmObjectBase.getChanges<ActivityDetailsDB>(this);
+
+  @override
+  ActivityDetailsDB freeze() =>
+      RealmObjectBase.freezeObject<ActivityDetailsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(ActivityDetailsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, ActivityDetailsDB, 'ActivityDetailsDB', [
+      SchemaProperty('unit', RealmPropertyType.string, optional: true),
+      SchemaProperty('value', RealmPropertyType.string),
       SchemaProperty('type', RealmPropertyType.string),
     ]);
   }
