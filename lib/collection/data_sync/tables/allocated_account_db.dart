@@ -6,6 +6,7 @@ part "allocated_account_db.g.dart";
 class _AllocatedAccountDB {
   @PrimaryKey()
   late String hpaNumber;
+
   late String firstName;
   late String? middleName;
   late String lastName;
@@ -66,7 +67,6 @@ class _AllocatedAccountDB {
   late List<_ContactNumberListDB> contactNumberDBList;
   late List<_ContactAddressListDB> contactAddressDBList;
   late _PaymentHistoryDataDB? paymentHistoryDataDB;
-  late String? loanAccountBranchCode;
 }
 
 @RealmModel()
@@ -110,9 +110,8 @@ class _PaymentHistoryDataDB {
 @RealmModel()
 class _PaymentHistoryDB {
   @PrimaryKey()
-  late ObjectId id;
-
   late String? receiptNo;
+
   late int? paymentId;
   late double? amount;
   late String? paymentDate;
@@ -129,7 +128,6 @@ class _PaymentHistoryDB {
 class _PaymentDenominationDB {
   @PrimaryKey()
   late ObjectId id;
-
   late String? denominationValue;
   late int? quantity;
   late double? total;

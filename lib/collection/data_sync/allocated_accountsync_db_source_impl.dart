@@ -63,7 +63,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       return false;
     }
     try {
-      await _clearAllocatedAccountsNestedDB(
+      await _clearPaymentHistoryDataDB(
           accounts.map((e) => e.hpaNumber).toList());
       await _realm.writeAsync(() {
         _realm.addAll(accounts, update: true);
@@ -74,22 +74,11 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     }
   }
 
-  Future<bool> _clearAllocatedAccountsNestedDB(List<String> hpaNumbers) async {
+  Future<bool> _clearPaymentHistoryDataDB(List<String> hpaNumbers) async {
     try {
       for (var hpaNumber in hpaNumbers) {
         final allocatedAccount = _realm.find<AllocatedAccountDB>(hpaNumber);
-        if (allocatedAccount == null) {
-          continue;
-        }
-        var contactNumberDBList = allocatedAccount.contactNumberDBList;
-        var contactAddressDBList = allocatedAccount.contactAddressDBList;
-        if (contactNumberDBList.isNotEmpty || contactAddressDBList.isNotEmpty) {
-          await _realm.writeAsync(() {
-            _realm.deleteMany(contactNumberDBList);
-            _realm.deleteMany(contactAddressDBList);
-          });
-        }
-        var paymentHistoryDataDB = allocatedAccount.paymentHistoryDataDB;
+        var paymentHistoryDataDB = allocatedAccount?.paymentHistoryDataDB;
         if (paymentHistoryDataDB != null) {
           for (var paymentHistoryDB
               in paymentHistoryDataDB.paymentHistory.toList()) {
@@ -118,7 +107,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       List<AllocatedAccountDB> oldAccounts =
           _realm.query<AllocatedAccountDB>(r"syncDate < $0", [date]).toList();
       // print("Deleted: ${oldAccounts.map((e) => "${e.hpaNumber}=>${e.accountStatus}")}");
-      await _clearAllocatedAccountsNestedDB(
+      await _clearPaymentHistoryDataDB(
           oldAccounts.map((e) => e.hpaNumber).toList());
       await _realm.writeAsync(() {
         _realm.deleteMany(oldAccounts);

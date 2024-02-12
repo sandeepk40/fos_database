@@ -30,7 +30,6 @@ class CollectPaymentDB extends _CollectPaymentDB
     String? ddDate,
     double? totalTransactionAmount,
     String? loanAccountType,
-    String? loanAccountBranchCode,
     Iterable<CollectPaymentTransactionDB> transactions = const [],
     Iterable<CollectPaymentDenominationDB> denominations = const [],
   }) {
@@ -55,7 +54,6 @@ class CollectPaymentDB extends _CollectPaymentDB
     RealmObjectBase.set(this, 'ddDate', ddDate);
     RealmObjectBase.set(this, 'totalTransactionAmount', totalTransactionAmount);
     RealmObjectBase.set(this, 'loanAccountType', loanAccountType);
-    RealmObjectBase.set(this, 'loanAccountBranchCode', loanAccountBranchCode);
     RealmObjectBase.set<RealmList<CollectPaymentTransactionDB>>(this,
         'transactions', RealmList<CollectPaymentTransactionDB>(transactions));
     RealmObjectBase.set<RealmList<CollectPaymentDenominationDB>>(
@@ -221,13 +219,6 @@ class CollectPaymentDB extends _CollectPaymentDB
       RealmObjectBase.set(this, 'loanAccountType', value);
 
   @override
-  String? get loanAccountBranchCode =>
-      RealmObjectBase.get<String>(this, 'loanAccountBranchCode') as String?;
-  @override
-  set loanAccountBranchCode(String? value) =>
-      RealmObjectBase.set(this, 'loanAccountBranchCode', value);
-
-  @override
   Stream<RealmObjectChanges<CollectPaymentDB>> get changes =>
       RealmObjectBase.getChanges<CollectPaymentDB>(this);
 
@@ -275,8 +266,6 @@ class CollectPaymentDB extends _CollectPaymentDB
       SchemaProperty('totalTransactionAmount', RealmPropertyType.double,
           optional: true),
       SchemaProperty('loanAccountType', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('loanAccountBranchCode', RealmPropertyType.string,
           optional: true),
     ]);
   }
