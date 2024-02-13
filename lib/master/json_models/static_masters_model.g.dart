@@ -77,6 +77,11 @@ StaticMastersModel _$StaticMastersModelFromJson(Map<String, dynamic> json) =>
       poaType: (json['poa_type'] as List<dynamic>?)
           ?.map((e) => PoaTypeModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      customerRelationship:
+          (json['relationship_with_customer'] as List<dynamic>?)
+              ?.map((e) =>
+                  CustomerRelationshipModel.fromJson(e as Map<String, dynamic>))
+              .toList(),
     );
 
 Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
@@ -102,6 +107,7 @@ Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
       'installment_frequency': instance.installmentFrequency,
       'poi_type': instance.poiType,
       'poa_type': instance.poaType,
+      'relationship_with_customer': instance.customerRelationship,
     };
 
 ResidenceTypeModel _$ResidenceTypeModelFromJson(Map<String, dynamic> json) =>
@@ -386,6 +392,20 @@ PoaTypeModel _$PoaTypeModelFromJson(Map<String, dynamic> json) => PoaTypeModel(
     );
 
 Map<String, dynamic> _$PoaTypeModelToJson(PoaTypeModel instance) =>
+    <String, dynamic>{
+      'code': instance.code,
+      'name': instance.name,
+    };
+
+CustomerRelationshipModel _$CustomerRelationshipModelFromJson(
+        Map<String, dynamic> json) =>
+    CustomerRelationshipModel(
+      code: json['code'] as String?,
+      name: json['name'] as String?,
+    );
+
+Map<String, dynamic> _$CustomerRelationshipModelToJson(
+        CustomerRelationshipModel instance) =>
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,
