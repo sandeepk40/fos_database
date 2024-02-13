@@ -6,6 +6,7 @@ import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
 import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
+import "../master/tables/customer_relationship_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
@@ -182,6 +183,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CropTypeMasterDB.schema,
           WithdrawReasonMasterDB.schema,
           ChangeOfBusinessUnitMasterDB.schema,
+          CustomerRelationshipMasterDB.schema,
           DocumentsReferenceMaster.schema,
           BreStatusDB.schema,
           NoOfferDataDB.schema,

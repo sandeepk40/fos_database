@@ -12,6 +12,7 @@ import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
+import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
@@ -45,6 +46,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           ResidencyTypeMasterDB.schema,
           ResidenceOwnershipMasterDB.schema,
           PoaTypeMasterDB.schema,
+          CustomerRelationshipMasterDB.schema,
           IndustryTypeMasterDB.schema,
           CropCategoryMasterDB.schema,
           CropTypeMasterDB.schema,
@@ -555,5 +557,21 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         withdrawDB.map((option) => option.name).whereType<String>().toList();
 
     return withdrawOptionsList;
+  }
+
+  @override
+  List<CustomerRelationshipMasterDB> queryCustomerRelationshipList() {
+    List<CustomerRelationshipMasterDB> customerRelationshipMaster =
+        _realm.all<CustomerRelationshipMasterDB>().toList();
+
+    return customerRelationshipMaster;
+  }
+
+  @override
+  String queryCustomerRelationKey(String relation) {
+    RealmResults<CustomerRelationshipMasterDB> customerRelationship =
+        _realm.query<CustomerRelationshipMasterDB>("name == \$0", [relation]);
+
+    return customerRelationship.first.code ?? "";
   }
 }

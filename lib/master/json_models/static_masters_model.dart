@@ -4,6 +4,7 @@ import "../tables/change_of_business_unit_master.dart";
 import "../tables/constitution_master.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
+import "../tables/customer_relationship_master.dart";
 import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
 import "../tables/marital_status_master.dart";
@@ -79,6 +80,9 @@ class StaticMastersModel {
   @JsonKey(name: "poa_type")
   List<PoaTypeModel>? poaType;
 
+  @JsonKey(name: "relationship_with_customer")
+  List<CustomerRelationshipModel>? customerRelationship;
+
   StaticMastersModel(
       {this.residenceType,
       this.residenceOwnerShip,
@@ -100,7 +104,8 @@ class StaticMastersModel {
       this.nationality,
       this.installmentFrequency,
       this.poiType,
-      this.poaType});
+      this.poaType,
+      this.customerRelationship});
 
   factory StaticMastersModel.fromJson(Map<String, dynamic> json) =>
       _$StaticMastersModelFromJson(json);
@@ -495,4 +500,27 @@ class PoaTypeModel {
   Map<String, dynamic> toJson() => _$PoaTypeModelToJson(this);
 
   PoaTypeMasterDB get dbObject => PoaTypeMasterDB(code, name: name);
+}
+
+
+@JsonSerializable()
+class CustomerRelationshipModel {
+  @JsonKey(name: "code")
+  final String? code;
+
+  @JsonKey(name: "name")
+  final String? name;
+
+  CustomerRelationshipModel({
+    required this.code,
+    required this.name,
+  });
+
+  factory CustomerRelationshipModel.fromJson(Map<String, dynamic> json) =>
+      _$CustomerRelationshipModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CustomerRelationshipModelToJson(this);
+
+  CustomerRelationshipMasterDB get dbObject =>
+      CustomerRelationshipMasterDB(code, name: name);
 }

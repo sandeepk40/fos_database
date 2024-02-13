@@ -1,3 +1,4 @@
+import "tables/customer_relationship_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -118,4 +119,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<String> queryWithdrawOptions();
 
   List<String> queryChangeOfBusinessUnitOptions();
+
+  List<CustomerRelationshipMasterDB> queryCustomerRelationshipList();
+
+  String queryCustomerRelationKey(String relation);
 }
