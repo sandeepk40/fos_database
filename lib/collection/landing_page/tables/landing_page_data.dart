@@ -4,6 +4,9 @@ part "landing_page_data.g.dart";
 
 @RealmModel()
 class _LandingPageData {
+  @PrimaryKey()
+  late String? userId;
+
   late String? xoxodayIncentive;
   late String? xoxodayUrl;
   late List<_CommonMetricDB> performanceMetricDBList;

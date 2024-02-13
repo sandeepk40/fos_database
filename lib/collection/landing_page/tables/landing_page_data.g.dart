@@ -8,13 +8,15 @@ part of 'landing_page_data.dart';
 
 class LandingPageData extends _LandingPageData
     with RealmEntity, RealmObjectBase, RealmObject {
-  LandingPageData({
+  LandingPageData(
+    String? userId, {
     String? xoxodayIncentive,
     String? xoxodayUrl,
     Iterable<CommonMetricDB> performanceMetricDBList = const [],
     Iterable<CommonMetricDB> myTasksDBList = const [],
     Iterable<CollectionSummaryDB> myCollectionSummaryDBList = const [],
   }) {
+    RealmObjectBase.set(this, 'userId', userId);
     RealmObjectBase.set(this, 'xoxodayIncentive', xoxodayIncentive);
     RealmObjectBase.set(this, 'xoxodayUrl', xoxodayUrl);
     RealmObjectBase.set<RealmList<CommonMetricDB>>(
@@ -30,6 +32,11 @@ class LandingPageData extends _LandingPageData
   }
 
   LandingPageData._();
+
+  @override
+  String? get userId => RealmObjectBase.get<String>(this, 'userId') as String?;
+  @override
+  set userId(String? value) => RealmObjectBase.set(this, 'userId', value);
 
   @override
   String? get xoxodayIncentive =>
@@ -84,6 +91,8 @@ class LandingPageData extends _LandingPageData
     RealmObjectBase.registerFactory(LandingPageData._);
     return const SchemaObject(
         ObjectType.realmObject, LandingPageData, 'LandingPageData', [
+      SchemaProperty('userId', RealmPropertyType.string,
+          optional: true, primaryKey: true),
       SchemaProperty('xoxodayIncentive', RealmPropertyType.string,
           optional: true),
       SchemaProperty('xoxodayUrl', RealmPropertyType.string, optional: true),
