@@ -182,8 +182,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<DealerMasterDB> queryDealersByNameSmartSearch(
       {required String searchString}) {
-    final dealerNamesList = _realm.query<DealerMasterDB>(
-        "name CONTAINS[c]\$0", [searchString]).toList()
+    final dealerNamesList = _realm
+        .query<DealerMasterDB>("name CONTAINS[c]\$0", [searchString]).toList()
       ..sort((a, b) =>
           (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
 
@@ -193,8 +193,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<DealerMasterDB> queryDealersByCodeSmartSearch(
       {required String searchString}) {
-    final dealerCodes = _realm.query<DealerMasterDB>(
-        "code CONTAINS[c] \$0", [searchString]).toList()
+    final dealerCodes = _realm
+        .query<DealerMasterDB>("code CONTAINS[c] \$0", [searchString]).toList()
       ..sort((a, b) {
         return (a.name ?? "").compareTo((b.name ?? ""));
       });
@@ -396,8 +396,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryPinCodeInMaster({required String searchString}) {
     final pinCodeList = _realm
-        .query<ZipCodeTalukMasterDB>(
-            "zipcode CONTAINS[c] \$0", [searchString])
+        .query<ZipCodeTalukMasterDB>("zipcode CONTAINS[c] \$0", [searchString])
         .map((item) => item.zipcode ?? "")
         .toSet()
         .toList()
