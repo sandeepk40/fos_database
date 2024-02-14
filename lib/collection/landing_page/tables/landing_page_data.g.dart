@@ -12,23 +12,24 @@ class LandingPageData extends _LandingPageData
     String? empId, {
     String? xoxodayIncentive,
     String? xoxodayUrl,
-    Iterable<CommonMetricDB> performanceMetricDBList = const [],
-    Iterable<CommonMetricDB> myTasksDBList = const [],
-    Iterable<CollectionSummaryDB> myCollectionSummaryDBList = const [],
+    Iterable<LandingPageCommonMetricDB> performanceMetricDBList = const [],
+    Iterable<LandingPageCommonMetricDB> myTasksDBList = const [],
+    Iterable<LandingPageCollectionSummaryDB> myCollectionSummaryDBList =
+        const [],
   }) {
     RealmObjectBase.set(this, 'empId', empId);
     RealmObjectBase.set(this, 'xoxodayIncentive', xoxodayIncentive);
     RealmObjectBase.set(this, 'xoxodayUrl', xoxodayUrl);
-    RealmObjectBase.set<RealmList<CommonMetricDB>>(
+    RealmObjectBase.set<RealmList<LandingPageCommonMetricDB>>(
         this,
         'performanceMetricDBList',
-        RealmList<CommonMetricDB>(performanceMetricDBList));
-    RealmObjectBase.set<RealmList<CommonMetricDB>>(
-        this, 'myTasksDBList', RealmList<CommonMetricDB>(myTasksDBList));
-    RealmObjectBase.set<RealmList<CollectionSummaryDB>>(
+        RealmList<LandingPageCommonMetricDB>(performanceMetricDBList));
+    RealmObjectBase.set<RealmList<LandingPageCommonMetricDB>>(this,
+        'myTasksDBList', RealmList<LandingPageCommonMetricDB>(myTasksDBList));
+    RealmObjectBase.set<RealmList<LandingPageCollectionSummaryDB>>(
         this,
         'myCollectionSummaryDBList',
-        RealmList<CollectionSummaryDB>(myCollectionSummaryDBList));
+        RealmList<LandingPageCollectionSummaryDB>(myCollectionSummaryDBList));
   }
 
   LandingPageData._();
@@ -53,28 +54,31 @@ class LandingPageData extends _LandingPageData
       RealmObjectBase.set(this, 'xoxodayUrl', value);
 
   @override
-  RealmList<CommonMetricDB> get performanceMetricDBList =>
-      RealmObjectBase.get<CommonMetricDB>(this, 'performanceMetricDBList')
-          as RealmList<CommonMetricDB>;
+  RealmList<LandingPageCommonMetricDB> get performanceMetricDBList =>
+      RealmObjectBase.get<LandingPageCommonMetricDB>(
+              this, 'performanceMetricDBList')
+          as RealmList<LandingPageCommonMetricDB>;
   @override
-  set performanceMetricDBList(covariant RealmList<CommonMetricDB> value) =>
+  set performanceMetricDBList(
+          covariant RealmList<LandingPageCommonMetricDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<CommonMetricDB> get myTasksDBList =>
-      RealmObjectBase.get<CommonMetricDB>(this, 'myTasksDBList')
-          as RealmList<CommonMetricDB>;
+  RealmList<LandingPageCommonMetricDB> get myTasksDBList =>
+      RealmObjectBase.get<LandingPageCommonMetricDB>(this, 'myTasksDBList')
+          as RealmList<LandingPageCommonMetricDB>;
   @override
-  set myTasksDBList(covariant RealmList<CommonMetricDB> value) =>
+  set myTasksDBList(covariant RealmList<LandingPageCommonMetricDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<CollectionSummaryDB> get myCollectionSummaryDBList =>
-      RealmObjectBase.get<CollectionSummaryDB>(
-          this, 'myCollectionSummaryDBList') as RealmList<CollectionSummaryDB>;
+  RealmList<LandingPageCollectionSummaryDB> get myCollectionSummaryDBList =>
+      RealmObjectBase.get<LandingPageCollectionSummaryDB>(
+              this, 'myCollectionSummaryDBList')
+          as RealmList<LandingPageCollectionSummaryDB>;
   @override
   set myCollectionSummaryDBList(
-          covariant RealmList<CollectionSummaryDB> value) =>
+          covariant RealmList<LandingPageCollectionSummaryDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -97,98 +101,117 @@ class LandingPageData extends _LandingPageData
           optional: true),
       SchemaProperty('xoxodayUrl', RealmPropertyType.string, optional: true),
       SchemaProperty('performanceMetricDBList', RealmPropertyType.object,
-          linkTarget: 'CommonMetricDB',
+          linkTarget: 'LandingPageCommonMetricDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('myTasksDBList', RealmPropertyType.object,
-          linkTarget: 'CommonMetricDB',
+          linkTarget: 'LandingPageCommonMetricDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('myCollectionSummaryDBList', RealmPropertyType.object,
-          linkTarget: 'CollectionSummaryDB',
+          linkTarget: 'LandingPageCollectionSummaryDB',
           collectionType: RealmCollectionType.list),
     ]);
   }
 }
 
-class CollectionSummaryDB extends _CollectionSummaryDB
+class LandingPageCollectionSummaryDB extends _LandingPageCollectionSummaryDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  CollectionSummaryDB(
-    String type, {
-    Iterable<CommonMetricDB> collectionSummaryMetricsDBList = const [],
-    Iterable<ActivityDetailsDB> activityDetailsDBList = const [],
+  LandingPageCollectionSummaryDB(
+    ObjectId id, {
+    String? type,
+    Iterable<LandingPageCommonMetricDB> collectionSummaryMetricsDBList =
+        const [],
+    Iterable<LandingPageActivityDetailsDB> activityDetailsDBList = const [],
   }) {
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'type', type);
-    RealmObjectBase.set<RealmList<CommonMetricDB>>(
+    RealmObjectBase.set<RealmList<LandingPageCommonMetricDB>>(
         this,
         'collectionSummaryMetricsDBList',
-        RealmList<CommonMetricDB>(collectionSummaryMetricsDBList));
-    RealmObjectBase.set<RealmList<ActivityDetailsDB>>(
+        RealmList<LandingPageCommonMetricDB>(collectionSummaryMetricsDBList));
+    RealmObjectBase.set<RealmList<LandingPageActivityDetailsDB>>(
         this,
         'activityDetailsDBList',
-        RealmList<ActivityDetailsDB>(activityDetailsDBList));
+        RealmList<LandingPageActivityDetailsDB>(activityDetailsDBList));
   }
 
-  CollectionSummaryDB._();
+  LandingPageCollectionSummaryDB._();
 
   @override
-  String get type => RealmObjectBase.get<String>(this, 'type') as String;
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
   @override
-  set type(String value) => RealmObjectBase.set(this, 'type', value);
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
-  RealmList<CommonMetricDB> get collectionSummaryMetricsDBList =>
-      RealmObjectBase.get<CommonMetricDB>(
-          this, 'collectionSummaryMetricsDBList') as RealmList<CommonMetricDB>;
+  String? get type => RealmObjectBase.get<String>(this, 'type') as String?;
+  @override
+  set type(String? value) => RealmObjectBase.set(this, 'type', value);
+
+  @override
+  RealmList<LandingPageCommonMetricDB> get collectionSummaryMetricsDBList =>
+      RealmObjectBase.get<LandingPageCommonMetricDB>(
+              this, 'collectionSummaryMetricsDBList')
+          as RealmList<LandingPageCommonMetricDB>;
   @override
   set collectionSummaryMetricsDBList(
-          covariant RealmList<CommonMetricDB> value) =>
+          covariant RealmList<LandingPageCommonMetricDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<ActivityDetailsDB> get activityDetailsDBList =>
-      RealmObjectBase.get<ActivityDetailsDB>(this, 'activityDetailsDBList')
-          as RealmList<ActivityDetailsDB>;
+  RealmList<LandingPageActivityDetailsDB> get activityDetailsDBList =>
+      RealmObjectBase.get<LandingPageActivityDetailsDB>(
+              this, 'activityDetailsDBList')
+          as RealmList<LandingPageActivityDetailsDB>;
   @override
-  set activityDetailsDBList(covariant RealmList<ActivityDetailsDB> value) =>
+  set activityDetailsDBList(
+          covariant RealmList<LandingPageActivityDetailsDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
-  Stream<RealmObjectChanges<CollectionSummaryDB>> get changes =>
-      RealmObjectBase.getChanges<CollectionSummaryDB>(this);
+  Stream<RealmObjectChanges<LandingPageCollectionSummaryDB>> get changes =>
+      RealmObjectBase.getChanges<LandingPageCollectionSummaryDB>(this);
 
   @override
-  CollectionSummaryDB freeze() =>
-      RealmObjectBase.freezeObject<CollectionSummaryDB>(this);
+  LandingPageCollectionSummaryDB freeze() =>
+      RealmObjectBase.freezeObject<LandingPageCollectionSummaryDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(CollectionSummaryDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, CollectionSummaryDB, 'CollectionSummaryDB', [
-      SchemaProperty('type', RealmPropertyType.string),
+    RealmObjectBase.registerFactory(LandingPageCollectionSummaryDB._);
+    return const SchemaObject(ObjectType.realmObject,
+        LandingPageCollectionSummaryDB, 'LandingPageCollectionSummaryDB', [
+      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
+      SchemaProperty('type', RealmPropertyType.string, optional: true),
       SchemaProperty('collectionSummaryMetricsDBList', RealmPropertyType.object,
-          linkTarget: 'CommonMetricDB',
+          linkTarget: 'LandingPageCommonMetricDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('activityDetailsDBList', RealmPropertyType.object,
-          linkTarget: 'ActivityDetailsDB',
+          linkTarget: 'LandingPageActivityDetailsDB',
           collectionType: RealmCollectionType.list),
     ]);
   }
 }
 
-class CommonMetricDB extends _CommonMetricDB
+class LandingPageCommonMetricDB extends _LandingPageCommonMetricDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  CommonMetricDB(
-    double value,
-    String type, {
+  LandingPageCommonMetricDB(
+    ObjectId id, {
     String? unit,
+    double? value,
+    String? type,
   }) {
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'unit', unit);
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'type', type);
   }
 
-  CommonMetricDB._();
+  LandingPageCommonMetricDB._();
+
+  @override
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  @override
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String? get unit => RealmObjectBase.get<String>(this, 'unit') as String?;
@@ -196,48 +219,57 @@ class CommonMetricDB extends _CommonMetricDB
   set unit(String? value) => RealmObjectBase.set(this, 'unit', value);
 
   @override
-  double get value => RealmObjectBase.get<double>(this, 'value') as double;
+  double? get value => RealmObjectBase.get<double>(this, 'value') as double?;
   @override
-  set value(double value) => RealmObjectBase.set(this, 'value', value);
+  set value(double? value) => RealmObjectBase.set(this, 'value', value);
 
   @override
-  String get type => RealmObjectBase.get<String>(this, 'type') as String;
+  String? get type => RealmObjectBase.get<String>(this, 'type') as String?;
   @override
-  set type(String value) => RealmObjectBase.set(this, 'type', value);
+  set type(String? value) => RealmObjectBase.set(this, 'type', value);
 
   @override
-  Stream<RealmObjectChanges<CommonMetricDB>> get changes =>
-      RealmObjectBase.getChanges<CommonMetricDB>(this);
+  Stream<RealmObjectChanges<LandingPageCommonMetricDB>> get changes =>
+      RealmObjectBase.getChanges<LandingPageCommonMetricDB>(this);
 
   @override
-  CommonMetricDB freeze() => RealmObjectBase.freezeObject<CommonMetricDB>(this);
+  LandingPageCommonMetricDB freeze() =>
+      RealmObjectBase.freezeObject<LandingPageCommonMetricDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(CommonMetricDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, CommonMetricDB, 'CommonMetricDB', [
+    RealmObjectBase.registerFactory(LandingPageCommonMetricDB._);
+    return const SchemaObject(ObjectType.realmObject, LandingPageCommonMetricDB,
+        'LandingPageCommonMetricDB', [
+      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('unit', RealmPropertyType.string, optional: true),
-      SchemaProperty('value', RealmPropertyType.double),
-      SchemaProperty('type', RealmPropertyType.string),
+      SchemaProperty('value', RealmPropertyType.double, optional: true),
+      SchemaProperty('type', RealmPropertyType.string, optional: true),
     ]);
   }
 }
 
-class ActivityDetailsDB extends _ActivityDetailsDB
+class LandingPageActivityDetailsDB extends _LandingPageActivityDetailsDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  ActivityDetailsDB(
-    String value,
-    String type, {
+  LandingPageActivityDetailsDB(
+    ObjectId id, {
     String? unit,
+    String? value,
+    String? type,
   }) {
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'unit', unit);
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'type', type);
   }
 
-  ActivityDetailsDB._();
+  LandingPageActivityDetailsDB._();
+
+  @override
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  @override
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String? get unit => RealmObjectBase.get<String>(this, 'unit') as String?;
@@ -245,32 +277,33 @@ class ActivityDetailsDB extends _ActivityDetailsDB
   set unit(String? value) => RealmObjectBase.set(this, 'unit', value);
 
   @override
-  String get value => RealmObjectBase.get<String>(this, 'value') as String;
+  String? get value => RealmObjectBase.get<String>(this, 'value') as String?;
   @override
-  set value(String value) => RealmObjectBase.set(this, 'value', value);
+  set value(String? value) => RealmObjectBase.set(this, 'value', value);
 
   @override
-  String get type => RealmObjectBase.get<String>(this, 'type') as String;
+  String? get type => RealmObjectBase.get<String>(this, 'type') as String?;
   @override
-  set type(String value) => RealmObjectBase.set(this, 'type', value);
+  set type(String? value) => RealmObjectBase.set(this, 'type', value);
 
   @override
-  Stream<RealmObjectChanges<ActivityDetailsDB>> get changes =>
-      RealmObjectBase.getChanges<ActivityDetailsDB>(this);
+  Stream<RealmObjectChanges<LandingPageActivityDetailsDB>> get changes =>
+      RealmObjectBase.getChanges<LandingPageActivityDetailsDB>(this);
 
   @override
-  ActivityDetailsDB freeze() =>
-      RealmObjectBase.freezeObject<ActivityDetailsDB>(this);
+  LandingPageActivityDetailsDB freeze() =>
+      RealmObjectBase.freezeObject<LandingPageActivityDetailsDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(ActivityDetailsDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, ActivityDetailsDB, 'ActivityDetailsDB', [
+    RealmObjectBase.registerFactory(LandingPageActivityDetailsDB._);
+    return const SchemaObject(ObjectType.realmObject,
+        LandingPageActivityDetailsDB, 'LandingPageActivityDetailsDB', [
+      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('unit', RealmPropertyType.string, optional: true),
-      SchemaProperty('value', RealmPropertyType.string),
-      SchemaProperty('type', RealmPropertyType.string),
+      SchemaProperty('value', RealmPropertyType.string, optional: true),
+      SchemaProperty('type', RealmPropertyType.string, optional: true),
     ]);
   }
 }
