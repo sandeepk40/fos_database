@@ -19,7 +19,7 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]);
 
-  List<AllocatedAccountDB> getAllocatedAccountsAccordingDate(
+  List<AllocatedAccountDB> getAllocatedAccountsForCalenderDate(
       DateTime calendarDate);
 
   Future<bool> addPaymentHistory({
@@ -203,7 +203,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   }
 
   @override
-  List<AllocatedAccountDB> getAllocatedAccountsAccordingDate(
+  List<AllocatedAccountDB> getAllocatedAccountsForCalenderDate(
       DateTime calendarDate) {
     return _realm.query<AllocatedAccountDB>(
         r"dDate == $0 OR ptpDate == $1 OR followupDate == $2",
