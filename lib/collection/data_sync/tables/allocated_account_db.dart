@@ -6,18 +6,18 @@ part "allocated_account_db.g.dart";
 class _AllocatedAccountDB {
   @PrimaryKey()
   late String hpaNumber;
-  late String firstName;
+  late String? firstName;
   late String? middleName;
-  late String lastName;
-  late double amount;
+  late String? lastName;
+  late double? amount;
   late double? currentDemand;
-  late String riskRating;
+  late String? riskRating;
   late DateTime? dDate;
   late int? openingDpd;
   late int? currentDpd;
   late bool? ccReferred;
   late DateTime? lastEmiDate;
-  late String accountStatus;
+  late String? accountStatus;
   late String? frequency;
   late int? ageing;
   late int? dDay;
@@ -67,6 +67,11 @@ class _AllocatedAccountDB {
   late List<_ContactAddressListDB> contactAddressDBList;
   late _PaymentHistoryDataDB? paymentHistoryDataDB;
   late String? loanAccountBranchCode;
+  late bool? isPTP;
+  late bool? isCycleDue;
+  late bool? isFollowup;
+  late DateTime? ptpDate;
+  late DateTime? followupDate;
 }
 
 @RealmModel()
