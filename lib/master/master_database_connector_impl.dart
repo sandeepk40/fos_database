@@ -12,6 +12,7 @@ import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
+import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
@@ -45,6 +46,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           ResidencyTypeMasterDB.schema,
           ResidenceOwnershipMasterDB.schema,
           PoaTypeMasterDB.schema,
+          CustomerRelationshipMasterDB.schema,
           IndustryTypeMasterDB.schema,
           CropCategoryMasterDB.schema,
           CropTypeMasterDB.schema,
@@ -150,7 +152,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryAssetByNameSmartSearch({required String searchString}) {
     final assetNamesList = _realm
-        .query<AssetMasterDB>("name BEGINSWITH[c] \$0", [searchString])
+        .query<AssetMasterDB>("name CONTAINS[c] \$0", [searchString])
         .map((item) => item.name ?? "")
         .toSet()
         .toList()
@@ -182,8 +184,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<DealerMasterDB> queryDealersByNameSmartSearch(
       {required String searchString}) {
-    final dealerNamesList = _realm.query<DealerMasterDB>(
-        "name BEGINSWITH[c] \$0", [searchString]).toList()
+    final dealerNamesList = _realm
+        .query<DealerMasterDB>("name CONTAINS[c]\$0", [searchString]).toList()
       ..sort((a, b) =>
           (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
 
@@ -193,8 +195,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<DealerMasterDB> queryDealersByCodeSmartSearch(
       {required String searchString}) {
-    final dealerCodes = _realm.query<DealerMasterDB>(
-        "code BEGINSWITH[c] \$0", [searchString]).toList()
+    final dealerCodes = _realm
+        .query<DealerMasterDB>("code CONTAINS[c] \$0", [searchString]).toList()
       ..sort((a, b) {
         return (a.name ?? "").compareTo((b.name ?? ""));
       });
@@ -303,7 +305,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryNEFTCodeInBankMaster({required String searchString}) {
     final neftCodeList = _realm
-        .query<BankMasterDB>("neftCode BEGINSWITH[c] \$0", [searchString])
+        .query<BankMasterDB>("neftCode CONTAINS[c] \$0", [searchString])
         .map((item) => item.neftCode ?? "")
         .toSet()
         .toList()
@@ -342,7 +344,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       {required String searchString}) {
     final bankBranchAndCodeList = _realm
         .query<BankMasterDB>(
-            "bankBranch BEGINSWITH[c] \$0 || bankBranchCode BEGINSWITH[c] \$0",
+            "bankBranch CONTAINS[c] \$0 || bankBranchCode CONTAINS[c] \$0",
             [searchString])
         .toSet()
         .toList()
@@ -354,7 +356,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryBankNameListInMaster({required String searchString}) {
     final bankNamesList = _realm
-        .query<BankMasterDB>("bankName BEGINSWITH[c] \$0", [searchString])
+        .query<BankMasterDB>("bankName CONTAINS[c] \$0", [searchString])
         .map((item) => item.bankName ?? "")
         .toSet()
         .toList()
@@ -396,8 +398,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryPinCodeInMaster({required String searchString}) {
     final pinCodeList = _realm
-        .query<ZipCodeTalukMasterDB>(
-            "zipcode BEGINSWITH[c] \$0", [searchString])
+        .query<ZipCodeTalukMasterDB>("zipcode CONTAINS[c] \$0", [searchString])
         .map((item) => item.zipcode ?? "")
         .toSet()
         .toList()
@@ -441,10 +442,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         salesmanCode.isNotEmpty &&
         dealerCode.isNotEmpty) {
       final nameSearch = _realm.query<SalesmanMasterDB>(
-          "name BEGINSWITH[c] \$0 && dealerCode == \$1",
+          "name CONTAINS[c] \$0 && dealerCode == \$1",
           [searchString, dealerCode]).toList();
       final codeSearch = _realm.query<SalesmanMasterDB>(
-          "code BEGINSWITH[c] \$0 && dealerCode == \$1",
+          "code CONTAINS[c] \$0 && dealerCode == \$1",
           [salesmanCode, dealerCode]).toList();
 
       final salesmanSearchList = [
@@ -458,14 +459,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       salesman = salesmanSearchList;
     } else if (searchString.isNotEmpty && dealerCode.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
-          "name BEGINSWITH[c] \$0 && dealerCode == \$1",
+          "name CONTAINS[c] \$0 && dealerCode == \$1",
           [searchString, dealerCode]).toList();
     } else if (salesmanCode.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
-          "code BEGINSWITH[c] \$0", [salesmanCode]).toList();
+          "code CONTAINS[c] \$0", [salesmanCode]).toList();
     } else if (searchString.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
-          "name BEGINSWITH[c] \$0", [searchString]).toList();
+          "name CONTAINS[c] \$0", [searchString]).toList();
     }
 
     return salesman;
@@ -556,5 +557,21 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         withdrawDB.map((option) => option.name).whereType<String>().toList();
 
     return withdrawOptionsList;
+  }
+
+  @override
+  List<CustomerRelationshipMasterDB> queryCustomerRelationshipList() {
+    List<CustomerRelationshipMasterDB> customerRelationshipMaster =
+        _realm.all<CustomerRelationshipMasterDB>().toList();
+
+    return customerRelationshipMaster;
+  }
+
+  @override
+  String queryCustomerRelationKey(String relation) {
+    RealmResults<CustomerRelationshipMasterDB> customerRelationship =
+        _realm.query<CustomerRelationshipMasterDB>("name == \$0", [relation]);
+
+    return customerRelationship.first.code ?? "";
   }
 }
