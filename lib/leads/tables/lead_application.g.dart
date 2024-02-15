@@ -2050,6 +2050,8 @@ class OfferDataDB extends _OfferDataDB
     String emiDueDate,
     bool cpvWaiver,
     bool uwApprovalStatus,
+    bool enableCpvNudge,
+    bool canProceedWithCpv,
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
@@ -2074,6 +2076,8 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
     RealmObjectBase.set(this, 'uwApprovalStatus', uwApprovalStatus);
+    RealmObjectBase.set(this, 'enableCpvNudge', enableCpvNudge);
+    RealmObjectBase.set(this, 'canProceedWithCpv', canProceedWithCpv);
     RealmObjectBase.set(this, 'repaymentScheduleGeneratedStatus',
         repaymentScheduleGeneratedStatus);
     RealmObjectBase.set(
@@ -2183,6 +2187,20 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'uwApprovalStatus', value);
 
   @override
+  bool get enableCpvNudge =>
+      RealmObjectBase.get<bool>(this, 'enableCpvNudge') as bool;
+  @override
+  set enableCpvNudge(bool value) =>
+      RealmObjectBase.set(this, 'enableCpvNudge', value);
+
+  @override
+  bool get canProceedWithCpv =>
+      RealmObjectBase.get<bool>(this, 'canProceedWithCpv') as bool;
+  @override
+  set canProceedWithCpv(bool value) =>
+      RealmObjectBase.set(this, 'canProceedWithCpv', value);
+
+  @override
   bool get repaymentScheduleGeneratedStatus =>
       RealmObjectBase.get<bool>(this, 'repaymentScheduleGeneratedStatus')
           as bool;
@@ -2275,6 +2293,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('cpvWaiver', RealmPropertyType.bool),
       SchemaProperty('uwApprovalStatus', RealmPropertyType.bool),
+      SchemaProperty('enableCpvNudge', RealmPropertyType.bool),
+      SchemaProperty('canProceedWithCpv', RealmPropertyType.bool),
       SchemaProperty(
           'repaymentScheduleGeneratedStatus', RealmPropertyType.bool),
       SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
