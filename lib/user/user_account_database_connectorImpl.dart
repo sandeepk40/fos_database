@@ -32,4 +32,28 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
     final userInfo = _realm.all<UserProfileDB>();
     return userInfo.first;
   }
+
+  @override
+  Future<bool> updateUserProfileData(
+      {required String sub,
+      String? designationCode,
+      String? branchCode,
+      String? mobileNo,
+      String? reportingTo,
+      String? userRole,
+      String? verticalCode}) async {
+    final userInfo = _realm.find<UserProfileDB>(sub);
+    if (userInfo != null) {
+      await _realm.writeAsync(() {
+        userInfo.designationCode = designationCode;
+        userInfo.branchCode = branchCode;
+        userInfo.mobileNo = mobileNo;
+        userInfo.reportingTo = reportingTo;
+        userInfo.userRole = userRole;
+        userInfo.verticalCode = verticalCode;
+      });
+      return true;
+    }
+    return false;
+  }
 }

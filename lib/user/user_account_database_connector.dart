@@ -5,4 +5,13 @@ abstract class UserAccountDatabaseConnector with CoreDBUtil {
   UserProfileDB? storeUserInfoToDatabase(
       {required UserProfileDB? userProfileDB});
   UserProfileDB queryUserInfo();
+
+  Future<bool> updateUserProfileData(
+      {required String sub,
+      String? designationCode,
+      String? branchCode,
+      String? mobileNo,
+      String? reportingTo,
+      String? userRole,
+      String? verticalCode});
 }

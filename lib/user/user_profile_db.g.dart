@@ -11,11 +11,23 @@ class UserProfileDB extends _UserProfileDB
   UserProfileDB(
     String name,
     String email,
-    String sub,
-  ) {
+    String sub, {
+    String? designationCode,
+    String? branchCode,
+    String? mobileNo,
+    String? reportingTo,
+    String? userRole,
+    String? verticalCode,
+  }) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'email', email);
     RealmObjectBase.set(this, 'sub', sub);
+    RealmObjectBase.set(this, 'designationCode', designationCode);
+    RealmObjectBase.set(this, 'branchCode', branchCode);
+    RealmObjectBase.set(this, 'mobileNo', mobileNo);
+    RealmObjectBase.set(this, 'reportingTo', reportingTo);
+    RealmObjectBase.set(this, 'userRole', userRole);
+    RealmObjectBase.set(this, 'verticalCode', verticalCode);
   }
 
   UserProfileDB._();
@@ -36,6 +48,46 @@ class UserProfileDB extends _UserProfileDB
   set sub(String value) => RealmObjectBase.set(this, 'sub', value);
 
   @override
+  String? get designationCode =>
+      RealmObjectBase.get<String>(this, 'designationCode') as String?;
+  @override
+  set designationCode(String? value) =>
+      RealmObjectBase.set(this, 'designationCode', value);
+
+  @override
+  String? get branchCode =>
+      RealmObjectBase.get<String>(this, 'branchCode') as String?;
+  @override
+  set branchCode(String? value) =>
+      RealmObjectBase.set(this, 'branchCode', value);
+
+  @override
+  String? get mobileNo =>
+      RealmObjectBase.get<String>(this, 'mobileNo') as String?;
+  @override
+  set mobileNo(String? value) => RealmObjectBase.set(this, 'mobileNo', value);
+
+  @override
+  String? get reportingTo =>
+      RealmObjectBase.get<String>(this, 'reportingTo') as String?;
+  @override
+  set reportingTo(String? value) =>
+      RealmObjectBase.set(this, 'reportingTo', value);
+
+  @override
+  String? get userRole =>
+      RealmObjectBase.get<String>(this, 'userRole') as String?;
+  @override
+  set userRole(String? value) => RealmObjectBase.set(this, 'userRole', value);
+
+  @override
+  String? get verticalCode =>
+      RealmObjectBase.get<String>(this, 'verticalCode') as String?;
+  @override
+  set verticalCode(String? value) =>
+      RealmObjectBase.set(this, 'verticalCode', value);
+
+  @override
   Stream<RealmObjectChanges<UserProfileDB>> get changes =>
       RealmObjectBase.getChanges<UserProfileDB>(this);
 
@@ -51,6 +103,13 @@ class UserProfileDB extends _UserProfileDB
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('email', RealmPropertyType.string),
       SchemaProperty('sub', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('designationCode', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('branchCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('mobileNo', RealmPropertyType.string, optional: true),
+      SchemaProperty('reportingTo', RealmPropertyType.string, optional: true),
+      SchemaProperty('userRole', RealmPropertyType.string, optional: true),
+      SchemaProperty('verticalCode', RealmPropertyType.string, optional: true),
     ]);
   }
 }
