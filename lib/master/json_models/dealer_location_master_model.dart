@@ -41,15 +41,25 @@ class DealerLocationMaster {
   String? name;
   @JsonKey(name: "salesmanCappingAmt")
   int? cost;
+  @JsonKey(name: "dealerCappingPercentage")
+  String? dealerCappingPercentage;
 
-  DealerLocationMaster(
-      {required this.code, required this.name, required this.cost});
+  DealerLocationMaster({
+    required this.code,
+    required this.name,
+    required this.cost,
+    required this.dealerCappingPercentage,
+  });
 
   factory DealerLocationMaster.fromJson(Map<String, dynamic> json) =>
       _$DealerLocationMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$DealerLocationMasterToJson(this);
 
-  DealerLocationMasterDB get dbObject =>
-      DealerLocationMasterDB(code, name: name, salesmanCappingAmt: cost);
+  DealerLocationMasterDB get dbObject => DealerLocationMasterDB(
+        code,
+        name: name,
+        salesmanCappingAmt: cost,
+        dealerCappingPercentage: dealerCappingPercentage,
+      );
 }

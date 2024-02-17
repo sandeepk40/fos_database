@@ -29,6 +29,7 @@ DealerLocationMaster _$DealerLocationMasterFromJson(
       code: json['code'] as String?,
       name: json['name'] as String?,
       cost: json['salesmanCappingAmt'] as int?,
+      dealerCappingPercentage: json['dealerCappingPercentage'] as String?,
     );
 
 Map<String, dynamic> _$DealerLocationMasterToJson(
@@ -37,4 +38,5 @@ Map<String, dynamic> _$DealerLocationMasterToJson(
       'code': instance.code,
       'name': instance.name,
       'salesmanCappingAmt': instance.cost,
+      'dealerCappingPercentage': instance.dealerCappingPercentage,
     };

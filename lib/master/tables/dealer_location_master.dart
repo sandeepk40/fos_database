@@ -17,4 +17,5 @@ class _DealerLocationMasterDB {
   String? code;
   String? name;
   int? salesmanCappingAmt;
+  String? dealerCappingPercentage;
 }
