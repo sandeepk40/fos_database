@@ -59,7 +59,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           CustomerSubSegmentMasterDB.schema,
           WithdrawReasonMasterDB.schema,
           ChangeOfBusinessUnitMasterDB.schema,
-
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

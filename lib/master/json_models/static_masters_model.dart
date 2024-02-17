@@ -502,7 +502,6 @@ class PoaTypeModel {
   PoaTypeMasterDB get dbObject => PoaTypeMasterDB(code, name: name);
 }
 
-
 @JsonSerializable()
 class CustomerRelationshipModel {
   @JsonKey(name: "code")

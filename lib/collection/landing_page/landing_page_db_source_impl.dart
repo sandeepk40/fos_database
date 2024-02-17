@@ -56,7 +56,7 @@ class LandingPageDataDBSourceImpl implements LandingPageDataDBSource {
   Future<bool> _clearLandingPageDB(String? empId) async {
     try {
       var landingPageData = _realm.find<LandingPageData>(empId);
-      if(landingPageData != null){
+      if (landingPageData != null) {
         var performanceDBList = landingPageData.performanceMetricDBList;
         var myTasksDBList = landingPageData.myTasksDBList;
         var myCollectionsList = landingPageData.myCollectionSummaryDBList;
