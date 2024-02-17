@@ -14,6 +14,7 @@ import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
 import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
+import "tables/dealer_asset_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
@@ -40,6 +41,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           DocumentsReferenceMaster.schema,
           AssetMasterDB.schema,
           DealerMasterDB.schema,
+          DealerAssetMasterDB.schema,
           DealerLocationMasterDB.schema,
           AddOnProductsMasterDB.schema,
           SalesmanMasterDB.schema,
@@ -57,6 +59,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           CustomerSubSegmentMasterDB.schema,
           WithdrawReasonMasterDB.schema,
           ChangeOfBusinessUnitMasterDB.schema,
+
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -87,6 +90,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<DocumentsReferenceMaster>();
       _realm.deleteAll<AssetMasterDB>();
       _realm.deleteAll<DealerMasterDB>();
+      _realm.deleteAll<DealerAssetMasterDB>();
       _realm.deleteAll<DealerLocationMasterDB>();
       _realm.deleteAll<AddOnProductsMasterDB>();
       _realm.deleteAll<SalesmanMasterDB>();
@@ -113,6 +117,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     if (assetsStatus == false) return assetsStatus;
     final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
     if (dealerStata == false) return dealerStata;
+    final dealerAssetStata = _realm.all<DealerAssetMasterDB>().isNotEmpty;
+    if (dealerAssetStata == false) return dealerAssetStata;
     final zipTalukMaster = _realm.all<ZipCodeTalukMasterDB>().isNotEmpty;
     if (zipTalukMaster == false) return zipTalukMaster;
     final cityDistrictStateMaster =
