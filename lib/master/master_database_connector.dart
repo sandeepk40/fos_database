@@ -35,7 +35,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
       {required String searchString});
 
-  List<String> queryAssetByNameSmartSearch({required String searchString});
+  List<String> queryAssetNamesInAssetMaster(
+      {required List<String> assetCodeList});
 
   String queryAssetNameWithCodeInMaster({required String assetCode});
 
@@ -53,6 +54,9 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
       {required String searchString, required String code});
 
   DealerMasterDB? queryDealerBasedOnCodeFromMaster(
+      {required String dealerCode});
+
+  List<String>? queryAssetNamesBasedOnDealerCodeFromMaster(
       {required String dealerCode});
 
   DealerLocationMasterDB queryDealerLocationFromLocationCode(

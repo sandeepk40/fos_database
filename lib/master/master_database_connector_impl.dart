@@ -155,14 +155,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }*/
 
   @override
-  List<String> queryAssetByNameSmartSearch({required String searchString}) {
-    final assetNamesList = _realm
-        .query<AssetMasterDB>("name CONTAINS[c] \$0", [searchString])
-        .map((item) => item.name ?? "")
-        .toSet()
-        .toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-
+  List<String> queryAssetNamesInAssetMaster(
+      {required List<String> assetCodeList}) {
+    final List<String> assetNamesList = [];
+    for (String code in assetCodeList) {
+      AssetMasterDB asset =
+          _realm.query<AssetMasterDB>("code == \$0", [code]).first;
+      if (asset.name != null) {
+        assetNamesList.add(asset.name!);
+      }
+    }
     return assetNamesList;
   }
 
@@ -262,6 +264,21 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         DealerMasterDB dealer =
             _realm.query<DealerMasterDB>("code == \$0", [dealerCode]).first;
         return dealer;
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  @override
+  List<String>? queryAssetNamesBasedOnDealerCodeFromMaster(
+      {required String dealerCode}) {
+    if (dealerCode.isNotEmpty) {
+      try {
+        DealerAssetMasterDB dealerList = _realm.query<DealerAssetMasterDB>(
+            "dealerCode == \$0", [dealerCode]).first;
+        return dealerList.assetCodes;
       } catch (_) {
         return null;
       }
