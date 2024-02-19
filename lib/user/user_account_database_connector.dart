@@ -4,7 +4,10 @@ import "user_profile_db.dart";
 abstract class UserAccountDatabaseConnector with CoreDBUtil {
   UserProfileDB? storeUserInfoToDatabase(
       {required UserProfileDB? userProfileDB});
+
   UserProfileDB queryUserInfo();
+
+  bool doesUserExist();
 
   Future<bool> updateUserProfileData(
       {required String sub,

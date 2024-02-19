@@ -34,6 +34,15 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
   }
 
   @override
+  bool doesUserExist() {
+    final userInfo = _realm.all<UserProfileDB>();
+    if (userInfo.isNotEmpty) {
+      return true;
+    }
+    return false;
+  }
+
+  @override
   Future<bool> updateUserProfileData(
       {required String sub,
       String? designationCode,
