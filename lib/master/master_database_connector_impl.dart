@@ -596,4 +596,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
     return customerRelationship.first.code ?? "";
   }
+
+  @override
+  AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode) {
+    RealmResults<AssetMasterDB> assetMasterDB =
+        _realm.query<AssetMasterDB>("code == \$0", [assetCode]);
+
+    return assetMasterDB.first;
+  }
 }

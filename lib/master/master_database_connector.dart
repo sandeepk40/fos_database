@@ -127,4 +127,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<CustomerRelationshipMasterDB> queryCustomerRelationshipList();
 
   String queryCustomerRelationKey(String relation);
+
+  AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 }
