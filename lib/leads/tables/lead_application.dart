@@ -326,7 +326,7 @@ class _OfferDataDB {
   late bool isDeviationConditionsSubmitted;
   late bool needsUnderwriterApproval;
   late double stampDutyCharges;
-  late _CpvObjectDB? cpvObjectDB;
+  late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
   late List<_DeviationsDB> offerDeviations;
   late List<_ConditionsDB> offerConditions;
 
@@ -338,11 +338,12 @@ class _OfferDataDB {
 }
 
 @RealmModel()
-class _CpvObjectDB {
+class _CpvStatusOutcomeDB {
   @PrimaryKey()
   late String uniqueId;
   late String status;
   late String outcome;
+  late String addressType;
 
   late bool isActive;
 }

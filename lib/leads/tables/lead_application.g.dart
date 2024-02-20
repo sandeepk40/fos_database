@@ -2057,7 +2057,7 @@ class OfferDataDB extends _OfferDataDB
     bool needsUnderwriterApproval,
     double stampDutyCharges,
     bool isActive, {
-    CpvObjectDB? cpvObjectDB,
+    Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<DeviationsDB> offerDeviations = const [],
     Iterable<ConditionsDB> offerConditions = const [],
   }) {
@@ -2085,8 +2085,9 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(
         this, 'needsUnderwriterApproval', needsUnderwriterApproval);
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
-    RealmObjectBase.set(this, 'cpvObjectDB', cpvObjectDB);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
+        'cpvStatusOutcomes', RealmList<CpvStatusOutcomeDB>(cpvStatusOutcomes));
     RealmObjectBase.set<RealmList<DeviationsDB>>(
         this, 'offerDeviations', RealmList<DeviationsDB>(offerDeviations));
     RealmObjectBase.set<RealmList<ConditionsDB>>(
@@ -2230,11 +2231,12 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'stampDutyCharges', value);
 
   @override
-  CpvObjectDB? get cpvObjectDB =>
-      RealmObjectBase.get<CpvObjectDB>(this, 'cpvObjectDB') as CpvObjectDB?;
+  RealmList<CpvStatusOutcomeDB> get cpvStatusOutcomes =>
+      RealmObjectBase.get<CpvStatusOutcomeDB>(this, 'cpvStatusOutcomes')
+          as RealmList<CpvStatusOutcomeDB>;
   @override
-  set cpvObjectDB(covariant CpvObjectDB? value) =>
-      RealmObjectBase.set(this, 'cpvObjectDB', value);
+  set cpvStatusOutcomes(covariant RealmList<CpvStatusOutcomeDB> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   RealmList<DeviationsDB> get offerDeviations =>
@@ -2300,8 +2302,9 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
       SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
-      SchemaProperty('cpvObjectDB', RealmPropertyType.object,
-          optional: true, linkTarget: 'CpvObjectDB'),
+      SchemaProperty('cpvStatusOutcomes', RealmPropertyType.object,
+          linkTarget: 'CpvStatusOutcomeDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('offerDeviations', RealmPropertyType.object,
           linkTarget: 'DeviationsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('offerConditions', RealmPropertyType.object,
@@ -2315,21 +2318,23 @@ class OfferDataDB extends _OfferDataDB
   }
 }
 
-class CpvObjectDB extends _CpvObjectDB
+class CpvStatusOutcomeDB extends _CpvStatusOutcomeDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  CpvObjectDB(
+  CpvStatusOutcomeDB(
     String uniqueId,
     String status,
     String outcome,
+    String addressType,
     bool isActive,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'outcome', outcome);
+    RealmObjectBase.set(this, 'addressType', addressType);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
-  CpvObjectDB._();
+  CpvStatusOutcomeDB._();
 
   @override
   String get uniqueId =>
@@ -2348,26 +2353,35 @@ class CpvObjectDB extends _CpvObjectDB
   set outcome(String value) => RealmObjectBase.set(this, 'outcome', value);
 
   @override
+  String get addressType =>
+      RealmObjectBase.get<String>(this, 'addressType') as String;
+  @override
+  set addressType(String value) =>
+      RealmObjectBase.set(this, 'addressType', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
-  Stream<RealmObjectChanges<CpvObjectDB>> get changes =>
-      RealmObjectBase.getChanges<CpvObjectDB>(this);
+  Stream<RealmObjectChanges<CpvStatusOutcomeDB>> get changes =>
+      RealmObjectBase.getChanges<CpvStatusOutcomeDB>(this);
 
   @override
-  CpvObjectDB freeze() => RealmObjectBase.freezeObject<CpvObjectDB>(this);
+  CpvStatusOutcomeDB freeze() =>
+      RealmObjectBase.freezeObject<CpvStatusOutcomeDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(CpvObjectDB._);
+    RealmObjectBase.registerFactory(CpvStatusOutcomeDB._);
     return const SchemaObject(
-        ObjectType.realmObject, CpvObjectDB, 'CpvObjectDB', [
+        ObjectType.realmObject, CpvStatusOutcomeDB, 'CpvStatusOutcomeDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('outcome', RealmPropertyType.string),
+      SchemaProperty('addressType', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
