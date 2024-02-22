@@ -22,7 +22,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String customerUUID = "",
     String applicationId = "",
     String applicantId = "",
-    String currentApplicationStatus = "",
+    String? currentApplicationStatus = "",
     String? caseHistoryPath,
     LeadHeaderCardDB? header,
     bool isActive = false,
@@ -142,10 +142,10 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
-  String get currentApplicationStatus =>
-      RealmObjectBase.get<String>(this, 'currentApplicationStatus') as String;
+  String? get currentApplicationStatus =>
+      RealmObjectBase.get<String>(this, 'currentApplicationStatus') as String?;
   @override
-  set currentApplicationStatus(String value) =>
+  set currentApplicationStatus(String? value) =>
       RealmObjectBase.set(this, 'currentApplicationStatus', value);
 
   @override
@@ -225,7 +225,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('customerUUID', RealmPropertyType.string),
       SchemaProperty('applicationId', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
-      SchemaProperty('currentApplicationStatus', RealmPropertyType.string),
+      SchemaProperty('currentApplicationStatus', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('caseHistoryPath', RealmPropertyType.string,
           optional: true),
       SchemaProperty('header', RealmPropertyType.object,

@@ -16,7 +16,7 @@ class _LeadApplicationDB {
   late String customerUUID = "";
   late String applicationId = "";
   late String applicantId = "";
-  late String currentApplicationStatus = "";
+  late String? currentApplicationStatus = "";
   late String? caseHistoryPath;
   late _LeadHeaderCardDB? header;
   late List<_PrimaryStagesDB> stages;
