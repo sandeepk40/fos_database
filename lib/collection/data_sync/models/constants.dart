@@ -12,6 +12,7 @@ class InboundSyncEventDBConstants {
   static const String finnOne = "FINNONE";
   static const String autoFin = "AUTOFIN";
 }
+
 class ApiResponseDBConstants {
   static const String masterApiConfig = "master_api_config";
 }
