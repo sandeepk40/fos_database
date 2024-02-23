@@ -22,6 +22,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String customerUUID = "",
     String applicationId = "",
     String applicantId = "",
+    String? currentApplicationStatus = "",
     String? caseHistoryPath,
     LeadHeaderCardDB? header,
     bool isActive = false,
@@ -42,6 +43,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'customerUUID': "",
         'applicationId': "",
         'applicantId': "",
+        'currentApplicationStatus': "",
         'isActive': false,
       });
     }
@@ -56,6 +58,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'customerUUID', customerUUID);
     RealmObjectBase.set(this, 'applicationId', applicationId);
     RealmObjectBase.set(this, 'applicantId', applicantId);
+    RealmObjectBase.set(
+        this, 'currentApplicationStatus', currentApplicationStatus);
     RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -138,6 +142,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
+  String? get currentApplicationStatus =>
+      RealmObjectBase.get<String>(this, 'currentApplicationStatus') as String?;
+  @override
+  set currentApplicationStatus(String? value) =>
+      RealmObjectBase.set(this, 'currentApplicationStatus', value);
+
+  @override
   String? get caseHistoryPath =>
       RealmObjectBase.get<String>(this, 'caseHistoryPath') as String?;
   @override
@@ -214,6 +225,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('customerUUID', RealmPropertyType.string),
       SchemaProperty('applicationId', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
+      SchemaProperty('currentApplicationStatus', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('caseHistoryPath', RealmPropertyType.string,
           optional: true),
       SchemaProperty('header', RealmPropertyType.object,
