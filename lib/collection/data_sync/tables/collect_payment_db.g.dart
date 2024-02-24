@@ -31,6 +31,9 @@ class CollectPaymentDB extends _CollectPaymentDB
     double? totalTransactionAmount,
     String? loanAccountType,
     String? loanAccountBranchCode,
+    String? depositorName,
+    String? depositorMobileNumber,
+    String? customerState,
     Iterable<CollectPaymentTransactionDB> transactions = const [],
     Iterable<CollectPaymentDenominationDB> denominations = const [],
   }) {
@@ -56,6 +59,9 @@ class CollectPaymentDB extends _CollectPaymentDB
     RealmObjectBase.set(this, 'totalTransactionAmount', totalTransactionAmount);
     RealmObjectBase.set(this, 'loanAccountType', loanAccountType);
     RealmObjectBase.set(this, 'loanAccountBranchCode', loanAccountBranchCode);
+    RealmObjectBase.set(this, 'depositorName', depositorName);
+    RealmObjectBase.set(this, 'depositorMobileNumber', depositorMobileNumber);
+    RealmObjectBase.set(this, 'customerState', customerState);
     RealmObjectBase.set<RealmList<CollectPaymentTransactionDB>>(this,
         'transactions', RealmList<CollectPaymentTransactionDB>(transactions));
     RealmObjectBase.set<RealmList<CollectPaymentDenominationDB>>(
@@ -228,6 +234,27 @@ class CollectPaymentDB extends _CollectPaymentDB
       RealmObjectBase.set(this, 'loanAccountBranchCode', value);
 
   @override
+  String? get depositorName =>
+      RealmObjectBase.get<String>(this, 'depositorName') as String?;
+  @override
+  set depositorName(String? value) =>
+      RealmObjectBase.set(this, 'depositorName', value);
+
+  @override
+  String? get depositorMobileNumber =>
+      RealmObjectBase.get<String>(this, 'depositorMobileNumber') as String?;
+  @override
+  set depositorMobileNumber(String? value) =>
+      RealmObjectBase.set(this, 'depositorMobileNumber', value);
+
+  @override
+  String? get customerState =>
+      RealmObjectBase.get<String>(this, 'customerState') as String?;
+  @override
+  set customerState(String? value) =>
+      RealmObjectBase.set(this, 'customerState', value);
+
+  @override
   Stream<RealmObjectChanges<CollectPaymentDB>> get changes =>
       RealmObjectBase.getChanges<CollectPaymentDB>(this);
 
@@ -278,6 +305,10 @@ class CollectPaymentDB extends _CollectPaymentDB
           optional: true),
       SchemaProperty('loanAccountBranchCode', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('depositorName', RealmPropertyType.string, optional: true),
+      SchemaProperty('depositorMobileNumber', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('customerState', RealmPropertyType.string, optional: true),
     ]);
   }
 }

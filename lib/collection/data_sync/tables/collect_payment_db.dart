@@ -38,6 +38,9 @@ class _CollectPaymentDB {
   late double? totalTransactionAmount;
   late String? loanAccountType;
   late String? loanAccountBranchCode;
+  late String? depositorName;
+  late String? depositorMobileNumber;
+  late String? customerState;
 }
 
 @RealmModel()
