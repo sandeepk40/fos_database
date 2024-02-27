@@ -79,7 +79,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  Future<void> deleteAllMasterData() async {
+  Future<void> deleteStaticMasterData() async {
     _realm.write(() {
       _realm.deleteAll<ZipCodeTalukMasterDB>();
       _realm.deleteAll<CityDistrictStateMasterDB>();
@@ -107,6 +107,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CustomerSegmentMasterDB>();
       _realm.deleteAll<ConstitutionMasterDB>();
       _realm.deleteAll<CropTypeMasterDB>();
+    });
+  }
+
+  @override
+  Future<void> deleteDynamicMaster() async {
+    _realm.write(() {
+      _realm.deleteAll<AssetMasterDB>();
+      _realm.deleteAll<DealerMasterDB>();
+      _realm.deleteAll<DealerAssetMasterDB>();
+      _realm.deleteAll<DealerLocationMasterDB>();
     });
   }
 
