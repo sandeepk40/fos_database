@@ -2070,6 +2070,7 @@ class OfferDataDB extends _OfferDataDB
     bool needsUnderwriterApproval,
     double stampDutyCharges,
     bool isActive, {
+    double? sanctionAmountMaxCap,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<DeviationsDB> offerDeviations = const [],
     Iterable<ConditionsDB> offerConditions = const [],
@@ -2098,6 +2099,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(
         this, 'needsUnderwriterApproval', needsUnderwriterApproval);
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
+    RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
         'cpvStatusOutcomes', RealmList<CpvStatusOutcomeDB>(cpvStatusOutcomes));
@@ -2244,6 +2246,13 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'stampDutyCharges', value);
 
   @override
+  double? get sanctionAmountMaxCap =>
+      RealmObjectBase.get<double>(this, 'sanctionAmountMaxCap') as double?;
+  @override
+  set sanctionAmountMaxCap(double? value) =>
+      RealmObjectBase.set(this, 'sanctionAmountMaxCap', value);
+
+  @override
   RealmList<CpvStatusOutcomeDB> get cpvStatusOutcomes =>
       RealmObjectBase.get<CpvStatusOutcomeDB>(this, 'cpvStatusOutcomes')
           as RealmList<CpvStatusOutcomeDB>;
@@ -2315,6 +2324,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
       SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
+      SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
+          optional: true),
       SchemaProperty('cpvStatusOutcomes', RealmPropertyType.object,
           linkTarget: 'CpvStatusOutcomeDB',
           collectionType: RealmCollectionType.list),
@@ -2609,6 +2620,7 @@ class FieldsDB extends _FieldsDB
     String iconTemplate,
     String docId,
     bool isActive, {
+    String? dealerPayoutAmount,
     SalesmanPayoutDB? salesmanPayout,
     Iterable<String> fieldRules = const [],
     Iterable<LabelModelDB> labelValueList = const [],
@@ -2637,6 +2649,7 @@ class FieldsDB extends _FieldsDB
     RealmObjectBase.set(this, 'isVerified', isVerified);
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
+    RealmObjectBase.set(this, 'dealerPayoutAmount', dealerPayoutAmount);
     RealmObjectBase.set(this, 'salesmanPayout', salesmanPayout);
     RealmObjectBase.set(this, 'docId', docId);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -2806,6 +2819,13 @@ class FieldsDB extends _FieldsDB
       RealmObjectBase.set(this, 'iconTemplate', value);
 
   @override
+  String? get dealerPayoutAmount =>
+      RealmObjectBase.get<String>(this, 'dealerPayoutAmount') as String?;
+  @override
+  set dealerPayoutAmount(String? value) =>
+      RealmObjectBase.set(this, 'dealerPayoutAmount', value);
+
+  @override
   RealmList<TabsDB> get tabs =>
       RealmObjectBase.get<TabsDB>(this, 'tabs') as RealmList<TabsDB>;
   @override
@@ -2885,6 +2905,8 @@ class FieldsDB extends _FieldsDB
       SchemaProperty('isVerified', RealmPropertyType.bool),
       SchemaProperty('suffixHelperText', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
+      SchemaProperty('dealerPayoutAmount', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('tabs', RealmPropertyType.object,
           linkTarget: 'TabsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('addOns', RealmPropertyType.object,

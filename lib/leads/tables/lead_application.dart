@@ -327,6 +327,7 @@ class _OfferDataDB {
   late bool isDeviationConditionsSubmitted;
   late bool needsUnderwriterApproval;
   late double stampDutyCharges;
+  late double? sanctionAmountMaxCap;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
   late List<_DeviationsDB> offerDeviations;
   late List<_ConditionsDB> offerConditions;
@@ -407,6 +408,7 @@ class _FieldsDB {
   late bool isVerified;
   late String suffixHelperText;
   late String iconTemplate;
+  late String? dealerPayoutAmount;
   late List<_TabsDB> tabs;
   late List<_AddOnDB> addOns;
   late _SalesmanPayoutDB? salesmanPayout;
