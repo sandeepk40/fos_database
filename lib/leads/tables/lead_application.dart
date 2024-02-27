@@ -407,6 +407,7 @@ class _FieldsDB {
   late bool isVerified;
   late String suffixHelperText;
   late String iconTemplate;
+  late String? dealerPayoutAmount;
   late List<_TabsDB> tabs;
   late List<_AddOnDB> addOns;
   late _SalesmanPayoutDB? salesmanPayout;

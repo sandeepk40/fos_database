@@ -2609,6 +2609,7 @@ class FieldsDB extends _FieldsDB
     String iconTemplate,
     String docId,
     bool isActive, {
+    String? dealerPayoutAmount,
     SalesmanPayoutDB? salesmanPayout,
     Iterable<String> fieldRules = const [],
     Iterable<LabelModelDB> labelValueList = const [],
@@ -2637,6 +2638,7 @@ class FieldsDB extends _FieldsDB
     RealmObjectBase.set(this, 'isVerified', isVerified);
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
+    RealmObjectBase.set(this, 'dealerPayoutAmount', dealerPayoutAmount);
     RealmObjectBase.set(this, 'salesmanPayout', salesmanPayout);
     RealmObjectBase.set(this, 'docId', docId);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -2806,6 +2808,13 @@ class FieldsDB extends _FieldsDB
       RealmObjectBase.set(this, 'iconTemplate', value);
 
   @override
+  String? get dealerPayoutAmount =>
+      RealmObjectBase.get<String>(this, 'dealerPayoutAmount') as String?;
+  @override
+  set dealerPayoutAmount(String? value) =>
+      RealmObjectBase.set(this, 'dealerPayoutAmount', value);
+
+  @override
   RealmList<TabsDB> get tabs =>
       RealmObjectBase.get<TabsDB>(this, 'tabs') as RealmList<TabsDB>;
   @override
@@ -2885,6 +2894,8 @@ class FieldsDB extends _FieldsDB
       SchemaProperty('isVerified', RealmPropertyType.bool),
       SchemaProperty('suffixHelperText', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
+      SchemaProperty('dealerPayoutAmount', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('tabs', RealmPropertyType.object,
           linkTarget: 'TabsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('addOns', RealmPropertyType.object,
