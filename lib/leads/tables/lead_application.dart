@@ -327,6 +327,7 @@ class _OfferDataDB {
   late bool isDeviationConditionsSubmitted;
   late bool needsUnderwriterApproval;
   late double stampDutyCharges;
+  late double? sanctionAmountMaxCap;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
   late List<_DeviationsDB> offerDeviations;
   late List<_ConditionsDB> offerConditions;

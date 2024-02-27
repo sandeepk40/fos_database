@@ -2070,6 +2070,7 @@ class OfferDataDB extends _OfferDataDB
     bool needsUnderwriterApproval,
     double stampDutyCharges,
     bool isActive, {
+    double? sanctionAmountMaxCap,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<DeviationsDB> offerDeviations = const [],
     Iterable<ConditionsDB> offerConditions = const [],
@@ -2098,6 +2099,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(
         this, 'needsUnderwriterApproval', needsUnderwriterApproval);
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
+    RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
         'cpvStatusOutcomes', RealmList<CpvStatusOutcomeDB>(cpvStatusOutcomes));
@@ -2244,6 +2246,13 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'stampDutyCharges', value);
 
   @override
+  double? get sanctionAmountMaxCap =>
+      RealmObjectBase.get<double>(this, 'sanctionAmountMaxCap') as double?;
+  @override
+  set sanctionAmountMaxCap(double? value) =>
+      RealmObjectBase.set(this, 'sanctionAmountMaxCap', value);
+
+  @override
   RealmList<CpvStatusOutcomeDB> get cpvStatusOutcomes =>
       RealmObjectBase.get<CpvStatusOutcomeDB>(this, 'cpvStatusOutcomes')
           as RealmList<CpvStatusOutcomeDB>;
@@ -2315,6 +2324,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
       SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
+      SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
+          optional: true),
       SchemaProperty('cpvStatusOutcomes', RealmPropertyType.object,
           linkTarget: 'CpvStatusOutcomeDB',
           collectionType: RealmCollectionType.list),
