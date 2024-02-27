@@ -6,6 +6,7 @@ import "tables/user_location_data.dart";
 abstract class UserLocationDataDBSource with CoreDBUtil {
   Future<bool> storeUserLocationData(UserLocationData userLocationData);
   UserLocationData? getUserLocationData();
+  Future<bool> clearLandingPageDB();
 }
 
 class UserLocationDataDBSourceImpl implements UserLocationDataDBSource {
@@ -38,7 +39,7 @@ class UserLocationDataDBSourceImpl implements UserLocationDataDBSource {
   @override
   Future<bool> storeUserLocationData(UserLocationData userLocationData) async {
     try {
-      await _clearLandingPageDB();
+      await clearLandingPageDB();
       await _realm.writeAsync(() {
         _realm.add(userLocationData, update: true);
       });
@@ -48,7 +49,8 @@ class UserLocationDataDBSourceImpl implements UserLocationDataDBSource {
     }
   }
 
-  Future<bool> _clearLandingPageDB() async {
+  @override
+  Future<bool> clearLandingPageDB() async {
     try {
       var userLocationData = _realm.all<UserLocationData>();
       await _realm.writeAsync(() {
