@@ -53,6 +53,7 @@ class $RecordPtpDB {
   late bool? enableSupervisorVisitFlag;
   late bool? enableSRVisit;
   late List<_RecordPtpTransactionDetailDB> transactionDetails;
+  late List<_RecordPtpFileDB> vehicleInsuranceImages;
 }
 
 @RealmModel()
