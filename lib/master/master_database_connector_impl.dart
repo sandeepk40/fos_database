@@ -28,6 +28,8 @@ import "tables/salesman_master.dart";
 import "tables/withdraw_reason_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
+MasterDatabaseConnector? masterDataBaseConnectorInIsolates;
+
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   final Realm _realm;
 
@@ -66,6 +68,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     openRealms.add(_realm);
   }
 
+  static MasterDatabaseConnector instance({required int buildNumber}) {
+    return masterDataBaseConnectorInIsolates ??
+        MasterDatabaseConnectorImpl(buildNumber: buildNumber);
+  }
+
   @override
   void close() {
     _realm.close();
@@ -74,6 +81,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
+      _realm.addAll(masterData, update: true);
+    });
+  }
+
+  @override
+  Future<void> storeMasterDataInAsync({required List<RealmObject> masterData}) {
+    return _realm.writeAsync(() {
       _realm.addAll(masterData, update: true);
     });
   }
