@@ -29,9 +29,10 @@ class _LandingPageCommonMetricDB {
   @PrimaryKey()
   late ObjectId id;
 
-  late String? unit;
+  late String? formatType;
   late double? value;
   late String? type;
+  late String? title;
 }
 
 @RealmModel()
