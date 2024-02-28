@@ -196,14 +196,16 @@ class LandingPageCommonMetricDB extends _LandingPageCommonMetricDB
     with RealmEntity, RealmObjectBase, RealmObject {
   LandingPageCommonMetricDB(
     ObjectId id, {
-    String? unit,
+    String? formatType,
     double? value,
     String? type,
+    String? title,
   }) {
     RealmObjectBase.set(this, 'id', id);
-    RealmObjectBase.set(this, 'unit', unit);
+    RealmObjectBase.set(this, 'formatType', formatType);
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'type', type);
+    RealmObjectBase.set(this, 'title', title);
   }
 
   LandingPageCommonMetricDB._();
@@ -214,9 +216,11 @@ class LandingPageCommonMetricDB extends _LandingPageCommonMetricDB
   set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
-  String? get unit => RealmObjectBase.get<String>(this, 'unit') as String?;
+  String? get formatType =>
+      RealmObjectBase.get<String>(this, 'formatType') as String?;
   @override
-  set unit(String? value) => RealmObjectBase.set(this, 'unit', value);
+  set formatType(String? value) =>
+      RealmObjectBase.set(this, 'formatType', value);
 
   @override
   double? get value => RealmObjectBase.get<double>(this, 'value') as double?;
@@ -227,6 +231,11 @@ class LandingPageCommonMetricDB extends _LandingPageCommonMetricDB
   String? get type => RealmObjectBase.get<String>(this, 'type') as String?;
   @override
   set type(String? value) => RealmObjectBase.set(this, 'type', value);
+
+  @override
+  String? get title => RealmObjectBase.get<String>(this, 'title') as String?;
+  @override
+  set title(String? value) => RealmObjectBase.set(this, 'title', value);
 
   @override
   Stream<RealmObjectChanges<LandingPageCommonMetricDB>> get changes =>
@@ -243,9 +252,10 @@ class LandingPageCommonMetricDB extends _LandingPageCommonMetricDB
     return const SchemaObject(ObjectType.realmObject, LandingPageCommonMetricDB,
         'LandingPageCommonMetricDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('unit', RealmPropertyType.string, optional: true),
+      SchemaProperty('formatType', RealmPropertyType.string, optional: true),
       SchemaProperty('value', RealmPropertyType.double, optional: true),
       SchemaProperty('type', RealmPropertyType.string, optional: true),
+      SchemaProperty('title', RealmPropertyType.string, optional: true),
     ]);
   }
 }
