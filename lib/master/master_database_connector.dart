@@ -24,7 +24,9 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   // Master data sync - Storing to Database
   void storeMasterData({required List<RealmObject> masterData});
 
-  Future<void> deleteAllMasterData();
+  Future<void> deleteStaticMasterData();
+
+  Future<void> deleteDynamicMaster();
 
   bool isMasterDataSynced();
 
