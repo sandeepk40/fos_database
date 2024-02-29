@@ -1,4 +1,3 @@
-import "tables/customer_relationship_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -9,6 +8,7 @@ import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
+import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/educational_qualification_master.dart";
