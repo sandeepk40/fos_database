@@ -2071,6 +2071,8 @@ class OfferDataDB extends _OfferDataDB
     double stampDutyCharges,
     bool isActive, {
     double? sanctionAmountMaxCap,
+    double? sanctionAmountMinCap,
+    bool? isInvalidOffer,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<DeviationsDB> offerDeviations = const [],
     Iterable<ConditionsDB> offerConditions = const [],
@@ -2100,6 +2102,8 @@ class OfferDataDB extends _OfferDataDB
         this, 'needsUnderwriterApproval', needsUnderwriterApproval);
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
     RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
+    RealmObjectBase.set(this, 'sanctionAmountMinCap', sanctionAmountMinCap);
+    RealmObjectBase.set(this, 'isInvalidOffer', isInvalidOffer);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
         'cpvStatusOutcomes', RealmList<CpvStatusOutcomeDB>(cpvStatusOutcomes));
@@ -2253,6 +2257,20 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'sanctionAmountMaxCap', value);
 
   @override
+  double? get sanctionAmountMinCap =>
+      RealmObjectBase.get<double>(this, 'sanctionAmountMinCap') as double?;
+  @override
+  set sanctionAmountMinCap(double? value) =>
+      RealmObjectBase.set(this, 'sanctionAmountMinCap', value);
+
+  @override
+  bool? get isInvalidOffer =>
+      RealmObjectBase.get<bool>(this, 'isInvalidOffer') as bool?;
+  @override
+  set isInvalidOffer(bool? value) =>
+      RealmObjectBase.set(this, 'isInvalidOffer', value);
+
+  @override
   RealmList<CpvStatusOutcomeDB> get cpvStatusOutcomes =>
       RealmObjectBase.get<CpvStatusOutcomeDB>(this, 'cpvStatusOutcomes')
           as RealmList<CpvStatusOutcomeDB>;
@@ -2326,6 +2344,9 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('stampDutyCharges', RealmPropertyType.double),
       SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
           optional: true),
+      SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('isInvalidOffer', RealmPropertyType.bool, optional: true),
       SchemaProperty('cpvStatusOutcomes', RealmPropertyType.object,
           linkTarget: 'CpvStatusOutcomeDB',
           collectionType: RealmCollectionType.list),

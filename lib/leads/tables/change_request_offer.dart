@@ -17,4 +17,6 @@ class _ChangeRequestOfferDB {
   late String? assetCode;
   late double? documentCharges;
   late double? stampDuty;
+  late double? sanctionAmountMaxCap;
+  late double? sanctionAmountMinCap;
 }
