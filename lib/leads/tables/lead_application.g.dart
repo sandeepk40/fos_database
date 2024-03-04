@@ -823,6 +823,77 @@ class NoOfferDataDB extends _NoOfferDataDB
   }
 }
 
+class InsurerDataDB extends _InsurerDataDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  InsurerDataDB({
+    String? name,
+    String? gender,
+    String? dob,
+    String? relationship,
+  }) {
+    RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'gender', gender);
+    RealmObjectBase.set(this, 'dob', dob);
+    RealmObjectBase.set(this, 'relationship', relationship);
+  }
+
+  InsurerDataDB._();
+
+  @override
+  String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
+  @override
+  set name(String? value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String? get gender => RealmObjectBase.get<String>(this, 'gender') as String?;
+  @override
+  set gender(String? value) => RealmObjectBase.set(this, 'gender', value);
+
+  @override
+  String? get dob => RealmObjectBase.get<String>(this, 'dob') as String?;
+  @override
+  set dob(String? value) => RealmObjectBase.set(this, 'dob', value);
+
+  @override
+  String? get relationship =>
+      RealmObjectBase.get<String>(this, 'relationship') as String?;
+  @override
+  set relationship(String? value) =>
+      RealmObjectBase.set(this, 'relationship', value);
+
+  @override
+  RealmResults<OfferDataDB> get linkedOfferDataDB =>
+      RealmObjectBase.get<OfferDataDB>(this, 'linkedOfferDataDB')
+          as RealmResults<OfferDataDB>;
+  @override
+  set linkedOfferDataDB(covariant RealmResults<OfferDataDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<InsurerDataDB>> get changes =>
+      RealmObjectBase.getChanges<InsurerDataDB>(this);
+
+  @override
+  InsurerDataDB freeze() => RealmObjectBase.freezeObject<InsurerDataDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(InsurerDataDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, InsurerDataDB, 'InsurerDataDB', [
+      SchemaProperty('name', RealmPropertyType.string, optional: true),
+      SchemaProperty('gender', RealmPropertyType.string, optional: true),
+      SchemaProperty('dob', RealmPropertyType.string, optional: true),
+      SchemaProperty('relationship', RealmPropertyType.string, optional: true),
+      SchemaProperty('linkedOfferDataDB', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'primaryInsurer',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'OfferDataDB'),
+    ]);
+  }
+}
+
 class NoOfferDocumentDB extends _NoOfferDocumentDB
     with RealmEntity, RealmObjectBase, RealmObject {
   NoOfferDocumentDB(
@@ -2073,6 +2144,7 @@ class OfferDataDB extends _OfferDataDB
     double? sanctionAmountMaxCap,
     double? sanctionAmountMinCap,
     bool? isInvalidOffer,
+    InsurerDataDB? primaryInsurer,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<DeviationsDB> offerDeviations = const [],
     Iterable<ConditionsDB> offerConditions = const [],
@@ -2104,6 +2176,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
     RealmObjectBase.set(this, 'sanctionAmountMinCap', sanctionAmountMinCap);
     RealmObjectBase.set(this, 'isInvalidOffer', isInvalidOffer);
+    RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
         'cpvStatusOutcomes', RealmList<CpvStatusOutcomeDB>(cpvStatusOutcomes));
@@ -2295,6 +2368,14 @@ class OfferDataDB extends _OfferDataDB
       throw RealmUnsupportedSetError();
 
   @override
+  InsurerDataDB? get primaryInsurer =>
+      RealmObjectBase.get<InsurerDataDB>(this, 'primaryInsurer')
+          as InsurerDataDB?;
+  @override
+  set primaryInsurer(covariant InsurerDataDB? value) =>
+      RealmObjectBase.set(this, 'primaryInsurer', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -2354,6 +2435,8 @@ class OfferDataDB extends _OfferDataDB
           linkTarget: 'DeviationsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('offerConditions', RealmPropertyType.object,
           linkTarget: 'ConditionsDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('primaryInsurer', RealmPropertyType.object,
+          optional: true, linkTarget: 'InsurerDataDB'),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
