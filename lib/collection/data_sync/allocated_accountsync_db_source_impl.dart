@@ -45,8 +45,6 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
             PaymentHistoryDB.schema,
             PaymentDenominationDB.schema,
             PaymentTransactionDetailDB.schema,
-            VehicleDetailsDB.schema,
-            LoanDetailsDB.schema
           ],
           schemaVersion: buildNumber,
         )) {

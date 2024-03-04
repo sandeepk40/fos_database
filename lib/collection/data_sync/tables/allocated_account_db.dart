@@ -72,8 +72,6 @@ class _AllocatedAccountDB {
   late bool? isFollowup;
   late DateTime? ptpDate;
   late DateTime? followupDate;
-  late _LoanDetailsDB? loanDetails;
-  late _VehicleDetailsDB? vehicleDetails;
 }
 
 @RealmModel()
@@ -150,23 +148,4 @@ class _PaymentTransactionDetailDB {
   late String? transactionType;
   late double? transactionAmount;
   late String? insurance;
-}
-
-@RealmModel()
-class _LoanDetailsDB {
-  @PrimaryKey()
-  late String? hpaNo;
-
-  late String? loanAccountNumber;
-  late int? nextInstallmentAmout;
-}
-
-@RealmModel()
-class _VehicleDetailsDB {
-  @PrimaryKey()
-  late String? hpaNo;
-
-  late String? serialNumber;
-  late String? vehicleMakeAndModel;
-  late String? vehicleColor;
 }
