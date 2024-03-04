@@ -9,8 +9,8 @@ part of 'allocated_account_db.dart';
 class AllocatedAccountDB extends _AllocatedAccountDB
     with RealmEntity, RealmObjectBase, RealmObject {
   AllocatedAccountDB(
-    DateTime syncDate,
-    String hpaNumber, {
+    String hpaNumber,
+    DateTime syncDate, {
     String? customerEmail,
     String? firstName,
     String? middleName,
@@ -26,13 +26,13 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     double? legalCharges,
     bool? forwardFlow,
     bool? isPTP,
+    VehicleDetailsDB? vehicleDetails,
     String? lineOfBusiness,
     String? customerName,
     String? accountType,
     String? superVisorVisitStatus,
     bool? isCycleDue,
     String? repoStatus,
-    bool? unpaidThisMonth,
     double? totalOverdue,
     PaymentHistoryDataDB? paymentHistoryDataDB,
     bool? preApprovedSettlementOffer,
@@ -71,9 +71,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     bool? rollBack,
     bool? fullyPaid,
     bool? normalised,
+    LoanDetailsDB? loanDetails,
     bool? stabilised,
     bool? partiallyPaid,
     bool? thirtyPlusSixtyOnBooks,
+    bool? unpaidThisMonth,
     Iterable<ContactAddressListDB> contactAddressDBList = const [],
     Iterable<ContactNumberListDB> contactNumberDBList = const [],
   }) {
@@ -92,14 +94,14 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'legalCharges', legalCharges);
     RealmObjectBase.set(this, 'forwardFlow', forwardFlow);
     RealmObjectBase.set(this, 'isPTP', isPTP);
-    RealmObjectBase.set(this, 'syncDate', syncDate);
+    RealmObjectBase.set(this, 'vehicleDetails', vehicleDetails);
     RealmObjectBase.set(this, 'lineOfBusiness', lineOfBusiness);
     RealmObjectBase.set(this, 'customerName', customerName);
     RealmObjectBase.set(this, 'accountType', accountType);
     RealmObjectBase.set(this, 'superVisorVisitStatus', superVisorVisitStatus);
     RealmObjectBase.set(this, 'isCycleDue', isCycleDue);
     RealmObjectBase.set(this, 'repoStatus', repoStatus);
-    RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
+    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'totalOverdue', totalOverdue);
     RealmObjectBase.set(this, 'paymentHistoryDataDB', paymentHistoryDataDB);
     RealmObjectBase.set(
@@ -140,10 +142,12 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'rollBack', rollBack);
     RealmObjectBase.set(this, 'fullyPaid', fullyPaid);
     RealmObjectBase.set(this, 'normalised', normalised);
-    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
+    RealmObjectBase.set(this, 'loanDetails', loanDetails);
     RealmObjectBase.set(this, 'stabilised', stabilised);
     RealmObjectBase.set(this, 'partiallyPaid', partiallyPaid);
     RealmObjectBase.set(this, 'thirtyPlusSixtyOnBooks', thirtyPlusSixtyOnBooks);
+    RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
+    RealmObjectBase.set(this, 'syncDate', syncDate);
     RealmObjectBase.set<RealmList<ContactAddressListDB>>(
         this,
         'contactAddressDBList',
@@ -250,10 +254,12 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set isPTP(bool? value) => RealmObjectBase.set(this, 'isPTP', value);
 
   @override
-  DateTime get syncDate =>
-      RealmObjectBase.get<DateTime>(this, 'syncDate') as DateTime;
+  VehicleDetailsDB? get vehicleDetails =>
+      RealmObjectBase.get<VehicleDetailsDB>(this, 'vehicleDetails')
+          as VehicleDetailsDB?;
   @override
-  set syncDate(DateTime value) => RealmObjectBase.set(this, 'syncDate', value);
+  set vehicleDetails(covariant VehicleDetailsDB? value) =>
+      RealmObjectBase.set(this, 'vehicleDetails', value);
 
   @override
   String? get lineOfBusiness =>
@@ -305,11 +311,10 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'repoStatus', value);
 
   @override
-  bool? get unpaidThisMonth =>
-      RealmObjectBase.get<bool>(this, 'unpaidThisMonth') as bool?;
+  String get hpaNumber =>
+      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
   @override
-  set unpaidThisMonth(bool? value) =>
-      RealmObjectBase.set(this, 'unpaidThisMonth', value);
+  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
 
   @override
   double? get totalOverdue =>
@@ -562,10 +567,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set normalised(bool? value) => RealmObjectBase.set(this, 'normalised', value);
 
   @override
-  String get hpaNumber =>
-      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
+  LoanDetailsDB? get loanDetails =>
+      RealmObjectBase.get<LoanDetailsDB>(this, 'loanDetails') as LoanDetailsDB?;
   @override
-  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
+  set loanDetails(covariant LoanDetailsDB? value) =>
+      RealmObjectBase.set(this, 'loanDetails', value);
 
   @override
   bool? get stabilised =>
@@ -586,6 +592,19 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   @override
   set thirtyPlusSixtyOnBooks(bool? value) =>
       RealmObjectBase.set(this, 'thirtyPlusSixtyOnBooks', value);
+
+  @override
+  bool? get unpaidThisMonth =>
+      RealmObjectBase.get<bool>(this, 'unpaidThisMonth') as bool?;
+  @override
+  set unpaidThisMonth(bool? value) =>
+      RealmObjectBase.set(this, 'unpaidThisMonth', value);
+
+  @override
+  DateTime get syncDate =>
+      RealmObjectBase.get<DateTime>(this, 'syncDate') as DateTime;
+  @override
+  set syncDate(DateTime value) => RealmObjectBase.set(this, 'syncDate', value);
 
   @override
   Stream<RealmObjectChanges<AllocatedAccountDB>> get changes =>
@@ -617,7 +636,8 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('legalCharges', RealmPropertyType.double, optional: true),
       SchemaProperty('forwardFlow', RealmPropertyType.bool, optional: true),
       SchemaProperty('isPTP', RealmPropertyType.bool, optional: true),
-      SchemaProperty('syncDate', RealmPropertyType.timestamp),
+      SchemaProperty('vehicleDetails', RealmPropertyType.object,
+          optional: true, linkTarget: 'VehicleDetailsDB'),
       SchemaProperty('lineOfBusiness', RealmPropertyType.string,
           optional: true),
       SchemaProperty('customerName', RealmPropertyType.string, optional: true),
@@ -629,7 +649,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('isCycleDue', RealmPropertyType.bool, optional: true),
       SchemaProperty('repoStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('unpaidThisMonth', RealmPropertyType.bool, optional: true),
+      SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('totalOverdue', RealmPropertyType.double, optional: true),
       SchemaProperty('contactNumberDBList', RealmPropertyType.object,
           linkTarget: 'ContactNumberListDB',
@@ -686,11 +706,14 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('rollBack', RealmPropertyType.bool, optional: true),
       SchemaProperty('fullyPaid', RealmPropertyType.bool, optional: true),
       SchemaProperty('normalised', RealmPropertyType.bool, optional: true),
-      SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('loanDetails', RealmPropertyType.object,
+          optional: true, linkTarget: 'LoanDetailsDB'),
       SchemaProperty('stabilised', RealmPropertyType.bool, optional: true),
       SchemaProperty('partiallyPaid', RealmPropertyType.bool, optional: true),
       SchemaProperty('thirtyPlusSixtyOnBooks', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('unpaidThisMonth', RealmPropertyType.bool, optional: true),
+      SchemaProperty('syncDate', RealmPropertyType.timestamp),
     ]);
   }
 }
@@ -1255,6 +1278,128 @@ class PaymentTransactionDetailDB extends _PaymentTransactionDetailDB
       SchemaProperty('transactionAmount', RealmPropertyType.double,
           optional: true),
       SchemaProperty('insurance', RealmPropertyType.string, optional: true),
+    ]);
+  }
+}
+
+class LoanDetailsDB extends _LoanDetailsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  LoanDetailsDB(
+    String? hpaNo, {
+    String? loanAccountNumber,
+    int? nextInstallmentAmout,
+  }) {
+    RealmObjectBase.set(this, 'hpaNo', hpaNo);
+    RealmObjectBase.set(this, 'loanAccountNumber', loanAccountNumber);
+    RealmObjectBase.set(this, 'nextInstallmentAmout', nextInstallmentAmout);
+  }
+
+  LoanDetailsDB._();
+
+  @override
+  String? get hpaNo => RealmObjectBase.get<String>(this, 'hpaNo') as String?;
+  @override
+  set hpaNo(String? value) => RealmObjectBase.set(this, 'hpaNo', value);
+
+  @override
+  String? get loanAccountNumber =>
+      RealmObjectBase.get<String>(this, 'loanAccountNumber') as String?;
+  @override
+  set loanAccountNumber(String? value) =>
+      RealmObjectBase.set(this, 'loanAccountNumber', value);
+
+  @override
+  int? get nextInstallmentAmout =>
+      RealmObjectBase.get<int>(this, 'nextInstallmentAmout') as int?;
+  @override
+  set nextInstallmentAmout(int? value) =>
+      RealmObjectBase.set(this, 'nextInstallmentAmout', value);
+
+  @override
+  Stream<RealmObjectChanges<LoanDetailsDB>> get changes =>
+      RealmObjectBase.getChanges<LoanDetailsDB>(this);
+
+  @override
+  LoanDetailsDB freeze() => RealmObjectBase.freezeObject<LoanDetailsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(LoanDetailsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, LoanDetailsDB, 'LoanDetailsDB', [
+      SchemaProperty('hpaNo', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('loanAccountNumber', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('nextInstallmentAmout', RealmPropertyType.int,
+          optional: true),
+    ]);
+  }
+}
+
+class VehicleDetailsDB extends _VehicleDetailsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  VehicleDetailsDB(
+    String? hpaNo, {
+    String? serialNumber,
+    String? vehicleMakeAndModel,
+    String? vehicleColor,
+  }) {
+    RealmObjectBase.set(this, 'hpaNo', hpaNo);
+    RealmObjectBase.set(this, 'serialNumber', serialNumber);
+    RealmObjectBase.set(this, 'vehicleMakeAndModel', vehicleMakeAndModel);
+    RealmObjectBase.set(this, 'vehicleColor', vehicleColor);
+  }
+
+  VehicleDetailsDB._();
+
+  @override
+  String? get hpaNo => RealmObjectBase.get<String>(this, 'hpaNo') as String?;
+  @override
+  set hpaNo(String? value) => RealmObjectBase.set(this, 'hpaNo', value);
+
+  @override
+  String? get serialNumber =>
+      RealmObjectBase.get<String>(this, 'serialNumber') as String?;
+  @override
+  set serialNumber(String? value) =>
+      RealmObjectBase.set(this, 'serialNumber', value);
+
+  @override
+  String? get vehicleMakeAndModel =>
+      RealmObjectBase.get<String>(this, 'vehicleMakeAndModel') as String?;
+  @override
+  set vehicleMakeAndModel(String? value) =>
+      RealmObjectBase.set(this, 'vehicleMakeAndModel', value);
+
+  @override
+  String? get vehicleColor =>
+      RealmObjectBase.get<String>(this, 'vehicleColor') as String?;
+  @override
+  set vehicleColor(String? value) =>
+      RealmObjectBase.set(this, 'vehicleColor', value);
+
+  @override
+  Stream<RealmObjectChanges<VehicleDetailsDB>> get changes =>
+      RealmObjectBase.getChanges<VehicleDetailsDB>(this);
+
+  @override
+  VehicleDetailsDB freeze() =>
+      RealmObjectBase.freezeObject<VehicleDetailsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(VehicleDetailsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, VehicleDetailsDB, 'VehicleDetailsDB', [
+      SchemaProperty('hpaNo', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('serialNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('vehicleMakeAndModel', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('vehicleColor', RealmPropertyType.string, optional: true),
     ]);
   }
 }
