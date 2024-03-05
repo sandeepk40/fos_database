@@ -110,6 +110,18 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         } else {
           // new records or no paymentHistoryData
         }
+        var loanDetailsDataDb = allocatedAccount.loanDetails;
+        if (loanDetailsDataDb != null) {
+          await _realm.writeAsync(() {
+            _realm.delete(loanDetailsDataDb);
+          });
+        }
+        var vehicleDetailsDataDb = allocatedAccount.vehicleDetails;
+        if (vehicleDetailsDataDb != null) {
+          await _realm.writeAsync(() {
+            _realm.delete(vehicleDetailsDataDb);
+          });
+        }
       }
       return true;
     } catch (err) {
