@@ -122,7 +122,6 @@ class _InsurerDataDB {
 
   @Backlink(#primaryInsurer)
   late Iterable<_OfferDataDB> linkedOfferDataDB;
-
 }
 
 @RealmModel()
@@ -579,7 +578,6 @@ class _ConditionsDB {
   // Maintainable field
   late bool isActive;
 }
-
 
 // @RealmModel()
 // class _OptionDB {
