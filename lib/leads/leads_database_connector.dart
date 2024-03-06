@@ -35,6 +35,10 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId});
 
+  LeadApplicationDB queryLeadByLeadId({
+    required String leadId,
+  });
+
   LeadInfoDB queryLeadInfoByApplicantId(
       {required String leadId, required String applicantId});
 
@@ -252,6 +256,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       {required String leadId, required String applicantId}) {
     return _realm.query<LeadApplicationDB>(
         "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+  }
+
+  @override
+  LeadApplicationDB queryLeadByLeadId({
+    required String leadId,
+  }) {
+    return _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
   }
 
   @override
