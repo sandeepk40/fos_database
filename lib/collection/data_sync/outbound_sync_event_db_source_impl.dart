@@ -8,7 +8,7 @@ import "tables/outbound_sync_event_db.dart";
 import "tables/record_ptp_db.dart";
 
 abstract class OutboundSyncEventDBSource with CoreDBUtil {
-  // Future<bool> deleteAllOutboundSyncEvent();
+  Future<bool> deleteAllOutboundSyncEvent();
 
   List<OutboundSyncEventDB> getPendingSyncEvents();
 
@@ -60,57 +60,44 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
     _realm.close();
   }
 
-  // @override
-  // Future<bool> deleteAllOutboundSyncEvent() async {
-  //   try {
-  //     List<OutboundSyncEventDB> events =
-  //         realm.all<OutboundSyncEventDB>().toList();
-  //     for (var event in events) {
-  //       if (event.recordType == DatabaseConstants.ptp) {
-  //         var dbModel = realm.find<RecordPtpDB>(event.id);
-  //         if (dbModel != null) {
-  //           FileHandler fileHandler = FileHandler(fileSystem: FileSystem());
-  //           for (var element in dbModel.vehicleImages) {
-  //             await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
-  //           }
-  //           for (var element in dbModel.visitProofImages) {
-  //             await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
-  //           }
-  //           for (var element in dbModel.insuranceClaimFormImages) {
-  //             await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
-  //           }
-  //           for (var element in dbModel.firImages) {
-  //             await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
-  //           }
-  //           for (var element in dbModel.deathCertificateImages) {
-  //             await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
-  //           }
-  //           await deletePtpRecord(dbModel: dbModel);
-  //         }
-  //       } else if (event.recordType == DatabaseConstants.payment) {
-  //         var dbModel = realm.find<CollectPaymentDB>(event.id);
-  //         if (dbModel != null) {
-  //           await deleteCollectPayment(dbModel: dbModel);
-  //         }
-  //       }
-  //       await _deleteSyncEvent(dbModel: event);
-  //     }
-  //     return true;
-  //   } catch (err) {
-  //     return false;
-  //   }
-  // }
+  @override
+  Future<bool> deleteAllOutboundSyncEvent() async {
+    try {
+      List<OutboundSyncEventDB> events =
+          _realm.all<OutboundSyncEventDB>().toList();
+      for (var event in events) {
+        if (event.syncStatus == OutboundSyncEventDBConstants.created) {
+          continue;
+        }
+        if (event.recordType == OutboundSyncEventDBConstants.ptp) {
+          var dbModel = _realm.find<RecordPtpDB>(event.id);
+          if (dbModel != null) {
+            await _deletePtpRecord(dbModel: dbModel);
+          }
+        } else if (event.recordType == OutboundSyncEventDBConstants.payment) {
+          var dbModel = _realm.find<CollectPaymentDB>(event.id);
+          if (dbModel != null) {
+            await _deleteCollectPayment(dbModel: dbModel);
+          }
+        }
+        await _deleteSyncEvent(dbModel: event);
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
 
-  // Future<bool> _deleteSyncEvent({required OutboundSyncEventDB dbModel}) async {
-  //   try {
-  //     await realm.writeAsync(() {
-  //       realm.delete(dbModel);
-  //     });
-  //     return true;
-  //   } catch (err) {
-  //     return false;
-  //   }
-  // }
+  Future<bool> _deleteSyncEvent({required OutboundSyncEventDB dbModel}) async {
+    try {
+      await _realm.writeAsync(() {
+        _realm.delete(dbModel);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
 
   @override
   List<OutboundSyncEventDB> getPendingSyncEvents() {
@@ -160,22 +147,22 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
     }
   }
 
-  // @override
-  // Future<bool> deletePtpRecord({required RecordPtpDB dbModel}) async {
-  //   try {
-  //     await realm.writeAsync(() {
-  //       realm.deleteMany(dbModel.vehicleImages);
-  //       realm.deleteMany(dbModel.visitProofImages);
-  //       realm.deleteMany(dbModel.insuranceClaimFormImages);
-  //       realm.deleteMany(dbModel.firImages);
-  //       realm.deleteMany(dbModel.deathCertificateImages);
-  //       realm.delete(dbModel);
-  //     });
-  //     return true;
-  //   } catch (err) {
-  //     return false;
-  //   }
-  // }
+  Future<bool> _deletePtpRecord({required RecordPtpDB dbModel}) async {
+    try {
+      await _realm.writeAsync(() {
+        _realm.deleteMany(dbModel.vehicleImages);
+        _realm.deleteMany(dbModel.visitProofImages);
+        _realm.deleteMany(dbModel.insuranceClaimFormImages);
+        _realm.deleteMany(dbModel.firImages);
+        _realm.deleteMany(dbModel.deathCertificateImages);
+        _realm.deleteMany(dbModel.transactionDetails);
+        _realm.delete(dbModel);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
 
   //-------------
 
@@ -214,19 +201,23 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
     return collectPayments;
   }
 
-  // @override
-  // Future<bool> deleteCollectPayment({required CollectPaymentDB dbModel}) async {
-  //   try {
-  //     await realm.writeAsync(() {
-  //       realm.deleteMany(dbModel.denominations);
-  //       realm.deleteMany(dbModel.transactions);
-  //       realm.delete(dbModel);
-  //     });
-  //     return true;
-  //   } catch (err) {
-  //     return false;
-  //   }
-  // }
+  Future<bool> _deleteCollectPayment(
+      {required CollectPaymentDB dbModel}) async {
+    try {
+      var recordPtpDB = dbModel.recordPtpDB;
+      if (recordPtpDB != null) {
+        await _deletePtpRecord(dbModel: recordPtpDB);
+      }
+      await _realm.writeAsync(() {
+        _realm.deleteMany(dbModel.denominations);
+        _realm.deleteMany(dbModel.transactions);
+        _realm.delete(dbModel);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
 
   //-------------
 

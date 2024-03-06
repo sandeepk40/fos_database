@@ -198,6 +198,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           RelationshipMasterDB.schema,
           DeviationsDB.schema,
           ConditionsDB.schema,
+          InsurerDataDB.schema,
           NotificationMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {

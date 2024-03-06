@@ -114,6 +114,17 @@ class _NoOfferDataDB {
 }
 
 @RealmModel()
+class _InsurerDataDB {
+  late String? name;
+  late String? gender;
+  late String? dob;
+  late String? relationship;
+
+  @Backlink(#primaryInsurer)
+  late Iterable<_OfferDataDB> linkedOfferDataDB;
+}
+
+@RealmModel()
 class _NoOfferDocumentDB {
   @PrimaryKey()
   late String uniqueId;
@@ -328,9 +339,12 @@ class _OfferDataDB {
   late bool needsUnderwriterApproval;
   late double stampDutyCharges;
   late double? sanctionAmountMaxCap;
+  late double? sanctionAmountMinCap;
+  late bool? isInvalidOffer;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
   late List<_DeviationsDB> offerDeviations;
   late List<_ConditionsDB> offerConditions;
+  late _InsurerDataDB? primaryInsurer;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;

@@ -21,6 +21,8 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     String? assetCode,
     double? documentCharges,
     double? stampDuty,
+    double? sanctionAmountMaxCap,
+    double? sanctionAmountMinCap,
   }) {
     RealmObjectBase.set(this, 'offerId', offerId);
     RealmObjectBase.set(this, 'amountSanctioned', amountSanctioned);
@@ -34,6 +36,8 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'documentCharges', documentCharges);
     RealmObjectBase.set(this, 'stampDuty', stampDuty);
+    RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
+    RealmObjectBase.set(this, 'sanctionAmountMinCap', sanctionAmountMinCap);
   }
 
   ChangeRequestOfferDB._();
@@ -113,6 +117,20 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
   set stampDuty(double? value) => RealmObjectBase.set(this, 'stampDuty', value);
 
   @override
+  double? get sanctionAmountMaxCap =>
+      RealmObjectBase.get<double>(this, 'sanctionAmountMaxCap') as double?;
+  @override
+  set sanctionAmountMaxCap(double? value) =>
+      RealmObjectBase.set(this, 'sanctionAmountMaxCap', value);
+
+  @override
+  double? get sanctionAmountMinCap =>
+      RealmObjectBase.get<double>(this, 'sanctionAmountMinCap') as double?;
+  @override
+  set sanctionAmountMinCap(double? value) =>
+      RealmObjectBase.set(this, 'sanctionAmountMinCap', value);
+
+  @override
   Stream<RealmObjectChanges<ChangeRequestOfferDB>> get changes =>
       RealmObjectBase.getChanges<ChangeRequestOfferDB>(this);
 
@@ -141,6 +159,10 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
       SchemaProperty('documentCharges', RealmPropertyType.double,
           optional: true),
       SchemaProperty('stampDuty', RealmPropertyType.double, optional: true),
+      SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,
+          optional: true),
     ]);
   }
 }

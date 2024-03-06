@@ -34,6 +34,8 @@ class LeadInfoDB extends _LeadInfoDB
     int? updatedAt,
     String? contractType,
     String? vertical,
+    String? pan,
+    String? searchIndex,
     bool isActive = false,
   }) {
     if (!_defaultsSet) {
@@ -64,6 +66,8 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'updatedAt', updatedAt);
     RealmObjectBase.set(this, 'contractType', contractType);
     RealmObjectBase.set(this, 'vertical', vertical);
+    RealmObjectBase.set(this, 'pan', pan);
+    RealmObjectBase.set(this, 'searchIndex', searchIndex);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -217,6 +221,18 @@ class LeadInfoDB extends _LeadInfoDB
   set vertical(String? value) => RealmObjectBase.set(this, 'vertical', value);
 
   @override
+  String? get pan => RealmObjectBase.get<String>(this, 'pan') as String?;
+  @override
+  set pan(String? value) => RealmObjectBase.set(this, 'pan', value);
+
+  @override
+  String? get searchIndex =>
+      RealmObjectBase.get<String>(this, 'searchIndex') as String?;
+  @override
+  set searchIndex(String? value) =>
+      RealmObjectBase.set(this, 'searchIndex', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -261,6 +277,8 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('updatedAt', RealmPropertyType.int, optional: true),
       SchemaProperty('contractType', RealmPropertyType.string, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
+      SchemaProperty('pan', RealmPropertyType.string, optional: true),
+      SchemaProperty('searchIndex', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
