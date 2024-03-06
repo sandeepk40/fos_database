@@ -11,4 +11,5 @@ class _CollectionsNotificationsDB {
   late DateTime? notificationTime;
   late bool? isNotificationRead;
   late String? receiptNumber;
+  late String? errorReportedDate;
 }
