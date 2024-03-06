@@ -9,8 +9,8 @@ part of 'allocated_account_db.dart';
 class AllocatedAccountDB extends _AllocatedAccountDB
     with RealmEntity, RealmObjectBase, RealmObject {
   AllocatedAccountDB(
-    String hpaNumber,
-    DateTime syncDate, {
+    DateTime syncDate,
+    String hpaNumber, {
     String? customerEmail,
     String? firstName,
     String? middleName,
