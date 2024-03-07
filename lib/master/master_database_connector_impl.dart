@@ -33,35 +33,36 @@ MasterDatabaseConnector? masterDataBaseConnectorInIsolates;
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   final Realm _realm;
 
-  MasterDatabaseConnectorImpl({required int buildNumber})
-      : _realm = Realm(Configuration.local([
-          ZipCodeTalukMasterDB.schema,
-          CityDistrictStateMasterDB.schema,
-          BankMasterDB.schema,
-          ChargeMasterDB.schema,
-          DeferralReasonMasterDB1.schema,
-          DocumentsReferenceMaster.schema,
-          AssetMasterDB.schema,
-          DealerMasterDB.schema,
-          DealerAssetMasterDB.schema,
-          DealerLocationMasterDB.schema,
-          AddOnProductsMasterDB.schema,
-          SalesmanMasterDB.schema,
-          ResidencyTypeMasterDB.schema,
-          ResidenceOwnershipMasterDB.schema,
-          PoaTypeMasterDB.schema,
-          CustomerRelationshipMasterDB.schema,
-          IndustryTypeMasterDB.schema,
-          CropCategoryMasterDB.schema,
-          CropTypeMasterDB.schema,
-          ConstitutionMasterDB.schema,
-          MaritalStatusMasterDB.schema,
-          EducationalQualificationMasterDB.schema,
-          CustomerSegmentMasterDB.schema,
-          CustomerSubSegmentMasterDB.schema,
-          WithdrawReasonMasterDB.schema,
-          ChangeOfBusinessUnitMasterDB.schema,
-        ], schemaVersion: buildNumber)) {
+  MasterDatabaseConnectorImpl({required int buildNumber, Realm? realm})
+      : _realm = realm ??
+            Realm(Configuration.local([
+              ZipCodeTalukMasterDB.schema,
+              CityDistrictStateMasterDB.schema,
+              BankMasterDB.schema,
+              ChargeMasterDB.schema,
+              DeferralReasonMasterDB1.schema,
+              DocumentsReferenceMaster.schema,
+              AssetMasterDB.schema,
+              DealerMasterDB.schema,
+              DealerAssetMasterDB.schema,
+              DealerLocationMasterDB.schema,
+              AddOnProductsMasterDB.schema,
+              SalesmanMasterDB.schema,
+              ResidencyTypeMasterDB.schema,
+              ResidenceOwnershipMasterDB.schema,
+              PoaTypeMasterDB.schema,
+              CustomerRelationshipMasterDB.schema,
+              IndustryTypeMasterDB.schema,
+              CropCategoryMasterDB.schema,
+              CropTypeMasterDB.schema,
+              ConstitutionMasterDB.schema,
+              MaritalStatusMasterDB.schema,
+              EducationalQualificationMasterDB.schema,
+              CustomerSegmentMasterDB.schema,
+              CustomerSubSegmentMasterDB.schema,
+              WithdrawReasonMasterDB.schema,
+              ChangeOfBusinessUnitMasterDB.schema,
+            ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
     }
