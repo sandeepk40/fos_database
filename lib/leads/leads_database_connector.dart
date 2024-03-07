@@ -32,6 +32,9 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
+  LeadApplicationDB updateApplicationModifiedFlag(
+      {required LeadApplicationDB details, required bool isModified});
+
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId});
 
@@ -236,6 +239,19 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       );
     });
     return loanApplication;
+  }
+
+  @override
+  LeadApplicationDB updateApplicationModifiedFlag(
+      {required LeadApplicationDB details, required bool isModified}) {
+    final leadApplicationDB = _realm.write<LeadApplicationDB>(() {
+      details.isModified = isModified;
+      return _realm.add(
+        details,
+        update: true,
+      );
+    });
+    return leadApplicationDB;
   }
 
   @override

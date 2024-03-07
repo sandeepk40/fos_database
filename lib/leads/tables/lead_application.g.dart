@@ -26,6 +26,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String? currentApplicationStatus = "",
     String? caseHistoryPath,
     LeadHeaderCardDB? header,
+    bool isModified = false,
     bool isActive = false,
     Iterable<PrimaryStagesDB> stages = const [],
     Iterable<SecondaryApplicantsDB> coApplicants = const [],
@@ -45,6 +46,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'applicationId': "",
         'applicantId': "",
         'currentApplicationStatus': "",
+        'isModified': false,
         'isActive': false,
       });
     }
@@ -64,6 +66,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         this, 'currentApplicationStatus', currentApplicationStatus);
     RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
+    RealmObjectBase.set(this, 'isModified', isModified);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
         this, 'stages', RealmList<PrimaryStagesDB>(stages));
@@ -203,6 +206,11 @@ class LeadApplicationDB extends _LeadApplicationDB
       throw RealmUnsupportedSetError();
 
   @override
+  bool get isModified => RealmObjectBase.get<bool>(this, 'isModified') as bool;
+  @override
+  set isModified(bool value) => RealmObjectBase.set(this, 'isModified', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -251,6 +259,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('nudgeHeader', RealmPropertyType.object,
           linkTarget: 'NudgeHeaderDB',
           collectionType: RealmCollectionType.list),
+      SchemaProperty('isModified', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
