@@ -14,6 +14,7 @@ class _LeadApplicationDB {
   late int createdAt = 0;
   late int updatedAt = 0;
   late String customerUUID = "";
+  late String? branch;
   late String applicationId = "";
   late String applicantId = "";
   late String? currentApplicationStatus = "";

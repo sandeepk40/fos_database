@@ -8,6 +8,7 @@ class _DealerMasterDB {
   String? id;
   String? code;
   String? name;
+  String? branch;
   late List<_DealerLocationMasterDB> locations;
 }
 

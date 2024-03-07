@@ -20,6 +20,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     int createdAt = 0,
     int updatedAt = 0,
     String customerUUID = "",
+    String? branch,
     String applicationId = "",
     String applicantId = "",
     String? currentApplicationStatus = "",
@@ -56,6 +57,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'updatedAt', updatedAt);
     RealmObjectBase.set(this, 'customerUUID', customerUUID);
+    RealmObjectBase.set(this, 'branch', branch);
     RealmObjectBase.set(this, 'applicationId', applicationId);
     RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set(
@@ -126,6 +128,11 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   set customerUUID(String value) =>
       RealmObjectBase.set(this, 'customerUUID', value);
+
+  @override
+  String? get branch => RealmObjectBase.get<String>(this, 'branch') as String?;
+  @override
+  set branch(String? value) => RealmObjectBase.set(this, 'branch', value);
 
   @override
   String get applicationId =>
@@ -223,6 +230,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('createdAt', RealmPropertyType.int),
       SchemaProperty('updatedAt', RealmPropertyType.int),
       SchemaProperty('customerUUID', RealmPropertyType.string),
+      SchemaProperty('branch', RealmPropertyType.string, optional: true),
       SchemaProperty('applicationId', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('currentApplicationStatus', RealmPropertyType.string,
