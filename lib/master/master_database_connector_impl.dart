@@ -213,10 +213,15 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<DealerMasterDB> queryDealersByNameSmartSearch(
-      {required String searchString}) {
+  List<DealerMasterDB> queryDealersByNameSmartSearch({
+    required String searchString,
+    required String? leadBranch,
+  }) {
     final dealerNamesList = _realm
-        .query<DealerMasterDB>("name CONTAINS[c]\$0", [searchString]).toList()
+        .query<DealerMasterDB>("name CONTAINS[c]\$0 AND branch == \$1", [
+      searchString,
+      leadBranch,
+    ]).toList()
       ..sort((a, b) =>
           (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
 
@@ -224,13 +229,18 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<DealerMasterDB> queryDealersByCodeSmartSearch(
-      {required String searchString}) {
-    final dealerCodes = _realm
-        .query<DealerMasterDB>("code CONTAINS[c] \$0", [searchString]).toList()
-      ..sort((a, b) {
-        return (a.name ?? "").compareTo((b.name ?? ""));
-      });
+  List<DealerMasterDB> queryDealersByCodeSmartSearch({
+    required String searchString,
+    required String? leadBranch,
+  }) {
+    final dealerCodes =
+        _realm.query<DealerMasterDB>("code CONTAINS[c] \$0 AND branch == \$1", [
+      searchString,
+      leadBranch,
+    ]).toList()
+          ..sort((a, b) {
+            return (a.name ?? "").compareTo((b.name ?? ""));
+          });
 
     return dealerCodes;
   }

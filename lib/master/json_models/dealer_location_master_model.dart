@@ -12,6 +12,8 @@ class DealerMaster {
   final String? code;
   @JsonKey(name: "name")
   final String? name;
+  @JsonKey(name: "branch")
+  final String? branch;
   @JsonKey(name: "locations")
   final List<DealerLocationMaster> locations;
 
@@ -19,6 +21,7 @@ class DealerMaster {
     required this.id,
     required this.code,
     required this.name,
+    required this.branch,
     required this.locations,
   });
 
@@ -27,10 +30,13 @@ class DealerMaster {
 
   Map<String, dynamic> toJson() => _$DealerMasterToJson(this);
 
-  DealerMasterDB get dbObject => DealerMasterDB(id,
-      code: code,
-      name: name,
-      locations: locations.map((e) => e.dbObject).toList());
+  DealerMasterDB get dbObject => DealerMasterDB(
+        id,
+        code: code,
+        name: name,
+        branch: branch,
+        locations: locations.map((e) => e.dbObject).toList(),
+      );
 }
 
 @JsonSerializable()

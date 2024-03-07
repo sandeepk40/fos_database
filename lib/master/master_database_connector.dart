@@ -45,10 +45,10 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   String queryAssetNameWithCodeInMaster({required String assetCode});
 
   List<DealerMasterDB> queryDealersByNameSmartSearch(
-      {required String searchString});
+      {required String searchString, required String? leadBranch});
 
   List<DealerMasterDB> queryDealersByCodeSmartSearch(
-      {required String searchString});
+      {required String searchString, required String? leadBranch});
 
   List<String> queryDealerLocationsListInMaster({required String dealerCode});
 
