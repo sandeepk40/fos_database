@@ -24,7 +24,7 @@ class _LeadApplicationDB {
   late List<_SecondaryApplicantsDB> coApplicants;
   late List<_SecondaryApplicantsDB> guarantors;
   late List<_NudgeHeaderDB> nudgeHeader;
-  late bool isModified = false;
+  late bool isNewOfferRequired = false;
 
   // Maintainable field
   late bool isActive = false;

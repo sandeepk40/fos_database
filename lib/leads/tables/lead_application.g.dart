@@ -26,7 +26,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String? currentApplicationStatus = "",
     String? caseHistoryPath,
     LeadHeaderCardDB? header,
-    bool isModified = false,
+    bool isNewOfferRequired = false,
     bool isActive = false,
     Iterable<PrimaryStagesDB> stages = const [],
     Iterable<SecondaryApplicantsDB> coApplicants = const [],
@@ -46,7 +46,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'applicationId': "",
         'applicantId': "",
         'currentApplicationStatus': "",
-        'isModified': false,
+        'isNewOfferRequired': false,
         'isActive': false,
       });
     }
@@ -66,7 +66,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         this, 'currentApplicationStatus', currentApplicationStatus);
     RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
-    RealmObjectBase.set(this, 'isModified', isModified);
+    RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
         this, 'stages', RealmList<PrimaryStagesDB>(stages));
@@ -206,9 +206,11 @@ class LeadApplicationDB extends _LeadApplicationDB
       throw RealmUnsupportedSetError();
 
   @override
-  bool get isModified => RealmObjectBase.get<bool>(this, 'isModified') as bool;
+  bool get isNewOfferRequired =>
+      RealmObjectBase.get<bool>(this, 'isNewOfferRequired') as bool;
   @override
-  set isModified(bool value) => RealmObjectBase.set(this, 'isModified', value);
+  set isNewOfferRequired(bool value) =>
+      RealmObjectBase.set(this, 'isNewOfferRequired', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -259,7 +261,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('nudgeHeader', RealmPropertyType.object,
           linkTarget: 'NudgeHeaderDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('isModified', RealmPropertyType.bool),
+      SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }

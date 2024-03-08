@@ -245,7 +245,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   LeadApplicationDB updateApplicationModifiedFlag(
       {required LeadApplicationDB details, required bool isModified}) {
     final leadApplicationDB = _realm.write<LeadApplicationDB>(() {
-      details.isModified = isModified;
+      details.isNewOfferRequired = isModified;
       return _realm.add(
         details,
         update: true,
