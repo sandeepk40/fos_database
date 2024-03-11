@@ -33,7 +33,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
   LeadApplicationDB updateApplicationModifiedFlag(
-      {required LeadApplicationDB details, required bool isModified});
+      {required LeadApplicationDB details, required bool isNewOfferRequired});
 
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId});
@@ -243,9 +243,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   LeadApplicationDB updateApplicationModifiedFlag(
-      {required LeadApplicationDB details, required bool isModified}) {
+      {required LeadApplicationDB details, required bool isNewOfferRequired}) {
     final leadApplicationDB = _realm.write<LeadApplicationDB>(() {
-      details.isNewOfferRequired = isModified;
+      details.isNewOfferRequired = isNewOfferRequired;
       return _realm.add(
         details,
         update: true,
