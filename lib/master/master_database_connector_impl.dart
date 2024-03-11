@@ -87,13 +87,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  Future<void> storeMasterDataInAsync({required List<RealmObject> masterData}) {
-    return _realm.writeAsync(() {
-      _realm.addAll(masterData, update: true);
-    });
-  }
-
-  @override
   Future<void> deleteStaticMasterData() async {
     _realm.write(() {
       _realm.deleteAll<ZipCodeTalukMasterDB>();
