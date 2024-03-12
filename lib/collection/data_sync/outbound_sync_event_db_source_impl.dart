@@ -161,6 +161,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
         _realm.deleteMany(dbModel.insuranceClaimFormImages);
         _realm.deleteMany(dbModel.firImages);
         _realm.deleteMany(dbModel.deathCertificateImages);
+        _realm.deleteMany(dbModel.vehicleInsuranceImages);
         _realm.deleteMany(dbModel.transactionDetails);
         _realm.delete(dbModel);
       });
