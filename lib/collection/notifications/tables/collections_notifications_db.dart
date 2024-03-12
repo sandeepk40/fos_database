@@ -10,4 +10,6 @@ class _CollectionsNotificationsDB {
   late List<String?> loanAccounts;
   late DateTime? notificationTime;
   late bool? isNotificationRead;
+  late String? receiptNumber;
+  late String? errorReportedDate;
 }

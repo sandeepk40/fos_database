@@ -14,6 +14,7 @@ class _LeadApplicationDB {
   late int createdAt = 0;
   late int updatedAt = 0;
   late String customerUUID = "";
+  late String? branch;
   late String applicationId = "";
   late String applicantId = "";
   late String? currentApplicationStatus = "";
@@ -23,6 +24,7 @@ class _LeadApplicationDB {
   late List<_SecondaryApplicantsDB> coApplicants;
   late List<_SecondaryApplicantsDB> guarantors;
   late List<_NudgeHeaderDB> nudgeHeader;
+  late bool isNewOfferRequired = false;
 
   // Maintainable field
   late bool isActive = false;
@@ -122,7 +124,6 @@ class _InsurerDataDB {
 
   @Backlink(#primaryInsurer)
   late Iterable<_OfferDataDB> linkedOfferDataDB;
-
 }
 
 @RealmModel()
@@ -579,7 +580,6 @@ class _ConditionsDB {
   // Maintainable field
   late bool isActive;
 }
-
 
 // @RealmModel()
 // class _OptionDB {

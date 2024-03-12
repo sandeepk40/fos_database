@@ -24,8 +24,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   // Master data sync - Storing to Database
   void storeMasterData({required List<RealmObject> masterData});
 
-  Future<void> storeMasterDataInAsync({required List<RealmObject> masterData});
-
   Future<void> deleteStaticMasterData();
 
   Future<void> deleteDynamicMaster();
@@ -45,10 +43,10 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   String queryAssetNameWithCodeInMaster({required String assetCode});
 
   List<DealerMasterDB> queryDealersByNameSmartSearch(
-      {required String searchString});
+      {required String searchString, required String? leadBranch});
 
   List<DealerMasterDB> queryDealersByCodeSmartSearch(
-      {required String searchString});
+      {required String searchString, required String? leadBranch});
 
   List<String> queryDealerLocationsListInMaster({required String dealerCode});
 

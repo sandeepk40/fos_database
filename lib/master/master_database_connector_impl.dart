@@ -33,35 +33,36 @@ MasterDatabaseConnector? masterDataBaseConnectorInIsolates;
 class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   final Realm _realm;
 
-  MasterDatabaseConnectorImpl({required int buildNumber})
-      : _realm = Realm(Configuration.local([
-          ZipCodeTalukMasterDB.schema,
-          CityDistrictStateMasterDB.schema,
-          BankMasterDB.schema,
-          ChargeMasterDB.schema,
-          DeferralReasonMasterDB1.schema,
-          DocumentsReferenceMaster.schema,
-          AssetMasterDB.schema,
-          DealerMasterDB.schema,
-          DealerAssetMasterDB.schema,
-          DealerLocationMasterDB.schema,
-          AddOnProductsMasterDB.schema,
-          SalesmanMasterDB.schema,
-          ResidencyTypeMasterDB.schema,
-          ResidenceOwnershipMasterDB.schema,
-          PoaTypeMasterDB.schema,
-          CustomerRelationshipMasterDB.schema,
-          IndustryTypeMasterDB.schema,
-          CropCategoryMasterDB.schema,
-          CropTypeMasterDB.schema,
-          ConstitutionMasterDB.schema,
-          MaritalStatusMasterDB.schema,
-          EducationalQualificationMasterDB.schema,
-          CustomerSegmentMasterDB.schema,
-          CustomerSubSegmentMasterDB.schema,
-          WithdrawReasonMasterDB.schema,
-          ChangeOfBusinessUnitMasterDB.schema,
-        ], schemaVersion: buildNumber)) {
+  MasterDatabaseConnectorImpl({required int buildNumber, Realm? realm})
+      : _realm = realm ??
+            Realm(Configuration.local([
+              ZipCodeTalukMasterDB.schema,
+              CityDistrictStateMasterDB.schema,
+              BankMasterDB.schema,
+              ChargeMasterDB.schema,
+              DeferralReasonMasterDB1.schema,
+              DocumentsReferenceMaster.schema,
+              AssetMasterDB.schema,
+              DealerMasterDB.schema,
+              DealerAssetMasterDB.schema,
+              DealerLocationMasterDB.schema,
+              AddOnProductsMasterDB.schema,
+              SalesmanMasterDB.schema,
+              ResidencyTypeMasterDB.schema,
+              ResidenceOwnershipMasterDB.schema,
+              PoaTypeMasterDB.schema,
+              CustomerRelationshipMasterDB.schema,
+              IndustryTypeMasterDB.schema,
+              CropCategoryMasterDB.schema,
+              CropTypeMasterDB.schema,
+              ConstitutionMasterDB.schema,
+              MaritalStatusMasterDB.schema,
+              EducationalQualificationMasterDB.schema,
+              CustomerSegmentMasterDB.schema,
+              CustomerSubSegmentMasterDB.schema,
+              WithdrawReasonMasterDB.schema,
+              ChangeOfBusinessUnitMasterDB.schema,
+            ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
     }
@@ -81,13 +82,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
-      _realm.addAll(masterData, update: true);
-    });
-  }
-
-  @override
-  Future<void> storeMasterDataInAsync({required List<RealmObject> masterData}) {
-    return _realm.writeAsync(() {
       _realm.addAll(masterData, update: true);
     });
   }
@@ -213,10 +207,15 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<DealerMasterDB> queryDealersByNameSmartSearch(
-      {required String searchString}) {
+  List<DealerMasterDB> queryDealersByNameSmartSearch({
+    required String searchString,
+    required String? leadBranch,
+  }) {
     final dealerNamesList = _realm
-        .query<DealerMasterDB>("name CONTAINS[c]\$0", [searchString]).toList()
+        .query<DealerMasterDB>("name CONTAINS[c]\$0 AND branch == \$1", [
+      searchString,
+      leadBranch,
+    ]).toList()
       ..sort((a, b) =>
           (a.name ?? "").toLowerCase().compareTo((b.name ?? "").toLowerCase()));
 
@@ -224,13 +223,18 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<DealerMasterDB> queryDealersByCodeSmartSearch(
-      {required String searchString}) {
-    final dealerCodes = _realm
-        .query<DealerMasterDB>("code CONTAINS[c] \$0", [searchString]).toList()
-      ..sort((a, b) {
-        return (a.name ?? "").compareTo((b.name ?? ""));
-      });
+  List<DealerMasterDB> queryDealersByCodeSmartSearch({
+    required String searchString,
+    required String? leadBranch,
+  }) {
+    final dealerCodes =
+        _realm.query<DealerMasterDB>("code CONTAINS[c] \$0 AND branch == \$1", [
+      searchString,
+      leadBranch,
+    ]).toList()
+          ..sort((a, b) {
+            return (a.name ?? "").compareTo((b.name ?? ""));
+          });
 
     return dealerCodes;
   }

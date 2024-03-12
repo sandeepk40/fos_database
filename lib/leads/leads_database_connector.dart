@@ -32,8 +32,15 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
+  LeadApplicationDB updateNewOfferRequiredStatus(
+      {required LeadApplicationDB details, required bool isNewOfferRequired});
+
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId});
+
+  LeadApplicationDB queryLeadByLeadId({
+    required String leadId,
+  });
 
   LeadInfoDB queryLeadInfoByApplicantId(
       {required String leadId, required String applicantId});
@@ -235,6 +242,19 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
+  LeadApplicationDB updateNewOfferRequiredStatus(
+      {required LeadApplicationDB details, required bool isNewOfferRequired}) {
+    final leadApplicationDB = _realm.write<LeadApplicationDB>(() {
+      details.isNewOfferRequired = isNewOfferRequired;
+      return _realm.add(
+        details,
+        update: true,
+      );
+    });
+    return leadApplicationDB;
+  }
+
+  @override
   List<LeadInfoDB> queryAllLeads() {
     final allLeads = _realm.all<LeadInfoDB>();
     return allLeads.toList();
@@ -252,6 +272,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       {required String leadId, required String applicantId}) {
     return _realm.query<LeadApplicationDB>(
         "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+  }
+
+  @override
+  LeadApplicationDB queryLeadByLeadId({
+    required String leadId,
+  }) {
+    return _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
   }
 
   @override

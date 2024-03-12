@@ -20,11 +20,13 @@ class LeadApplicationDB extends _LeadApplicationDB
     int createdAt = 0,
     int updatedAt = 0,
     String customerUUID = "",
+    String? branch,
     String applicationId = "",
     String applicantId = "",
     String? currentApplicationStatus = "",
     String? caseHistoryPath,
     LeadHeaderCardDB? header,
+    bool isNewOfferRequired = false,
     bool isActive = false,
     Iterable<PrimaryStagesDB> stages = const [],
     Iterable<SecondaryApplicantsDB> coApplicants = const [],
@@ -44,6 +46,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'applicationId': "",
         'applicantId': "",
         'currentApplicationStatus': "",
+        'isNewOfferRequired': false,
         'isActive': false,
       });
     }
@@ -56,12 +59,14 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'updatedAt', updatedAt);
     RealmObjectBase.set(this, 'customerUUID', customerUUID);
+    RealmObjectBase.set(this, 'branch', branch);
     RealmObjectBase.set(this, 'applicationId', applicationId);
     RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set(
         this, 'currentApplicationStatus', currentApplicationStatus);
     RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
+    RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
         this, 'stages', RealmList<PrimaryStagesDB>(stages));
@@ -126,6 +131,11 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   set customerUUID(String value) =>
       RealmObjectBase.set(this, 'customerUUID', value);
+
+  @override
+  String? get branch => RealmObjectBase.get<String>(this, 'branch') as String?;
+  @override
+  set branch(String? value) => RealmObjectBase.set(this, 'branch', value);
 
   @override
   String get applicationId =>
@@ -196,6 +206,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       throw RealmUnsupportedSetError();
 
   @override
+  bool get isNewOfferRequired =>
+      RealmObjectBase.get<bool>(this, 'isNewOfferRequired') as bool;
+  @override
+  set isNewOfferRequired(bool value) =>
+      RealmObjectBase.set(this, 'isNewOfferRequired', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -223,6 +240,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('createdAt', RealmPropertyType.int),
       SchemaProperty('updatedAt', RealmPropertyType.int),
       SchemaProperty('customerUUID', RealmPropertyType.string),
+      SchemaProperty('branch', RealmPropertyType.string, optional: true),
       SchemaProperty('applicationId', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('currentApplicationStatus', RealmPropertyType.string,
@@ -243,6 +261,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('nudgeHeader', RealmPropertyType.object,
           linkTarget: 'NudgeHeaderDB',
           collectionType: RealmCollectionType.list),
+      SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }

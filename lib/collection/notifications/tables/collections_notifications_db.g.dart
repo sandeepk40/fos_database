@@ -13,12 +13,16 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     String? notificationType,
     DateTime? notificationTime,
     bool? isNotificationRead,
+    String? receiptNumber,
+    String? errorReportedDate,
     Iterable<String?> loanAccounts = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'notificationType', notificationType);
     RealmObjectBase.set(this, 'notificationTime', notificationTime);
     RealmObjectBase.set(this, 'isNotificationRead', isNotificationRead);
+    RealmObjectBase.set(this, 'receiptNumber', receiptNumber);
+    RealmObjectBase.set(this, 'errorReportedDate', errorReportedDate);
     RealmObjectBase.set<RealmList<String?>>(
         this, 'loanAccounts', RealmList<String?>(loanAccounts));
   }
@@ -59,6 +63,20 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       RealmObjectBase.set(this, 'isNotificationRead', value);
 
   @override
+  String? get receiptNumber =>
+      RealmObjectBase.get<String>(this, 'receiptNumber') as String?;
+  @override
+  set receiptNumber(String? value) =>
+      RealmObjectBase.set(this, 'receiptNumber', value);
+
+  @override
+  String? get errorReportedDate =>
+      RealmObjectBase.get<String>(this, 'errorReportedDate') as String?;
+  @override
+  set errorReportedDate(String? value) =>
+      RealmObjectBase.set(this, 'errorReportedDate', value);
+
+  @override
   Stream<RealmObjectChanges<CollectionsNotificationsDB>> get changes =>
       RealmObjectBase.getChanges<CollectionsNotificationsDB>(this);
 
@@ -80,6 +98,9 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       SchemaProperty('notificationTime', RealmPropertyType.timestamp,
           optional: true),
       SchemaProperty('isNotificationRead', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('receiptNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('errorReportedDate', RealmPropertyType.string,
           optional: true),
     ]);
   }
