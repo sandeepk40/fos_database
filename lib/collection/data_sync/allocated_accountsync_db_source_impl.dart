@@ -2,6 +2,7 @@ import "package:realm/realm.dart";
 
 import "../../utils/core_db_util.dart";
 import "tables/allocated_account_db.dart";
+import "tables/post_api_db.dart";
 
 abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   AllocatedAccountDB? findAllocatedAccount(String hpaNumber);
@@ -29,6 +30,9 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   Future<bool> updatePaymentHistory(PaymentHistoryDataDB paymentHistoryData);
 
+  Future<bool> updateReceiptsPrintableFlag(
+      {required bool receiptNoFlag, required String receiptNo});
+
   List<String> getHPANumbersWithNoPaymentHistory();
 }
 
@@ -46,7 +50,8 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
             PaymentDenominationDB.schema,
             PaymentTransactionDetailDB.schema,
             VehicleDetailsDB.schema,
-            LoanDetailsDB.schema
+            LoanDetailsDB.schema,
+            PostApiDB.schema,
           ],
           schemaVersion: buildNumber,
         )) {
@@ -222,5 +227,22 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     return _realm.query<AllocatedAccountDB>(
         r"dDate == $0 OR ptpDate == $1 OR followupDate == $2",
         [calendarDate, calendarDate, calendarDate]).toList();
+  }
+
+   @override
+  Future<bool> updateReceiptsPrintableFlag(
+      {required bool receiptNoFlag, required String receiptNo}) async {
+    try {
+      List<PaymentHistoryDB> paymentHistoryDB = _realm
+          .query<PaymentHistoryDB>("receiptNo == \$0", [receiptNo]).toList();
+      PaymentHistoryDB? dbModel =
+          _realm.find<PaymentHistoryDB>(paymentHistoryDB.first.id);
+      await _realm.writeAsync(() {
+        dbModel?.isReceiptPrintable = receiptNoFlag;
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 }

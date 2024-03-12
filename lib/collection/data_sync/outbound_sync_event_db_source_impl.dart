@@ -1,3 +1,4 @@
+import "package:database/collection/data_sync/tables/post_api_db.dart";
 import "package:realm/realm.dart";
 
 import "../../utils/core_db_util.dart";
@@ -33,6 +34,10 @@ abstract class OutboundSyncEventDBSource with CoreDBUtil {
   // Future<bool> deleteCollectPayment({required CollectPaymentDB dbModel});
 
   Future<bool> updateReceiptNoToAssigned({required String receiptNo});
+
+  PostApiDB? getPendingPostCallEvents({required String id});
+
+  Future<bool> addPostRecord({required PostApiDB dbModel});
 }
 
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
@@ -49,6 +54,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             CollectPaymentTransactionDB.schema,
             CollectPaymentDenominationDB.schema,
             CollectPaymentReceiptNoDB.schema,
+            PostApiDB.schema,
           ],
           schemaVersion: buildNumber,
         )) {
@@ -248,6 +254,27 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
           ptpFileDB.s3Key = s3Key;
         });
       }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  PostApiDB? getPendingPostCallEvents({required String id}) {
+    return _realm.find<PostApiDB>(id);
+  }
+
+  @override
+  Future<bool> addPostRecord({required PostApiDB dbModel}) async {
+    try {
+      await _realm.writeAsync(() {
+        _realm.add(dbModel, update: true);
+        _realm.add(OutboundSyncEventDB(
+            dbModel.id ?? "",
+            OutboundSyncEventDBConstants.postEvent,
+            OutboundSyncEventDBConstants.created));
+      });
       return true;
     } catch (err) {
       return false;

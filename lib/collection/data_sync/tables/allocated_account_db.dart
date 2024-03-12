@@ -129,6 +129,7 @@ class _PaymentHistoryDB {
   late String? instrumentNo;
   late String? instrumentDate;
   late String? ifscCode;
+  late bool? isReceiptPrintable;
   late List<_PaymentTransactionDetailDB> transactionDetails;
 }
 

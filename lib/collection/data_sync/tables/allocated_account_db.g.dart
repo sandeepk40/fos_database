@@ -1020,6 +1020,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     String? instrumentNo,
     String? instrumentDate,
     String? ifscCode,
+    bool? isReceiptPrintable,
     Iterable<PaymentDenominationDB> denominationList = const [],
     Iterable<PaymentTransactionDetailDB> transactionDetails = const [],
   }) {
@@ -1033,6 +1034,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     RealmObjectBase.set(this, 'instrumentNo', instrumentNo);
     RealmObjectBase.set(this, 'instrumentDate', instrumentDate);
     RealmObjectBase.set(this, 'ifscCode', ifscCode);
+    RealmObjectBase.set(this, 'isReceiptPrintable', isReceiptPrintable);
     RealmObjectBase.set<RealmList<PaymentDenominationDB>>(this,
         'denominationList', RealmList<PaymentDenominationDB>(denominationList));
     RealmObjectBase.set<RealmList<PaymentTransactionDetailDB>>(
@@ -1113,6 +1115,13 @@ class PaymentHistoryDB extends _PaymentHistoryDB
   set ifscCode(String? value) => RealmObjectBase.set(this, 'ifscCode', value);
 
   @override
+  bool? get isReceiptPrintable =>
+      RealmObjectBase.get<bool>(this, 'isReceiptPrintable') as bool?;
+  @override
+  set isReceiptPrintable(bool? value) =>
+      RealmObjectBase.set(this, 'isReceiptPrintable', value);
+
+  @override
   RealmList<PaymentTransactionDetailDB> get transactionDetails =>
       RealmObjectBase.get<PaymentTransactionDetailDB>(
           this, 'transactionDetails') as RealmList<PaymentTransactionDetailDB>;
@@ -1149,6 +1158,8 @@ class PaymentHistoryDB extends _PaymentHistoryDB
       SchemaProperty('instrumentDate', RealmPropertyType.string,
           optional: true),
       SchemaProperty('ifscCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('isReceiptPrintable', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('transactionDetails', RealmPropertyType.object,
           linkTarget: 'PaymentTransactionDetailDB',
           collectionType: RealmCollectionType.list),

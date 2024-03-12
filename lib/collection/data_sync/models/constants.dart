@@ -4,6 +4,7 @@ class OutboundSyncEventDBConstants {
   static const String completed = "Completed";
   static const String ptp = "Ptp";
   static const String payment = "Payment";
+  static const String postEvent = "postEvent";
 }
 
 class InboundSyncEventDBConstants {
