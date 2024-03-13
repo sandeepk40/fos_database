@@ -5,5 +5,5 @@ class _PostApiDB {
   @PrimaryKey()
   String? id;
   late String? apiName;
-  late String? apiResponse;
+  late String? apiRequestBody;
 }

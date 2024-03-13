@@ -11,11 +11,11 @@ class PostApiDB extends _PostApiDB
   PostApiDB(
     String? id, {
     String? apiName,
-    String? apiResponse,
+    String? apiRequestBody,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'apiName', apiName);
-    RealmObjectBase.set(this, 'apiResponse', apiResponse);
+    RealmObjectBase.set(this, 'apiRequestBody', apiRequestBody);
   }
 
   PostApiDB._();
@@ -32,11 +32,11 @@ class PostApiDB extends _PostApiDB
   set apiName(String? value) => RealmObjectBase.set(this, 'apiName', value);
 
   @override
-  String? get apiResponse =>
-      RealmObjectBase.get<String>(this, 'apiResponse') as String?;
+  String? get apiRequestBody =>
+      RealmObjectBase.get<String>(this, 'apiRequestBody') as String?;
   @override
-  set apiResponse(String? value) =>
-      RealmObjectBase.set(this, 'apiResponse', value);
+  set apiRequestBody(String? value) =>
+      RealmObjectBase.set(this, 'apiRequestBody', value);
 
   @override
   Stream<RealmObjectChanges<PostApiDB>> get changes =>
@@ -53,7 +53,8 @@ class PostApiDB extends _PostApiDB
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('apiName', RealmPropertyType.string, optional: true),
-      SchemaProperty('apiResponse', RealmPropertyType.string, optional: true),
+      SchemaProperty('apiRequestBody', RealmPropertyType.string,
+          optional: true),
     ]);
   }
 }
