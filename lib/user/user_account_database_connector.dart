@@ -16,5 +16,6 @@ abstract class UserAccountDatabaseConnector with CoreDBUtil {
       String? mobileNo,
       String? reportingTo,
       String? userRole,
-      String? verticalCode});
+      String? verticalCode,
+      String? userAccessType});
 }

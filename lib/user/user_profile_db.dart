@@ -15,4 +15,5 @@ class _UserProfileDB {
   late String? reportingTo;
   late String? userRole;
   late String? verticalCode;
+  late String? userAccessType;
 }

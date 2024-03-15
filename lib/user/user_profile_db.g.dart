@@ -18,6 +18,7 @@ class UserProfileDB extends _UserProfileDB
     String? reportingTo,
     String? userRole,
     String? verticalCode,
+    String? userAccessType,
   }) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'email', email);
@@ -28,6 +29,7 @@ class UserProfileDB extends _UserProfileDB
     RealmObjectBase.set(this, 'reportingTo', reportingTo);
     RealmObjectBase.set(this, 'userRole', userRole);
     RealmObjectBase.set(this, 'verticalCode', verticalCode);
+    RealmObjectBase.set(this, 'userAccessType', userAccessType);
   }
 
   UserProfileDB._();
@@ -88,6 +90,13 @@ class UserProfileDB extends _UserProfileDB
       RealmObjectBase.set(this, 'verticalCode', value);
 
   @override
+  String? get userAccessType =>
+      RealmObjectBase.get<String>(this, 'userAccessType') as String?;
+  @override
+  set userAccessType(String? value) =>
+      RealmObjectBase.set(this, 'userAccessType', value);
+
+  @override
   Stream<RealmObjectChanges<UserProfileDB>> get changes =>
       RealmObjectBase.getChanges<UserProfileDB>(this);
 
@@ -110,6 +119,8 @@ class UserProfileDB extends _UserProfileDB
       SchemaProperty('reportingTo', RealmPropertyType.string, optional: true),
       SchemaProperty('userRole', RealmPropertyType.string, optional: true),
       SchemaProperty('verticalCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('userAccessType', RealmPropertyType.string,
+          optional: true),
     ]);
   }
 }
