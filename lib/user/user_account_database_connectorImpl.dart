@@ -51,7 +51,8 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
       String? reportingTo,
       String? userRole,
       String? verticalCode,
-      String? userAccessType}) async {
+      String? userAccessType,
+      required List<ReporteeListDB> reporteesList}) async {
     final userInfo = _realm.find<UserProfileDB>(sub);
     if (userInfo != null) {
       await _realm.writeAsync(() {
@@ -62,6 +63,7 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
         userInfo.userRole = userRole;
         userInfo.verticalCode = verticalCode;
         userInfo.userAccessType = userAccessType;
+        userInfo.reporteesList.addAll(reporteesList);
       });
       return true;
     }

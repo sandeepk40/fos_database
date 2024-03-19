@@ -16,4 +16,14 @@ class _UserProfileDB {
   late String? userRole;
   late String? verticalCode;
   late String? userAccessType;
+  late List<_ReporteeListDB> reporteesList;
+}
+
+@RealmModel()
+class _ReporteeListDB {
+  @PrimaryKey()
+  late ObjectId reporteeId;
+
+  late String? sapCode;
+  late String? userName;
 }

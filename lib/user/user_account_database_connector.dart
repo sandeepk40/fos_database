@@ -17,5 +17,6 @@ abstract class UserAccountDatabaseConnector with CoreDBUtil {
       String? reportingTo,
       String? userRole,
       String? verticalCode,
-      String? userAccessType});
+      String? userAccessType,
+      required List<ReporteeListDB> reporteesList});
 }
