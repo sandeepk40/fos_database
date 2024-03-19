@@ -16,11 +16,11 @@ class _UserProfileDB {
   late String? userRole;
   late String? verticalCode;
   late String? userAccessType;
-  late List<_ReporteeListDB> reporteesList;
+  late List<_ReporteeModel> reporteesList;
 }
 
 @RealmModel()
-class _ReporteeListDB {
+class _ReporteeModel {
   @PrimaryKey()
   late ObjectId reporteeId;
 

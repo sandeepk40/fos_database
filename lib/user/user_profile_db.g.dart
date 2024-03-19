@@ -19,7 +19,7 @@ class UserProfileDB extends _UserProfileDB
     String? userRole,
     String? verticalCode,
     String? userAccessType,
-    Iterable<ReporteeListDB> reporteesList = const [],
+    Iterable<ReporteeModel> reporteesList = const [],
   }) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'email', email);
@@ -31,8 +31,8 @@ class UserProfileDB extends _UserProfileDB
     RealmObjectBase.set(this, 'userRole', userRole);
     RealmObjectBase.set(this, 'verticalCode', verticalCode);
     RealmObjectBase.set(this, 'userAccessType', userAccessType);
-    RealmObjectBase.set<RealmList<ReporteeListDB>>(
-        this, 'reporteesList', RealmList<ReporteeListDB>(reporteesList));
+    RealmObjectBase.set<RealmList<ReporteeModel>>(
+        this, 'reporteesList', RealmList<ReporteeModel>(reporteesList));
   }
 
   UserProfileDB._();
@@ -100,11 +100,11 @@ class UserProfileDB extends _UserProfileDB
       RealmObjectBase.set(this, 'userAccessType', value);
 
   @override
-  RealmList<ReporteeListDB> get reporteesList =>
-      RealmObjectBase.get<ReporteeListDB>(this, 'reporteesList')
-          as RealmList<ReporteeListDB>;
+  RealmList<ReporteeModel> get reporteesList =>
+      RealmObjectBase.get<ReporteeModel>(this, 'reporteesList')
+          as RealmList<ReporteeModel>;
   @override
-  set reporteesList(covariant RealmList<ReporteeListDB> value) =>
+  set reporteesList(covariant RealmList<ReporteeModel> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -133,15 +133,15 @@ class UserProfileDB extends _UserProfileDB
       SchemaProperty('userAccessType', RealmPropertyType.string,
           optional: true),
       SchemaProperty('reporteesList', RealmPropertyType.object,
-          linkTarget: 'ReporteeListDB',
+          linkTarget: 'ReporteeModel',
           collectionType: RealmCollectionType.list),
     ]);
   }
 }
 
-class ReporteeListDB extends _ReporteeListDB
+class ReporteeModel extends _ReporteeModel
     with RealmEntity, RealmObjectBase, RealmObject {
-  ReporteeListDB(
+  ReporteeModel(
     ObjectId reporteeId, {
     String? sapCode,
     String? userName,
@@ -151,7 +151,7 @@ class ReporteeListDB extends _ReporteeListDB
     RealmObjectBase.set(this, 'userName', userName);
   }
 
-  ReporteeListDB._();
+  ReporteeModel._();
 
   @override
   ObjectId get reporteeId =>
@@ -173,18 +173,18 @@ class ReporteeListDB extends _ReporteeListDB
   set userName(String? value) => RealmObjectBase.set(this, 'userName', value);
 
   @override
-  Stream<RealmObjectChanges<ReporteeListDB>> get changes =>
-      RealmObjectBase.getChanges<ReporteeListDB>(this);
+  Stream<RealmObjectChanges<ReporteeModel>> get changes =>
+      RealmObjectBase.getChanges<ReporteeModel>(this);
 
   @override
-  ReporteeListDB freeze() => RealmObjectBase.freezeObject<ReporteeListDB>(this);
+  ReporteeModel freeze() => RealmObjectBase.freezeObject<ReporteeModel>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(ReporteeListDB._);
+    RealmObjectBase.registerFactory(ReporteeModel._);
     return const SchemaObject(
-        ObjectType.realmObject, ReporteeListDB, 'ReporteeListDB', [
+        ObjectType.realmObject, ReporteeModel, 'ReporteeModel', [
       SchemaProperty('reporteeId', RealmPropertyType.objectid,
           primaryKey: true),
       SchemaProperty('sapCode', RealmPropertyType.string, optional: true),
