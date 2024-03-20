@@ -27,6 +27,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String? caseHistoryPath,
     LeadHeaderCardDB? header,
     bool isNewOfferRequired = false,
+    bool isStaleData = false,
     bool isActive = false,
     Iterable<PrimaryStagesDB> stages = const [],
     Iterable<SecondaryApplicantsDB> coApplicants = const [],
@@ -47,6 +48,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'applicantId': "",
         'currentApplicationStatus': "",
         'isNewOfferRequired': false,
+        'isStaleData': false,
         'isActive': false,
       });
     }
@@ -67,6 +69,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
+    RealmObjectBase.set(this, 'isStaleData', isStaleData);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
         this, 'stages', RealmList<PrimaryStagesDB>(stages));
@@ -213,6 +216,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'isNewOfferRequired', value);
 
   @override
+  bool get isStaleData =>
+      RealmObjectBase.get<bool>(this, 'isStaleData') as bool;
+  @override
+  set isStaleData(bool value) =>
+      RealmObjectBase.set(this, 'isStaleData', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -262,6 +272,7 @@ class LeadApplicationDB extends _LeadApplicationDB
           linkTarget: 'NudgeHeaderDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
+      SchemaProperty('isStaleData', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
