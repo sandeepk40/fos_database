@@ -229,7 +229,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         [calendarDate, calendarDate, calendarDate]).toList();
   }
 
-   @override
+  @override
   Future<bool> updateReceiptsPrintableFlag(
       {required bool receiptNoFlag, required String receiptNo}) async {
     try {
