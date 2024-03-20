@@ -270,6 +270,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId}) {
+    _realm
+        .refresh(); // To get latest data on all the instance of Realm. Details: https://mmfss.atlassian.net/browse/UDBTEY-10424?focusedCommentId=179476
     return _realm.query<LeadApplicationDB>(
         "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
   }
