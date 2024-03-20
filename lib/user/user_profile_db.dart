@@ -6,6 +6,7 @@ part "user_profile_db.g.dart";
 class _UserProfileDB {
   late String name;
   late String email;
+  late List<_ReporteeModel> reporteesList;
   @PrimaryKey()
   late String sub;
 
@@ -16,7 +17,7 @@ class _UserProfileDB {
   late String? userRole;
   late String? verticalCode;
   late String? userAccessType;
-  late List<_ReporteeModel> reporteesList;
+
 }
 
 @RealmModel()

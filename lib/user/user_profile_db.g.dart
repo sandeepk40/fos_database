@@ -48,6 +48,14 @@ class UserProfileDB extends _UserProfileDB
   set email(String value) => RealmObjectBase.set(this, 'email', value);
 
   @override
+  RealmList<ReporteeModel> get reporteesList =>
+      RealmObjectBase.get<ReporteeModel>(this, 'reporteesList')
+          as RealmList<ReporteeModel>;
+  @override
+  set reporteesList(covariant RealmList<ReporteeModel> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   String get sub => RealmObjectBase.get<String>(this, 'sub') as String;
   @override
   set sub(String value) => RealmObjectBase.set(this, 'sub', value);
@@ -100,14 +108,6 @@ class UserProfileDB extends _UserProfileDB
       RealmObjectBase.set(this, 'userAccessType', value);
 
   @override
-  RealmList<ReporteeModel> get reporteesList =>
-      RealmObjectBase.get<ReporteeModel>(this, 'reporteesList')
-          as RealmList<ReporteeModel>;
-  @override
-  set reporteesList(covariant RealmList<ReporteeModel> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
   Stream<RealmObjectChanges<UserProfileDB>> get changes =>
       RealmObjectBase.getChanges<UserProfileDB>(this);
 
@@ -122,6 +122,9 @@ class UserProfileDB extends _UserProfileDB
         ObjectType.realmObject, UserProfileDB, 'UserProfileDB', [
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('email', RealmPropertyType.string),
+      SchemaProperty('reporteesList', RealmPropertyType.object,
+          linkTarget: 'ReporteeModel',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('sub', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('designationCode', RealmPropertyType.string,
           optional: true),
@@ -132,9 +135,6 @@ class UserProfileDB extends _UserProfileDB
       SchemaProperty('verticalCode', RealmPropertyType.string, optional: true),
       SchemaProperty('userAccessType', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('reporteesList', RealmPropertyType.object,
-          linkTarget: 'ReporteeModel',
-          collectionType: RealmCollectionType.list),
     ]);
   }
 }
