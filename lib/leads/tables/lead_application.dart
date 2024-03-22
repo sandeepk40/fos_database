@@ -93,7 +93,7 @@ class _PrimaryStagesDB {
   late _BreStatusDB? breStatus;
   late _NoOfferDataDB? noOfferData;
   late List<_SubStagesDB> subStages;
-  late List<_LeadOfferCardsDB> offerPageStages;
+  late _LeadOfferCardsDB? offerPageStages;
 
   late _DisbursementDB? disbursement;
   late _DoIssuanceDB? doIssuance;
@@ -344,6 +344,7 @@ class _OfferDataDB {
   late double? sanctionAmountMaxCap;
   late double? sanctionAmountMinCap;
   late bool? isInvalidOffer;
+  late bool? isSelected;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
   late List<_DeviationsDB> offerDeviations;
   late List<_ConditionsDB> offerConditions;

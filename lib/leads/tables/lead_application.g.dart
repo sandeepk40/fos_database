@@ -622,10 +622,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     bool isActive, {
     BreStatusDB? breStatus,
     NoOfferDataDB? noOfferData,
+    LeadOfferCardsDB? offerPageStages,
     DisbursementDB? disbursement,
     DoIssuanceDB? doIssuance,
     Iterable<SubStagesDB> subStages = const [],
-    Iterable<LeadOfferCardsDB> offerPageStages = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -635,13 +635,12 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'breStatus', breStatus);
     RealmObjectBase.set(this, 'noOfferData', noOfferData);
+    RealmObjectBase.set(this, 'offerPageStages', offerPageStages);
     RealmObjectBase.set(this, 'disbursement', disbursement);
     RealmObjectBase.set(this, 'doIssuance', doIssuance);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubStagesDB>>(
         this, 'subStages', RealmList<SubStagesDB>(subStages));
-    RealmObjectBase.set<RealmList<LeadOfferCardsDB>>(
-        this, 'offerPageStages', RealmList<LeadOfferCardsDB>(offerPageStages));
   }
 
   PrimaryStagesDB._();
@@ -705,12 +704,12 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<LeadOfferCardsDB> get offerPageStages =>
+  LeadOfferCardsDB? get offerPageStages =>
       RealmObjectBase.get<LeadOfferCardsDB>(this, 'offerPageStages')
-          as RealmList<LeadOfferCardsDB>;
+          as LeadOfferCardsDB?;
   @override
-  set offerPageStages(covariant RealmList<LeadOfferCardsDB> value) =>
-      throw RealmUnsupportedSetError();
+  set offerPageStages(covariant LeadOfferCardsDB? value) =>
+      RealmObjectBase.set(this, 'offerPageStages', value);
 
   @override
   DisbursementDB? get disbursement =>
@@ -767,8 +766,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('subStages', RealmPropertyType.object,
           linkTarget: 'SubStagesDB', collectionType: RealmCollectionType.list),
       SchemaProperty('offerPageStages', RealmPropertyType.object,
-          linkTarget: 'LeadOfferCardsDB',
-          collectionType: RealmCollectionType.list),
+          optional: true, linkTarget: 'LeadOfferCardsDB'),
       SchemaProperty('disbursement', RealmPropertyType.object,
           optional: true, linkTarget: 'DisbursementDB'),
       SchemaProperty('doIssuance', RealmPropertyType.object,
@@ -2174,6 +2172,7 @@ class OfferDataDB extends _OfferDataDB
     double? sanctionAmountMaxCap,
     double? sanctionAmountMinCap,
     bool? isInvalidOffer,
+    bool? isSelected,
     InsurerDataDB? primaryInsurer,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<DeviationsDB> offerDeviations = const [],
@@ -2206,6 +2205,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
     RealmObjectBase.set(this, 'sanctionAmountMinCap', sanctionAmountMinCap);
     RealmObjectBase.set(this, 'isInvalidOffer', isInvalidOffer);
+    RealmObjectBase.set(this, 'isSelected', isSelected);
     RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
@@ -2374,6 +2374,12 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'isInvalidOffer', value);
 
   @override
+  bool? get isSelected =>
+      RealmObjectBase.get<bool>(this, 'isSelected') as bool?;
+  @override
+  set isSelected(bool? value) => RealmObjectBase.set(this, 'isSelected', value);
+
+  @override
   RealmList<CpvStatusOutcomeDB> get cpvStatusOutcomes =>
       RealmObjectBase.get<CpvStatusOutcomeDB>(this, 'cpvStatusOutcomes')
           as RealmList<CpvStatusOutcomeDB>;
@@ -2458,6 +2464,7 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,
           optional: true),
       SchemaProperty('isInvalidOffer', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isSelected', RealmPropertyType.bool, optional: true),
       SchemaProperty('cpvStatusOutcomes', RealmPropertyType.object,
           linkTarget: 'CpvStatusOutcomeDB',
           collectionType: RealmCollectionType.list),
