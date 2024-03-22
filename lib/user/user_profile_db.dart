@@ -17,7 +17,6 @@ class _UserProfileDB {
   late String? userRole;
   late String? verticalCode;
   late String? userAccessType;
-
 }
 
 @RealmModel()

@@ -522,7 +522,8 @@ class CurrentAddressProofTypeModel {
 
   Map<String, dynamic> toJson() => _$CurrentAddressProofTypeModelToJson(this);
 
-  CurrentAddressProofTypeMasterDB get dbObject => CurrentAddressProofTypeMasterDB(code, name: name);
+  CurrentAddressProofTypeMasterDB get dbObject =>
+      CurrentAddressProofTypeMasterDB(code, name: name);
 }
 
 @JsonSerializable()

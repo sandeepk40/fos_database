@@ -8,7 +8,8 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
   final Realm _realm;
 
   UserAccountDatabaseConnectorImpl({required int buildNumber})
-      : _realm = Realm(Configuration.local([UserProfileDB.schema,ReporteeModel.schema],
+      : _realm = Realm(Configuration.local(
+            [UserProfileDB.schema, ReporteeModel.schema],
             schemaVersion: buildNumber)) {
     openRealms.add(_realm);
   }
