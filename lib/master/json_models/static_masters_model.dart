@@ -4,6 +4,7 @@ import "../tables/change_of_business_unit_master.dart";
 import "../tables/constitution_master.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
+import "../tables/current_address_proof_type_master.dart";
 import "../tables/customer_relationship_master.dart";
 import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
@@ -80,6 +81,9 @@ class StaticMastersModel {
   @JsonKey(name: "poa_type")
   List<PoaTypeModel>? poaType;
 
+  @JsonKey(name: "current_address_proof_type")
+  List<CurrentAddressProofTypeModel>? currentAddressProofType;
+
   @JsonKey(name: "relationship_with_customer")
   List<CustomerRelationshipModel>? customerRelationship;
 
@@ -105,6 +109,7 @@ class StaticMastersModel {
       this.installmentFrequency,
       this.poiType,
       this.poaType,
+      this.currentAddressProofType,
       this.customerRelationship});
 
   factory StaticMastersModel.fromJson(Map<String, dynamic> json) =>
@@ -500,6 +505,24 @@ class PoaTypeModel {
   Map<String, dynamic> toJson() => _$PoaTypeModelToJson(this);
 
   PoaTypeMasterDB get dbObject => PoaTypeMasterDB(code, name: name);
+}
+
+@JsonSerializable()
+class CurrentAddressProofTypeModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  CurrentAddressProofTypeModel({this.code, this.name});
+
+  factory CurrentAddressProofTypeModel.fromJson(Map<String, dynamic> json) =>
+      _$CurrentAddressProofTypeModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CurrentAddressProofTypeModelToJson(this);
+
+  CurrentAddressProofTypeMasterDB get dbObject => CurrentAddressProofTypeMasterDB(code, name: name);
 }
 
 @JsonSerializable()
