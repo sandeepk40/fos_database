@@ -11,6 +11,7 @@ class _LeadApplicationDB {
   late String mobileNumber = "";
   late String firstName = "";
   late String lastName = "";
+  late String middleName = "";
   late int createdAt = 0;
   late int updatedAt = 0;
   late String customerUUID = "";

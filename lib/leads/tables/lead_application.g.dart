@@ -17,6 +17,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String mobileNumber = "",
     String firstName = "",
     String lastName = "",
+    String middleName = "",
     int createdAt = 0,
     int updatedAt = 0,
     String customerUUID = "",
@@ -40,6 +41,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'mobileNumber': "",
         'firstName': "",
         'lastName': "",
+        'middleName': "",
         'createdAt': 0,
         'updatedAt': 0,
         'customerUUID': "",
@@ -56,6 +58,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
     RealmObjectBase.set(this, 'firstName', firstName);
     RealmObjectBase.set(this, 'lastName', lastName);
+    RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'updatedAt', updatedAt);
     RealmObjectBase.set(this, 'customerUUID', customerUUID);
@@ -114,6 +117,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.get<String>(this, 'lastName') as String;
   @override
   set lastName(String value) => RealmObjectBase.set(this, 'lastName', value);
+
+  @override
+  String get middleName =>
+      RealmObjectBase.get<String>(this, 'middleName') as String;
+  @override
+  set middleName(String value) =>
+      RealmObjectBase.set(this, 'middleName', value);
 
   @override
   int get createdAt => RealmObjectBase.get<int>(this, 'createdAt') as int;
@@ -237,6 +247,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('mobileNumber', RealmPropertyType.string),
       SchemaProperty('firstName', RealmPropertyType.string),
       SchemaProperty('lastName', RealmPropertyType.string),
+      SchemaProperty('middleName', RealmPropertyType.string),
       SchemaProperty('createdAt', RealmPropertyType.int),
       SchemaProperty('updatedAt', RealmPropertyType.int),
       SchemaProperty('customerUUID', RealmPropertyType.string),
