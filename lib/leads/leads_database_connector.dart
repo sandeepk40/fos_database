@@ -206,7 +206,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DeviationsDB.schema,
           ConditionsDB.schema,
           InsurerDataDB.schema,
-          NotificationMasterDB.schema
+          NotificationMasterDB.schema,
+          CpvDB.schema,
+          CpvPersonaDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
