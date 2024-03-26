@@ -12,6 +12,7 @@ import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
+import "tables/current_address_proof_type_master.dart";
 import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_asset_master.dart";
@@ -63,7 +64,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               CustomerSubSegmentMasterDB.schema,
               WithdrawReasonMasterDB.schema,
               ChangeOfBusinessUnitMasterDB.schema,
-              LanguageMasterDB.schema
+              LanguageMasterDB.schema,
+              CurrentAddressProofTypeMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -117,6 +119,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CustomerSegmentMasterDB>();
       _realm.deleteAll<ConstitutionMasterDB>();
       _realm.deleteAll<CropTypeMasterDB>();
+      _realm.deleteAll<CurrentAddressProofTypeMasterDB>();
     });
   }
 
@@ -634,4 +637,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
     return assetMasterDB.first;
   }
+
+  @override
+  List<CurrentAddressProofTypeMasterDB>
+      queryCurrentAddressProofTypeListFromMaster() =>
+          _realm.all<CurrentAddressProofTypeMasterDB>().toList();
 }
