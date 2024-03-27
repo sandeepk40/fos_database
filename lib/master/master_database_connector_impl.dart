@@ -20,6 +20,7 @@ import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
+import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
@@ -62,6 +63,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               CustomerSubSegmentMasterDB.schema,
               WithdrawReasonMasterDB.schema,
               ChangeOfBusinessUnitMasterDB.schema,
+              LanguageMasterDB.schema
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
