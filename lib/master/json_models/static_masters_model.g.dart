@@ -87,6 +87,9 @@ StaticMastersModel _$StaticMastersModelFromJson(Map<String, dynamic> json) =>
               ?.map((e) =>
                   CustomerRelationshipModel.fromJson(e as Map<String, dynamic>))
               .toList(),
+      language: (json['language'] as List<dynamic>?)
+          ?.map((e) => LanguageModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
@@ -114,6 +117,7 @@ Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
       'poa_type': instance.poaType,
       'current_address_proof_type': instance.currentAddressProofType,
       'relationship_with_customer': instance.customerRelationship,
+      'language': instance.language,
     };
 
 ResidenceTypeModel _$ResidenceTypeModelFromJson(Map<String, dynamic> json) =>
@@ -426,6 +430,18 @@ CustomerRelationshipModel _$CustomerRelationshipModelFromJson(
 
 Map<String, dynamic> _$CustomerRelationshipModelToJson(
         CustomerRelationshipModel instance) =>
+    <String, dynamic>{
+      'code': instance.code,
+      'name': instance.name,
+    };
+
+LanguageModel _$LanguageModelFromJson(Map<String, dynamic> json) =>
+    LanguageModel(
+      code: json['code'] as String?,
+      name: json['name'] as String?,
+    );
+
+Map<String, dynamic> _$LanguageModelToJson(LanguageModel instance) =>
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,

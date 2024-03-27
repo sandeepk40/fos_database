@@ -8,6 +8,7 @@ import "../tables/current_address_proof_type_master.dart";
 import "../tables/customer_relationship_master.dart";
 import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
+import "../tables/language_master.dart";
 import "../tables/marital_status_master.dart";
 import "../tables/poa_type_master.dart";
 import "../tables/residence_ownership_master.dart";
@@ -87,30 +88,35 @@ class StaticMastersModel {
   @JsonKey(name: "relationship_with_customer")
   List<CustomerRelationshipModel>? customerRelationship;
 
-  StaticMastersModel(
-      {this.residenceType,
-      this.residenceOwnerShip,
-      this.customerSegment,
-      this.relationShip,
-      this.gender,
-      this.coverage,
-      this.familyConstruct,
-      this.insuranceComboOption,
-      this.cropCategory,
-      this.cropType,
-      this.withdrawReason,
-      this.deferralReason,
-      this.changeOfBusinessUnit,
-      this.constitution,
-      this.educationalQualification,
-      this.maritalStatus,
-      this.employmentType,
-      this.nationality,
-      this.installmentFrequency,
-      this.poiType,
-      this.poaType,
-      this.currentAddressProofType,
-      this.customerRelationship});
+  @JsonKey(name: "language")
+  List<LanguageModel>? language;
+
+  StaticMastersModel({
+    this.residenceType,
+    this.residenceOwnerShip,
+    this.customerSegment,
+    this.relationShip,
+    this.gender,
+    this.coverage,
+    this.familyConstruct,
+    this.insuranceComboOption,
+    this.cropCategory,
+    this.cropType,
+    this.withdrawReason,
+    this.deferralReason,
+    this.changeOfBusinessUnit,
+    this.constitution,
+    this.educationalQualification,
+    this.maritalStatus,
+    this.employmentType,
+    this.nationality,
+    this.installmentFrequency,
+    this.poiType,
+    this.poaType,
+    this.currentAddressProofType,
+    this.customerRelationship,
+    this.language,
+  });
 
   factory StaticMastersModel.fromJson(Map<String, dynamic> json) =>
       _$StaticMastersModelFromJson(json);
@@ -546,4 +552,25 @@ class CustomerRelationshipModel {
 
   CustomerRelationshipMasterDB get dbObject =>
       CustomerRelationshipMasterDB(code, name: name);
+}
+
+@JsonSerializable()
+class LanguageModel {
+  @JsonKey(name: "code")
+  final String? code;
+
+  @JsonKey(name: "name")
+  final String? name;
+
+  LanguageModel({
+    required this.code,
+    required this.name,
+  });
+
+  factory LanguageModel.fromJson(Map<String, dynamic> json) =>
+      _$LanguageModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LanguageModelToJson(this);
+
+  LanguageMasterDB get dbObject => LanguageMasterDB(code, name: name);
 }
