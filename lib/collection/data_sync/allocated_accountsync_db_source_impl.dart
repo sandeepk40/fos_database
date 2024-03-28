@@ -20,6 +20,8 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]);
 
+  List<AllocatedAccountDB> getAllocatedAccountsFor3brokenPtp();
+
   List<AllocatedAccountDB> getAllocatedAccountsForCalenderDate(
       DateTime calendarDate);
 
@@ -155,6 +157,11 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
       [List<Object?> args = const []]) {
     return _realm.query<AllocatedAccountDB>(query, args).toList();
+  }
+
+  @override
+  List<AllocatedAccountDB> getAllocatedAccountsFor3brokenPtp() {
+    return _realm.query<AllocatedAccountDB>("is3BrokenPTP == true").toList();
   }
 
   @override

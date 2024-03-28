@@ -74,6 +74,7 @@ class _AllocatedAccountDB {
   late DateTime? followupDate;
   late _LoanDetailsDB? loanDetails;
   late _VehicleDetailsDB? vehicleDetails;
+  late bool? is3BrokenPTP;
 }
 
 @RealmModel()
