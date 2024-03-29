@@ -82,7 +82,7 @@ class StaticMastersModel {
   @JsonKey(name: "poa_type")
   List<PoaTypeModel>? poaType;
 
-  @JsonKey(name: "current_address_proof_type")
+  @JsonKey(name: "address_proof_type")
   List<CurrentAddressProofTypeModel>? currentAddressProofType;
 
   @JsonKey(name: "relationship_with_customer")

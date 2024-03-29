@@ -77,8 +77,7 @@ StaticMastersModel _$StaticMastersModelFromJson(Map<String, dynamic> json) =>
       poaType: (json['poa_type'] as List<dynamic>?)
           ?.map((e) => PoaTypeModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      currentAddressProofType: (json['current_address_proof_type']
-              as List<dynamic>?)
+      currentAddressProofType: (json['address_proof_type'] as List<dynamic>?)
           ?.map((e) =>
               CurrentAddressProofTypeModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -115,7 +114,7 @@ Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
       'installment_frequency': instance.installmentFrequency,
       'poi_type': instance.poiType,
       'poa_type': instance.poaType,
-      'current_address_proof_type': instance.currentAddressProofType,
+      'address_proof_type': instance.currentAddressProofType,
       'relationship_with_customer': instance.customerRelationship,
       'language': instance.language,
     };
