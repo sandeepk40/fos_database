@@ -8,11 +8,13 @@ import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
+import "tables/current_address_proof_type_master.dart";
 import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
+import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
@@ -105,6 +107,9 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<PoaTypeMasterDB> queryAddressProofTypeListFromMaster();
 
+  List<CurrentAddressProofTypeMasterDB>
+      queryCurrentAddressProofTypeListFromMaster();
+
   List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster();
 
   List<CropCategoryMasterDB> queryCropCategoryDataFromMasterDB();
@@ -131,4 +136,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   String queryCustomerRelationKey(String relation);
 
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
+
+  List<LanguageMasterDB> queryLanguagesMasterDB();
 }

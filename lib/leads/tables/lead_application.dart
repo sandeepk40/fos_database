@@ -349,11 +349,30 @@ class _OfferDataDB {
   late List<_DeviationsDB> offerDeviations;
   late List<_ConditionsDB> offerConditions;
   late _InsurerDataDB? primaryInsurer;
+  late _CpvDB? cpv;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
 
   // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _CpvDB {
+  late List<_CpvPersonaDB> personas;
+  late bool enableCpvProceed;
+  late bool isCpvRequired;
+  late bool isActive;
+}
+
+@RealmModel()
+class _CpvPersonaDB {
+  late String name;
+  @PrimaryKey()
+  late String customerId;
+  late bool verified;
+
   late bool isActive;
 }
 

@@ -2174,6 +2174,7 @@ class OfferDataDB extends _OfferDataDB
     bool? isInvalidOffer,
     bool? isSelected,
     InsurerDataDB? primaryInsurer,
+    CpvDB? cpv,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<DeviationsDB> offerDeviations = const [],
     Iterable<ConditionsDB> offerConditions = const [],
@@ -2207,6 +2208,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'isInvalidOffer', isInvalidOffer);
     RealmObjectBase.set(this, 'isSelected', isSelected);
     RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
+    RealmObjectBase.set(this, 'cpv', cpv);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
         'cpvStatusOutcomes', RealmList<CpvStatusOutcomeDB>(cpvStatusOutcomes));
@@ -2412,6 +2414,11 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'primaryInsurer', value);
 
   @override
+  CpvDB? get cpv => RealmObjectBase.get<CpvDB>(this, 'cpv') as CpvDB?;
+  @override
+  set cpv(covariant CpvDB? value) => RealmObjectBase.set(this, 'cpv', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -2474,11 +2481,136 @@ class OfferDataDB extends _OfferDataDB
           linkTarget: 'ConditionsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('primaryInsurer', RealmPropertyType.object,
           optional: true, linkTarget: 'InsurerDataDB'),
+      SchemaProperty('cpv', RealmPropertyType.object,
+          optional: true, linkTarget: 'CpvDB'),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
           collectionType: RealmCollectionType.list,
           linkTarget: 'LeadOfferCardsDB'),
+    ]);
+  }
+}
+
+class CpvDB extends _CpvDB with RealmEntity, RealmObjectBase, RealmObject {
+  CpvDB(
+    bool enableCpvProceed,
+    bool isCpvRequired,
+    bool isActive, {
+    Iterable<CpvPersonaDB> personas = const [],
+  }) {
+    RealmObjectBase.set(this, 'enableCpvProceed', enableCpvProceed);
+    RealmObjectBase.set(this, 'isCpvRequired', isCpvRequired);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<CpvPersonaDB>>(
+        this, 'personas', RealmList<CpvPersonaDB>(personas));
+  }
+
+  CpvDB._();
+
+  @override
+  RealmList<CpvPersonaDB> get personas =>
+      RealmObjectBase.get<CpvPersonaDB>(this, 'personas')
+          as RealmList<CpvPersonaDB>;
+  @override
+  set personas(covariant RealmList<CpvPersonaDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  bool get enableCpvProceed =>
+      RealmObjectBase.get<bool>(this, 'enableCpvProceed') as bool;
+  @override
+  set enableCpvProceed(bool value) =>
+      RealmObjectBase.set(this, 'enableCpvProceed', value);
+
+  @override
+  bool get isCpvRequired =>
+      RealmObjectBase.get<bool>(this, 'isCpvRequired') as bool;
+  @override
+  set isCpvRequired(bool value) =>
+      RealmObjectBase.set(this, 'isCpvRequired', value);
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  Stream<RealmObjectChanges<CpvDB>> get changes =>
+      RealmObjectBase.getChanges<CpvDB>(this);
+
+  @override
+  CpvDB freeze() => RealmObjectBase.freezeObject<CpvDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(CpvDB._);
+    return const SchemaObject(ObjectType.realmObject, CpvDB, 'CpvDB', [
+      SchemaProperty('personas', RealmPropertyType.object,
+          linkTarget: 'CpvPersonaDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('enableCpvProceed', RealmPropertyType.bool),
+      SchemaProperty('isCpvRequired', RealmPropertyType.bool),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+    ]);
+  }
+}
+
+class CpvPersonaDB extends _CpvPersonaDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  CpvPersonaDB(
+    String name,
+    String customerId,
+    bool verified,
+    bool isActive,
+  ) {
+    RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'customerId', customerId);
+    RealmObjectBase.set(this, 'verified', verified);
+    RealmObjectBase.set(this, 'isActive', isActive);
+  }
+
+  CpvPersonaDB._();
+
+  @override
+  String get name => RealmObjectBase.get<String>(this, 'name') as String;
+  @override
+  set name(String value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
+  @override
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
+
+  @override
+  bool get verified => RealmObjectBase.get<bool>(this, 'verified') as bool;
+  @override
+  set verified(bool value) => RealmObjectBase.set(this, 'verified', value);
+
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  Stream<RealmObjectChanges<CpvPersonaDB>> get changes =>
+      RealmObjectBase.getChanges<CpvPersonaDB>(this);
+
+  @override
+  CpvPersonaDB freeze() => RealmObjectBase.freezeObject<CpvPersonaDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(CpvPersonaDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, CpvPersonaDB, 'CpvPersonaDB', [
+      SchemaProperty('name', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('verified', RealmPropertyType.bool),
+      SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
 }
