@@ -120,6 +120,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<ConstitutionMasterDB>();
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<CurrentAddressProofTypeMasterDB>();
+      _realm.deleteAll<LanguageMasterDB>();
     });
   }
 
@@ -642,4 +643,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   List<CurrentAddressProofTypeMasterDB>
       queryCurrentAddressProofTypeListFromMaster() =>
           _realm.all<CurrentAddressProofTypeMasterDB>().toList();
+
+  @override
+  List<LanguageMasterDB> queryLanguagesMasterDB() =>
+      _realm.all<LanguageMasterDB>().toList();
 }
