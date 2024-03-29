@@ -106,7 +106,7 @@ class _PaymentHistoryDataDB {
   @PrimaryKey()
   late String? hpaNo;
 
-  late bool? natchStatus;
+  late String? natchStatus;
   late String? principalPlaceForBusiness;
   late List<_PaymentHistoryDB> paymentHistory;
   late String? mahindraFinanceBranchAddress;

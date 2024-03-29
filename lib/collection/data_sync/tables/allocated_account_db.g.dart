@@ -911,7 +911,7 @@ class PaymentHistoryDataDB extends _PaymentHistoryDataDB
     with RealmEntity, RealmObjectBase, RealmObject {
   PaymentHistoryDataDB(
     String? hpaNo, {
-    bool? natchStatus,
+    String? natchStatus,
     String? principalPlaceForBusiness,
     String? mahindraFinanceBranchAddress,
     String? branch,
@@ -940,10 +940,10 @@ class PaymentHistoryDataDB extends _PaymentHistoryDataDB
   set hpaNo(String? value) => RealmObjectBase.set(this, 'hpaNo', value);
 
   @override
-  bool? get natchStatus =>
-      RealmObjectBase.get<bool>(this, 'natchStatus') as bool?;
+  String? get natchStatus =>
+      RealmObjectBase.get<String>(this, 'natchStatus') as String?;
   @override
-  set natchStatus(bool? value) =>
+  set natchStatus(String? value) =>
       RealmObjectBase.set(this, 'natchStatus', value);
 
   @override
@@ -1002,7 +1002,7 @@ class PaymentHistoryDataDB extends _PaymentHistoryDataDB
         ObjectType.realmObject, PaymentHistoryDataDB, 'PaymentHistoryDataDB', [
       SchemaProperty('hpaNo', RealmPropertyType.string,
           optional: true, primaryKey: true),
-      SchemaProperty('natchStatus', RealmPropertyType.bool, optional: true),
+      SchemaProperty('natchStatus', RealmPropertyType.string, optional: true),
       SchemaProperty('principalPlaceForBusiness', RealmPropertyType.string,
           optional: true),
       SchemaProperty('paymentHistory', RealmPropertyType.object,
