@@ -107,8 +107,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<PoaTypeMasterDB> queryAddressProofTypeListFromMaster();
 
-  List<AddressProofTypeMasterDB>
-      queryCurrentAddressProofTypeListFromMaster();
+  List<AddressProofTypeMasterDB> queryCurrentAddressProofTypeListFromMaster();
 
   List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster();
 
