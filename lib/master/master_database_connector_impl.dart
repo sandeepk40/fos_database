@@ -647,6 +647,4 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<LanguageMasterDB> queryLanguagesMasterDB() =>
       _realm.all<LanguageMasterDB>().toList();
-  List<AddressProofTypeMasterDB> queryCurrentAddressProofTypeListFromMaster() =>
-      _realm.all<AddressProofTypeMasterDB>().toList();
 }
