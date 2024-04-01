@@ -1,14 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'current_address_proof_type_master.dart';
+part of 'address_proof_type_master.dart';
 
 // **************************************************************************
 // RealmObjectGenerator
 // **************************************************************************
 
-class CurrentAddressProofTypeMasterDB extends _CurrentAddressProofTypeMasterDB
+class AddressProofTypeMasterDB extends _AddressProofTypeMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  CurrentAddressProofTypeMasterDB(
+  AddressProofTypeMasterDB(
     String? code, {
     String? name,
   }) {
@@ -16,7 +16,7 @@ class CurrentAddressProofTypeMasterDB extends _CurrentAddressProofTypeMasterDB
     RealmObjectBase.set(this, 'name', name);
   }
 
-  CurrentAddressProofTypeMasterDB._();
+  AddressProofTypeMasterDB._();
 
   @override
   String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
@@ -29,19 +29,19 @@ class CurrentAddressProofTypeMasterDB extends _CurrentAddressProofTypeMasterDB
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
-  Stream<RealmObjectChanges<CurrentAddressProofTypeMasterDB>> get changes =>
-      RealmObjectBase.getChanges<CurrentAddressProofTypeMasterDB>(this);
+  Stream<RealmObjectChanges<AddressProofTypeMasterDB>> get changes =>
+      RealmObjectBase.getChanges<AddressProofTypeMasterDB>(this);
 
   @override
-  CurrentAddressProofTypeMasterDB freeze() =>
-      RealmObjectBase.freezeObject<CurrentAddressProofTypeMasterDB>(this);
+  AddressProofTypeMasterDB freeze() =>
+      RealmObjectBase.freezeObject<AddressProofTypeMasterDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(CurrentAddressProofTypeMasterDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        CurrentAddressProofTypeMasterDB, 'CurrentAddressProofTypeMasterDB', [
+    RealmObjectBase.registerFactory(AddressProofTypeMasterDB._);
+    return const SchemaObject(ObjectType.realmObject, AddressProofTypeMasterDB,
+        'AddressProofTypeMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),

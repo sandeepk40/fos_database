@@ -1,9 +1,9 @@
 import "package:realm/realm.dart";
 
-part "current_address_proof_type_master.g.dart";
+part "address_proof_type_master.g.dart";
 
 @RealmModel()
-class _CurrentAddressProofTypeMasterDB {
+class _AddressProofTypeMasterDB {
   @PrimaryKey()
   String? code;
   String? name;
