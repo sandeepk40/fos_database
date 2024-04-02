@@ -64,6 +64,7 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
         userInfo.userRole = userRole;
         userInfo.verticalCode = verticalCode;
         userInfo.userAccessType = userAccessType;
+        userInfo.reporteesList.clear();
         userInfo.reporteesList.addAll(reporteesList);
       });
       return true;
