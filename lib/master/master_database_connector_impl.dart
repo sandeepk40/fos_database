@@ -640,8 +640,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<AddressProofTypeMasterDB>
-  queryCurrentAddressProofTypeListFromMaster() =>
+  List<AddressProofTypeMasterDB> queryCurrentAddressProofTypeListFromMaster() =>
       _realm.all<AddressProofTypeMasterDB>().toList();
 
   @override
