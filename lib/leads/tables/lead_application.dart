@@ -450,6 +450,8 @@ class _FieldsDB {
   late List<_AddOnDB> addOns;
   late _SalesmanPayoutDB? salesmanPayout;
   late String docId;
+  late int? retryCount;
+  late String? path;
 
   @Backlink(#fields)
   late Iterable<_SubStagesDB> linkedSubStages;

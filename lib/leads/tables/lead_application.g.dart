@@ -2895,6 +2895,8 @@ class FieldsDB extends _FieldsDB
     bool isActive, {
     String? dealerPayoutAmount,
     SalesmanPayoutDB? salesmanPayout,
+    int? retryCount,
+    String? path,
     Iterable<String> fieldRules = const [],
     Iterable<LabelModelDB> labelValueList = const [],
     Iterable<String> options = const [],
@@ -2925,6 +2927,8 @@ class FieldsDB extends _FieldsDB
     RealmObjectBase.set(this, 'dealerPayoutAmount', dealerPayoutAmount);
     RealmObjectBase.set(this, 'salesmanPayout', salesmanPayout);
     RealmObjectBase.set(this, 'docId', docId);
+    RealmObjectBase.set(this, 'retryCount', retryCount);
+    RealmObjectBase.set(this, 'path', path);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<String>>(
         this, 'fieldRules', RealmList<String>(fieldRules));
@@ -3126,6 +3130,16 @@ class FieldsDB extends _FieldsDB
   set docId(String value) => RealmObjectBase.set(this, 'docId', value);
 
   @override
+  int? get retryCount => RealmObjectBase.get<int>(this, 'retryCount') as int?;
+  @override
+  set retryCount(int? value) => RealmObjectBase.set(this, 'retryCount', value);
+
+  @override
+  String? get path => RealmObjectBase.get<String>(this, 'path') as String?;
+  @override
+  set path(String? value) => RealmObjectBase.set(this, 'path', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -3187,6 +3201,8 @@ class FieldsDB extends _FieldsDB
       SchemaProperty('salesmanPayout', RealmPropertyType.object,
           optional: true, linkTarget: 'SalesmanPayoutDB'),
       SchemaProperty('docId', RealmPropertyType.string),
+      SchemaProperty('retryCount', RealmPropertyType.int, optional: true),
+      SchemaProperty('path', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedSubStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'fields',
