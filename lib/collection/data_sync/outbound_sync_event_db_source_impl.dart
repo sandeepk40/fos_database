@@ -1,4 +1,3 @@
-import "package:database/collection/data_sync/tables/post_api_db.dart";
 import "package:realm/realm.dart";
 
 import "../../utils/core_db_util.dart";
@@ -6,6 +5,7 @@ import "models/constants.dart";
 import "tables/collect_payment_db.dart";
 import "tables/collect_payment_receipt_no_db.dart";
 import "tables/outbound_sync_event_db.dart";
+import "tables/post_api_db.dart";
 import "tables/record_ptp_db.dart";
 
 abstract class OutboundSyncEventDBSource with CoreDBUtil {
@@ -162,6 +162,9 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
         _realm.deleteMany(dbModel.firImages);
         _realm.deleteMany(dbModel.deathCertificateImages);
         _realm.deleteMany(dbModel.vehicleInsuranceImages);
+        _realm.deleteMany(dbModel.medicalReportImages);
+        _realm.deleteMany(dbModel.vehicleSeizeImages);
+        _realm.deleteMany(dbModel.notaryAgreementImages);
         _realm.deleteMany(dbModel.transactionDetails);
         _realm.delete(dbModel);
       });
