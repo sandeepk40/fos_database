@@ -384,6 +384,17 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  String queryIFSCCodeUuidFromMasterWithIFSCCode({required String ifscCode}) {
+    RealmResults<BankMasterDB> bankMasterData =
+        _realm.query<BankMasterDB>("neftCode == \$0", [ifscCode]);
+    if (bankMasterData.isNotEmpty) {
+      return bankMasterData.first.id ?? "";
+    } else {
+      return "";
+    }
+  }
+
+  @override
   String queryBankNameInBankMaster({required String neftCode}) {
     RealmResults<BankMasterDB> bankMasterData =
         _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
