@@ -649,4 +649,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<LanguageMasterDB> queryLanguagesMasterDB() =>
       _realm.all<LanguageMasterDB>().toList();
+
+  @override
+  List<BranchMasterDB> queryBranchMaster() =>
+      _realm.all<BranchMasterDB>().toList();
 }
