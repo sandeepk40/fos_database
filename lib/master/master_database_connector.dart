@@ -71,8 +71,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   String queryNEFTCodeFromMasterWithUUID({required String uuid});
 
-  String queryIFSCCodeUuidFromMasterWithIFSCCode({required String ifscCode});
-
   List<String> queryNEFTCodeInBankMaster({required String searchString});
 
   String queryBankNameInBankMaster({required String neftCode});
