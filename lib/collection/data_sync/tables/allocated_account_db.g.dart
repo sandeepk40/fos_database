@@ -1032,6 +1032,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     String? ifscCode,
     bool? isReceiptPrintable,
     String? status,
+    bool? hasError,
     Iterable<PaymentDenominationDB> denominationList = const [],
     Iterable<PaymentTransactionDetailDB> transactionDetails = const [],
   }) {
@@ -1047,6 +1048,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     RealmObjectBase.set(this, 'ifscCode', ifscCode);
     RealmObjectBase.set(this, 'isReceiptPrintable', isReceiptPrintable);
     RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'hasError', hasError);
     RealmObjectBase.set<RealmList<PaymentDenominationDB>>(this,
         'denominationList', RealmList<PaymentDenominationDB>(denominationList));
     RealmObjectBase.set<RealmList<PaymentTransactionDetailDB>>(
@@ -1148,6 +1150,11 @@ class PaymentHistoryDB extends _PaymentHistoryDB
   set status(String? value) => RealmObjectBase.set(this, 'status', value);
 
   @override
+  bool? get hasError => RealmObjectBase.get<bool>(this, 'hasError') as bool?;
+  @override
+  set hasError(bool? value) => RealmObjectBase.set(this, 'hasError', value);
+
+  @override
   Stream<RealmObjectChanges<PaymentHistoryDB>> get changes =>
       RealmObjectBase.getChanges<PaymentHistoryDB>(this);
 
@@ -1181,6 +1188,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
           linkTarget: 'PaymentTransactionDetailDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('status', RealmPropertyType.string, optional: true),
+      SchemaProperty('hasError', RealmPropertyType.bool, optional: true),
     ]);
   }
 }

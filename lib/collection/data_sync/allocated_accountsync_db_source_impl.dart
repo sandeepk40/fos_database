@@ -32,7 +32,7 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   Future<bool> updatePaymentReceiptStatus(
       {required String hpaNumber,
-      required String status,
+      required bool hasError,
       required String receiptNo});
 
   Future<bool> updateReceiptsPrintableFlag(
@@ -221,7 +221,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   @override
   Future<bool> updatePaymentReceiptStatus(
       {required String hpaNumber,
-      required String status,
+      required bool hasError,
       required String receiptNo}) async {
     try {
       final allocatedAccountDB = _realm.find<AllocatedAccountDB>(hpaNumber);
@@ -233,7 +233,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
 
       await _realm.writeAsync(() {
         for (final item in receipts) {
-          item.status = status;
+          item.hasError = hasError;
         }
       });
       return true;
