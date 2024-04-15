@@ -731,12 +731,14 @@ class AllocatedAccountDB extends _AllocatedAccountDB
 class ContactNumberListDB extends _ContactNumberListDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ContactNumberListDB(
-    int? primaryBorrowerContactNumberId, {
+    ObjectId id, {
+    int? primaryBorrowerContactNumberId,
     String? primaryBorrowerContactNumberType,
     String? contactNumber,
     bool? invalidContactNumber,
     bool? isMobileNo,
   }) {
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(
         this, 'primaryBorrowerContactNumberId', primaryBorrowerContactNumberId);
     RealmObjectBase.set(this, 'primaryBorrowerContactNumberType',
@@ -747,6 +749,11 @@ class ContactNumberListDB extends _ContactNumberListDB
   }
 
   ContactNumberListDB._();
+
+  @override
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  @override
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   int? get primaryBorrowerContactNumberId =>
@@ -797,8 +804,9 @@ class ContactNumberListDB extends _ContactNumberListDB
     RealmObjectBase.registerFactory(ContactNumberListDB._);
     return const SchemaObject(
         ObjectType.realmObject, ContactNumberListDB, 'ContactNumberListDB', [
+      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('primaryBorrowerContactNumberId', RealmPropertyType.int,
-          optional: true, primaryKey: true),
+          optional: true),
       SchemaProperty(
           'primaryBorrowerContactNumberType', RealmPropertyType.string,
           optional: true),

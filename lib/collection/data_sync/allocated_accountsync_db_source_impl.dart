@@ -34,6 +34,11 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
       {required bool receiptNoFlag, required String receiptNo});
 
   List<String> getHPANumbersWithNoPaymentHistory();
+
+  Future<bool> addContactNumber({
+    required AllocatedAccountDB allocatedAccount,
+    required ContactNumberListDB contactNumberListDB,
+  });
 }
 
 class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
@@ -242,6 +247,21 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       });
       return true;
     } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> addContactNumber(
+      {required AllocatedAccountDB allocatedAccount,
+        required ContactNumberListDB contactNumberListDB}) async {
+    try {
+      await _realm.writeAsync(() {
+        allocatedAccount.contactNumberDBList.add(contactNumberListDB);
+        _realm.add(allocatedAccount, update: true);
+      });
+      return true;
+    } catch (err) {
       return false;
     }
   }

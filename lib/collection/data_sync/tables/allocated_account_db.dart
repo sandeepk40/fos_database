@@ -80,8 +80,9 @@ class _AllocatedAccountDB {
 @RealmModel()
 class _ContactNumberListDB {
   @PrimaryKey()
-  late int? primaryBorrowerContactNumberId;
+  late ObjectId id;
 
+  late int? primaryBorrowerContactNumberId;
   late String? primaryBorrowerContactNumberType;
   late String? contactNumber;
   late bool? invalidContactNumber;
