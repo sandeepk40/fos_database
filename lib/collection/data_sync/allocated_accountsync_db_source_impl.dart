@@ -30,6 +30,11 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   Future<bool> updatePaymentHistory(PaymentHistoryDataDB paymentHistoryData);
 
+  Future<bool> updatePaymentReceiptStatus(
+      {required String hpaNumber,
+      required String status,
+      required String receiptNo});
+
   Future<bool> updateReceiptsPrintableFlag(
       {required bool receiptNoFlag, required String receiptNo});
 
@@ -206,6 +211,30 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
           _realm.find<AllocatedAccountDB>(paymentHistoryData.hpaNo);
       await _realm.writeAsync(() {
         allocatedAccountDB?.paymentHistoryDataDB = paymentHistoryData;
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> updatePaymentReceiptStatus(
+      {required String hpaNumber,
+      required String status,
+      required String receiptNo}) async {
+    try {
+      final allocatedAccountDB = _realm.find<AllocatedAccountDB>(hpaNumber);
+
+      final receipts = allocatedAccountDB?.paymentHistoryDataDB?.paymentHistory
+              .where((element) => element.receiptNo == receiptNo)
+              .toList() ??
+          [];
+
+      await _realm.writeAsync(() {
+        for (final item in receipts) {
+          item.status = status;
+        }
       });
       return true;
     } catch (err) {

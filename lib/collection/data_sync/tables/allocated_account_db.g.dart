@@ -1031,6 +1031,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     String? instrumentDate,
     String? ifscCode,
     bool? isReceiptPrintable,
+    String? status,
     Iterable<PaymentDenominationDB> denominationList = const [],
     Iterable<PaymentTransactionDetailDB> transactionDetails = const [],
   }) {
@@ -1045,6 +1046,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     RealmObjectBase.set(this, 'instrumentDate', instrumentDate);
     RealmObjectBase.set(this, 'ifscCode', ifscCode);
     RealmObjectBase.set(this, 'isReceiptPrintable', isReceiptPrintable);
+    RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set<RealmList<PaymentDenominationDB>>(this,
         'denominationList', RealmList<PaymentDenominationDB>(denominationList));
     RealmObjectBase.set<RealmList<PaymentTransactionDetailDB>>(
@@ -1141,6 +1143,11 @@ class PaymentHistoryDB extends _PaymentHistoryDB
       throw RealmUnsupportedSetError();
 
   @override
+  String? get status => RealmObjectBase.get<String>(this, 'status') as String?;
+  @override
+  set status(String? value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
   Stream<RealmObjectChanges<PaymentHistoryDB>> get changes =>
       RealmObjectBase.getChanges<PaymentHistoryDB>(this);
 
@@ -1173,6 +1180,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
       SchemaProperty('transactionDetails', RealmPropertyType.object,
           linkTarget: 'PaymentTransactionDetailDB',
           collectionType: RealmCollectionType.list),
+      SchemaProperty('status', RealmPropertyType.string, optional: true),
     ]);
   }
 }
