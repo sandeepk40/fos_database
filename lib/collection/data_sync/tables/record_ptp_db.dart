@@ -57,6 +57,7 @@ class $RecordPtpDB {
   late List<_RecordPtpFileDB> notaryAgreementImages;
   late List<_RecordPtpFileDB> medicalReportImages;
   late List<_RecordPtpFileDB> vehicleSeizeImages;
+  late List<_RecordPtpFileDB> consentLetterImages;
 }
 
 @RealmModel()

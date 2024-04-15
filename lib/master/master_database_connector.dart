@@ -1,3 +1,4 @@
+import "package:database/master/tables/branch_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -110,6 +111,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<AddressProofTypeMasterDB> queryCurrentAddressProofTypeListFromMaster();
 
   List<IndustryTypeMasterDB> queryIndustryTypeListFromMaster();
+
+  List<BranchMasterDB> queryBranchMaster();
 
   List<CropCategoryMasterDB> queryCropCategoryDataFromMasterDB();
 

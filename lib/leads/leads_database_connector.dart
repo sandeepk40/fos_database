@@ -47,6 +47,10 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<LeadInfoDB> queryAllLeads();
 
+  List<FieldsDB> queryBankingDetailsFieldsInLeadApplicationDB({
+    required String applicationId,
+  });
+
   List<SecondaryApplicantsDB>? queryCoApplicants({required String leadId});
 
   List<SecondaryApplicantsDB>? queryGuarantors({required String leadId});
@@ -322,6 +326,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
     List<SecondaryApplicantsDB>? coApplicantsList = lead.guarantors;
     return coApplicantsList;
+  }
+
+  @override
+  List<FieldsDB> queryBankingDetailsFieldsInLeadApplicationDB({
+    required String applicationId,
+  }) {
+    RealmResults<LeadApplicationDB> leadApplicationData = _realm
+        .query<LeadApplicationDB>("applicationId == \$0", [applicationId]);
+
+    return leadApplicationData.first.stages[3].subStages[7].fields.toList();
   }
 
   // -------- private methods -------- //

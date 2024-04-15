@@ -528,6 +528,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String lastName,
     String middleName,
     String applicantId,
+    String customerId,
     bool isActive,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -536,6 +537,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'lastName', lastName);
     RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'applicantId', applicantId);
+    RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -581,6 +583,13 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
+  @override
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -605,6 +614,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('lastName', RealmPropertyType.string),
       SchemaProperty('middleName', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }

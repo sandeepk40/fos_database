@@ -76,6 +76,7 @@ class _SecondaryApplicantsDB {
   late String lastName;
   late String middleName;
   late String applicantId;
+  late String customerId;
 
   // Maintainable field
   late bool isActive;
