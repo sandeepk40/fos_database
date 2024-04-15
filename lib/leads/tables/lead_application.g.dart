@@ -1532,6 +1532,8 @@ class MandateDetailsDB extends _MandateDetailsDB
     String title,
     String templateType,
     String documentURL,
+    String documentId,
+    bool isCPCSentback,
     bool isEditable,
     bool isMandatory,
     String value,
@@ -1546,6 +1548,8 @@ class MandateDetailsDB extends _MandateDetailsDB
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
     RealmObjectBase.set(this, 'documentURL', documentURL);
+    RealmObjectBase.set(this, 'documentId', documentId);
+    RealmObjectBase.set(this, 'isCPCSentback', isCPCSentback);
     RealmObjectBase.set(this, 'isEditable', isEditable);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'value', value);
@@ -1601,6 +1605,20 @@ class MandateDetailsDB extends _MandateDetailsDB
   @override
   set documentURL(String value) =>
       RealmObjectBase.set(this, 'documentURL', value);
+
+  @override
+  String get documentId =>
+      RealmObjectBase.get<String>(this, 'documentId') as String;
+  @override
+  set documentId(String value) =>
+      RealmObjectBase.set(this, 'documentId', value);
+
+  @override
+  bool get isCPCSentback =>
+      RealmObjectBase.get<bool>(this, 'isCPCSentback') as bool;
+  @override
+  set isCPCSentback(bool value) =>
+      RealmObjectBase.set(this, 'isCPCSentback', value);
 
   @override
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
@@ -1672,6 +1690,8 @@ class MandateDetailsDB extends _MandateDetailsDB
           linkTarget: 'TileDetailsDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('documentURL', RealmPropertyType.string),
+      SchemaProperty('documentId', RealmPropertyType.string),
+      SchemaProperty('isCPCSentback', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('value', RealmPropertyType.string),

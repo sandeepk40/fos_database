@@ -224,6 +224,8 @@ class _MandateDetailsDB {
   late List<_SubOptionsDB> subOptionsList;
   late List<_TileDetailsDB> tiles;
   late String documentURL;
+  late String documentId;
+  late bool isCPCSentback;
   late bool isEditable;
   late bool isMandatory;
   late String value;
