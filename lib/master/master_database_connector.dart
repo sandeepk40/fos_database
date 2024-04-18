@@ -140,4 +140,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
+
+  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId);
 }
