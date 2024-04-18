@@ -13,7 +13,7 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   Future<bool> addAddressAllocatedAccount(
       {required String hpaNumber,
-      required ContactAddressListDB contactAddressListDB});
+      required List<ContactAddressListDB> contactAddressListDB});
 
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
@@ -282,13 +282,19 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   @override
   Future<bool> addAddressAllocatedAccount(
       {required String hpaNumber,
-      required ContactAddressListDB contactAddressListDB}) async {
+      required List<ContactAddressListDB> contactAddressListDB}) async {
     try {
       AllocatedAccountDB? allocatedAccountDB =
           _realm.find<AllocatedAccountDB>(hpaNumber);
       if (allocatedAccountDB != null) {
+        var contactAddressDBList = allocatedAccountDB.contactAddressDBList;
+        if (contactAddressDBList.isNotEmpty) {
+          await _realm.writeAsync(() {
+            _realm.deleteMany(contactAddressDBList);
+          });
+        }
         await _realm.writeAsync(() {
-          allocatedAccountDB.contactAddressDBList.add(contactAddressListDB);
+          allocatedAccountDB.contactAddressDBList.addAll(contactAddressListDB);
           _realm.add(allocatedAccountDB, update: true);
         });
       }
