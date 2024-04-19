@@ -331,6 +331,7 @@ class _OfferDataDB {
   late int tenure;
   late double ltv;
   late double instalment;
+  late double? emiAmount;
   late String assetCode;
   late double processingFee;
   late double serviceCharges;
@@ -343,7 +344,7 @@ class _OfferDataDB {
   late bool repaymentScheduleGeneratedStatus;
   late bool isDeviationConditionsSubmitted;
   late bool needsUnderwriterApproval;
-  late double stampDutyCharges;
+  late double? stampDutyCharges;
   late double? sanctionAmountMaxCap;
   late double? sanctionAmountMinCap;
   late bool? isInvalidOffer;

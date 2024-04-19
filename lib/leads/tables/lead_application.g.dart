@@ -2197,8 +2197,9 @@ class OfferDataDB extends _OfferDataDB
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
-    double stampDutyCharges,
     bool isActive, {
+    double? emiAmount,
+    double? stampDutyCharges,
     double? sanctionAmountMaxCap,
     double? sanctionAmountMinCap,
     bool? isInvalidOffer,
@@ -2217,6 +2218,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'tenure', tenure);
     RealmObjectBase.set(this, 'ltv', ltv);
     RealmObjectBase.set(this, 'instalment', instalment);
+    RealmObjectBase.set(this, 'emiAmount', emiAmount);
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'processingFee', processingFee);
     RealmObjectBase.set(this, 'serviceCharges', serviceCharges);
@@ -2294,6 +2296,12 @@ class OfferDataDB extends _OfferDataDB
   @override
   set instalment(double value) =>
       RealmObjectBase.set(this, 'instalment', value);
+
+  @override
+  double? get emiAmount =>
+      RealmObjectBase.get<double>(this, 'emiAmount') as double?;
+  @override
+  set emiAmount(double? value) => RealmObjectBase.set(this, 'emiAmount', value);
 
   @override
   String get assetCode =>
@@ -2378,10 +2386,10 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'needsUnderwriterApproval', value);
 
   @override
-  double get stampDutyCharges =>
-      RealmObjectBase.get<double>(this, 'stampDutyCharges') as double;
+  double? get stampDutyCharges =>
+      RealmObjectBase.get<double>(this, 'stampDutyCharges') as double?;
   @override
-  set stampDutyCharges(double value) =>
+  set stampDutyCharges(double? value) =>
       RealmObjectBase.set(this, 'stampDutyCharges', value);
 
   @override
@@ -2482,6 +2490,7 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('tenure', RealmPropertyType.int),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
+      SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('assetCode', RealmPropertyType.string),
       SchemaProperty('processingFee', RealmPropertyType.double),
       SchemaProperty('serviceCharges', RealmPropertyType.double),
@@ -2495,7 +2504,8 @@ class OfferDataDB extends _OfferDataDB
           'repaymentScheduleGeneratedStatus', RealmPropertyType.bool),
       SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
       SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
-      SchemaProperty('stampDutyCharges', RealmPropertyType.double),
+      SchemaProperty('stampDutyCharges', RealmPropertyType.double,
+          optional: true),
       SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
           optional: true),
       SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,
