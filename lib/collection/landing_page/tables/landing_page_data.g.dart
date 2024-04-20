@@ -12,6 +12,8 @@ class LandingPageData extends _LandingPageData
     String? empId, {
     String? xoxodayIncentive,
     String? xoxodayUrl,
+    String? syncStatus,
+    int? lastSynced,
     Iterable<LandingPageCommonMetricDB> performanceMetricDBList = const [],
     Iterable<LandingPageCommonMetricDB> myTasksDBList = const [],
     Iterable<LandingPageCollectionSummaryDB> myCollectionSummaryDBList =
@@ -20,6 +22,8 @@ class LandingPageData extends _LandingPageData
     RealmObjectBase.set(this, 'empId', empId);
     RealmObjectBase.set(this, 'xoxodayIncentive', xoxodayIncentive);
     RealmObjectBase.set(this, 'xoxodayUrl', xoxodayUrl);
+    RealmObjectBase.set(this, 'syncStatus', syncStatus);
+    RealmObjectBase.set(this, 'lastSynced', lastSynced);
     RealmObjectBase.set<RealmList<LandingPageCommonMetricDB>>(
         this,
         'performanceMetricDBList',
@@ -82,6 +86,18 @@ class LandingPageData extends _LandingPageData
       throw RealmUnsupportedSetError();
 
   @override
+  String? get syncStatus =>
+      RealmObjectBase.get<String>(this, 'syncStatus') as String?;
+  @override
+  set syncStatus(String? value) =>
+      RealmObjectBase.set(this, 'syncStatus', value);
+
+  @override
+  int? get lastSynced => RealmObjectBase.get<int>(this, 'lastSynced') as int?;
+  @override
+  set lastSynced(int? value) => RealmObjectBase.set(this, 'lastSynced', value);
+
+  @override
   Stream<RealmObjectChanges<LandingPageData>> get changes =>
       RealmObjectBase.getChanges<LandingPageData>(this);
 
@@ -109,6 +125,8 @@ class LandingPageData extends _LandingPageData
       SchemaProperty('myCollectionSummaryDBList', RealmPropertyType.object,
           linkTarget: 'LandingPageCollectionSummaryDB',
           collectionType: RealmCollectionType.list),
+      SchemaProperty('syncStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('lastSynced', RealmPropertyType.int, optional: true),
     ]);
   }
 }
