@@ -12,6 +12,8 @@ class _LandingPageData {
   late List<_LandingPageCommonMetricDB> performanceMetricDBList;
   late List<_LandingPageCommonMetricDB> myTasksDBList;
   late List<_LandingPageCollectionSummaryDB> myCollectionSummaryDBList;
+  late String? syncStatus;
+  late int? lastSynced;
 }
 
 @RealmModel()
