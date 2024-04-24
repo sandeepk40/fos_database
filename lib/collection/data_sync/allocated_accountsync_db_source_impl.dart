@@ -11,6 +11,10 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   Future<bool> clearAllocatedAccountsOldThan(DateTime date);
 
+  Future<bool> addAddressAllocatedAccount(
+      {required String hpaNumber,
+      required List<ContactAddressListDB> contactAddressListDB});
+
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
@@ -29,6 +33,11 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   });
 
   Future<bool> updatePaymentHistory(PaymentHistoryDataDB paymentHistoryData);
+
+  Future<bool> updatePaymentReceiptStatus(
+      {required String hpaNumber,
+      required bool hasError,
+      required String receiptNo});
 
   Future<bool> updateReceiptsPrintableFlag(
       {required bool receiptNoFlag, required String receiptNo});
@@ -219,6 +228,30 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   }
 
   @override
+  Future<bool> updatePaymentReceiptStatus(
+      {required String hpaNumber,
+      required bool hasError,
+      required String receiptNo}) async {
+    try {
+      final allocatedAccountDB = _realm.find<AllocatedAccountDB>(hpaNumber);
+
+      final receipts = allocatedAccountDB?.paymentHistoryDataDB?.paymentHistory
+              .where((element) => element.receiptNo == receiptNo)
+              .toList() ??
+          [];
+
+      await _realm.writeAsync(() {
+        for (final item in receipts) {
+          item.hasError = hasError;
+        }
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
   List<String> getHPANumbersWithNoPaymentHistory() {
     return _realm
         .query<AllocatedAccountDB>("paymentHistoryDataDB == \$0", [null])
@@ -247,6 +280,31 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       });
       return true;
     } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> addAddressAllocatedAccount(
+      {required String hpaNumber,
+      required List<ContactAddressListDB> contactAddressListDB}) async {
+    try {
+      AllocatedAccountDB? allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (allocatedAccountDB != null) {
+        var contactAddressDBList = allocatedAccountDB.contactAddressDBList;
+        if (contactAddressDBList.isNotEmpty) {
+          await _realm.writeAsync(() {
+            _realm.deleteMany(contactAddressDBList);
+          });
+        }
+        await _realm.writeAsync(() {
+          allocatedAccountDB.contactAddressDBList.addAll(contactAddressListDB);
+          _realm.add(allocatedAccountDB, update: true);
+        });
+      }
+      return true;
+    } catch (err) {
       return false;
     }
   }

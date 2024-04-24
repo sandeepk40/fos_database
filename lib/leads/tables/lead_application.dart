@@ -76,6 +76,7 @@ class _SecondaryApplicantsDB {
   late String lastName;
   late String middleName;
   late String applicantId;
+  late String customerId;
 
   // Maintainable field
   late bool isActive;
@@ -223,6 +224,8 @@ class _MandateDetailsDB {
   late List<_SubOptionsDB> subOptionsList;
   late List<_TileDetailsDB> tiles;
   late String documentURL;
+  late String documentId;
+  late bool isCPCSentback;
   late bool isEditable;
   late bool isMandatory;
   late String value;
@@ -248,6 +251,8 @@ class _TileDetailsDB {
   late String subtitle;
   late String documentType;
   late String documentFormat;
+  late String documentId;
+  late bool isCPCSentback;
 
   @Backlink(#tiles)
   late Iterable<_MandateDetailsDB> linkedMandateDetails;
@@ -328,6 +333,7 @@ class _OfferDataDB {
   late int tenure;
   late double ltv;
   late double instalment;
+  late double? emiAmount;
   late String assetCode;
   late double processingFee;
   late double serviceCharges;
@@ -340,7 +346,7 @@ class _OfferDataDB {
   late bool repaymentScheduleGeneratedStatus;
   late bool isDeviationConditionsSubmitted;
   late bool needsUnderwriterApproval;
-  late double stampDutyCharges;
+  late double? stampDutyCharges;
   late double? sanctionAmountMaxCap;
   late double? sanctionAmountMinCap;
   late bool? isInvalidOffer;

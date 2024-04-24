@@ -528,6 +528,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String lastName,
     String middleName,
     String applicantId,
+    String customerId,
     bool isActive,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -536,6 +537,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'lastName', lastName);
     RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'applicantId', applicantId);
+    RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -581,6 +583,13 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'applicantId', value);
 
   @override
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
+  @override
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -605,6 +614,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('lastName', RealmPropertyType.string),
       SchemaProperty('middleName', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
@@ -1522,6 +1532,8 @@ class MandateDetailsDB extends _MandateDetailsDB
     String title,
     String templateType,
     String documentURL,
+    String documentId,
+    bool isCPCSentback,
     bool isEditable,
     bool isMandatory,
     String value,
@@ -1536,6 +1548,8 @@ class MandateDetailsDB extends _MandateDetailsDB
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
     RealmObjectBase.set(this, 'documentURL', documentURL);
+    RealmObjectBase.set(this, 'documentId', documentId);
+    RealmObjectBase.set(this, 'isCPCSentback', isCPCSentback);
     RealmObjectBase.set(this, 'isEditable', isEditable);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'value', value);
@@ -1591,6 +1605,20 @@ class MandateDetailsDB extends _MandateDetailsDB
   @override
   set documentURL(String value) =>
       RealmObjectBase.set(this, 'documentURL', value);
+
+  @override
+  String get documentId =>
+      RealmObjectBase.get<String>(this, 'documentId') as String;
+  @override
+  set documentId(String value) =>
+      RealmObjectBase.set(this, 'documentId', value);
+
+  @override
+  bool get isCPCSentback =>
+      RealmObjectBase.get<bool>(this, 'isCPCSentback') as bool;
+  @override
+  set isCPCSentback(bool value) =>
+      RealmObjectBase.set(this, 'isCPCSentback', value);
 
   @override
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
@@ -1662,6 +1690,8 @@ class MandateDetailsDB extends _MandateDetailsDB
           linkTarget: 'TileDetailsDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('documentURL', RealmPropertyType.string),
+      SchemaProperty('documentId', RealmPropertyType.string),
+      SchemaProperty('isCPCSentback', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('value', RealmPropertyType.string),
@@ -1687,6 +1717,8 @@ class TileDetailsDB extends _TileDetailsDB
     String subtitle,
     String documentType,
     String documentFormat,
+    String documentId,
+    bool isCPCSentback,
     bool isActive, {
     Iterable<SubOptionsDB> subOptionsList = const [],
   }) {
@@ -1697,6 +1729,8 @@ class TileDetailsDB extends _TileDetailsDB
     RealmObjectBase.set(this, 'subtitle', subtitle);
     RealmObjectBase.set(this, 'documentType', documentType);
     RealmObjectBase.set(this, 'documentFormat', documentFormat);
+    RealmObjectBase.set(this, 'documentId', documentId);
+    RealmObjectBase.set(this, 'isCPCSentback', isCPCSentback);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SubOptionsDB>>(
         this, 'subOptionsList', RealmList<SubOptionsDB>(subOptionsList));
@@ -1758,6 +1792,20 @@ class TileDetailsDB extends _TileDetailsDB
       RealmObjectBase.set(this, 'documentFormat', value);
 
   @override
+  String get documentId =>
+      RealmObjectBase.get<String>(this, 'documentId') as String;
+  @override
+  set documentId(String value) =>
+      RealmObjectBase.set(this, 'documentId', value);
+
+  @override
+  bool get isCPCSentback =>
+      RealmObjectBase.get<bool>(this, 'isCPCSentback') as bool;
+  @override
+  set isCPCSentback(bool value) =>
+      RealmObjectBase.set(this, 'isCPCSentback', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -1792,6 +1840,8 @@ class TileDetailsDB extends _TileDetailsDB
       SchemaProperty('subtitle', RealmPropertyType.string),
       SchemaProperty('documentType', RealmPropertyType.string),
       SchemaProperty('documentFormat', RealmPropertyType.string),
+      SchemaProperty('documentId', RealmPropertyType.string),
+      SchemaProperty('isCPCSentback', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedMandateDetails', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tiles',
@@ -2167,8 +2217,9 @@ class OfferDataDB extends _OfferDataDB
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
-    double stampDutyCharges,
     bool isActive, {
+    double? emiAmount,
+    double? stampDutyCharges,
     double? sanctionAmountMaxCap,
     double? sanctionAmountMinCap,
     bool? isInvalidOffer,
@@ -2187,6 +2238,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'tenure', tenure);
     RealmObjectBase.set(this, 'ltv', ltv);
     RealmObjectBase.set(this, 'instalment', instalment);
+    RealmObjectBase.set(this, 'emiAmount', emiAmount);
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'processingFee', processingFee);
     RealmObjectBase.set(this, 'serviceCharges', serviceCharges);
@@ -2264,6 +2316,12 @@ class OfferDataDB extends _OfferDataDB
   @override
   set instalment(double value) =>
       RealmObjectBase.set(this, 'instalment', value);
+
+  @override
+  double? get emiAmount =>
+      RealmObjectBase.get<double>(this, 'emiAmount') as double?;
+  @override
+  set emiAmount(double? value) => RealmObjectBase.set(this, 'emiAmount', value);
 
   @override
   String get assetCode =>
@@ -2348,10 +2406,10 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'needsUnderwriterApproval', value);
 
   @override
-  double get stampDutyCharges =>
-      RealmObjectBase.get<double>(this, 'stampDutyCharges') as double;
+  double? get stampDutyCharges =>
+      RealmObjectBase.get<double>(this, 'stampDutyCharges') as double?;
   @override
-  set stampDutyCharges(double value) =>
+  set stampDutyCharges(double? value) =>
       RealmObjectBase.set(this, 'stampDutyCharges', value);
 
   @override
@@ -2452,6 +2510,7 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('tenure', RealmPropertyType.int),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
+      SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('assetCode', RealmPropertyType.string),
       SchemaProperty('processingFee', RealmPropertyType.double),
       SchemaProperty('serviceCharges', RealmPropertyType.double),
@@ -2465,7 +2524,8 @@ class OfferDataDB extends _OfferDataDB
           'repaymentScheduleGeneratedStatus', RealmPropertyType.bool),
       SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
       SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
-      SchemaProperty('stampDutyCharges', RealmPropertyType.double),
+      SchemaProperty('stampDutyCharges', RealmPropertyType.double,
+          optional: true),
       SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
           optional: true),
       SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,

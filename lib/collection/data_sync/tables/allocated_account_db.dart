@@ -133,6 +133,8 @@ class _PaymentHistoryDB {
   late String? ifscCode;
   late bool? isReceiptPrintable;
   late List<_PaymentTransactionDetailDB> transactionDetails;
+  late String? status;
+  late bool? hasError;
 }
 
 @RealmModel()
