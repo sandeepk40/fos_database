@@ -251,6 +251,8 @@ class _TileDetailsDB {
   late String subtitle;
   late String documentType;
   late String documentFormat;
+  late String documentId;
+  late bool isCPCSentback;
 
   @Backlink(#tiles)
   late Iterable<_MandateDetailsDB> linkedMandateDetails;
