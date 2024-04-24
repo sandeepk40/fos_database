@@ -1,7 +1,5 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
-import "../collection/data_sync/tables/allocated_account_db.dart";
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -654,14 +652,4 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<BranchMasterDB> queryBranchMaster() =>
       _realm.all<BranchMasterDB>().toList();
-
-  @override
-  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId) {
-    final allocatedAccountDB = _realm.query<AllocatedAccountDB>(
-        "hpaNumber == \$0 && clusterId == \$1", [hpaNo, clusterId]).toList();
-    if (allocatedAccountDB.isNotEmpty) {
-      return allocatedAccountDB.first.linkedLoanCount ?? 0;
-    }
-    return 0;
-  }
 }
