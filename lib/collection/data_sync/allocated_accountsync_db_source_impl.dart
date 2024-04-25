@@ -43,6 +43,8 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
       {required bool receiptNoFlag, required String receiptNo});
 
   List<String> getHPANumbersWithNoPaymentHistory();
+
+  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId);
 }
 
 class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
@@ -302,5 +304,15 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     } catch (err) {
       return false;
     }
+  }
+
+  @override
+  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId) {
+    final allocatedAccountDB = _realm.query<AllocatedAccountDB>(
+        "hpaNumber == \$0 && clusterId == \$1", [hpaNo, clusterId]).toList();
+    if (allocatedAccountDB.isNotEmpty) {
+      return allocatedAccountDB.first.linkedLoanCount ?? 0;
+    }
+    return 0;
   }
 }

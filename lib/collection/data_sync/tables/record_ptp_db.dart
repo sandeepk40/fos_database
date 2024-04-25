@@ -58,6 +58,8 @@ class $RecordPtpDB {
   late List<_RecordPtpFileDB> medicalReportImages;
   late List<_RecordPtpFileDB> vehicleSeizeImages;
   late List<_RecordPtpFileDB> consentLetterImages;
+  late bool? allowLinkedLoanDisposition;
+  late bool? isSupervisor;
 }
 
 @RealmModel()

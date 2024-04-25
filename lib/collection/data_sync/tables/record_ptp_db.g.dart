@@ -22,7 +22,6 @@ class RecordPtpDB extends $RecordPtpDB
     String? ptpDate,
     String? time,
     bool? enableSupervisorVisitFlag,
-    String? contactNumber,
     bool? isVehicleSeen,
     String? vehicleIsWith,
     String? personContacted,
@@ -31,15 +30,18 @@ class RecordPtpDB extends $RecordPtpDB
     bool? autoFollowupMonthEnd,
     bool? isFIRSeen,
     bool? enableSRVisit,
-    String? latitude,
+    bool? isSupervisor,
     String? longitude,
     String? allocatedUser,
     int? autoFollowupDays,
     String? address,
     String? comments,
+    bool? allowLinkedLoanDisposition,
     String? visitTypeProof,
     String? followUpDate,
     String? mentionText,
+    String? contactNumber,
+    String? latitude,
     Iterable<RecordPtpFileDB> notaryAgreementImages = const [],
     Iterable<RecordPtpFileDB> vehicleSeizeImages = const [],
     Iterable<RecordPtpFileDB> vehicleImages = const [],
@@ -65,7 +67,7 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'time', time);
     RealmObjectBase.set(
         this, 'enableSupervisorVisitFlag', enableSupervisorVisitFlag);
-    RealmObjectBase.set(this, 'contactNumber', contactNumber);
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'isVehicleSeen', isVehicleSeen);
     RealmObjectBase.set(this, 'vehicleIsWith', vehicleIsWith);
     RealmObjectBase.set(this, 'personContacted', personContacted);
@@ -74,16 +76,19 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'autoFollowupMonthEnd', autoFollowupMonthEnd);
     RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
     RealmObjectBase.set(this, 'enableSRVisit', enableSRVisit);
-    RealmObjectBase.set(this, 'latitude', latitude);
+    RealmObjectBase.set(this, 'isSupervisor', isSupervisor);
     RealmObjectBase.set(this, 'longitude', longitude);
     RealmObjectBase.set(this, 'allocatedUser', allocatedUser);
     RealmObjectBase.set(this, 'autoFollowupDays', autoFollowupDays);
     RealmObjectBase.set(this, 'address', address);
     RealmObjectBase.set(this, 'comments', comments);
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(
+        this, 'allowLinkedLoanDisposition', allowLinkedLoanDisposition);
     RealmObjectBase.set(this, 'visitTypeProof', visitTypeProof);
     RealmObjectBase.set(this, 'followUpDate', followUpDate);
     RealmObjectBase.set(this, 'mentionText', mentionText);
+    RealmObjectBase.set(this, 'contactNumber', contactNumber);
+    RealmObjectBase.set(this, 'latitude', latitude);
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
         this,
         'notaryAgreementImages',
@@ -215,11 +220,9 @@ class RecordPtpDB extends $RecordPtpDB
       throw RealmUnsupportedSetError();
 
   @override
-  String? get contactNumber =>
-      RealmObjectBase.get<String>(this, 'contactNumber') as String?;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set contactNumber(String? value) =>
-      RealmObjectBase.set(this, 'contactNumber', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   bool? get isVehicleSeen =>
@@ -316,10 +319,11 @@ class RecordPtpDB extends $RecordPtpDB
       throw RealmUnsupportedSetError();
 
   @override
-  String? get latitude =>
-      RealmObjectBase.get<String>(this, 'latitude') as String?;
+  bool? get isSupervisor =>
+      RealmObjectBase.get<bool>(this, 'isSupervisor') as bool?;
   @override
-  set latitude(String? value) => RealmObjectBase.set(this, 'latitude', value);
+  set isSupervisor(bool? value) =>
+      RealmObjectBase.set(this, 'isSupervisor', value);
 
   @override
   String? get longitude =>
@@ -388,9 +392,11 @@ class RecordPtpDB extends $RecordPtpDB
       throw RealmUnsupportedSetError();
 
   @override
-  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  bool? get allowLinkedLoanDisposition =>
+      RealmObjectBase.get<bool>(this, 'allowLinkedLoanDisposition') as bool?;
   @override
-  set id(String value) => RealmObjectBase.set(this, 'id', value);
+  set allowLinkedLoanDisposition(bool? value) =>
+      RealmObjectBase.set(this, 'allowLinkedLoanDisposition', value);
 
   @override
   String? get visitTypeProof =>
@@ -412,6 +418,19 @@ class RecordPtpDB extends $RecordPtpDB
   @override
   set mentionText(String? value) =>
       RealmObjectBase.set(this, 'mentionText', value);
+
+  @override
+  String? get contactNumber =>
+      RealmObjectBase.get<String>(this, 'contactNumber') as String?;
+  @override
+  set contactNumber(String? value) =>
+      RealmObjectBase.set(this, 'contactNumber', value);
+
+  @override
+  String? get latitude =>
+      RealmObjectBase.get<String>(this, 'latitude') as String?;
+  @override
+  set latitude(String? value) => RealmObjectBase.set(this, 'latitude', value);
 
   @override
   Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
@@ -446,7 +465,7 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('vehicleSeizeImages', RealmPropertyType.object,
           linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('contactNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('isVehicleSeen', RealmPropertyType.bool, optional: true),
       SchemaProperty('vehicleIsWith', RealmPropertyType.string, optional: true),
       SchemaProperty('vehicleImages', RealmPropertyType.object,
@@ -474,7 +493,7 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('consentLetterImages', RealmPropertyType.object,
           linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('latitude', RealmPropertyType.string, optional: true),
+      SchemaProperty('isSupervisor', RealmPropertyType.bool, optional: true),
       SchemaProperty('longitude', RealmPropertyType.string, optional: true),
       SchemaProperty('allocatedUser', RealmPropertyType.string, optional: true),
       SchemaProperty('autoFollowupDays', RealmPropertyType.int, optional: true),
@@ -492,11 +511,14 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('deathCertificateImages', RealmPropertyType.object,
           linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('allowLinkedLoanDisposition', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('visitTypeProof', RealmPropertyType.string,
           optional: true),
       SchemaProperty('followUpDate', RealmPropertyType.string, optional: true),
       SchemaProperty('mentionText', RealmPropertyType.string, optional: true),
+      SchemaProperty('contactNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('latitude', RealmPropertyType.string, optional: true),
     ]);
   }
 }
