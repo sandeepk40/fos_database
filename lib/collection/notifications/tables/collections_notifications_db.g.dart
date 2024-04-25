@@ -15,6 +15,9 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     bool? isNotificationRead,
     String? receiptNumber,
     String? errorReportedDate,
+    String? ticketid,
+    String? allocateduser,
+    String? ticketstatus,
     Iterable<String?> loanAccounts = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -23,6 +26,9 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     RealmObjectBase.set(this, 'isNotificationRead', isNotificationRead);
     RealmObjectBase.set(this, 'receiptNumber', receiptNumber);
     RealmObjectBase.set(this, 'errorReportedDate', errorReportedDate);
+    RealmObjectBase.set(this, 'ticketid', ticketid);
+    RealmObjectBase.set(this, 'allocateduser', allocateduser);
+    RealmObjectBase.set(this, 'ticketstatus', ticketstatus);
     RealmObjectBase.set<RealmList<String?>>(
         this, 'loanAccounts', RealmList<String?>(loanAccounts));
   }
@@ -77,6 +83,26 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       RealmObjectBase.set(this, 'errorReportedDate', value);
 
   @override
+  String? get ticketid =>
+      RealmObjectBase.get<String>(this, 'ticketid') as String?;
+  @override
+  set ticketid(String? value) => RealmObjectBase.set(this, 'ticketid', value);
+
+  @override
+  String? get allocateduser =>
+      RealmObjectBase.get<String>(this, 'allocateduser') as String?;
+  @override
+  set allocateduser(String? value) =>
+      RealmObjectBase.set(this, 'allocateduser', value);
+
+  @override
+  String? get ticketstatus =>
+      RealmObjectBase.get<String>(this, 'ticketstatus') as String?;
+  @override
+  set ticketstatus(String? value) =>
+      RealmObjectBase.set(this, 'ticketstatus', value);
+
+  @override
   Stream<RealmObjectChanges<CollectionsNotificationsDB>> get changes =>
       RealmObjectBase.getChanges<CollectionsNotificationsDB>(this);
 
@@ -102,6 +128,9 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       SchemaProperty('receiptNumber', RealmPropertyType.string, optional: true),
       SchemaProperty('errorReportedDate', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('ticketid', RealmPropertyType.string, optional: true),
+      SchemaProperty('allocateduser', RealmPropertyType.string, optional: true),
+      SchemaProperty('ticketstatus', RealmPropertyType.string, optional: true),
     ]);
   }
 }

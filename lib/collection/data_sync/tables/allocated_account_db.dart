@@ -75,6 +75,7 @@ class _AllocatedAccountDB {
   late _LoanDetailsDB? loanDetails;
   late _VehicleDetailsDB? vehicleDetails;
   late bool? is3BrokenPTP;
+  late int? linkedLoanCount;
 }
 
 @RealmModel()

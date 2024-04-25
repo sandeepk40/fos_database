@@ -12,4 +12,7 @@ class _CollectionsNotificationsDB {
   late bool? isNotificationRead;
   late String? receiptNumber;
   late String? errorReportedDate;
+  late String? ticketid;
+  late String? allocateduser;
+  late String? ticketstatus;
 }

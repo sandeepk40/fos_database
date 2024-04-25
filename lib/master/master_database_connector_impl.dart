@@ -1,6 +1,5 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
