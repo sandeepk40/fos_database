@@ -47,7 +47,7 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId);
 
   Future<bool> addContactNumber({
-    required AllocatedAccountDB allocatedAccount,
+    required String hpaNumber,
     required ContactNumberListDB contactNumberListDB,
   });
 }
@@ -323,13 +323,17 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
 
   @override
   Future<bool> addContactNumber(
-      {required AllocatedAccountDB allocatedAccount,
-        required ContactNumberListDB contactNumberListDB}) async {
+      {required String hpaNumber,
+      required ContactNumberListDB contactNumberListDB}) async {
     try {
-      await _realm.writeAsync(() {
-        allocatedAccount.contactNumberDBList.add(contactNumberListDB);
-        _realm.add(allocatedAccount, update: true);
-      });
+      AllocatedAccountDB? allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (allocatedAccountDB != null) {
+        await _realm.writeAsync(() {
+          allocatedAccountDB.contactNumberDBList.add(contactNumberListDB);
+          _realm.add(allocatedAccountDB, update: true);
+        });
+      }
       return true;
     } catch (err) {
       return false;
