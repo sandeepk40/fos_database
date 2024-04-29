@@ -14,5 +14,4 @@ class _RemoteConfigData {
   late bool? forceUpdate;
   late bool? fosAppMaintanceMode;
   late bool? enableRootDetection;
-
 }
