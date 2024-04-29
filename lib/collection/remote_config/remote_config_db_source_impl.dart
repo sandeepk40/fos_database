@@ -4,7 +4,8 @@ import "package:realm/realm.dart";
 import "../../utils/core_db_util.dart";
 
 abstract class RemoteConfigDataDBSource with CoreDBUtil {
-  Future<bool> storeRemoteConfigData({required RemoteConfigData remoteConfigData});
+  Future<bool> storeRemoteConfigData(
+      {required RemoteConfigData remoteConfigData});
 
   RemoteConfigData? getRemoteConfigData();
 }
@@ -38,7 +39,8 @@ class RemoteConfigDataDBSourceImpl implements RemoteConfigDataDBSource {
   }
 
   @override
-  Future<bool> storeRemoteConfigData({required RemoteConfigData remoteConfigData}) async {
+  Future<bool> storeRemoteConfigData(
+      {required RemoteConfigData remoteConfigData}) async {
     try {
       await _realm.writeAsync(() {
         _realm.deleteAll<RemoteConfigData>();
@@ -49,6 +51,4 @@ class RemoteConfigDataDBSourceImpl implements RemoteConfigDataDBSource {
       return false;
     }
   }
-
-
 }
