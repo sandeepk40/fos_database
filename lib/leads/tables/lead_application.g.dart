@@ -1310,6 +1310,7 @@ class DocumentCardDB extends _DocumentCardDB
     bool isEnabled,
     String documentURL,
     bool mandatory,
+    bool isBiometricEnabled,
     String selectedOption,
     String bankDetailId,
     String customerId,
@@ -1329,6 +1330,7 @@ class DocumentCardDB extends _DocumentCardDB
     RealmObjectBase.set(this, 'isEnabled', isEnabled);
     RealmObjectBase.set(this, 'documentURL', documentURL);
     RealmObjectBase.set(this, 'mandatory', mandatory);
+    RealmObjectBase.set(this, 'isBiometricEnabled', isBiometricEnabled);
     RealmObjectBase.set(this, 'selectedOption', selectedOption);
     RealmObjectBase.set(this, 'bankDetailId', bankDetailId);
     RealmObjectBase.set(this, 'customerId', customerId);
@@ -1413,6 +1415,14 @@ class DocumentCardDB extends _DocumentCardDB
   bool get mandatory => RealmObjectBase.get<bool>(this, 'mandatory') as bool;
   @override
   set mandatory(bool value) => RealmObjectBase.set(this, 'mandatory', value);
+
+  @override
+  bool get isBiometricEnabled =>
+      RealmObjectBase.get<bool>(this, 'isBiometricEnabled') as bool;
+
+  @override
+  set isBiometricEnabled(bool value) =>
+      RealmObjectBase.set(this, 'isBiometricEnabled', value);
 
   @override
   String get selectedOption =>
@@ -1503,6 +1513,7 @@ class DocumentCardDB extends _DocumentCardDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('documentURL', RealmPropertyType.string),
       SchemaProperty('mandatory', RealmPropertyType.bool),
+      SchemaProperty('isBiometricEnabled', RealmPropertyType.bool),
       SchemaProperty('selectedOption', RealmPropertyType.string),
       SchemaProperty('bankDetailId', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string),

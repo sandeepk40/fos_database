@@ -200,6 +200,7 @@ class _DocumentCardDB {
 
   late String documentURL;
   late bool mandatory;
+  late bool isBiometricEnabled;
   late String selectedOption;
   late String bankDetailId;
   late String customerId;
