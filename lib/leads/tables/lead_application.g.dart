@@ -1419,7 +1419,6 @@ class DocumentCardDB extends _DocumentCardDB
   @override
   bool get isBiometricEnabled =>
       RealmObjectBase.get<bool>(this, 'isBiometricEnabled') as bool;
-
   @override
   set isBiometricEnabled(bool value) =>
       RealmObjectBase.set(this, 'isBiometricEnabled', value);
