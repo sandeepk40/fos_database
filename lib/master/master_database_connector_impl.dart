@@ -492,6 +492,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  List<ZipCodeTalukMasterDB> queryTalukaByPinCodeCityCode(
+      {required String cityCode, required String pinCode}) {
+    final zipCodeDBList = _realm.query<ZipCodeTalukMasterDB>(
+        "zipcode == \$0 AND cityCode == \$1", [pinCode, cityCode]).toList();
+    return zipCodeDBList;
+  }
+
+  @override
   Future<List<SalesmanMasterDB>> querySalesmanMaster(
       String searchString, String salesmanCode, String dealerCode) async {
     List<SalesmanMasterDB> salesman = [];

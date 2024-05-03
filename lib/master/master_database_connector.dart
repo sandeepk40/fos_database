@@ -95,6 +95,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<ZipCodeTalukMasterDB> queryTalukByPinCode({required String pinCode});
 
+  List<ZipCodeTalukMasterDB> queryTalukaByPinCodeCityCode({required String cityCode,required String pinCode});
+
   List<CityDistrictStateMasterDB> queryCityDataByCityCode(
       {required List<String> cityCodeList});
 

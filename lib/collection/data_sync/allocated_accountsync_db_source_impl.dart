@@ -294,12 +294,6 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       AllocatedAccountDB? allocatedAccountDB =
           _realm.find<AllocatedAccountDB>(hpaNumber);
       if (allocatedAccountDB != null) {
-        var contactAddressDBList = allocatedAccountDB.contactAddressDBList;
-        if (contactAddressDBList.isNotEmpty) {
-          await _realm.writeAsync(() {
-            _realm.deleteMany(contactAddressDBList);
-          });
-        }
         await _realm.writeAsync(() {
           allocatedAccountDB.contactAddressDBList.addAll(contactAddressListDB);
           _realm.add(allocatedAccountDB, update: true);
