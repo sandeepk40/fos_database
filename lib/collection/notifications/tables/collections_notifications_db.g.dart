@@ -18,6 +18,11 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     String? ticketid,
     String? allocateduser,
     String? ticketstatus,
+    int? noOfReceipts,
+    String? userName,
+    String? contactNo,
+    String? rejectedDate,
+    String? pisNumber,
     Iterable<String?> loanAccounts = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -29,6 +34,11 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     RealmObjectBase.set(this, 'ticketid', ticketid);
     RealmObjectBase.set(this, 'allocateduser', allocateduser);
     RealmObjectBase.set(this, 'ticketstatus', ticketstatus);
+    RealmObjectBase.set(this, 'noOfReceipts', noOfReceipts);
+    RealmObjectBase.set(this, 'userName', userName);
+    RealmObjectBase.set(this, 'contactNo', contactNo);
+    RealmObjectBase.set(this, 'rejectedDate', rejectedDate);
+    RealmObjectBase.set(this, 'pisNumber', pisNumber);
     RealmObjectBase.set<RealmList<String?>>(
         this, 'loanAccounts', RealmList<String?>(loanAccounts));
   }
@@ -103,6 +113,38 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       RealmObjectBase.set(this, 'ticketstatus', value);
 
   @override
+  int? get noOfReceipts =>
+      RealmObjectBase.get<int>(this, 'noOfReceipts') as int?;
+  @override
+  set noOfReceipts(int? value) =>
+      RealmObjectBase.set(this, 'noOfReceipts', value);
+
+  @override
+  String? get userName =>
+      RealmObjectBase.get<String>(this, 'userName') as String?;
+  @override
+  set userName(String? value) => RealmObjectBase.set(this, 'userName', value);
+
+  @override
+  String? get contactNo =>
+      RealmObjectBase.get<String>(this, 'contactNo') as String?;
+  @override
+  set contactNo(String? value) => RealmObjectBase.set(this, 'contactNo', value);
+
+  @override
+  String? get rejectedDate =>
+      RealmObjectBase.get<String>(this, 'rejectedDate') as String?;
+  @override
+  set rejectedDate(String? value) =>
+      RealmObjectBase.set(this, 'rejectedDate', value);
+
+  @override
+  String? get pisNumber =>
+      RealmObjectBase.get<String>(this, 'pisNumber') as String?;
+  @override
+  set pisNumber(String? value) => RealmObjectBase.set(this, 'pisNumber', value);
+
+  @override
   Stream<RealmObjectChanges<CollectionsNotificationsDB>> get changes =>
       RealmObjectBase.getChanges<CollectionsNotificationsDB>(this);
 
@@ -131,6 +173,11 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       SchemaProperty('ticketid', RealmPropertyType.string, optional: true),
       SchemaProperty('allocateduser', RealmPropertyType.string, optional: true),
       SchemaProperty('ticketstatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('noOfReceipts', RealmPropertyType.int, optional: true),
+      SchemaProperty('userName', RealmPropertyType.string, optional: true),
+      SchemaProperty('contactNo', RealmPropertyType.string, optional: true),
+      SchemaProperty('rejectedDate', RealmPropertyType.string, optional: true),
+      SchemaProperty('pisNumber', RealmPropertyType.string, optional: true),
     ]);
   }
 }

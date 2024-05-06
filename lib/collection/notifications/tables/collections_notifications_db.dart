@@ -15,4 +15,9 @@ class _CollectionsNotificationsDB {
   late String? ticketid;
   late String? allocateduser;
   late String? ticketstatus;
+  late int? noOfReceipts;
+  late String? userName;
+  late String? contactNo;
+  late String? rejectedDate;
+  late String? pisNumber;
 }
