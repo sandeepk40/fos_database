@@ -1867,11 +1867,15 @@ class SubOptionsDB extends _SubOptionsDB
     String uniqueId,
     String title,
     bool isEnabled,
-    bool isActive,
-  ) {
+    bool isActive, {
+    String? status,
+    bool? isResendLink,
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'isEnabled', isEnabled);
+    RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'isResendLink', isResendLink);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -1892,6 +1896,18 @@ class SubOptionsDB extends _SubOptionsDB
   bool get isEnabled => RealmObjectBase.get<bool>(this, 'isEnabled') as bool;
   @override
   set isEnabled(bool value) => RealmObjectBase.set(this, 'isEnabled', value);
+
+  @override
+  String? get status => RealmObjectBase.get<String>(this, 'status') as String?;
+  @override
+  set status(String? value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
+  bool? get isResendLink =>
+      RealmObjectBase.get<bool>(this, 'isResendLink') as bool?;
+  @override
+  set isResendLink(bool? value) =>
+      RealmObjectBase.set(this, 'isResendLink', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -1922,6 +1938,8 @@ class SubOptionsDB extends _SubOptionsDB
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('isEnabled', RealmPropertyType.bool),
+      SchemaProperty('status', RealmPropertyType.string, optional: true),
+      SchemaProperty('isResendLink', RealmPropertyType.bool, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedMandateDetails', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'subOptionsList',
