@@ -359,6 +359,7 @@ class _OfferDataDB {
   late List<_ConditionsDB> offerConditions;
   late _InsurerDataDB? primaryInsurer;
   late _CpvDB? cpv;
+  late double? agreementValue;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;

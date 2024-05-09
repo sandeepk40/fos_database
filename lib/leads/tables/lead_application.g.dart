@@ -2257,6 +2257,7 @@ class OfferDataDB extends _OfferDataDB
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<DeviationsDB> offerDeviations = const [],
     Iterable<ConditionsDB> offerConditions = const [],
+    double? agreementValue,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'offerId', offerId);
@@ -2296,6 +2297,7 @@ class OfferDataDB extends _OfferDataDB
         this, 'offerDeviations', RealmList<DeviationsDB>(offerDeviations));
     RealmObjectBase.set<RealmList<ConditionsDB>>(
         this, 'offerConditions', RealmList<ConditionsDB>(offerConditions));
+    RealmObjectBase.set(this, 'agreementValue', agreementValue);
   }
 
   OfferDataDB._();
@@ -2505,6 +2507,13 @@ class OfferDataDB extends _OfferDataDB
   set cpv(covariant CpvDB? value) => RealmObjectBase.set(this, 'cpv', value);
 
   @override
+  double? get agreementValue =>
+      RealmObjectBase.get<double>(this, 'agreementValue') as double?;
+  @override
+  set agreementValue(double? value) =>
+      RealmObjectBase.set(this, 'agreementValue', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -2571,6 +2580,8 @@ class OfferDataDB extends _OfferDataDB
           optional: true, linkTarget: 'InsurerDataDB'),
       SchemaProperty('cpv', RealmPropertyType.object,
           optional: true, linkTarget: 'CpvDB'),
+      SchemaProperty('agreementValue', RealmPropertyType.double,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
