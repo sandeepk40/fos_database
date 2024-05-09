@@ -20,4 +20,8 @@ class _CollectionsNotificationsDB {
   late String? contactNo;
   late String? rejectedDate;
   late String? pisNumber;
+  late String? loanAccountNumber;
+  late String? subDisposition;
+  late String? notificationSubtype;
+  late String? addressOrContactType;
 }

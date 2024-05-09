@@ -23,6 +23,10 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     String? contactNo,
     String? rejectedDate,
     String? pisNumber,
+    String? loanAccountNumber,
+    String? subDisposition,
+    String? notificationSubtype,
+    String? addressOrContactType,
     Iterable<String?> loanAccounts = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -39,6 +43,10 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     RealmObjectBase.set(this, 'contactNo', contactNo);
     RealmObjectBase.set(this, 'rejectedDate', rejectedDate);
     RealmObjectBase.set(this, 'pisNumber', pisNumber);
+    RealmObjectBase.set(this, 'loanAccountNumber', loanAccountNumber);
+    RealmObjectBase.set(this, 'subDisposition', subDisposition);
+    RealmObjectBase.set(this, 'notificationSubtype', notificationSubtype);
+    RealmObjectBase.set(this, 'addressOrContactType', addressOrContactType);
     RealmObjectBase.set<RealmList<String?>>(
         this, 'loanAccounts', RealmList<String?>(loanAccounts));
   }
@@ -145,6 +153,34 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
   set pisNumber(String? value) => RealmObjectBase.set(this, 'pisNumber', value);
 
   @override
+  String? get loanAccountNumber =>
+      RealmObjectBase.get<String>(this, 'loanAccountNumber') as String?;
+  @override
+  set loanAccountNumber(String? value) =>
+      RealmObjectBase.set(this, 'loanAccountNumber', value);
+
+  @override
+  String? get subDisposition =>
+      RealmObjectBase.get<String>(this, 'subDisposition') as String?;
+  @override
+  set subDisposition(String? value) =>
+      RealmObjectBase.set(this, 'subDisposition', value);
+
+  @override
+  String? get notificationSubtype =>
+      RealmObjectBase.get<String>(this, 'notificationSubtype') as String?;
+  @override
+  set notificationSubtype(String? value) =>
+      RealmObjectBase.set(this, 'notificationSubtype', value);
+
+  @override
+  String? get addressOrContactType =>
+      RealmObjectBase.get<String>(this, 'addressOrContactType') as String?;
+  @override
+  set addressOrContactType(String? value) =>
+      RealmObjectBase.set(this, 'addressOrContactType', value);
+
+  @override
   Stream<RealmObjectChanges<CollectionsNotificationsDB>> get changes =>
       RealmObjectBase.getChanges<CollectionsNotificationsDB>(this);
 
@@ -178,6 +214,14 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       SchemaProperty('contactNo', RealmPropertyType.string, optional: true),
       SchemaProperty('rejectedDate', RealmPropertyType.string, optional: true),
       SchemaProperty('pisNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('loanAccountNumber', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('subDisposition', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('notificationSubtype', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('addressOrContactType', RealmPropertyType.string,
+          optional: true),
     ]);
   }
 }
