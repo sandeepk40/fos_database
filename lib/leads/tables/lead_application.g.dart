@@ -626,6 +626,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     String uniqueId,
     String title,
     String subTitle,
+    bool redirectToDocUploadPage,
     String stepperSubTitle,
     String iconTemplate,
     String status,
@@ -640,6 +641,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
+    RealmObjectBase.set(
+        this, 'redirectToDocUploadPage', redirectToDocUploadPage);
     RealmObjectBase.set(this, 'stepperSubTitle', stepperSubTitle);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
     RealmObjectBase.set(this, 'status', status);
@@ -671,6 +674,13 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.get<String>(this, 'subTitle') as String;
   @override
   set subTitle(String value) => RealmObjectBase.set(this, 'subTitle', value);
+
+  @override
+  bool get redirectToDocUploadPage =>
+      RealmObjectBase.get<bool>(this, 'redirectToDocUploadPage') as bool;
+  @override
+  set redirectToDocUploadPage(bool value) =>
+      RealmObjectBase.set(this, 'redirectToDocUploadPage', value);
 
   @override
   String get stepperSubTitle =>
@@ -766,6 +776,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('subTitle', RealmPropertyType.string),
+      SchemaProperty('redirectToDocUploadPage', RealmPropertyType.bool),
       SchemaProperty('stepperSubTitle', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),

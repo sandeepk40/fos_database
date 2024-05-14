@@ -88,6 +88,7 @@ class _PrimaryStagesDB {
   late String uniqueId;
   late String title;
   late String subTitle;
+  late bool redirectToDocUploadPage;
   late String stepperSubTitle;
   late String iconTemplate;
   late String status;
