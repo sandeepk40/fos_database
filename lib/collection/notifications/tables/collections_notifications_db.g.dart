@@ -28,6 +28,8 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     String? subDisposition,
     String? notificationSubtype,
     String? addressOrContactType,
+    String? nachStatus,
+    String? nachMode,
     Iterable<String?> loanAccounts = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -49,6 +51,8 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     RealmObjectBase.set(this, 'subDisposition', subDisposition);
     RealmObjectBase.set(this, 'notificationSubtype', notificationSubtype);
     RealmObjectBase.set(this, 'addressOrContactType', addressOrContactType);
+    RealmObjectBase.set(this, 'nachStatus', nachStatus);
+    RealmObjectBase.set(this, 'nachMode', nachMode);
     RealmObjectBase.set<RealmList<String?>>(
         this, 'loanAccounts', RealmList<String?>(loanAccounts));
   }
@@ -190,6 +194,19 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       RealmObjectBase.set(this, 'addressOrContactType', value);
 
   @override
+  String? get nachStatus =>
+      RealmObjectBase.get<String>(this, 'nachStatus') as String?;
+  @override
+  set nachStatus(String? value) =>
+      RealmObjectBase.set(this, 'nachStatus', value);
+
+  @override
+  String? get nachMode =>
+      RealmObjectBase.get<String>(this, 'nachMode') as String?;
+  @override
+  set nachMode(String? value) => RealmObjectBase.set(this, 'nachMode', value);
+
+  @override
   Stream<RealmObjectChanges<CollectionsNotificationsDB>> get changes =>
       RealmObjectBase.getChanges<CollectionsNotificationsDB>(this);
 
@@ -232,6 +249,8 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
           optional: true),
       SchemaProperty('addressOrContactType', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('nachStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('nachMode', RealmPropertyType.string, optional: true),
     ]);
   }
 }

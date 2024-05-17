@@ -25,4 +25,6 @@ class _CollectionsNotificationsDB {
   late String? subDisposition;
   late String? notificationSubtype;
   late String? addressOrContactType;
+  late String? nachStatus;
+  late String? nachMode;
 }
