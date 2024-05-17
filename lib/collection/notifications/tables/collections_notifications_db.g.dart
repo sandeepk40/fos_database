@@ -11,6 +11,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
   CollectionsNotificationsDB(
     String id, {
     String? notificationType,
+    int? notificationId,
     DateTime? notificationTime,
     bool? isNotificationRead,
     String? receiptNumber,
@@ -31,6 +32,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'notificationType', notificationType);
+    RealmObjectBase.set(this, 'notificationId', notificationId);
     RealmObjectBase.set(this, 'notificationTime', notificationTime);
     RealmObjectBase.set(this, 'isNotificationRead', isNotificationRead);
     RealmObjectBase.set(this, 'receiptNumber', receiptNumber);
@@ -64,6 +66,13 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
   @override
   set notificationType(String? value) =>
       RealmObjectBase.set(this, 'notificationType', value);
+
+  @override
+  int? get notificationId =>
+      RealmObjectBase.get<int>(this, 'notificationId') as int?;
+  @override
+  set notificationId(int? value) =>
+      RealmObjectBase.set(this, 'notificationId', value);
 
   @override
   RealmList<String?> get loanAccounts =>
@@ -197,6 +206,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('notificationType', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('notificationId', RealmPropertyType.int, optional: true),
       SchemaProperty('loanAccounts', RealmPropertyType.string,
           optional: true, collectionType: RealmCollectionType.list),
       SchemaProperty('notificationTime', RealmPropertyType.timestamp,

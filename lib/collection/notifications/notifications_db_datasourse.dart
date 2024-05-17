@@ -13,6 +13,8 @@ abstract class NotificationsDbDataSource with CoreDBUtil {
 
   bool deleteOldNotifications(DateTime lastNDays);
 
+  Future<bool> deleteDuplicateNotifications(int notificationId);
+
   int? getUnReadNotificationCount(DateTime lastNDays);
 }
 
@@ -82,6 +84,26 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       _realm.write(() {
         _realm.deleteMany(oldNotifications);
       });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> deleteDuplicateNotifications(int notificationId) async {
+    try {
+      if (notificationId > 0) {
+        final duplicateNotification = _realm.query<CollectionsNotificationsDB>(
+            "notificationId == $notificationId");
+        if (duplicateNotification.isNotEmpty) {
+          await _realm.writeAsync(() {
+            _realm.deleteMany(duplicateNotification);
+          });
+        }
+      } else {
+        return false;
+      }
       return true;
     } catch (err) {
       return false;

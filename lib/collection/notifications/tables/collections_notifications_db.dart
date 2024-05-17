@@ -7,6 +7,7 @@ class _CollectionsNotificationsDB {
   @PrimaryKey()
   late String id;
   late String? notificationType;
+  late int? notificationId;
   late List<String?> loanAccounts;
   late DateTime? notificationTime;
   late bool? isNotificationRead;
