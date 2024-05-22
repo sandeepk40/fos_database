@@ -398,6 +398,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  List<BankMasterDB> queryBankListInBankMaster({required String neftCode}) {
+    List<BankMasterDB> bankMasterData =
+    _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]).toList();
+    return bankMasterData;
+  }
+
+  @override
   List<BankMasterDB> queryBankBranchAndCodeListInMaster(
       {required String searchString}) {
     final bankBranchAndCodeList = _realm

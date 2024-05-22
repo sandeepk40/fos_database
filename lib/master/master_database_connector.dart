@@ -78,6 +78,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   BankMasterDB queryBankInBankMaster({required String neftCode});
 
+  List<BankMasterDB> queryBankListInBankMaster({required String neftCode});
+
   List<BankMasterDB> queryBankBranchAndCodeListInMaster(
       {required String searchString});
 
