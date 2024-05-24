@@ -30,6 +30,8 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     String? addressOrContactType,
     String? nachStatus,
     String? nachMode,
+    String? srVisitStatus,
+    String? srVisitActDate,
     Iterable<String?> loanAccounts = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -53,6 +55,8 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     RealmObjectBase.set(this, 'addressOrContactType', addressOrContactType);
     RealmObjectBase.set(this, 'nachStatus', nachStatus);
     RealmObjectBase.set(this, 'nachMode', nachMode);
+    RealmObjectBase.set(this, 'srVisitStatus', srVisitStatus);
+    RealmObjectBase.set(this, 'srVisitActDate', srVisitActDate);
     RealmObjectBase.set<RealmList<String?>>(
         this, 'loanAccounts', RealmList<String?>(loanAccounts));
   }
@@ -207,6 +211,20 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
   set nachMode(String? value) => RealmObjectBase.set(this, 'nachMode', value);
 
   @override
+  String? get srVisitStatus =>
+      RealmObjectBase.get<String>(this, 'srVisitStatus') as String?;
+  @override
+  set srVisitStatus(String? value) =>
+      RealmObjectBase.set(this, 'srVisitStatus', value);
+
+  @override
+  String? get srVisitActDate =>
+      RealmObjectBase.get<String>(this, 'srVisitActDate') as String?;
+  @override
+  set srVisitActDate(String? value) =>
+      RealmObjectBase.set(this, 'srVisitActDate', value);
+
+  @override
   Stream<RealmObjectChanges<CollectionsNotificationsDB>> get changes =>
       RealmObjectBase.getChanges<CollectionsNotificationsDB>(this);
 
@@ -251,6 +269,9 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
           optional: true),
       SchemaProperty('nachStatus', RealmPropertyType.string, optional: true),
       SchemaProperty('nachMode', RealmPropertyType.string, optional: true),
+      SchemaProperty('srVisitStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('srVisitActDate', RealmPropertyType.string,
+          optional: true),
     ]);
   }
 }
