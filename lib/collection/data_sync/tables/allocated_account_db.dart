@@ -101,6 +101,8 @@ class _ContactAddressListDB {
   late String? addressLine3;
   late String? city;
   late String? state;
+  late String? zipCode;
+  late bool? invalidAddress;
 }
 
 @RealmModel()

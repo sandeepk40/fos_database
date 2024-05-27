@@ -838,6 +838,8 @@ class ContactAddressListDB extends _ContactAddressListDB
     String? addressLine3,
     String? city,
     String? state,
+    String? zipCode,
+    bool? invalidAddress,
   }) {
     RealmObjectBase.set(
         this, 'primaryBorrowerAddressId', primaryBorrowerAddressId);
@@ -848,6 +850,8 @@ class ContactAddressListDB extends _ContactAddressListDB
     RealmObjectBase.set(this, 'addressLine3', addressLine3);
     RealmObjectBase.set(this, 'city', city);
     RealmObjectBase.set(this, 'state', state);
+    RealmObjectBase.set(this, 'zipCode', zipCode);
+    RealmObjectBase.set(this, 'invalidAddress', invalidAddress);
   }
 
   ContactAddressListDB._();
@@ -899,6 +903,19 @@ class ContactAddressListDB extends _ContactAddressListDB
   set state(String? value) => RealmObjectBase.set(this, 'state', value);
 
   @override
+  String? get zipCode =>
+      RealmObjectBase.get<String>(this, 'zipCode') as String?;
+  @override
+  set zipCode(String? value) => RealmObjectBase.set(this, 'zipCode', value);
+
+  @override
+  bool? get invalidAddress =>
+      RealmObjectBase.get<bool>(this, 'invalidAddress') as bool?;
+  @override
+  set invalidAddress(bool? value) =>
+      RealmObjectBase.set(this, 'invalidAddress', value);
+
+  @override
   Stream<RealmObjectChanges<ContactAddressListDB>> get changes =>
       RealmObjectBase.getChanges<ContactAddressListDB>(this);
 
@@ -921,6 +938,8 @@ class ContactAddressListDB extends _ContactAddressListDB
       SchemaProperty('addressLine3', RealmPropertyType.string, optional: true),
       SchemaProperty('city', RealmPropertyType.string, optional: true),
       SchemaProperty('state', RealmPropertyType.string, optional: true),
+      SchemaProperty('zipCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('invalidAddress', RealmPropertyType.bool, optional: true),
     ]);
   }
 }
