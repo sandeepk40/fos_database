@@ -29,4 +29,5 @@ class _CollectionsNotificationsDB {
   late String? nachMode;
   late String? srVisitStatus;
   late String? srVisitActDate;
+  late String? navigateTo;
 }

@@ -32,6 +32,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     String? nachMode,
     String? srVisitStatus,
     String? srVisitActDate,
+    String? navigateTo,
     Iterable<String?> loanAccounts = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -57,6 +58,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     RealmObjectBase.set(this, 'nachMode', nachMode);
     RealmObjectBase.set(this, 'srVisitStatus', srVisitStatus);
     RealmObjectBase.set(this, 'srVisitActDate', srVisitActDate);
+    RealmObjectBase.set(this, 'navigateTo', navigateTo);
     RealmObjectBase.set<RealmList<String?>>(
         this, 'loanAccounts', RealmList<String?>(loanAccounts));
   }
@@ -225,6 +227,13 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       RealmObjectBase.set(this, 'srVisitActDate', value);
 
   @override
+  String? get navigateTo =>
+      RealmObjectBase.get<String>(this, 'navigateTo') as String?;
+  @override
+  set navigateTo(String? value) =>
+      RealmObjectBase.set(this, 'navigateTo', value);
+
+  @override
   Stream<RealmObjectChanges<CollectionsNotificationsDB>> get changes =>
       RealmObjectBase.getChanges<CollectionsNotificationsDB>(this);
 
@@ -272,6 +281,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       SchemaProperty('srVisitStatus', RealmPropertyType.string, optional: true),
       SchemaProperty('srVisitActDate', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('navigateTo', RealmPropertyType.string, optional: true),
     ]);
   }
 }
