@@ -394,7 +394,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.addAll([
         GenderMasterDB("1", "MALE", "Male", true),
         GenderMasterDB("2", "FEMALE", "Female", true),
-        GenderMasterDB("3", "TRANSGENDER", "Transgender", true),
+        GenderMasterDB("3", "TRANSGENDER", "Third Gender", true),
       ], update: true);
     });
   }
