@@ -93,7 +93,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   Future<void> deleteStaticMasterData() async {
-    if(_realm.isClosed) return;
+    if (_realm.isClosed) return;
     _realm.write(() {
       _realm.deleteAll<ZipCodeTalukMasterDB>();
       _realm.deleteAll<CityDistrictStateMasterDB>();
@@ -128,7 +128,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   Future<void> deleteDynamicMaster() async {
-    if(_realm.isClosed) return;
+    if (_realm.isClosed) return;
     _realm.write(() {
       _realm.deleteAll<AssetMasterDB>();
       _realm.deleteAll<DealerMasterDB>();
