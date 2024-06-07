@@ -201,7 +201,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
           }
         }
         if (superVisorVisitStatus != null) {
-          allocatedAccountDB?.superVisorVisitStatus = superVisorVisitStatus;
+          allocatedAccountDB?.srVisitReqStat = superVisorVisitStatus;
         }
       });
       return true;
