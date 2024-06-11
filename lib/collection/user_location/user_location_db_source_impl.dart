@@ -12,15 +12,15 @@ abstract class UserLocationDataDBSource with CoreDBUtil {
     bool? isSynced,
   });
 
-  List<UserLocationData> getUserLocationData();
+  List<UserLocationData> getUserLocationDataList();
 
   UserLocationData? getUserLoginLocationData({required DateTime dateTime});
 
   UserLocationData? getUserLogoutLocationData({required DateTime dateTime});
 
-  Future<bool> clearUserLogoutLocationDB({required DateTime dateTime});
+  Future<bool> clearUserLogoutLocationData({required DateTime dateTime});
 
-  Future<bool> clearUserLocationDB(
+  Future<bool> clearUserLocationData(
       {required String locationEvent, required DateTime dateTime});
 }
 
@@ -43,7 +43,7 @@ class UserLocationDataDBSourceImpl implements UserLocationDataDBSource {
   }
 
   @override
-  List<UserLocationData> getUserLocationData() {
+  List<UserLocationData> getUserLocationDataList() {
     try {
       final userLocationData = _realm.all<UserLocationData>().toList();
       return userLocationData;
@@ -75,16 +75,22 @@ class UserLocationDataDBSourceImpl implements UserLocationDataDBSource {
   }
 
   List<UserLocationData> _getUserLocationData(
-      {required String locationEvent, required DateTime dateTime}) {
+      {required String locationEvent, DateTime? dateTime}) {
     try {
-      final startOfDay = dateTime.copyWith(
-          hour: 0, minute: 0, second: 0, millisecond: 0, microsecond: 0);
-      final endOfDay = dateTime.copyWith(
-          hour: 23, minute: 59, second: 59, millisecond: 0, microsecond: 0);
-      final userLocationData = _realm.query<UserLocationData>(
-          "locationEvent == \$0 AND dateTime >= \$1 AND dateTime <= \$2",
-          [locationEvent, startOfDay, endOfDay]);
-      return userLocationData.toList();
+      if (dateTime != null) {
+        final startOfDay = dateTime.copyWith(
+            hour: 0, minute: 0, second: 0, millisecond: 0, microsecond: 0);
+        final endOfDay = dateTime.copyWith(
+            hour: 23, minute: 59, second: 59, millisecond: 0, microsecond: 0);
+        final userLocationData = _realm.query<UserLocationData>(
+            "locationEvent == \$0 AND dateTime >= \$1 AND dateTime <= \$2",
+            [locationEvent, startOfDay, endOfDay]);
+        return userLocationData.toList();
+      } else {
+        final userLocationData = _realm
+            .query<UserLocationData>("locationEvent == \$0", [locationEvent]);
+        return userLocationData.toList();
+      }
     } catch (err) {
       return [];
     }
@@ -99,7 +105,7 @@ class UserLocationDataDBSourceImpl implements UserLocationDataDBSource {
     bool? isSynced = false,
   }) async {
     try {
-      await clearUserLocationDB(
+      await clearUserLocationData(
           locationEvent: locationEvent, dateTime: dateTime);
       final userLocationData = UserLocationData(ObjectId().toString(),
           locationEvent: locationEvent,
@@ -117,13 +123,13 @@ class UserLocationDataDBSourceImpl implements UserLocationDataDBSource {
   }
 
   @override
-  Future<bool> clearUserLogoutLocationDB({required DateTime dateTime}) async {
-    return clearUserLocationDB(
+  Future<bool> clearUserLogoutLocationData({required DateTime dateTime}) async {
+    return clearUserLocationData(
         locationEvent: UserLocationEventDBConstants.logout, dateTime: dateTime);
   }
 
   @override
-  Future<bool> clearUserLocationDB(
+  Future<bool> clearUserLocationData(
       {required String locationEvent, required DateTime dateTime}) async {
     try {
       final userLocationData = _getUserLocationData(
