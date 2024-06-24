@@ -146,6 +146,9 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   void addNotificationInDB(List<NotificationMasterDB> notificationMasterDB);
 
   void markNotificationIsReadInDB(String notificationId, bool isRead);
+
+  LeadApplicationDB queryLeadByApplicationId(
+      {required String applicationId, required customerType});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -814,5 +817,15 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       notificationMasterDB.isRead = isRead;
       _realm.add(notificationMasterDB, update: true);
     });
+  }
+
+  @override
+  LeadApplicationDB queryLeadByApplicationId(
+      {required String applicationId, required customerType}) {
+    return _realm
+        .query<LeadApplicationDB>("applicationId == \$0 && customerType == \$1",
+            [applicationId, customerType])
+        .toList()
+        .first;
   }
 }

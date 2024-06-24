@@ -29,6 +29,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     LeadHeaderCardDB? header,
     bool isNewOfferRequired = false,
     bool isActive = false,
+    String customerType = "",
     Iterable<PrimaryStagesDB> stages = const [],
     Iterable<SecondaryApplicantsDB> coApplicants = const [],
     Iterable<SecondaryApplicantsDB> guarantors = const [],
@@ -50,6 +51,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'currentApplicationStatus': "",
         'isNewOfferRequired': false,
         'isActive': false,
+        'customerType': "",
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -71,6 +73,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'header', header);
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
         this, 'stages', RealmList<PrimaryStagesDB>(stages));
     RealmObjectBase.set<RealmList<SecondaryApplicantsDB>>(
@@ -228,6 +231,13 @@ class LeadApplicationDB extends _LeadApplicationDB
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  String get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String;
+  @override
+  set customerType(String value) =>
+      RealmObjectBase.set(this, 'customerType', value);
+
+  @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
       RealmObjectBase.getChanges<LeadApplicationDB>(this);
 
@@ -274,6 +284,7 @@ class LeadApplicationDB extends _LeadApplicationDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('customerType', RealmPropertyType.string),
     ]);
   }
 }
@@ -530,6 +541,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String applicantId,
     String customerId,
     bool isActive,
+    String customerType,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -539,6 +551,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'customerType', customerType);
   }
 
   SecondaryApplicantsDB._();
@@ -595,6 +608,13 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  String get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String;
+  @override
+  set customerType(String value) =>
+      RealmObjectBase.set(this, 'customerType', value);
+
+  @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
       RealmObjectBase.getChanges<SecondaryApplicantsDB>(this);
 
@@ -616,6 +636,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('customerType', RealmPropertyType.string),
     ]);
   }
 }

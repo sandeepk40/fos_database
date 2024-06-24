@@ -25,6 +25,7 @@ class CustomerDetailDB extends _CustomerDetailDB
     String emailId = "",
     String mobileNumber = "",
     String entityCode = "",
+    String customerType = "",
     Iterable<CustomerAddressesDB> customerAddresses = const [],
   }) {
     if (!_defaultsSet) {
@@ -41,6 +42,7 @@ class CustomerDetailDB extends _CustomerDetailDB
         'emailId': "",
         'mobileNumber': "",
         'entityCode': "",
+        'customerType': "",
       });
     }
     RealmObjectBase.set(this, 'customerId', customerId);
@@ -57,6 +59,7 @@ class CustomerDetailDB extends _CustomerDetailDB
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
     RealmObjectBase.set(this, 'entityCode', entityCode);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set<RealmList<CustomerAddressesDB>>(this,
         'customerAddresses', RealmList<CustomerAddressesDB>(customerAddresses));
   }
@@ -160,6 +163,13 @@ class CustomerDetailDB extends _CustomerDetailDB
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  String get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String;
+  @override
+  set customerType(String value) =>
+      RealmObjectBase.set(this, 'customerType', value);
+
+  @override
   Stream<RealmObjectChanges<CustomerDetailDB>> get changes =>
       RealmObjectBase.getChanges<CustomerDetailDB>(this);
 
@@ -190,6 +200,7 @@ class CustomerDetailDB extends _CustomerDetailDB
       SchemaProperty('mobileNumber', RealmPropertyType.string),
       SchemaProperty('entityCode', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('customerType', RealmPropertyType.string),
     ]);
   }
 }
@@ -199,8 +210,8 @@ class CustomerAddressesDB extends _CustomerAddressesDB
   static var _defaultsSet = false;
 
   CustomerAddressesDB(
-    String addressType,
     bool isActive, {
+    String addressType = "",
     String addressLine1 = "",
     String addressLine2 = "",
     String addressLine3 = "",
@@ -381,7 +392,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     RealmObjectBase.registerFactory(CustomerAddressesDB._);
     return const SchemaObject(
         ObjectType.realmObject, CustomerAddressesDB, 'CustomerAddressesDB', [
-      SchemaProperty('addressType', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('addressType', RealmPropertyType.string),
       SchemaProperty('addressLine1', RealmPropertyType.string),
       SchemaProperty('addressLine2', RealmPropertyType.string),
       SchemaProperty('addressLine3', RealmPropertyType.string),

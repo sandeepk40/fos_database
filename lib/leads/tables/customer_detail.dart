@@ -20,11 +20,11 @@ class _CustomerDetailDB {
   late String mobileNumber = "";
   late String entityCode = "";
   late bool isActive;
+  late String customerType = "";
 }
 
 @RealmModel()
 class _CustomerAddressesDB {
-  @PrimaryKey()
   late String addressType = "";
   late String addressLine1 = "";
   late String addressLine2 = "";
