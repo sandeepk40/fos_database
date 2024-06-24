@@ -127,6 +127,8 @@ class _PaymentHistoryDB {
   late double? amount;
   late String? paymentDate;
   late String? paymentMode;
+  late String? refundAmount;
+  late String? receiptHeaderKey;
   late List<_PaymentDenominationDB> denominationList;
   late String? mobileNo;
   late String? instrumentNo;

@@ -1044,6 +1044,8 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     double? amount,
     String? paymentDate,
     String? paymentMode,
+    String? refundAmount,
+    String? receiptHeaderKey,
     String? mobileNo,
     String? instrumentNo,
     String? instrumentDate,
@@ -1060,6 +1062,8 @@ class PaymentHistoryDB extends _PaymentHistoryDB
     RealmObjectBase.set(this, 'amount', amount);
     RealmObjectBase.set(this, 'paymentDate', paymentDate);
     RealmObjectBase.set(this, 'paymentMode', paymentMode);
+    RealmObjectBase.set(this, 'refundAmount', refundAmount);
+    RealmObjectBase.set(this, 'receiptHeaderKey', receiptHeaderKey);
     RealmObjectBase.set(this, 'mobileNo', mobileNo);
     RealmObjectBase.set(this, 'instrumentNo', instrumentNo);
     RealmObjectBase.set(this, 'instrumentDate', instrumentDate);
@@ -1111,6 +1115,20 @@ class PaymentHistoryDB extends _PaymentHistoryDB
   @override
   set paymentMode(String? value) =>
       RealmObjectBase.set(this, 'paymentMode', value);
+
+  @override
+  String? get refundAmount =>
+      RealmObjectBase.get<String>(this, 'refundAmount') as String?;
+  @override
+  set refundAmount(String? value) =>
+      RealmObjectBase.set(this, 'refundAmount', value);
+
+  @override
+  String? get receiptHeaderKey =>
+      RealmObjectBase.get<String>(this, 'receiptHeaderKey') as String?;
+  @override
+  set receiptHeaderKey(String? value) =>
+      RealmObjectBase.set(this, 'receiptHeaderKey', value);
 
   @override
   RealmList<PaymentDenominationDB> get denominationList =>
@@ -1192,6 +1210,9 @@ class PaymentHistoryDB extends _PaymentHistoryDB
       SchemaProperty('amount', RealmPropertyType.double, optional: true),
       SchemaProperty('paymentDate', RealmPropertyType.string, optional: true),
       SchemaProperty('paymentMode', RealmPropertyType.string, optional: true),
+      SchemaProperty('refundAmount', RealmPropertyType.string, optional: true),
+      SchemaProperty('receiptHeaderKey', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('denominationList', RealmPropertyType.object,
           linkTarget: 'PaymentDenominationDB',
           collectionType: RealmCollectionType.list),
