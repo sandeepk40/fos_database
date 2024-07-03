@@ -973,6 +973,9 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
     String period,
     String status,
     bool isMandatory,
+    String name,
+    String customerId,
+    String customerType,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'refId', refId);
@@ -980,6 +983,9 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
     RealmObjectBase.set(this, 'period', period);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
+    RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'customerId', customerId);
+    RealmObjectBase.set(this, 'customerType', customerType);
   }
 
   NoOfferDocumentDB._();
@@ -1018,6 +1024,25 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       RealmObjectBase.set(this, 'isMandatory', value);
 
   @override
+  String get name => RealmObjectBase.get<String>(this, 'name') as String;
+  @override
+  set name(String value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
+  @override
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
+
+  @override
+  String get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String;
+  @override
+  set customerType(String value) =>
+      RealmObjectBase.set(this, 'customerType', value);
+
+  @override
   RealmResults<NoOfferDataDB> get noOfferData =>
       RealmObjectBase.get<NoOfferDataDB>(this, 'noOfferData')
           as RealmResults<NoOfferDataDB>;
@@ -1045,6 +1070,9 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       SchemaProperty('period', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
+      SchemaProperty('name', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('noOfferData', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'noOfferDocList',
           collectionType: RealmCollectionType.list,
