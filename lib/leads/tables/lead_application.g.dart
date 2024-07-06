@@ -826,13 +826,11 @@ class NoOfferDataDB extends _NoOfferDataDB
     with RealmEntity, RealmObjectBase, RealmObject {
   NoOfferDataDB(
     String uniqueId, {
-    String? maxAvailAmount,
-    Iterable<NoOfferDocumentDB> noOfferDocList = const [],
+    Iterable<PersonaDocumentsDB> personaDocList = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
-    RealmObjectBase.set(this, 'maxAvailAmount', maxAvailAmount);
-    RealmObjectBase.set<RealmList<NoOfferDocumentDB>>(
-        this, 'noOfferDocList', RealmList<NoOfferDocumentDB>(noOfferDocList));
+    RealmObjectBase.set<RealmList<PersonaDocumentsDB>>(
+        this, 'personaDocList', RealmList<PersonaDocumentsDB>(personaDocList));
   }
 
   NoOfferDataDB._();
@@ -844,18 +842,11 @@ class NoOfferDataDB extends _NoOfferDataDB
   set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
 
   @override
-  String? get maxAvailAmount =>
-      RealmObjectBase.get<String>(this, 'maxAvailAmount') as String?;
+  RealmList<PersonaDocumentsDB> get personaDocList =>
+      RealmObjectBase.get<PersonaDocumentsDB>(this, 'personaDocList')
+          as RealmList<PersonaDocumentsDB>;
   @override
-  set maxAvailAmount(String? value) =>
-      RealmObjectBase.set(this, 'maxAvailAmount', value);
-
-  @override
-  RealmList<NoOfferDocumentDB> get noOfferDocList =>
-      RealmObjectBase.get<NoOfferDocumentDB>(this, 'noOfferDocList')
-          as RealmList<NoOfferDocumentDB>;
-  @override
-  set noOfferDocList(covariant RealmList<NoOfferDocumentDB> value) =>
+  set personaDocList(covariant RealmList<PersonaDocumentsDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -880,15 +871,112 @@ class NoOfferDataDB extends _NoOfferDataDB
     return const SchemaObject(
         ObjectType.realmObject, NoOfferDataDB, 'NoOfferDataDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('maxAvailAmount', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('noOfferDocList', RealmPropertyType.object,
-          linkTarget: 'NoOfferDocumentDB',
+      SchemaProperty('personaDocList', RealmPropertyType.object,
+          linkTarget: 'PersonaDocumentsDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'noOfferData',
           collectionType: RealmCollectionType.list,
           linkTarget: 'PrimaryStagesDB'),
+    ]);
+  }
+}
+
+class PersonaDocumentsDB extends _PersonaDocumentsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  PersonaDocumentsDB(
+    String uniqueId,
+    String maxAvailAmount,
+    String customerType,
+    String name,
+    String customerId, {
+    Iterable<NoOfferDocumentDB> noOfferDocList = const [],
+  }) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set(this, 'maxAvailAmount', maxAvailAmount);
+    RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'customerId', customerId);
+    RealmObjectBase.set<RealmList<NoOfferDocumentDB>>(
+        this, 'noOfferDocList', RealmList<NoOfferDocumentDB>(noOfferDocList));
+  }
+
+  PersonaDocumentsDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  String get maxAvailAmount =>
+      RealmObjectBase.get<String>(this, 'maxAvailAmount') as String;
+  @override
+  set maxAvailAmount(String value) =>
+      RealmObjectBase.set(this, 'maxAvailAmount', value);
+
+  @override
+  String get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String;
+  @override
+  set customerType(String value) =>
+      RealmObjectBase.set(this, 'customerType', value);
+
+  @override
+  String get name => RealmObjectBase.get<String>(this, 'name') as String;
+  @override
+  set name(String value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
+  @override
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
+
+  @override
+  RealmList<NoOfferDocumentDB> get noOfferDocList =>
+      RealmObjectBase.get<NoOfferDocumentDB>(this, 'noOfferDocList')
+          as RealmList<NoOfferDocumentDB>;
+  @override
+  set noOfferDocList(covariant RealmList<NoOfferDocumentDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmResults<NoOfferDataDB> get noOfferData =>
+      RealmObjectBase.get<NoOfferDataDB>(this, 'noOfferData')
+          as RealmResults<NoOfferDataDB>;
+  @override
+  set noOfferData(covariant RealmResults<NoOfferDataDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<PersonaDocumentsDB>> get changes =>
+      RealmObjectBase.getChanges<PersonaDocumentsDB>(this);
+
+  @override
+  PersonaDocumentsDB freeze() =>
+      RealmObjectBase.freezeObject<PersonaDocumentsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(PersonaDocumentsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, PersonaDocumentsDB, 'PersonaDocumentsDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('maxAvailAmount', RealmPropertyType.string),
+      SchemaProperty('customerType', RealmPropertyType.string),
+      SchemaProperty('name', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('noOfferDocList', RealmPropertyType.object,
+          linkTarget: 'NoOfferDocumentDB',
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('noOfferData', RealmPropertyType.linkingObjects,
+          linkOriginProperty: 'personaDocList',
+          collectionType: RealmCollectionType.list,
+          linkTarget: 'NoOfferDataDB'),
     ]);
   }
 }
@@ -973,9 +1061,6 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
     String period,
     String status,
     bool isMandatory,
-    String name,
-    String customerId,
-    String customerType,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'refId', refId);
@@ -983,9 +1068,6 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
     RealmObjectBase.set(this, 'period', period);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
-    RealmObjectBase.set(this, 'name', name);
-    RealmObjectBase.set(this, 'customerId', customerId);
-    RealmObjectBase.set(this, 'customerType', customerType);
   }
 
   NoOfferDocumentDB._();
@@ -1024,30 +1106,11 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       RealmObjectBase.set(this, 'isMandatory', value);
 
   @override
-  String get name => RealmObjectBase.get<String>(this, 'name') as String;
+  RealmResults<PersonaDocumentsDB> get personaDocList =>
+      RealmObjectBase.get<PersonaDocumentsDB>(this, 'personaDocList')
+          as RealmResults<PersonaDocumentsDB>;
   @override
-  set name(String value) => RealmObjectBase.set(this, 'name', value);
-
-  @override
-  String get customerId =>
-      RealmObjectBase.get<String>(this, 'customerId') as String;
-  @override
-  set customerId(String value) =>
-      RealmObjectBase.set(this, 'customerId', value);
-
-  @override
-  String get customerType =>
-      RealmObjectBase.get<String>(this, 'customerType') as String;
-  @override
-  set customerType(String value) =>
-      RealmObjectBase.set(this, 'customerType', value);
-
-  @override
-  RealmResults<NoOfferDataDB> get noOfferData =>
-      RealmObjectBase.get<NoOfferDataDB>(this, 'noOfferData')
-          as RealmResults<NoOfferDataDB>;
-  @override
-  set noOfferData(covariant RealmResults<NoOfferDataDB> value) =>
+  set personaDocList(covariant RealmResults<PersonaDocumentsDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -1070,13 +1133,10 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       SchemaProperty('period', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
-      SchemaProperty('name', RealmPropertyType.string),
-      SchemaProperty('customerId', RealmPropertyType.string),
-      SchemaProperty('customerType', RealmPropertyType.string),
-      SchemaProperty('noOfferData', RealmPropertyType.linkingObjects,
+      SchemaProperty('personaDocList', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'noOfferDocList',
           collectionType: RealmCollectionType.list,
-          linkTarget: 'NoOfferDataDB'),
+          linkTarget: 'PersonaDocumentsDB'),
     ]);
   }
 }
