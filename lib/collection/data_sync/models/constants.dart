@@ -20,4 +20,5 @@ class InboundSyncEventDBConstants {
 
 class ApiResponseDBConstants {
   static const String masterApiConfig = "master_api_config";
+  static const String claimConfigMasterApi = "claim_config_master_api";
 }
