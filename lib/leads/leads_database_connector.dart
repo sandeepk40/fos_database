@@ -202,6 +202,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DocumentsReferenceMaster.schema,
           BreStatusDB.schema,
           NoOfferDataDB.schema,
+          PersonaDocumentsDB.schema,
           NoOfferDocumentDB.schema,
           DoIssuanceDB.schema,
           FieldsListDB.schema,
