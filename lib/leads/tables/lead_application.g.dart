@@ -249,7 +249,7 @@ class LeadApplicationDB extends _LeadApplicationDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LeadApplicationDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, LeadApplicationDB, 'LeadApplicationDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('leadId', RealmPropertyType.string),
@@ -388,7 +388,7 @@ class LeadHeaderCardDB extends _LeadHeaderCardDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LeadHeaderCardDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, LeadHeaderCardDB, 'LeadHeaderCardDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('leadId', RealmPropertyType.string),
@@ -448,7 +448,7 @@ class PrimaryApplicantDB extends _PrimaryApplicantDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PrimaryApplicantDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, PrimaryApplicantDB, 'PrimaryApplicantDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('stages', RealmPropertyType.object,
@@ -516,7 +516,7 @@ class SecondaryApplicantDB extends _SecondaryApplicantDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SecondaryApplicantDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, SecondaryApplicantDB, 'SecondaryApplicantDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('coApplicants', RealmPropertyType.object,
@@ -626,7 +626,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SecondaryApplicantsDB._);
-    return const SchemaObject(ObjectType.realmObject, SecondaryApplicantsDB,
+    return SchemaObject(ObjectType.realmObject, SecondaryApplicantsDB,
         'SecondaryApplicantsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('mobileNumber', RealmPropertyType.string),
@@ -792,7 +792,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PrimaryStagesDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, PrimaryStagesDB, 'PrimaryStagesDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
@@ -877,7 +877,7 @@ class NoOfferDataDB extends _NoOfferDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(NoOfferDataDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, NoOfferDataDB, 'NoOfferDataDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('maxAvailAmount', RealmPropertyType.string,
@@ -950,7 +950,7 @@ class InsurerDataDB extends _InsurerDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(InsurerDataDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, InsurerDataDB, 'InsurerDataDB', [
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('gender', RealmPropertyType.string, optional: true),
@@ -1037,7 +1037,7 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(NoOfferDocumentDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, NoOfferDocumentDB, 'NoOfferDocumentDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('refId', RealmPropertyType.string),
@@ -1134,7 +1134,7 @@ class DisbursementDB extends _DisbursementDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DisbursementDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, DisbursementDB, 'DisbursementDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('disbursementStatus', RealmPropertyType.string),
@@ -1193,8 +1193,7 @@ class DoIssuanceDB extends _DoIssuanceDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DoIssuanceDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, DoIssuanceDB, 'DoIssuanceDB', [
+    return SchemaObject(ObjectType.realmObject, DoIssuanceDB, 'DoIssuanceDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('fieldsList', RealmPropertyType.object,
           linkTarget: 'FieldsListDB', collectionType: RealmCollectionType.list),
@@ -1311,8 +1310,7 @@ class FieldsListDB extends _FieldsListDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(FieldsListDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, FieldsListDB, 'FieldsListDB', [
+    return SchemaObject(ObjectType.realmObject, FieldsListDB, 'FieldsListDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('templateType', RealmPropertyType.string),
@@ -1529,7 +1527,7 @@ class DocumentCardDB extends _DocumentCardDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DocumentCardDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, DocumentCardDB, 'DocumentCardDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
@@ -1721,7 +1719,7 @@ class MandateDetailsDB extends _MandateDetailsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(MandateDetailsDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, MandateDetailsDB, 'MandateDetailsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
@@ -1871,7 +1869,7 @@ class TileDetailsDB extends _TileDetailsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(TileDetailsDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, TileDetailsDB, 'TileDetailsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
@@ -1965,8 +1963,7 @@ class SubOptionsDB extends _SubOptionsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SubOptionsDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, SubOptionsDB, 'SubOptionsDB', [
+    return SchemaObject(ObjectType.realmObject, SubOptionsDB, 'SubOptionsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('isEnabled', RealmPropertyType.bool),
@@ -2086,7 +2083,7 @@ class BankAccountDetailsDB extends _BankAccountDetailsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(BankAccountDetailsDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, BankAccountDetailsDB, 'BankAccountDetailsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('accountHolderName', RealmPropertyType.string),
@@ -2155,7 +2152,7 @@ class TemplateOptionDB extends _TemplateOptionDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(TemplateOptionDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, TemplateOptionDB, 'TemplateOptionDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('type', RealmPropertyType.string),
@@ -2238,7 +2235,7 @@ class LeadOfferCardsDB extends _LeadOfferCardsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LeadOfferCardsDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, LeadOfferCardsDB, 'LeadOfferCardsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('cardTemplate', RealmPropertyType.string),
@@ -2569,8 +2566,7 @@ class OfferDataDB extends _OfferDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(OfferDataDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, OfferDataDB, 'OfferDataDB', [
+    return SchemaObject(ObjectType.realmObject, OfferDataDB, 'OfferDataDB', [
       SchemaProperty('id', RealmPropertyType.objectid),
       SchemaProperty('offerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('amountSanctioned', RealmPropertyType.double),
@@ -2677,7 +2673,7 @@ class CpvDB extends _CpvDB with RealmEntity, RealmObjectBase, RealmObject {
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CpvDB._);
-    return const SchemaObject(ObjectType.realmObject, CpvDB, 'CpvDB', [
+    return SchemaObject(ObjectType.realmObject, CpvDB, 'CpvDB', [
       SchemaProperty('personas', RealmPropertyType.object,
           linkTarget: 'CpvPersonaDB', collectionType: RealmCollectionType.list),
       SchemaProperty('enableCpvProceed', RealmPropertyType.bool),
@@ -2736,8 +2732,7 @@ class CpvPersonaDB extends _CpvPersonaDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CpvPersonaDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, CpvPersonaDB, 'CpvPersonaDB', [
+    return SchemaObject(ObjectType.realmObject, CpvPersonaDB, 'CpvPersonaDB', [
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('verified', RealmPropertyType.bool),
@@ -2804,7 +2799,7 @@ class CpvStatusOutcomeDB extends _CpvStatusOutcomeDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CpvStatusOutcomeDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, CpvStatusOutcomeDB, 'CpvStatusOutcomeDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('status', RealmPropertyType.string),
@@ -2878,8 +2873,7 @@ class BreStatusDB extends _BreStatusDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(BreStatusDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, BreStatusDB, 'BreStatusDB', [
+    return SchemaObject(ObjectType.realmObject, BreStatusDB, 'BreStatusDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('subTitle', RealmPropertyType.string),
@@ -2980,8 +2974,7 @@ class SubStagesDB extends _SubStagesDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SubStagesDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, SubStagesDB, 'SubStagesDB', [
+    return SchemaObject(ObjectType.realmObject, SubStagesDB, 'SubStagesDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('isEditable', RealmPropertyType.bool),
@@ -3294,7 +3287,7 @@ class FieldsDB extends _FieldsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(FieldsDB._);
-    return const SchemaObject(ObjectType.realmObject, FieldsDB, 'FieldsDB', [
+    return SchemaObject(ObjectType.realmObject, FieldsDB, 'FieldsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('fieldTemplate', RealmPropertyType.string),
       SchemaProperty('type', RealmPropertyType.string),
@@ -3416,7 +3409,7 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(TabsDB._);
-    return const SchemaObject(ObjectType.realmObject, TabsDB, 'TabsDB', [
+    return SchemaObject(ObjectType.realmObject, TabsDB, 'TabsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('isEditable', RealmPropertyType.bool),
@@ -3496,7 +3489,7 @@ class AddOnDB extends _AddOnDB with RealmEntity, RealmObjectBase, RealmObject {
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AddOnDB._);
-    return const SchemaObject(ObjectType.realmObject, AddOnDB, 'AddOnDB', [
+    return SchemaObject(ObjectType.realmObject, AddOnDB, 'AddOnDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('type', RealmPropertyType.string),
       SchemaProperty('cost', RealmPropertyType.string),
@@ -3558,8 +3551,7 @@ class LabelModelDB extends _LabelModelDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LabelModelDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, LabelModelDB, 'LabelModelDB', [
+    return SchemaObject(ObjectType.realmObject, LabelModelDB, 'LabelModelDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('amount', RealmPropertyType.string),
@@ -3629,7 +3621,7 @@ class SalesmanPayoutDB extends _SalesmanPayoutDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SalesmanPayoutDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, SalesmanPayoutDB, 'SalesmanPayoutDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('title', RealmPropertyType.string),
@@ -3705,8 +3697,7 @@ class SalesmanDB extends _SalesmanDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SalesmanDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, SalesmanDB, 'SalesmanDB', [
+    return SchemaObject(ObjectType.realmObject, SalesmanDB, 'SalesmanDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('code', RealmPropertyType.string),
@@ -3943,8 +3934,7 @@ class TabFieldsDB extends _TabFieldsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(TabFieldsDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, TabFieldsDB, 'TabFieldsDB', [
+    return SchemaObject(ObjectType.realmObject, TabFieldsDB, 'TabFieldsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('fieldTemplate', RealmPropertyType.string),
       SchemaProperty('type', RealmPropertyType.string),
@@ -4049,7 +4039,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(NudgeHeaderDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, NudgeHeaderDB, 'NudgeHeaderDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('label', RealmPropertyType.string),
@@ -4148,8 +4138,7 @@ class DeviationsDB extends _DeviationsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DeviationsDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
+    return SchemaObject(ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
       SchemaProperty('referStatus', RealmPropertyType.string),
       SchemaProperty('deviationCode', RealmPropertyType.string),
       SchemaProperty('deviationDescription', RealmPropertyType.string),
@@ -4235,8 +4224,7 @@ class ConditionsDB extends _ConditionsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ConditionsDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, ConditionsDB, 'ConditionsDB', [
+    return SchemaObject(ObjectType.realmObject, ConditionsDB, 'ConditionsDB', [
       SchemaProperty('conditionKey', RealmPropertyType.string),
       SchemaProperty('conditionValue', RealmPropertyType.string),
       SchemaProperty('remarks', RealmPropertyType.string),

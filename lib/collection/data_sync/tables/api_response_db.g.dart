@@ -48,7 +48,7 @@ class ApiResponseDB extends _ApiResponseDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ApiResponseDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, ApiResponseDB, 'ApiResponseDB', [
       SchemaProperty('apiName', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('syncDate', RealmPropertyType.timestamp, optional: true),

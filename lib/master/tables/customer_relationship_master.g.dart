@@ -40,8 +40,8 @@ class CustomerRelationshipMasterDB extends _CustomerRelationshipMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerRelationshipMasterDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        CustomerRelationshipMasterDB, 'CustomerRelationshipMasterDB', [
+    return SchemaObject(ObjectType.realmObject, CustomerRelationshipMasterDB,
+        'CustomerRelationshipMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),

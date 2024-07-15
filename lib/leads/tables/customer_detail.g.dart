@@ -181,7 +181,7 @@ class CustomerDetailDB extends _CustomerDetailDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerDetailDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, CustomerDetailDB, 'CustomerDetailDB', [
       SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('firstName', RealmPropertyType.string),
@@ -390,7 +390,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerAddressesDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, CustomerAddressesDB, 'CustomerAddressesDB', [
       SchemaProperty('addressType', RealmPropertyType.string),
       SchemaProperty('addressLine1', RealmPropertyType.string),
