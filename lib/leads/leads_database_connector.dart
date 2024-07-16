@@ -1,3 +1,4 @@
+import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -201,6 +202,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DocumentsReferenceMaster.schema,
           BreStatusDB.schema,
           NoOfferDataDB.schema,
+          PersonaDocumentsDB.schema,
           NoOfferDocumentDB.schema,
           DoIssuanceDB.schema,
           FieldsListDB.schema,
@@ -215,7 +217,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           InsurerDataDB.schema,
           NotificationMasterDB.schema,
           CpvDB.schema,
-          CpvPersonaDB.schema
+          CpvPersonaDB.schema,
+          UploadDocumentsDataModelDB.schema,
+          
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

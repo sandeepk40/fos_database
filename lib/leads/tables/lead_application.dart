@@ -112,11 +112,24 @@ class _PrimaryStagesDB {
 class _NoOfferDataDB {
   @PrimaryKey()
   late String uniqueId;
-  late String? maxAvailAmount;
-  late List<_NoOfferDocumentDB> noOfferDocList;
 
+  late List<_PersonaDocumentsDB> personaDocList;
   @Backlink(#noOfferData)
   late Iterable<_PrimaryStagesDB> linkedStages;
+}
+@RealmModel()
+class _PersonaDocumentsDB{
+  @PrimaryKey()
+  late String uniqueId;
+
+  late String maxAvailAmount;
+  late String customerType;
+  late String name;
+  late String customerId;
+  late List<_NoOfferDocumentDB> noOfferDocList;
+
+  @Backlink(#personaDocList)
+  late Iterable<_NoOfferDataDB> noOfferData;
 }
 
 @RealmModel()
@@ -130,10 +143,12 @@ class _InsurerDataDB {
   late Iterable<_OfferDataDB> linkedOfferDataDB;
 }
 
+
 @RealmModel()
 class _NoOfferDocumentDB {
   @PrimaryKey()
   late String uniqueId;
+
   late String refId;
   late String docName;
   late String period;
@@ -141,7 +156,7 @@ class _NoOfferDocumentDB {
   late bool isMandatory;
 
   @Backlink(#noOfferDocList)
-  late Iterable<_NoOfferDataDB> noOfferData;
+  late Iterable<_PersonaDocumentsDB> personaDocList;
 }
 
 @RealmModel()
