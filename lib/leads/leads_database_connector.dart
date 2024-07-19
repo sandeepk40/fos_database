@@ -219,7 +219,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CpvDB.schema,
           CpvPersonaDB.schema,
           UploadDocumentsDataModelDB.schema,
-          
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
