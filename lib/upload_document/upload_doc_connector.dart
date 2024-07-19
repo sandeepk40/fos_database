@@ -7,9 +7,9 @@ import "../utils/core_db_util.dart";
 import "tables/upload_document_db.dart";
 
 abstract class UploadDocumentConnector with CoreDBUtil {
-  List<UploadDocumentsDataModelDB> storeAddDocsToDatabaseU(List<UploadDocumentsDataModelDB> additiondocs);
+  List<UploadDocumentsDataModelDB> storeAddDocsToDatabaseU(
+      List<UploadDocumentsDataModelDB> additiondocs);
 
-  
   List<UploadDocumentsDataModelDB> getUploadDocFromDB(String applicantID);
 
   bool deleteLocalUploadedDocsDB(String applicantID);
@@ -17,7 +17,6 @@ abstract class UploadDocumentConnector with CoreDBUtil {
 
 class UploadDocumentConnectorImpl implements UploadDocumentConnector {
   final Realm _realm;
-
 
   @override
   void close() {
@@ -32,8 +31,7 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
           DeferralDocumentsDB.schema,
           DocumentDownloadDataModelDB.schema,
         ], schemaVersion: buildNumber)) {
-    if (kDebugMode) {
-    }
+    if (kDebugMode) {}
     openRealms.add(_realm);
   }
 

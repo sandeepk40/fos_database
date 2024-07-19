@@ -12,7 +12,7 @@ class _DocumentChecklistDB {
 }
 
 @RealmModel()
-class _UploadDocumentsDataModelDB  {
+class _UploadDocumentsDataModelDB {
   late String applicantID;
   late String docReferenceId;
   late String content;
