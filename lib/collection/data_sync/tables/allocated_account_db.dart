@@ -79,6 +79,7 @@ class _AllocatedAccountDB {
   late String? srVisitReqStat;
   late DateTime? srVisitStatusDspDate;
   late DateTime? srVisitStatusExpDate;
+  late String? nachOfflineStatus;
 }
 
 @RealmModel()
