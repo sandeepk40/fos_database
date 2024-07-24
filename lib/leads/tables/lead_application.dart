@@ -117,8 +117,9 @@ class _NoOfferDataDB {
   @Backlink(#noOfferData)
   late Iterable<_PrimaryStagesDB> linkedStages;
 }
+
 @RealmModel()
-class _PersonaDocumentsDB{
+class _PersonaDocumentsDB {
   @PrimaryKey()
   late String uniqueId;
 
@@ -142,7 +143,6 @@ class _InsurerDataDB {
   @Backlink(#primaryInsurer)
   late Iterable<_OfferDataDB> linkedOfferDataDB;
 }
-
 
 @RealmModel()
 class _NoOfferDocumentDB {

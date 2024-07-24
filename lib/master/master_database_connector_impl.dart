@@ -139,24 +139,26 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  bool isMasterDataSynced() {
-    final assetsStatus = _realm.all<AssetMasterDB>().isNotEmpty;
-    if (assetsStatus == false) return assetsStatus;
-    final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
-    if (dealerStata == false) return dealerStata;
-    final dealerAssetStata = _realm.all<DealerAssetMasterDB>().isNotEmpty;
-    if (dealerAssetStata == false) return dealerAssetStata;
-    final zipTalukMaster = _realm.all<ZipCodeTalukMasterDB>().isNotEmpty;
-    if (zipTalukMaster == false) return zipTalukMaster;
+  bool isMasterDataSynced({bool checkForAssetMasterDB = false}) {
+    if (checkForAssetMasterDB) {
+      final assetsStatus = _realm.all<AssetMasterDB>().isNotEmpty;
+      if (assetsStatus == false) return assetsStatus;
+      final dealerAssetStata = _realm.all<DealerAssetMasterDB>().isNotEmpty;
+      if (dealerAssetStata == false) return dealerAssetStata;
+      final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
+      if (dealerStata == false) return dealerStata;
+      final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
+      if (salesManMaster == false) return salesManMaster;
+      final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
+      if (documentMaster == false) return documentMaster;
+      final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
+      if (addonMaster == false) return addonMaster;
+    }
     final cityDistrictStateMaster =
         _realm.all<CityDistrictStateMasterDB>().isNotEmpty;
     if (cityDistrictStateMaster == false) return cityDistrictStateMaster;
-    final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
-    if (salesManMaster == false) return salesManMaster;
-    final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
-    if (documentMaster == false) return documentMaster;
-    final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
-    if (addonMaster == false) return addonMaster;
+    final zipTalukMaster = _realm.all<ZipCodeTalukMasterDB>().isNotEmpty;
+    if (zipTalukMaster == false) return zipTalukMaster;
     return true;
   }
 
@@ -402,7 +404,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<BankMasterDB> queryBankListInBankMaster({required String neftCode}) {
     List<BankMasterDB> bankMasterData =
-    _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]).toList();
+        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]).toList();
     return bankMasterData;
   }
 

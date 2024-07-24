@@ -31,7 +31,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   Future<void> deleteDynamicMaster();
 
-  bool isMasterDataSynced();
+  bool isMasterDataSynced({bool checkForAssetMasterDB});
 
   /*List<String> queryzipcodePlaceNameInMaster({required String searchString});
 
