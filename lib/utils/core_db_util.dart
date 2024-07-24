@@ -2,6 +2,6 @@ import "package:realm/realm.dart";
 
 List<Realm> openRealms = [];
 
-mixin CoreDBUtil {
+class CoreDBUtil {
   void close() {}
 }
