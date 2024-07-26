@@ -21,6 +21,7 @@ class _CustomerDetailDB {
   late String entityCode = "";
   late bool isActive;
   late String customerType = "";
+  late String applicantId = "";
 }
 
 @RealmModel()

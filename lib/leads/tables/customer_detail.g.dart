@@ -26,6 +26,7 @@ class CustomerDetailDB extends _CustomerDetailDB
     String mobileNumber = "",
     String entityCode = "",
     String customerType = "",
+    String applicantId = "",
     Iterable<CustomerAddressesDB> customerAddresses = const [],
   }) {
     if (!_defaultsSet) {
@@ -43,6 +44,7 @@ class CustomerDetailDB extends _CustomerDetailDB
         'mobileNumber': "",
         'entityCode': "",
         'customerType': "",
+        'applicantId': "",
       });
     }
     RealmObjectBase.set(this, 'customerId', customerId);
@@ -60,6 +62,7 @@ class CustomerDetailDB extends _CustomerDetailDB
     RealmObjectBase.set(this, 'entityCode', entityCode);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set<RealmList<CustomerAddressesDB>>(this,
         'customerAddresses', RealmList<CustomerAddressesDB>(customerAddresses));
   }
@@ -170,6 +173,13 @@ class CustomerDetailDB extends _CustomerDetailDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
+  String get applicantId =>
+      RealmObjectBase.get<String>(this, 'applicantId') as String;
+  @override
+  set applicantId(String value) =>
+      RealmObjectBase.set(this, 'applicantId', value);
+
+  @override
   Stream<RealmObjectChanges<CustomerDetailDB>> get changes =>
       RealmObjectBase.getChanges<CustomerDetailDB>(this);
 
@@ -201,6 +211,7 @@ class CustomerDetailDB extends _CustomerDetailDB
       SchemaProperty('entityCode', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
+      SchemaProperty('applicantId', RealmPropertyType.string),
     ]);
   }
 }
