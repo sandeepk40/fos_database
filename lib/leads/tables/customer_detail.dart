@@ -43,4 +43,6 @@ class _CustomerAddressesDB {
   late String geoLocation = "";
 
   late bool isActive;
+  late int locationFailureRetryCount = 0;
+  late int locateOnMapRetryCount = 0;
 }

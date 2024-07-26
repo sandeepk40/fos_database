@@ -149,6 +149,13 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   LeadApplicationDB queryLeadByApplicationId(
       {required String applicationId, required customerType});
+
+  Future<void> updateCustomerAddressesRetryCountToDB(
+      {int? locationFailureRetryCount,
+      int? locateOnMapRetryCount,
+      required String leadId,
+      required String addressType,
+      required String customerId});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -827,5 +834,27 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             [applicationId, customerType])
         .toList()
         .first;
+  }
+
+  @override
+  Future<void> updateCustomerAddressesRetryCountToDB(
+      {int? locationFailureRetryCount,
+      int? locateOnMapRetryCount,
+      required String leadId,
+      required String addressType,
+      required String customerId}) async {
+    final info = _realm.find<CustomerDetailDB>(customerId);
+    if (info != null) {
+      await _realm.writeAsync(() {
+        CustomerAddressesDB? address = info.customerAddresses
+            .firstWhere((element) => addressType.contains(element.addressType));
+        if (locationFailureRetryCount != null) {
+          address.locationFailureRetryCount = locationFailureRetryCount;
+        }
+        if (locateOnMapRetryCount != null) {
+          address.locateOnMapRetryCount = locateOnMapRetryCount;
+        }
+      });
+    }
   }
 }
