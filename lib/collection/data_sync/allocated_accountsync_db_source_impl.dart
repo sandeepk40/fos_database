@@ -19,6 +19,8 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
       {required String hpaNumber,
       int? contactNumberId,
       bool? invalidContactNumberStatus,
+      int? addressId,
+      bool? invalidAddressStatus,
       String? superVisorVisitStatus});
 
   List<AllocatedAccountDB> getAllocatedAccounts(String query,
@@ -178,6 +180,8 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       {required String hpaNumber,
       int? contactNumberId,
       bool? invalidContactNumberStatus,
+      int? addressId,
+      bool? invalidAddressStatus,
       String? superVisorVisitStatus}) async {
     try {
       AllocatedAccountDB? allocatedAccountDB = findAllocatedAccount(hpaNumber);
@@ -189,8 +193,15 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
             }
           }
         }
+        if (addressId != null) {
+          for (var e in allocatedAccountDB?.contactAddressDBList ?? []) {
+            if (e.primaryBorrowerAddressId == addressId) {
+              e.invalidAddress = invalidAddressStatus;
+            }
+          }
+        }
         if (superVisorVisitStatus != null) {
-          allocatedAccountDB?.superVisorVisitStatus = superVisorVisitStatus;
+          allocatedAccountDB?.srVisitReqStat = superVisorVisitStatus;
         }
       });
       return true;

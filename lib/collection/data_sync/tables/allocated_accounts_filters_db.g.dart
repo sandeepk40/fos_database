@@ -69,7 +69,7 @@ class AllocatedAccountsFilterDB extends _AllocatedAccountsFilterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AllocatedAccountsFilterDB._);
-    return const SchemaObject(ObjectType.realmObject, AllocatedAccountsFilterDB,
+    return SchemaObject(ObjectType.realmObject, AllocatedAccountsFilterDB,
         'AllocatedAccountsFilterDB', [
       SchemaProperty('type', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('values', RealmPropertyType.string,

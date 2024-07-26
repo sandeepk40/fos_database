@@ -29,6 +29,7 @@ class _LeadApplicationDB {
 
   // Maintainable field
   late bool isActive = false;
+  late String customerType = "";
 }
 
 @RealmModel()
@@ -77,9 +78,9 @@ class _SecondaryApplicantsDB {
   late String middleName;
   late String applicantId;
   late String customerId;
-
   // Maintainable field
   late bool isActive;
+  late String customerType;
 }
 
 @RealmModel()

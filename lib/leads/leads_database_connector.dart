@@ -146,6 +146,16 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   void addNotificationInDB(List<NotificationMasterDB> notificationMasterDB);
 
   void markNotificationIsReadInDB(String notificationId, bool isRead);
+
+  LeadApplicationDB queryLeadByApplicationId(
+      {required String applicationId, required customerType});
+
+  Future<void> updateCustomerAddressesRetryCountToDB(
+      {int? locationFailureRetryCount,
+      int? locateOnMapRetryCount,
+      required String leadId,
+      required String addressType,
+      required String customerId});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -394,7 +404,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.addAll([
         GenderMasterDB("1", "MALE", "Male", true),
         GenderMasterDB("2", "FEMALE", "Female", true),
-        GenderMasterDB("3", "TRANSGENDER", "Transgender", true),
+        GenderMasterDB("3", "TRANSGENDER", "Third Gender", true),
       ], update: true);
     });
   }
@@ -814,5 +824,37 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       notificationMasterDB.isRead = isRead;
       _realm.add(notificationMasterDB, update: true);
     });
+  }
+
+  @override
+  LeadApplicationDB queryLeadByApplicationId(
+      {required String applicationId, required customerType}) {
+    return _realm
+        .query<LeadApplicationDB>("applicationId == \$0 && customerType == \$1",
+            [applicationId, customerType])
+        .toList()
+        .first;
+  }
+
+  @override
+  Future<void> updateCustomerAddressesRetryCountToDB(
+      {int? locationFailureRetryCount,
+      int? locateOnMapRetryCount,
+      required String leadId,
+      required String addressType,
+      required String customerId}) async {
+    final info = _realm.find<CustomerDetailDB>(customerId);
+    if (info != null) {
+      await _realm.writeAsync(() {
+        CustomerAddressesDB? address = info.customerAddresses
+            .firstWhere((element) => addressType.contains(element.addressType));
+        if (locationFailureRetryCount != null) {
+          address.locationFailureRetryCount = locationFailureRetryCount;
+        }
+        if (locateOnMapRetryCount != null) {
+          address.locateOnMapRetryCount = locateOnMapRetryCount;
+        }
+      });
+    }
   }
 }

@@ -40,7 +40,7 @@ class IndustryTypeMasterDB extends _IndustryTypeMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(IndustryTypeMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, IndustryTypeMasterDB, 'IndustryTypeMasterDB', [
       SchemaProperty('key', RealmPropertyType.string,
           optional: true, primaryKey: true),

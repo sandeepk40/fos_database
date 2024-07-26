@@ -41,19 +41,19 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     DateTime? followupDate,
     int? linkedLoanCount,
     bool? nonStarter,
-    String? contractStatus,
+    DateTime? srVisitStatusDspDate,
     String? entityName,
     DateTime? ptpDate,
     String? accountStatus,
+    String? srVisitReqStat,
     String? frequency,
-    bool? lastThreeMonthNoMovement,
     bool? assetClassificationNPA,
     bool? supervisorVisitNeeded,
     int? ageing,
     bool? approvedSettlement,
     int? dDay,
     bool? legalInitiated,
-    String? clusterId,
+    String? nachOfflineStatus,
     bool? nachActive,
     bool? openPTP,
     bool? monthOnBook36,
@@ -76,8 +76,12 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     bool? partiallyPaid,
     bool? thirtyPlusSixtyOnBooks,
     bool? unpaidThisMonth,
-    bool? lastTwoMonthNoMovement,
+    DateTime? srVisitStatusExpDate,
     String? vehicleRegNumber,
+    bool? lastTwoMonthNoMovement,
+    String? contractStatus,
+    bool? lastThreeMonthNoMovement,
+    String? clusterId,
     Iterable<ContactAddressListDB> contactAddressDBList = const [],
     Iterable<ContactNumberListDB> contactNumberDBList = const [],
   }) {
@@ -112,21 +116,20 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'followupDate', followupDate);
     RealmObjectBase.set(this, 'linkedLoanCount', linkedLoanCount);
     RealmObjectBase.set(this, 'nonStarter', nonStarter);
-    RealmObjectBase.set(this, 'contractStatus', contractStatus);
+    RealmObjectBase.set(this, 'srVisitStatusDspDate', srVisitStatusDspDate);
     RealmObjectBase.set(this, 'entityName', entityName);
     RealmObjectBase.set(this, 'ptpDate', ptpDate);
     RealmObjectBase.set(this, 'accountStatus', accountStatus);
-    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
+    RealmObjectBase.set(this, 'srVisitReqStat', srVisitReqStat);
     RealmObjectBase.set(this, 'frequency', frequency);
-    RealmObjectBase.set(
-        this, 'lastThreeMonthNoMovement', lastThreeMonthNoMovement);
+    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'assetClassificationNPA', assetClassificationNPA);
     RealmObjectBase.set(this, 'supervisorVisitNeeded', supervisorVisitNeeded);
     RealmObjectBase.set(this, 'ageing', ageing);
     RealmObjectBase.set(this, 'approvedSettlement', approvedSettlement);
     RealmObjectBase.set(this, 'dDay', dDay);
     RealmObjectBase.set(this, 'legalInitiated', legalInitiated);
-    RealmObjectBase.set(this, 'clusterId', clusterId);
+    RealmObjectBase.set(this, 'nachOfflineStatus', nachOfflineStatus);
     RealmObjectBase.set(this, 'nachActive', nachActive);
     RealmObjectBase.set(this, 'openPTP', openPTP);
     RealmObjectBase.set(this, 'monthOnBook36', monthOnBook36);
@@ -150,8 +153,13 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'thirtyPlusSixtyOnBooks', thirtyPlusSixtyOnBooks);
     RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
     RealmObjectBase.set(this, 'syncDate', syncDate);
-    RealmObjectBase.set(this, 'lastTwoMonthNoMovement', lastTwoMonthNoMovement);
+    RealmObjectBase.set(this, 'srVisitStatusExpDate', srVisitStatusExpDate);
     RealmObjectBase.set(this, 'vehicleRegNumber', vehicleRegNumber);
+    RealmObjectBase.set(this, 'lastTwoMonthNoMovement', lastTwoMonthNoMovement);
+    RealmObjectBase.set(this, 'contractStatus', contractStatus);
+    RealmObjectBase.set(
+        this, 'lastThreeMonthNoMovement', lastThreeMonthNoMovement);
+    RealmObjectBase.set(this, 'clusterId', clusterId);
     RealmObjectBase.set<RealmList<ContactAddressListDB>>(
         this,
         'contactAddressDBList',
@@ -378,11 +386,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set nonStarter(bool? value) => RealmObjectBase.set(this, 'nonStarter', value);
 
   @override
-  String? get contractStatus =>
-      RealmObjectBase.get<String>(this, 'contractStatus') as String?;
+  DateTime? get srVisitStatusDspDate =>
+      RealmObjectBase.get<DateTime>(this, 'srVisitStatusDspDate') as DateTime?;
   @override
-  set contractStatus(String? value) =>
-      RealmObjectBase.set(this, 'contractStatus', value);
+  set srVisitStatusDspDate(DateTime? value) =>
+      RealmObjectBase.set(this, 'srVisitStatusDspDate', value);
 
   @override
   String? get entityName =>
@@ -405,10 +413,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'accountStatus', value);
 
   @override
-  String get hpaNumber =>
-      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
+  String? get srVisitReqStat =>
+      RealmObjectBase.get<String>(this, 'srVisitReqStat') as String?;
   @override
-  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
+  set srVisitReqStat(String? value) =>
+      RealmObjectBase.set(this, 'srVisitReqStat', value);
 
   @override
   String? get frequency =>
@@ -417,11 +426,10 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set frequency(String? value) => RealmObjectBase.set(this, 'frequency', value);
 
   @override
-  bool? get lastThreeMonthNoMovement =>
-      RealmObjectBase.get<bool>(this, 'lastThreeMonthNoMovement') as bool?;
+  String get hpaNumber =>
+      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
   @override
-  set lastThreeMonthNoMovement(bool? value) =>
-      RealmObjectBase.set(this, 'lastThreeMonthNoMovement', value);
+  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
 
   @override
   bool? get assetClassificationNPA =>
@@ -462,10 +470,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'legalInitiated', value);
 
   @override
-  String? get clusterId =>
-      RealmObjectBase.get<String>(this, 'clusterId') as String?;
+  String? get nachOfflineStatus =>
+      RealmObjectBase.get<String>(this, 'nachOfflineStatus') as String?;
   @override
-  set clusterId(String? value) => RealmObjectBase.set(this, 'clusterId', value);
+  set nachOfflineStatus(String? value) =>
+      RealmObjectBase.set(this, 'nachOfflineStatus', value);
 
   @override
   bool? get nachActive =>
@@ -611,11 +620,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set syncDate(DateTime value) => RealmObjectBase.set(this, 'syncDate', value);
 
   @override
-  bool? get lastTwoMonthNoMovement =>
-      RealmObjectBase.get<bool>(this, 'lastTwoMonthNoMovement') as bool?;
+  DateTime? get srVisitStatusExpDate =>
+      RealmObjectBase.get<DateTime>(this, 'srVisitStatusExpDate') as DateTime?;
   @override
-  set lastTwoMonthNoMovement(bool? value) =>
-      RealmObjectBase.set(this, 'lastTwoMonthNoMovement', value);
+  set srVisitStatusExpDate(DateTime? value) =>
+      RealmObjectBase.set(this, 'srVisitStatusExpDate', value);
 
   @override
   String? get vehicleRegNumber =>
@@ -623,6 +632,33 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   @override
   set vehicleRegNumber(String? value) =>
       RealmObjectBase.set(this, 'vehicleRegNumber', value);
+
+  @override
+  bool? get lastTwoMonthNoMovement =>
+      RealmObjectBase.get<bool>(this, 'lastTwoMonthNoMovement') as bool?;
+  @override
+  set lastTwoMonthNoMovement(bool? value) =>
+      RealmObjectBase.set(this, 'lastTwoMonthNoMovement', value);
+
+  @override
+  String? get contractStatus =>
+      RealmObjectBase.get<String>(this, 'contractStatus') as String?;
+  @override
+  set contractStatus(String? value) =>
+      RealmObjectBase.set(this, 'contractStatus', value);
+
+  @override
+  bool? get lastThreeMonthNoMovement =>
+      RealmObjectBase.get<bool>(this, 'lastThreeMonthNoMovement') as bool?;
+  @override
+  set lastThreeMonthNoMovement(bool? value) =>
+      RealmObjectBase.set(this, 'lastThreeMonthNoMovement', value);
+
+  @override
+  String? get clusterId =>
+      RealmObjectBase.get<String>(this, 'clusterId') as String?;
+  @override
+  set clusterId(String? value) => RealmObjectBase.set(this, 'clusterId', value);
 
   @override
   Stream<RealmObjectChanges<AllocatedAccountDB>> get changes =>
@@ -636,7 +672,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AllocatedAccountDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, AllocatedAccountDB, 'AllocatedAccountDB', [
       SchemaProperty('customerEmail', RealmPropertyType.string, optional: true),
       SchemaProperty('firstName', RealmPropertyType.string, optional: true),
@@ -681,15 +717,15 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           optional: true),
       SchemaProperty('linkedLoanCount', RealmPropertyType.int, optional: true),
       SchemaProperty('nonStarter', RealmPropertyType.bool, optional: true),
-      SchemaProperty('contractStatus', RealmPropertyType.string,
+      SchemaProperty('srVisitStatusDspDate', RealmPropertyType.timestamp,
           optional: true),
       SchemaProperty('entityName', RealmPropertyType.string, optional: true),
       SchemaProperty('ptpDate', RealmPropertyType.timestamp, optional: true),
       SchemaProperty('accountStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('frequency', RealmPropertyType.string, optional: true),
-      SchemaProperty('lastThreeMonthNoMovement', RealmPropertyType.bool,
+      SchemaProperty('srVisitReqStat', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('frequency', RealmPropertyType.string, optional: true),
+      SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('assetClassificationNPA', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('supervisorVisitNeeded', RealmPropertyType.bool,
@@ -699,7 +735,8 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           optional: true),
       SchemaProperty('dDay', RealmPropertyType.int, optional: true),
       SchemaProperty('legalInitiated', RealmPropertyType.bool, optional: true),
-      SchemaProperty('clusterId', RealmPropertyType.string, optional: true),
+      SchemaProperty('nachOfflineStatus', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('nachActive', RealmPropertyType.bool, optional: true),
       SchemaProperty('openPTP', RealmPropertyType.bool, optional: true),
       SchemaProperty('monthOnBook36', RealmPropertyType.bool, optional: true),
@@ -730,10 +767,17 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           optional: true),
       SchemaProperty('unpaidThisMonth', RealmPropertyType.bool, optional: true),
       SchemaProperty('syncDate', RealmPropertyType.timestamp),
-      SchemaProperty('lastTwoMonthNoMovement', RealmPropertyType.bool,
+      SchemaProperty('srVisitStatusExpDate', RealmPropertyType.timestamp,
           optional: true),
       SchemaProperty('vehicleRegNumber', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('lastTwoMonthNoMovement', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('contractStatus', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('lastThreeMonthNoMovement', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('clusterId', RealmPropertyType.string, optional: true),
     ]);
   }
 }
@@ -812,7 +856,7 @@ class ContactNumberListDB extends _ContactNumberListDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ContactNumberListDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, ContactNumberListDB, 'ContactNumberListDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('primaryBorrowerContactNumberId', RealmPropertyType.int,
@@ -838,6 +882,8 @@ class ContactAddressListDB extends _ContactAddressListDB
     String? addressLine3,
     String? city,
     String? state,
+    String? zipCode,
+    bool? invalidAddress,
   }) {
     RealmObjectBase.set(
         this, 'primaryBorrowerAddressId', primaryBorrowerAddressId);
@@ -848,6 +894,8 @@ class ContactAddressListDB extends _ContactAddressListDB
     RealmObjectBase.set(this, 'addressLine3', addressLine3);
     RealmObjectBase.set(this, 'city', city);
     RealmObjectBase.set(this, 'state', state);
+    RealmObjectBase.set(this, 'zipCode', zipCode);
+    RealmObjectBase.set(this, 'invalidAddress', invalidAddress);
   }
 
   ContactAddressListDB._();
@@ -899,6 +947,19 @@ class ContactAddressListDB extends _ContactAddressListDB
   set state(String? value) => RealmObjectBase.set(this, 'state', value);
 
   @override
+  String? get zipCode =>
+      RealmObjectBase.get<String>(this, 'zipCode') as String?;
+  @override
+  set zipCode(String? value) => RealmObjectBase.set(this, 'zipCode', value);
+
+  @override
+  bool? get invalidAddress =>
+      RealmObjectBase.get<bool>(this, 'invalidAddress') as bool?;
+  @override
+  set invalidAddress(bool? value) =>
+      RealmObjectBase.set(this, 'invalidAddress', value);
+
+  @override
   Stream<RealmObjectChanges<ContactAddressListDB>> get changes =>
       RealmObjectBase.getChanges<ContactAddressListDB>(this);
 
@@ -910,7 +971,7 @@ class ContactAddressListDB extends _ContactAddressListDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ContactAddressListDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, ContactAddressListDB, 'ContactAddressListDB', [
       SchemaProperty('primaryBorrowerAddressId', RealmPropertyType.int,
           optional: true, primaryKey: true),
@@ -921,6 +982,8 @@ class ContactAddressListDB extends _ContactAddressListDB
       SchemaProperty('addressLine3', RealmPropertyType.string, optional: true),
       SchemaProperty('city', RealmPropertyType.string, optional: true),
       SchemaProperty('state', RealmPropertyType.string, optional: true),
+      SchemaProperty('zipCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('invalidAddress', RealmPropertyType.bool, optional: true),
     ]);
   }
 }
@@ -1016,7 +1079,7 @@ class PaymentHistoryDataDB extends _PaymentHistoryDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PaymentHistoryDataDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, PaymentHistoryDataDB, 'PaymentHistoryDataDB', [
       SchemaProperty('hpaNo', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -1202,7 +1265,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PaymentHistoryDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, PaymentHistoryDB, 'PaymentHistoryDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('receiptNo', RealmPropertyType.string, optional: true),
@@ -1282,7 +1345,7 @@ class PaymentDenominationDB extends _PaymentDenominationDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PaymentDenominationDB._);
-    return const SchemaObject(ObjectType.realmObject, PaymentDenominationDB,
+    return SchemaObject(ObjectType.realmObject, PaymentDenominationDB,
         'PaymentDenominationDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('denominationValue', RealmPropertyType.string,
@@ -1346,8 +1409,8 @@ class PaymentTransactionDetailDB extends _PaymentTransactionDetailDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PaymentTransactionDetailDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        PaymentTransactionDetailDB, 'PaymentTransactionDetailDB', [
+    return SchemaObject(ObjectType.realmObject, PaymentTransactionDetailDB,
+        'PaymentTransactionDetailDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('transactionType', RealmPropertyType.string,
           optional: true),
@@ -1402,7 +1465,7 @@ class LoanDetailsDB extends _LoanDetailsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LoanDetailsDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, LoanDetailsDB, 'LoanDetailsDB', [
       SchemaProperty('hpaNo', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -1468,7 +1531,7 @@ class VehicleDetailsDB extends _VehicleDetailsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(VehicleDetailsDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, VehicleDetailsDB, 'VehicleDetailsDB', [
       SchemaProperty('hpaNo', RealmPropertyType.string,
           optional: true, primaryKey: true),

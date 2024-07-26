@@ -76,6 +76,10 @@ class _AllocatedAccountDB {
   late _VehicleDetailsDB? vehicleDetails;
   late bool? is3BrokenPTP;
   late int? linkedLoanCount;
+  late String? srVisitReqStat;
+  late DateTime? srVisitStatusDspDate;
+  late DateTime? srVisitStatusExpDate;
+  late String? nachOfflineStatus;
 }
 
 @RealmModel()
@@ -101,6 +105,8 @@ class _ContactAddressListDB {
   late String? addressLine3;
   late String? city;
   late String? state;
+  late String? zipCode;
+  late bool? invalidAddress;
 }
 
 @RealmModel()
