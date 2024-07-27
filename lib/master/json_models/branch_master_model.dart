@@ -1,6 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
 
-import "../tables/bank_master.dart";
 import "../tables/branch_master.dart";
 
 part "branch_master_model.g.dart";
