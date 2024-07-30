@@ -494,6 +494,8 @@ class _TabsDB {
   late String title;
   late bool isEditable;
   late String jsonKey;
+  late String? applicantId;
+  late String? customerId;
   late List<_TabFieldsDB> tabFields;
 
   @Backlink(#tabs)
