@@ -3721,6 +3721,8 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
     String title,
     bool isEditable,
     String jsonKey,
+    String? applicantId,
+    String? customerId,
     bool isActive, {
     Iterable<TabFieldsDB> tabFields = const [],
   }) {
@@ -3728,6 +3730,8 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'isEditable', isEditable);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
+    RealmObjectBase.set(this, 'applicantId', applicantId);
+    RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<TabFieldsDB>>(
         this, 'tabFields', RealmList<TabFieldsDB>(tabFields));
@@ -3759,6 +3763,20 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
 
   @override
   set jsonKey(String value) => RealmObjectBase.set(this, 'jsonKey', value);
+
+  @override
+  String? get applicantId =>
+      RealmObjectBase.get<String>(this, 'applicantId') as String?;
+  @override
+  set applicantId(String? value) =>
+      RealmObjectBase.set(this, 'applicantId', value);
+
+  @override
+  String? get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String?;
+  @override
+  set customerId(String? value) =>
+      RealmObjectBase.set(this, 'customerId', value);
 
   @override
   RealmList<TabFieldsDB> get tabFields =>
@@ -3801,6 +3819,8 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('isEditable', RealmPropertyType.bool),
       SchemaProperty('jsonKey', RealmPropertyType.string),
+      SchemaProperty('applicantId', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerId', RealmPropertyType.string, optional: true),
       SchemaProperty('tabFields', RealmPropertyType.object,
           linkTarget: 'TabFieldsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('isActive', RealmPropertyType.bool),
