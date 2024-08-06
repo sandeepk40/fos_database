@@ -30,6 +30,7 @@ import "tables/secondary_lead_source_master.dart";
 
 abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
+  void storeFieldsToDatabase(List<FieldsDB> leads);
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
@@ -232,6 +233,17 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
+  void storeFieldsToDatabase(List<FieldsDB> field) {
+    //_markAllRecordsAsInActive();
+    _realm.write(() {
+      _realm.addAll(field, update: true);
+    });
+    //_removeAllInActiveRecords();
+    // Query all Fields List
+    // return queryAllFieldsByUniqueId(field.first.uniqueId);
+  }
+
+  @override
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads) {
     _markAllRecordsAsInActive();
     _realm.write(() {
@@ -270,6 +282,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   List<LeadInfoDB> queryAllLeads() {
     final allLeads = _realm.all<LeadInfoDB>();
     return allLeads.toList();
+  }
+
+  List<FieldsDB> queryAllFieldsByUniqueId(String uniqueId) {
+    final allFields = _realm.query<FieldsDB>("uniqueId == \$0)", [uniqueId]);
+    return allFields.toList();
   }
 
   @override
