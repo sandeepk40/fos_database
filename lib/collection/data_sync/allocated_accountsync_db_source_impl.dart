@@ -9,6 +9,9 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
 
+  Future<Map<String, dynamic>> storeAllocatedAccountsNew(
+      List<AllocatedAccountDB> accounts);
+
   Future<bool> clearAllocatedAccountsOldThan(DateTime date);
 
   Future<bool> addAddressAllocatedAccount(
@@ -100,6 +103,77 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     } catch (err) {
       return false;
     }
+  }
+
+  @override
+  Future<Map<String, dynamic>> storeAllocatedAccountsNew(
+      List<AllocatedAccountDB> accounts) async {
+    Map<String, dynamic> map = {};
+    if (accounts.isEmpty) {
+      map["hasData"] = false;
+      return map;
+    }
+    try {
+      await _clearAllocatedAccountsNestedDBNew(
+          accounts.map((e) => e.hpaNumber).toList());
+      await _realm.writeAsync(() {
+        _realm.addAll(accounts, update: true);
+      });
+      map["hasData"] = true;
+      return map;
+    } catch (err) {
+      map["hasData"] = false;
+      map["error"] = err;
+      return map;
+    }
+  }
+
+  //TODO:- Removed clearAllocatedAccountsNestedDB and replace it with clearAllocatedAccountsNestedDBNew
+  Future<bool> _clearAllocatedAccountsNestedDBNew(
+      List<String> hpaNumbers) async {
+    for (var hpaNumber in hpaNumbers) {
+      final allocatedAccount = _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (allocatedAccount == null) {
+        continue;
+      }
+      var contactNumberDBList = allocatedAccount.contactNumberDBList;
+      var contactAddressDBList = allocatedAccount.contactAddressDBList;
+      if (contactNumberDBList.isNotEmpty || contactAddressDBList.isNotEmpty) {
+        await _realm.writeAsync(() {
+          _realm.deleteMany(contactNumberDBList);
+          _realm.deleteMany(contactAddressDBList);
+        });
+      }
+      var paymentHistoryDataDB = allocatedAccount.paymentHistoryDataDB;
+      if (paymentHistoryDataDB != null) {
+        for (var paymentHistoryDB
+            in paymentHistoryDataDB.paymentHistory.toList()) {
+          await _realm.writeAsync(() {
+            _realm.deleteMany(paymentHistoryDB.denominationList);
+            _realm.deleteMany(paymentHistoryDB.transactionDetails);
+            _realm.delete(paymentHistoryDB);
+          });
+        }
+        await _realm.writeAsync(() {
+          _realm.delete(paymentHistoryDataDB);
+        });
+      } else {
+        // new records or no paymentHistoryData
+      }
+      var loanDetailsDataDb = allocatedAccount.loanDetails;
+      if (loanDetailsDataDb != null) {
+        await _realm.writeAsync(() {
+          _realm.delete(loanDetailsDataDb);
+        });
+      }
+      var vehicleDetailsDataDb = allocatedAccount.vehicleDetails;
+      if (vehicleDetailsDataDb != null) {
+        await _realm.writeAsync(() {
+          _realm.delete(vehicleDetailsDataDb);
+        });
+      }
+    }
+    return true;
   }
 
   Future<bool> _clearAllocatedAccountsNestedDB(List<String> hpaNumbers) async {
