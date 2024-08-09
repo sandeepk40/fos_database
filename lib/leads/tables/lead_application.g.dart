@@ -3007,11 +3007,13 @@ class CpvPersonaDB extends _CpvPersonaDB
     String customerId,
     bool verified,
     bool isActive,
+    bool verifiedOneAddress,
   ) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'verified', verified);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'verifiedOneAddress', verifiedOneAddress);
   }
 
   CpvPersonaDB._();
@@ -3043,6 +3045,14 @@ class CpvPersonaDB extends _CpvPersonaDB
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  bool get verifiedOneAddress =>
+      RealmObjectBase.get<bool>(this, 'verifiedOneAddress') as bool;
+
+  @override
+  set verifiedOneAddress(bool value) =>
+      RealmObjectBase.set(this, 'verifiedOneAddress', value);
+
+  @override
   Stream<RealmObjectChanges<CpvPersonaDB>> get changes =>
       RealmObjectBase.getChanges<CpvPersonaDB>(this);
 
@@ -3059,6 +3069,7 @@ class CpvPersonaDB extends _CpvPersonaDB
       SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('verified', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('verifiedOneAddress', RealmPropertyType.bool),
     ]);
   }
 }
