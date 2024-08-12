@@ -3006,11 +3006,14 @@ class CpvPersonaDB extends _CpvPersonaDB
     String name,
     String customerId,
     bool verified,
+    bool verifiedAtleastOneAddress,
     bool isActive,
   ) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'verified', verified);
+    RealmObjectBase.set(
+        this, 'verifiedAtleastOneAddress', verifiedAtleastOneAddress);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -3018,27 +3021,30 @@ class CpvPersonaDB extends _CpvPersonaDB
 
   @override
   String get name => RealmObjectBase.get<String>(this, 'name') as String;
-
   @override
   set name(String value) => RealmObjectBase.set(this, 'name', value);
 
   @override
   String get customerId =>
       RealmObjectBase.get<String>(this, 'customerId') as String;
-
   @override
   set customerId(String value) =>
       RealmObjectBase.set(this, 'customerId', value);
 
   @override
   bool get verified => RealmObjectBase.get<bool>(this, 'verified') as bool;
-
   @override
   set verified(bool value) => RealmObjectBase.set(this, 'verified', value);
 
   @override
-  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  bool get verifiedAtleastOneAddress =>
+      RealmObjectBase.get<bool>(this, 'verifiedAtleastOneAddress') as bool;
+  @override
+  set verifiedAtleastOneAddress(bool value) =>
+      RealmObjectBase.set(this, 'verifiedAtleastOneAddress', value);
 
+  @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
@@ -3051,13 +3057,14 @@ class CpvPersonaDB extends _CpvPersonaDB
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
-
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CpvPersonaDB._);
-    return SchemaObject(ObjectType.realmObject, CpvPersonaDB, 'CpvPersonaDB', [
+    return const SchemaObject(
+        ObjectType.realmObject, CpvPersonaDB, 'CpvPersonaDB', [
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('verified', RealmPropertyType.bool),
+      SchemaProperty('verifiedAtleastOneAddress', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
