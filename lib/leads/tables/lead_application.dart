@@ -399,7 +399,7 @@ class _CpvPersonaDB {
   @PrimaryKey()
   late String customerId;
   late bool verified;
-  late bool verifiedOneAddress;
+  late bool verifiedAtleastOneAddress;
   late bool isActive;
 }
 
