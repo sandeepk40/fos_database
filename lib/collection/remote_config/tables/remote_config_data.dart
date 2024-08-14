@@ -15,5 +15,5 @@ class _RemoteConfigData {
   late bool? fosAppMaintanceMode;
   late bool? enableRootDetection;
   late bool? enableDaemonApp;
-  late num? demonAppVersion;
+  late int? demonAppVersion;
 }

@@ -19,7 +19,7 @@ class RemoteConfigData extends _RemoteConfigData
     bool? fosAppMaintanceMode,
     bool? enableRootDetection,
     bool? enableDaemonApp,
-    num? demonAppVersion,
+    int? demonAppVersion,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'forceUpdateTitle', forceUpdateTitle);
@@ -105,10 +105,10 @@ class RemoteConfigData extends _RemoteConfigData
       RealmObjectBase.set(this, 'enableDaemonApp', value);
 
   @override
-  num? get demonAppVersion =>
-      RealmObjectBase.get<num>(this, 'demonAppVersion') as num?;
+  int? get demonAppVersion =>
+      RealmObjectBase.get<int>(this, 'demonAppVersion') as int?;
   @override
-  set demonAppVersion(num? value) =>
+  set demonAppVersion(int? value) =>
       RealmObjectBase.set(this, 'demonAppVersion', value);
 
   @override
@@ -140,7 +140,7 @@ class RemoteConfigData extends _RemoteConfigData
       SchemaProperty('enableRootDetection', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('enableDaemonApp', RealmPropertyType.bool, optional: true),
-      SchemaProperty('demonAppVersion', RealmPropertyType.double,
+      SchemaProperty('demonAppVersion', RealmPropertyType.int,
           optional: true),
     ]);
   }
