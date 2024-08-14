@@ -140,8 +140,7 @@ class RemoteConfigData extends _RemoteConfigData
       SchemaProperty('enableRootDetection', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('enableDaemonApp', RealmPropertyType.bool, optional: true),
-      SchemaProperty('demonAppVersion', RealmPropertyType.int,
-          optional: true),
+      SchemaProperty('demonAppVersion', RealmPropertyType.int, optional: true),
     ]);
   }
 }
