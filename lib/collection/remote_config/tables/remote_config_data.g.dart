@@ -118,6 +118,11 @@ class RemoteConfigData extends _RemoteConfigData
   set demonAppVersion(int? value) =>
       RealmObjectBase.set(this, 'demonAppVersion', value);
 
+  bool? get enableDaemonApp =>
+      RealmObjectBase.get<bool>(this, 'enableDaemonApp') as bool?;
+  @override
+  set enableDaemonApp(bool? value) =>
+      RealmObjectBase.set(this, 'enableDaemonApp', value);
   @override
   Stream<RealmObjectChanges<RemoteConfigData>> get changes =>
       RealmObjectBase.getChanges<RemoteConfigData>(this);
