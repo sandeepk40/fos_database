@@ -97,6 +97,13 @@ class RemoteConfigData extends _RemoteConfigData
   set enableRootDetection(bool? value) =>
       RealmObjectBase.set(this, 'enableRootDetection', value);
 
+  // @override
+  // bool? get enableDaemonApp =>
+  //     RealmObjectBase.get<bool>(this, 'enableDaemonApp') as bool?;
+  // @override
+  // set enableDaemonApp(bool? value) =>
+  //     RealmObjectBase.set(this, 'enableDaemonApp', value);
+
   @override
   bool? get enableDaemonApp =>
       RealmObjectBase.get<bool>(this, 'enableDaemonApp') as bool?;
