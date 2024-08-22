@@ -11,30 +11,30 @@ class LeadApplicationDB extends _LeadApplicationDB
   static var _defaultsSet = false;
 
   LeadApplicationDB(
-      String uniqueId, {
-        String leadId = "",
-        String sapCode = "",
-        String mobileNumber = "",
-        String firstName = "",
-        String lastName = "",
-        String middleName = "",
-        int createdAt = 0,
-        int updatedAt = 0,
-        String customerUUID = "",
-        String? branch,
-        String applicationId = "",
-        String applicantId = "",
-        String? currentApplicationStatus = "",
-        String? caseHistoryPath,
-        LeadHeaderCardDB? header,
-        bool isNewOfferRequired = false,
-        bool isActive = false,
-        String customerType = "",
-        Iterable<PrimaryStagesDB> stages = const [],
-        Iterable<SecondaryApplicantsDB> coApplicants = const [],
-        Iterable<SecondaryApplicantsDB> guarantors = const [],
-        Iterable<NudgeHeaderDB> nudgeHeader = const [],
-      }) {
+    String uniqueId, {
+    String leadId = "",
+    String sapCode = "",
+    String mobileNumber = "",
+    String firstName = "",
+    String lastName = "",
+    String middleName = "",
+    int createdAt = 0,
+    int updatedAt = 0,
+    String customerUUID = "",
+    String? branch,
+    String applicationId = "",
+    String applicantId = "",
+    String? currentApplicationStatus = "",
+    String? caseHistoryPath,
+    LeadHeaderCardDB? header,
+    bool isNewOfferRequired = false,
+    bool isActive = false,
+    String customerType = "",
+    Iterable<PrimaryStagesDB> stages = const [],
+    Iterable<SecondaryApplicantsDB> coApplicants = const [],
+    Iterable<SecondaryApplicantsDB> guarantors = const [],
+    Iterable<NudgeHeaderDB> nudgeHeader = const [],
+  }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadApplicationDB>({
         'leadId': "",
@@ -89,26 +89,22 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   String get uniqueId =>
       RealmObjectBase.get<String>(this, 'uniqueId') as String;
-
   @override
   set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
 
   @override
   String get leadId => RealmObjectBase.get<String>(this, 'leadId') as String;
-
   @override
   set leadId(String value) => RealmObjectBase.set(this, 'leadId', value);
 
   @override
   String get sapCode => RealmObjectBase.get<String>(this, 'sapCode') as String;
-
   @override
   set sapCode(String value) => RealmObjectBase.set(this, 'sapCode', value);
 
   @override
   String get mobileNumber =>
       RealmObjectBase.get<String>(this, 'mobileNumber') as String;
-
   @override
   set mobileNumber(String value) =>
       RealmObjectBase.set(this, 'mobileNumber', value);
@@ -116,55 +112,47 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   String get firstName =>
       RealmObjectBase.get<String>(this, 'firstName') as String;
-
   @override
   set firstName(String value) => RealmObjectBase.set(this, 'firstName', value);
 
   @override
   String get lastName =>
       RealmObjectBase.get<String>(this, 'lastName') as String;
-
   @override
   set lastName(String value) => RealmObjectBase.set(this, 'lastName', value);
 
   @override
   String get middleName =>
       RealmObjectBase.get<String>(this, 'middleName') as String;
-
   @override
   set middleName(String value) =>
       RealmObjectBase.set(this, 'middleName', value);
 
   @override
   int get createdAt => RealmObjectBase.get<int>(this, 'createdAt') as int;
-
   @override
   set createdAt(int value) => RealmObjectBase.set(this, 'createdAt', value);
 
   @override
   int get updatedAt => RealmObjectBase.get<int>(this, 'updatedAt') as int;
-
   @override
   set updatedAt(int value) => RealmObjectBase.set(this, 'updatedAt', value);
 
   @override
   String get customerUUID =>
       RealmObjectBase.get<String>(this, 'customerUUID') as String;
-
   @override
   set customerUUID(String value) =>
       RealmObjectBase.set(this, 'customerUUID', value);
 
   @override
   String? get branch => RealmObjectBase.get<String>(this, 'branch') as String?;
-
   @override
   set branch(String? value) => RealmObjectBase.set(this, 'branch', value);
 
   @override
   String get applicationId =>
       RealmObjectBase.get<String>(this, 'applicationId') as String;
-
   @override
   set applicationId(String value) =>
       RealmObjectBase.set(this, 'applicationId', value);
@@ -172,7 +160,6 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   String get applicantId =>
       RealmObjectBase.get<String>(this, 'applicantId') as String;
-
   @override
   set applicantId(String value) =>
       RealmObjectBase.set(this, 'applicantId', value);
@@ -194,7 +181,7 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   LeadHeaderCardDB? get header =>
       RealmObjectBase.get<LeadHeaderCardDB>(this, 'header')
-      as LeadHeaderCardDB?;
+          as LeadHeaderCardDB?;
   @override
   set header(covariant LeadHeaderCardDB? value) =>
       RealmObjectBase.set(this, 'header', value);
@@ -202,7 +189,7 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   RealmList<PrimaryStagesDB> get stages =>
       RealmObjectBase.get<PrimaryStagesDB>(this, 'stages')
-      as RealmList<PrimaryStagesDB>;
+          as RealmList<PrimaryStagesDB>;
   @override
   set stages(covariant RealmList<PrimaryStagesDB> value) =>
       throw RealmUnsupportedSetError();
@@ -210,7 +197,7 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   RealmList<SecondaryApplicantsDB> get coApplicants =>
       RealmObjectBase.get<SecondaryApplicantsDB>(this, 'coApplicants')
-      as RealmList<SecondaryApplicantsDB>;
+          as RealmList<SecondaryApplicantsDB>;
   @override
   set coApplicants(covariant RealmList<SecondaryApplicantsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -218,7 +205,7 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   RealmList<SecondaryApplicantsDB> get guarantors =>
       RealmObjectBase.get<SecondaryApplicantsDB>(this, 'guarantors')
-      as RealmList<SecondaryApplicantsDB>;
+          as RealmList<SecondaryApplicantsDB>;
   @override
   set guarantors(covariant RealmList<SecondaryApplicantsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -226,7 +213,7 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   RealmList<NudgeHeaderDB> get nudgeHeader =>
       RealmObjectBase.get<NudgeHeaderDB>(this, 'nudgeHeader')
-      as RealmList<NudgeHeaderDB>;
+          as RealmList<NudgeHeaderDB>;
   @override
   set nudgeHeader(covariant RealmList<NudgeHeaderDB> value) =>
       throw RealmUnsupportedSetError();
@@ -307,15 +294,15 @@ class LeadHeaderCardDB extends _LeadHeaderCardDB
   static var _defaultsSet = false;
 
   LeadHeaderCardDB(
-      String uniqueId, {
-        String leadId = "",
-        String fullName = "",
-        String mobileNumber = "",
-        String androidTellUri = "",
-        String iOSTellUri = "",
-        String whatsAppUri = "",
-        bool isActive = false,
-      }) {
+    String uniqueId, {
+    String leadId = "",
+    String fullName = "",
+    String mobileNumber = "",
+    String androidTellUri = "",
+    String iOSTellUri = "",
+    String whatsAppUri = "",
+    bool isActive = false,
+  }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadHeaderCardDB>({
         'leadId': "",
@@ -418,10 +405,10 @@ class LeadHeaderCardDB extends _LeadHeaderCardDB
 class PrimaryApplicantDB extends _PrimaryApplicantDB
     with RealmEntity, RealmObjectBase, RealmObject {
   PrimaryApplicantDB(
-      String uniqueId,
-      bool isActive, {
-        Iterable<PrimaryStagesDB> stages = const [],
-      }) {
+    String uniqueId,
+    bool isActive, {
+    Iterable<PrimaryStagesDB> stages = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
@@ -439,7 +426,7 @@ class PrimaryApplicantDB extends _PrimaryApplicantDB
   @override
   RealmList<PrimaryStagesDB> get stages =>
       RealmObjectBase.get<PrimaryStagesDB>(this, 'stages')
-      as RealmList<PrimaryStagesDB>;
+          as RealmList<PrimaryStagesDB>;
   @override
   set stages(covariant RealmList<PrimaryStagesDB> value) =>
       throw RealmUnsupportedSetError();
@@ -475,11 +462,11 @@ class PrimaryApplicantDB extends _PrimaryApplicantDB
 class SecondaryApplicantDB extends _SecondaryApplicantDB
     with RealmEntity, RealmObjectBase, RealmObject {
   SecondaryApplicantDB(
-      String uniqueId,
-      bool isActive, {
-        Iterable<SecondaryApplicantsDB> coApplicants = const [],
-        Iterable<SecondaryApplicantsDB> guarantors = const [],
-      }) {
+    String uniqueId,
+    bool isActive, {
+    Iterable<SecondaryApplicantsDB> coApplicants = const [],
+    Iterable<SecondaryApplicantsDB> guarantors = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<SecondaryApplicantsDB>>(
@@ -499,7 +486,7 @@ class SecondaryApplicantDB extends _SecondaryApplicantDB
   @override
   RealmList<SecondaryApplicantsDB> get coApplicants =>
       RealmObjectBase.get<SecondaryApplicantsDB>(this, 'coApplicants')
-      as RealmList<SecondaryApplicantsDB>;
+          as RealmList<SecondaryApplicantsDB>;
   @override
   set coApplicants(covariant RealmList<SecondaryApplicantsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -507,7 +494,7 @@ class SecondaryApplicantDB extends _SecondaryApplicantDB
   @override
   RealmList<SecondaryApplicantsDB> get guarantors =>
       RealmObjectBase.get<SecondaryApplicantsDB>(this, 'guarantors')
-      as RealmList<SecondaryApplicantsDB>;
+          as RealmList<SecondaryApplicantsDB>;
   @override
   set guarantors(covariant RealmList<SecondaryApplicantsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -546,16 +533,16 @@ class SecondaryApplicantDB extends _SecondaryApplicantDB
 class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   SecondaryApplicantsDB(
-      String uniqueId,
-      String mobileNumber,
-      String firstName,
-      String lastName,
-      String middleName,
-      String applicantId,
-      String customerId,
-      bool isActive,
-      String customerType,
-      ) {
+    String uniqueId,
+    String mobileNumber,
+    String firstName,
+    String lastName,
+    String middleName,
+    String applicantId,
+    String customerId,
+    bool isActive,
+    String customerType,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
     RealmObjectBase.set(this, 'firstName', firstName);
@@ -641,37 +628,37 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.registerFactory(SecondaryApplicantsDB._);
     return const SchemaObject(ObjectType.realmObject, SecondaryApplicantsDB,
         'SecondaryApplicantsDB', [
-          SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
-          SchemaProperty('mobileNumber', RealmPropertyType.string),
-          SchemaProperty('firstName', RealmPropertyType.string),
-          SchemaProperty('lastName', RealmPropertyType.string),
-          SchemaProperty('middleName', RealmPropertyType.string),
-          SchemaProperty('applicantId', RealmPropertyType.string),
-          SchemaProperty('customerId', RealmPropertyType.string),
-          SchemaProperty('isActive', RealmPropertyType.bool),
-          SchemaProperty('customerType', RealmPropertyType.string),
-        ]);
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('mobileNumber', RealmPropertyType.string),
+      SchemaProperty('firstName', RealmPropertyType.string),
+      SchemaProperty('lastName', RealmPropertyType.string),
+      SchemaProperty('middleName', RealmPropertyType.string),
+      SchemaProperty('applicantId', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('customerType', RealmPropertyType.string),
+    ]);
   }
 }
 
 class PrimaryStagesDB extends _PrimaryStagesDB
     with RealmEntity, RealmObjectBase, RealmObject {
   PrimaryStagesDB(
-      String uniqueId,
-      String title,
-      String subTitle,
-      bool redirectToDocUploadPage,
-      String stepperSubTitle,
-      String iconTemplate,
-      String status,
-      bool isActive, {
-        BreStatusDB? breStatus,
-        NoOfferDataDB? noOfferData,
-        LeadOfferCardsDB? offerPageStages,
-        DisbursementDB? disbursement,
-        DoIssuanceDB? doIssuance,
-        Iterable<SubStagesDB> subStages = const [],
-      }) {
+    String uniqueId,
+    String title,
+    String subTitle,
+    bool redirectToDocUploadPage,
+    String stepperSubTitle,
+    String iconTemplate,
+    String status,
+    bool isActive, {
+    BreStatusDB? breStatus,
+    NoOfferDataDB? noOfferData,
+    LeadOfferCardsDB? offerPageStages,
+    DisbursementDB? disbursement,
+    DoIssuanceDB? doIssuance,
+    Iterable<SubStagesDB> subStages = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
@@ -752,7 +739,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   @override
   RealmList<SubStagesDB> get subStages =>
       RealmObjectBase.get<SubStagesDB>(this, 'subStages')
-      as RealmList<SubStagesDB>;
+          as RealmList<SubStagesDB>;
   @override
   set subStages(covariant RealmList<SubStagesDB> value) =>
       throw RealmUnsupportedSetError();
@@ -760,7 +747,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   @override
   LeadOfferCardsDB? get offerPageStages =>
       RealmObjectBase.get<LeadOfferCardsDB>(this, 'offerPageStages')
-      as LeadOfferCardsDB?;
+          as LeadOfferCardsDB?;
   @override
   set offerPageStages(covariant LeadOfferCardsDB? value) =>
       RealmObjectBase.set(this, 'offerPageStages', value);
@@ -768,7 +755,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   @override
   DisbursementDB? get disbursement =>
       RealmObjectBase.get<DisbursementDB>(this, 'disbursement')
-      as DisbursementDB?;
+          as DisbursementDB?;
   @override
   set disbursement(covariant DisbursementDB? value) =>
       RealmObjectBase.set(this, 'disbursement', value);
@@ -788,7 +775,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant =>
       RealmObjectBase.get<PrimaryApplicantDB>(this, 'linkedApplicant')
-      as RealmResults<PrimaryApplicantDB>;
+          as RealmResults<PrimaryApplicantDB>;
   @override
   set linkedApplicant(covariant RealmResults<PrimaryApplicantDB> value) =>
       throw RealmUnsupportedSetError();
@@ -838,10 +825,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
 class NoOfferDataDB extends _NoOfferDataDB
     with RealmEntity, RealmObjectBase, RealmObject {
   NoOfferDataDB(
-      String uniqueId, {
-        String? maxAvailAmount,
-        Iterable<NoOfferDocumentDB> noOfferDocList = const [],
-      }) {
+    String uniqueId, {
+    String? maxAvailAmount,
+    Iterable<NoOfferDocumentDB> noOfferDocList = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'maxAvailAmount', maxAvailAmount);
     RealmObjectBase.set<RealmList<NoOfferDocumentDB>>(
@@ -866,7 +853,7 @@ class NoOfferDataDB extends _NoOfferDataDB
   @override
   RealmList<NoOfferDocumentDB> get noOfferDocList =>
       RealmObjectBase.get<NoOfferDocumentDB>(this, 'noOfferDocList')
-      as RealmList<NoOfferDocumentDB>;
+          as RealmList<NoOfferDocumentDB>;
   @override
   set noOfferDocList(covariant RealmList<NoOfferDocumentDB> value) =>
       throw RealmUnsupportedSetError();
@@ -874,7 +861,7 @@ class NoOfferDataDB extends _NoOfferDataDB
   @override
   RealmResults<PrimaryStagesDB> get linkedStages =>
       RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
-      as RealmResults<PrimaryStagesDB>;
+          as RealmResults<PrimaryStagesDB>;
   @override
   set linkedStages(covariant RealmResults<PrimaryStagesDB> value) =>
       throw RealmUnsupportedSetError();
@@ -947,7 +934,7 @@ class InsurerDataDB extends _InsurerDataDB
   @override
   RealmResults<OfferDataDB> get linkedOfferDataDB =>
       RealmObjectBase.get<OfferDataDB>(this, 'linkedOfferDataDB')
-      as RealmResults<OfferDataDB>;
+          as RealmResults<OfferDataDB>;
   @override
   set linkedOfferDataDB(covariant RealmResults<OfferDataDB> value) =>
       throw RealmUnsupportedSetError();
@@ -963,7 +950,7 @@ class InsurerDataDB extends _InsurerDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(InsurerDataDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, InsurerDataDB, 'InsurerDataDB', [
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('gender', RealmPropertyType.string, optional: true),
@@ -980,13 +967,13 @@ class InsurerDataDB extends _InsurerDataDB
 class NoOfferDocumentDB extends _NoOfferDocumentDB
     with RealmEntity, RealmObjectBase, RealmObject {
   NoOfferDocumentDB(
-      String uniqueId,
-      String refId,
-      String docName,
-      String period,
-      String status,
-      bool isMandatory,
-      ) {
+    String uniqueId,
+    String refId,
+    String docName,
+    String period,
+    String status,
+    bool isMandatory,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'refId', refId);
     RealmObjectBase.set(this, 'docName', docName);
@@ -1033,7 +1020,7 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
   @override
   RealmResults<NoOfferDataDB> get noOfferData =>
       RealmObjectBase.get<NoOfferDataDB>(this, 'noOfferData')
-      as RealmResults<NoOfferDataDB>;
+          as RealmResults<NoOfferDataDB>;
   @override
   set noOfferData(covariant RealmResults<NoOfferDataDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1048,10 +1035,9 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
-
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(NoOfferDocumentDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, NoOfferDocumentDB, 'NoOfferDocumentDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('refId', RealmPropertyType.string),
@@ -1072,13 +1058,13 @@ class DisbursementDB extends _DisbursementDB
   static var _defaultsSet = false;
 
   DisbursementDB(
-      String uniqueId,
-      bool isActive, {
-        String disbursementStatus = "",
-        String generationStatus = "",
-        String estampStatus = "",
-        Iterable<DocumentCardDB> documents = const [],
-      }) {
+    String uniqueId,
+    bool isActive, {
+    String disbursementStatus = "",
+    String generationStatus = "",
+    String estampStatus = "",
+    Iterable<DocumentCardDB> documents = const [],
+  }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<DisbursementDB>({
         'disbursementStatus': "",
@@ -1127,7 +1113,7 @@ class DisbursementDB extends _DisbursementDB
   @override
   RealmList<DocumentCardDB> get documents =>
       RealmObjectBase.get<DocumentCardDB>(this, 'documents')
-      as RealmList<DocumentCardDB>;
+          as RealmList<DocumentCardDB>;
   @override
   set documents(covariant RealmList<DocumentCardDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1165,10 +1151,10 @@ class DisbursementDB extends _DisbursementDB
 class DoIssuanceDB extends _DoIssuanceDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DoIssuanceDB(
-      String uniqueId,
-      bool isActive, {
-        Iterable<FieldsListDB> fieldsList = const [],
-      }) {
+    String uniqueId,
+    bool isActive, {
+    Iterable<FieldsListDB> fieldsList = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<FieldsListDB>>(
@@ -1186,7 +1172,7 @@ class DoIssuanceDB extends _DoIssuanceDB
   @override
   RealmList<FieldsListDB> get fieldsList =>
       RealmObjectBase.get<FieldsListDB>(this, 'fieldsList')
-      as RealmList<FieldsListDB>;
+          as RealmList<FieldsListDB>;
   @override
   set fieldsList(covariant RealmList<FieldsListDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1220,19 +1206,19 @@ class DoIssuanceDB extends _DoIssuanceDB
 class FieldsListDB extends _FieldsListDB
     with RealmEntity, RealmObjectBase, RealmObject {
   FieldsListDB(
-      String uniqueId,
-      String title,
-      String templateType,
-      String subTitle,
-      int selectedIndex,
-      bool isDealerTaEnabled,
-      bool isEnabled,
-      String comment,
-      String errorCode,
-      String errorMessage,
-      bool isActive, {
-        Iterable<String> optionsList = const [],
-      }) {
+    String uniqueId,
+    String title,
+    String templateType,
+    String subTitle,
+    int selectedIndex,
+    bool isDealerTaEnabled,
+    bool isEnabled,
+    String comment,
+    String errorCode,
+    String errorMessage,
+    bool isActive, {
+    Iterable<String> optionsList = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
@@ -1326,7 +1312,7 @@ class FieldsListDB extends _FieldsListDB
   @override
   RealmResults<DoIssuanceDB> get linkedDoIssuance =>
       RealmObjectBase.get<DoIssuanceDB>(this, 'linkedDoIssuance')
-      as RealmResults<DoIssuanceDB>;
+          as RealmResults<DoIssuanceDB>;
   @override
   set linkedDoIssuance(covariant RealmResults<DoIssuanceDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1368,26 +1354,26 @@ class FieldsListDB extends _FieldsListDB
 class DocumentCardDB extends _DocumentCardDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DocumentCardDB(
-      String uniqueId,
-      String title,
-      String templateType,
-      int selectedIndex,
-      bool isEnabled,
-      String documentURL,
-      bool mandatory,
-      bool isBiometricEnabled,
-      String selectedOption,
-      String bankDetailId,
-      String customerId,
-      String status,
-      bool isActive, {
-        Iterable<String> optionLinksText = const [],
-        Iterable<String> optionsLinksStatus = const [],
-        Iterable<String> optionsList = const [],
-        Iterable<BankAccountDetailsDB> bankAccounts = const [],
-        Iterable<MandateDetailsDB> mandateList = const [],
-        Iterable<TemplateOptionDB> templateOption = const [],
-      }) {
+    String uniqueId,
+    String title,
+    String templateType,
+    int selectedIndex,
+    bool isEnabled,
+    String documentURL,
+    bool mandatory,
+    bool isBiometricEnabled,
+    String selectedOption,
+    String bankDetailId,
+    String customerId,
+    String status,
+    bool isActive, {
+    Iterable<String> optionLinksText = const [],
+    Iterable<String> optionsLinksStatus = const [],
+    Iterable<String> optionsList = const [],
+    Iterable<BankAccountDetailsDB> bankAccounts = const [],
+    Iterable<MandateDetailsDB> mandateList = const [],
+    Iterable<TemplateOptionDB> templateOption = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
@@ -1457,7 +1443,7 @@ class DocumentCardDB extends _DocumentCardDB
   @override
   RealmList<String> get optionsLinksStatus =>
       RealmObjectBase.get<String>(this, 'optionsLinksStatus')
-      as RealmList<String>;
+          as RealmList<String>;
   @override
   set optionsLinksStatus(covariant RealmList<String> value) =>
       throw RealmUnsupportedSetError();
@@ -1517,7 +1503,7 @@ class DocumentCardDB extends _DocumentCardDB
   @override
   RealmList<BankAccountDetailsDB> get bankAccounts =>
       RealmObjectBase.get<BankAccountDetailsDB>(this, 'bankAccounts')
-      as RealmList<BankAccountDetailsDB>;
+          as RealmList<BankAccountDetailsDB>;
   @override
   set bankAccounts(covariant RealmList<BankAccountDetailsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1525,7 +1511,7 @@ class DocumentCardDB extends _DocumentCardDB
   @override
   RealmList<MandateDetailsDB> get mandateList =>
       RealmObjectBase.get<MandateDetailsDB>(this, 'mandateList')
-      as RealmList<MandateDetailsDB>;
+          as RealmList<MandateDetailsDB>;
   @override
   set mandateList(covariant RealmList<MandateDetailsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1533,7 +1519,7 @@ class DocumentCardDB extends _DocumentCardDB
   @override
   RealmList<TemplateOptionDB> get templateOption =>
       RealmObjectBase.get<TemplateOptionDB>(this, 'templateOption')
-      as RealmList<TemplateOptionDB>;
+          as RealmList<TemplateOptionDB>;
   @override
   set templateOption(covariant RealmList<TemplateOptionDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1546,7 +1532,7 @@ class DocumentCardDB extends _DocumentCardDB
   @override
   RealmResults<DisbursementDB> get linkedDisbursement =>
       RealmObjectBase.get<DisbursementDB>(this, 'linkedDisbursement')
-      as RealmResults<DisbursementDB>;
+          as RealmResults<DisbursementDB>;
   @override
   set linkedDisbursement(covariant RealmResults<DisbursementDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1603,22 +1589,22 @@ class DocumentCardDB extends _DocumentCardDB
 class MandateDetailsDB extends _MandateDetailsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   MandateDetailsDB(
-      String uniqueId,
-      String title,
-      String templateType,
-      String documentURL,
-      String documentId,
-      bool isCPCSentback,
-      bool isEditable,
-      bool isMandatory,
-      String value,
-      String minValue,
-      String maxValue,
-      String jsonKey,
-      bool isActive, {
-        Iterable<SubOptionsDB> subOptionsList = const [],
-        Iterable<TileDetailsDB> tiles = const [],
-      }) {
+    String uniqueId,
+    String title,
+    String templateType,
+    String documentURL,
+    String documentId,
+    bool isCPCSentback,
+    bool isEditable,
+    bool isMandatory,
+    String value,
+    String minValue,
+    String maxValue,
+    String jsonKey,
+    bool isActive, {
+    Iterable<SubOptionsDB> subOptionsList = const [],
+    Iterable<TileDetailsDB> tiles = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
@@ -1661,7 +1647,7 @@ class MandateDetailsDB extends _MandateDetailsDB
   @override
   RealmList<SubOptionsDB> get subOptionsList =>
       RealmObjectBase.get<SubOptionsDB>(this, 'subOptionsList')
-      as RealmList<SubOptionsDB>;
+          as RealmList<SubOptionsDB>;
   @override
   set subOptionsList(covariant RealmList<SubOptionsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1669,7 +1655,7 @@ class MandateDetailsDB extends _MandateDetailsDB
   @override
   RealmList<TileDetailsDB> get tiles =>
       RealmObjectBase.get<TileDetailsDB>(this, 'tiles')
-      as RealmList<TileDetailsDB>;
+          as RealmList<TileDetailsDB>;
   @override
   set tiles(covariant RealmList<TileDetailsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1737,7 +1723,7 @@ class MandateDetailsDB extends _MandateDetailsDB
   @override
   RealmResults<DocumentCardDB> get linkedDocumentCard =>
       RealmObjectBase.get<DocumentCardDB>(this, 'linkedDocumentCard')
-      as RealmResults<DocumentCardDB>;
+          as RealmResults<DocumentCardDB>;
   @override
   set linkedDocumentCard(covariant RealmResults<DocumentCardDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1785,18 +1771,18 @@ class MandateDetailsDB extends _MandateDetailsDB
 class TileDetailsDB extends _TileDetailsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   TileDetailsDB(
-      String uniqueId,
-      String title,
-      String templateType,
-      String documentURL,
-      String subtitle,
-      String documentType,
-      String documentFormat,
-      String documentId,
-      bool isCPCSentback,
-      bool isActive, {
-        Iterable<SubOptionsDB> subOptionsList = const [],
-      }) {
+    String uniqueId,
+    String title,
+    String templateType,
+    String documentURL,
+    String subtitle,
+    String documentType,
+    String documentFormat,
+    String documentId,
+    bool isCPCSentback,
+    bool isActive, {
+    Iterable<SubOptionsDB> subOptionsList = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'templateType', templateType);
@@ -1834,7 +1820,7 @@ class TileDetailsDB extends _TileDetailsDB
   @override
   RealmList<SubOptionsDB> get subOptionsList =>
       RealmObjectBase.get<SubOptionsDB>(this, 'subOptionsList')
-      as RealmList<SubOptionsDB>;
+          as RealmList<SubOptionsDB>;
   @override
   set subOptionsList(covariant RealmList<SubOptionsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1888,7 +1874,7 @@ class TileDetailsDB extends _TileDetailsDB
   @override
   RealmResults<MandateDetailsDB> get linkedMandateDetails =>
       RealmObjectBase.get<MandateDetailsDB>(this, 'linkedMandateDetails')
-      as RealmResults<MandateDetailsDB>;
+          as RealmResults<MandateDetailsDB>;
   @override
   set linkedMandateDetails(covariant RealmResults<MandateDetailsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -1929,13 +1915,13 @@ class TileDetailsDB extends _TileDetailsDB
 class SubOptionsDB extends _SubOptionsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   SubOptionsDB(
-      String uniqueId,
-      String title,
-      bool isEnabled,
-      bool isActive, {
-        String? status,
-        bool? isResendLink,
-      }) {
+    String uniqueId,
+    String title,
+    bool isEnabled,
+    bool isActive, {
+    String? status,
+    bool? isResendLink,
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'isEnabled', isEnabled);
@@ -1982,7 +1968,7 @@ class SubOptionsDB extends _SubOptionsDB
   @override
   RealmResults<MandateDetailsDB> get linkedMandateDetails =>
       RealmObjectBase.get<MandateDetailsDB>(this, 'linkedMandateDetails')
-      as RealmResults<MandateDetailsDB>;
+          as RealmResults<MandateDetailsDB>;
   @override
   set linkedMandateDetails(covariant RealmResults<MandateDetailsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2017,16 +2003,16 @@ class SubOptionsDB extends _SubOptionsDB
 class BankAccountDetailsDB extends _BankAccountDetailsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   BankAccountDetailsDB(
-      String uniqueId,
-      String accountHolderName,
-      String bankName,
-      String accountNumber,
-      String customerId,
-      String bankDetailId,
-      String customerType,
-      bool isApplicantDefault,
-      bool isActive,
-      ) {
+    String uniqueId,
+    String accountHolderName,
+    String bankName,
+    String accountNumber,
+    String customerId,
+    String bankDetailId,
+    String customerType,
+    bool isApplicantDefault,
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'accountHolderName', accountHolderName);
     RealmObjectBase.set(this, 'bankName', bankName);
@@ -2102,7 +2088,7 @@ class BankAccountDetailsDB extends _BankAccountDetailsDB
   @override
   RealmResults<DocumentCardDB> get linkedDocumentCard =>
       RealmObjectBase.get<DocumentCardDB>(this, 'linkedDocumentCard')
-      as RealmResults<DocumentCardDB>;
+          as RealmResults<DocumentCardDB>;
   @override
   set linkedDocumentCard(covariant RealmResults<DocumentCardDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2141,10 +2127,10 @@ class BankAccountDetailsDB extends _BankAccountDetailsDB
 class TemplateOptionDB extends _TemplateOptionDB
     with RealmEntity, RealmObjectBase, RealmObject {
   TemplateOptionDB(
-      String uniqueId,
-      String type,
-      bool isActive,
-      ) {
+    String uniqueId,
+    String type,
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'type', type);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -2171,7 +2157,7 @@ class TemplateOptionDB extends _TemplateOptionDB
   @override
   RealmResults<DocumentCardDB> get linkedTemplateOption =>
       RealmObjectBase.get<DocumentCardDB>(this, 'linkedTemplateOption')
-      as RealmResults<DocumentCardDB>;
+          as RealmResults<DocumentCardDB>;
   @override
   set linkedTemplateOption(covariant RealmResults<DocumentCardDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2204,12 +2190,12 @@ class TemplateOptionDB extends _TemplateOptionDB
 class LeadOfferCardsDB extends _LeadOfferCardsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   LeadOfferCardsDB(
-      String uniqueId,
-      String cardTemplate,
-      String jsonKey,
-      bool isActive, {
-        Iterable<OfferDataDB> offerData = const [],
-      }) {
+    String uniqueId,
+    String cardTemplate,
+    String jsonKey,
+    bool isActive, {
+    Iterable<OfferDataDB> offerData = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'cardTemplate', cardTemplate);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
@@ -2241,7 +2227,7 @@ class LeadOfferCardsDB extends _LeadOfferCardsDB
   @override
   RealmList<OfferDataDB> get offerData =>
       RealmObjectBase.get<OfferDataDB>(this, 'offerData')
-      as RealmList<OfferDataDB>;
+          as RealmList<OfferDataDB>;
   @override
   set offerData(covariant RealmList<OfferDataDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2254,7 +2240,7 @@ class LeadOfferCardsDB extends _LeadOfferCardsDB
   @override
   RealmResults<PrimaryStagesDB> get linkedStages =>
       RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
-      as RealmResults<PrimaryStagesDB>;
+          as RealmResults<PrimaryStagesDB>;
   @override
   set linkedStages(covariant RealmResults<PrimaryStagesDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2290,40 +2276,40 @@ class LeadOfferCardsDB extends _LeadOfferCardsDB
 class OfferDataDB extends _OfferDataDB
     with RealmEntity, RealmObjectBase, RealmObject {
   OfferDataDB(
-      String offerId,
-      double amountSanctioned,
-      double availUpto,
-      double rate,
-      int tenure,
-      double ltv,
-      double instalment,
-      String assetCode,
-      double processingFee,
-      ObjectId id,
-      double documentCharges,
-      String emiDueDate,
-      bool cpvWaiver,
-      bool uwApprovalStatus,
-      bool enableCpvNudge,
-      bool canProceedWithCpv,
-      bool repaymentScheduleGeneratedStatus,
-      bool isDeviationConditionsSubmitted,
-      bool needsUnderwriterApproval,
-      bool isActive,
-      double serviceCharges, {
-        double? agreementValue,
-        double? emiAmount,
-        double? sanctionAmountMaxCap,
-        double? sanctionAmountMinCap,
-        bool? isInvalidOffer,
-        bool? isSelected,
-        InsurerDataDB? primaryInsurer,
-        CpvDB? cpv,
-        double? stampDutyCharges,
-        Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
-        Iterable<DeviationsDB> offerDeviations = const [],
-        Iterable<ConditionsDB> offerConditions = const [],
-      }) {
+    String offerId,
+    double amountSanctioned,
+    double availUpto,
+    double rate,
+    int tenure,
+    double ltv,
+    double instalment,
+    String assetCode,
+    double processingFee,
+    ObjectId id,
+    double documentCharges,
+    String emiDueDate,
+    bool cpvWaiver,
+    bool uwApprovalStatus,
+    bool enableCpvNudge,
+    bool canProceedWithCpv,
+    bool repaymentScheduleGeneratedStatus,
+    bool isDeviationConditionsSubmitted,
+    bool needsUnderwriterApproval,
+    bool isActive,
+    double serviceCharges, {
+    double? agreementValue,
+    double? emiAmount,
+    double? sanctionAmountMaxCap,
+    double? sanctionAmountMinCap,
+    bool? isInvalidOffer,
+    bool? isSelected,
+    InsurerDataDB? primaryInsurer,
+    CpvDB? cpv,
+    double? stampDutyCharges,
+    Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
+    Iterable<DeviationsDB> offerDeviations = const [],
+    Iterable<ConditionsDB> offerConditions = const [],
+  }) {
     RealmObjectBase.set(this, 'agreementValue', agreementValue);
     RealmObjectBase.set(this, 'offerId', offerId);
     RealmObjectBase.set(this, 'amountSanctioned', amountSanctioned);
@@ -2481,7 +2467,7 @@ class OfferDataDB extends _OfferDataDB
   @override
   bool get repaymentScheduleGeneratedStatus =>
       RealmObjectBase.get<bool>(this, 'repaymentScheduleGeneratedStatus')
-      as bool;
+          as bool;
   @override
   set repaymentScheduleGeneratedStatus(bool value) =>
       RealmObjectBase.set(this, 'repaymentScheduleGeneratedStatus', value);
@@ -2535,7 +2521,7 @@ class OfferDataDB extends _OfferDataDB
   @override
   RealmList<CpvStatusOutcomeDB> get cpvStatusOutcomes =>
       RealmObjectBase.get<CpvStatusOutcomeDB>(this, 'cpvStatusOutcomes')
-      as RealmList<CpvStatusOutcomeDB>;
+          as RealmList<CpvStatusOutcomeDB>;
   @override
   set cpvStatusOutcomes(covariant RealmList<CpvStatusOutcomeDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2543,7 +2529,7 @@ class OfferDataDB extends _OfferDataDB
   @override
   RealmList<DeviationsDB> get offerDeviations =>
       RealmObjectBase.get<DeviationsDB>(this, 'offerDeviations')
-      as RealmList<DeviationsDB>;
+          as RealmList<DeviationsDB>;
   @override
   set offerDeviations(covariant RealmList<DeviationsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2551,7 +2537,7 @@ class OfferDataDB extends _OfferDataDB
   @override
   RealmList<ConditionsDB> get offerConditions =>
       RealmObjectBase.get<ConditionsDB>(this, 'offerConditions')
-      as RealmList<ConditionsDB>;
+          as RealmList<ConditionsDB>;
   @override
   set offerConditions(covariant RealmList<ConditionsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2559,7 +2545,7 @@ class OfferDataDB extends _OfferDataDB
   @override
   InsurerDataDB? get primaryInsurer =>
       RealmObjectBase.get<InsurerDataDB>(this, 'primaryInsurer')
-      as InsurerDataDB?;
+          as InsurerDataDB?;
   @override
   set primaryInsurer(covariant InsurerDataDB? value) =>
       RealmObjectBase.set(this, 'primaryInsurer', value);
@@ -2586,7 +2572,7 @@ class OfferDataDB extends _OfferDataDB
   @override
   RealmResults<LeadOfferCardsDB> get linkedOfferCardsDB =>
       RealmObjectBase.get<LeadOfferCardsDB>(this, 'linkedOfferCardsDB')
-      as RealmResults<LeadOfferCardsDB>;
+          as RealmResults<LeadOfferCardsDB>;
   @override
   set linkedOfferCardsDB(covariant RealmResults<LeadOfferCardsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2658,11 +2644,11 @@ class OfferDataDB extends _OfferDataDB
 
 class CpvDB extends _CpvDB with RealmEntity, RealmObjectBase, RealmObject {
   CpvDB(
-      bool enableCpvProceed,
-      bool isCpvRequired,
-      bool isActive, {
-        Iterable<CpvPersonaDB> personas = const [],
-      }) {
+    bool enableCpvProceed,
+    bool isCpvRequired,
+    bool isActive, {
+    Iterable<CpvPersonaDB> personas = const [],
+  }) {
     RealmObjectBase.set(this, 'enableCpvProceed', enableCpvProceed);
     RealmObjectBase.set(this, 'isCpvRequired', isCpvRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -2675,7 +2661,7 @@ class CpvDB extends _CpvDB with RealmEntity, RealmObjectBase, RealmObject {
   @override
   RealmList<CpvPersonaDB> get personas =>
       RealmObjectBase.get<CpvPersonaDB>(this, 'personas')
-      as RealmList<CpvPersonaDB>;
+          as RealmList<CpvPersonaDB>;
   @override
   set personas(covariant RealmList<CpvPersonaDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2723,11 +2709,11 @@ class CpvDB extends _CpvDB with RealmEntity, RealmObjectBase, RealmObject {
 class CpvPersonaDB extends _CpvPersonaDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CpvPersonaDB(
-      String name,
-      String customerId,
-      bool verified,
-      bool isActive,
-      ) {
+    String name,
+    String customerId,
+    bool verified,
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'verified', verified);
@@ -2782,12 +2768,12 @@ class CpvPersonaDB extends _CpvPersonaDB
 class CpvStatusOutcomeDB extends _CpvStatusOutcomeDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CpvStatusOutcomeDB(
-      String uniqueId,
-      String status,
-      String outcome,
-      String addressType,
-      bool isActive,
-      ) {
+    String uniqueId,
+    String status,
+    String outcome,
+    String addressType,
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'outcome', outcome);
@@ -2851,12 +2837,12 @@ class CpvStatusOutcomeDB extends _CpvStatusOutcomeDB
 class BreStatusDB extends _BreStatusDB
     with RealmEntity, RealmObjectBase, RealmObject {
   BreStatusDB(
-      ObjectId id,
-      String title,
-      String subTitle,
-      String status,
-      int breNumber,
-      ) {
+    ObjectId id,
+    String title,
+    String subTitle,
+    String status,
+    int breNumber,
+  ) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
@@ -2895,7 +2881,7 @@ class BreStatusDB extends _BreStatusDB
   @override
   RealmResults<PrimaryStagesDB> get linkedStages =>
       RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
-      as RealmResults<PrimaryStagesDB>;
+          as RealmResults<PrimaryStagesDB>;
   @override
   set linkedStages(covariant RealmResults<PrimaryStagesDB> value) =>
       throw RealmUnsupportedSetError();
@@ -2929,15 +2915,15 @@ class BreStatusDB extends _BreStatusDB
 class SubStagesDB extends _SubStagesDB
     with RealmEntity, RealmObjectBase, RealmObject {
   SubStagesDB(
-      String uniqueId,
-      String title,
-      bool isEditable,
-      String jsonKey,
-      String path,
-      bool isActive, {
-        int? retries,
-        Iterable<FieldsDB> fields = const [],
-      }) {
+    String uniqueId,
+    String title,
+    bool isEditable,
+    String jsonKey,
+    String path,
+    bool isActive, {
+    int? retries,
+    Iterable<FieldsDB> fields = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'isEditable', isEditable);
@@ -2997,7 +2983,7 @@ class SubStagesDB extends _SubStagesDB
   @override
   RealmResults<PrimaryStagesDB> get linkedStages =>
       RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
-      as RealmResults<PrimaryStagesDB>;
+          as RealmResults<PrimaryStagesDB>;
   @override
   set linkedStages(covariant RealmResults<PrimaryStagesDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3035,39 +3021,39 @@ class SubStagesDB extends _SubStagesDB
 class FieldsDB extends _FieldsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   FieldsDB(
-      String uniqueId,
-      String fieldTemplate,
-      String type,
-      String title,
-      String subTitle,
-      String value,
-      bool isMandatory,
-      bool isEditable,
-      String jsonKey,
-      String subJsonKey,
-      int fieldLength,
-      String prefix,
-      String validation,
-      String defaultOption,
-      String defaultSubOption,
-      String masterCode,
-      bool isChecked,
-      bool isVerified,
-      String suffixHelperText,
-      String iconTemplate,
-      String docId,
-      bool isActive, {
-        String? dealerPayoutAmount,
-        SalesmanPayoutDB? salesmanPayout,
-        int? retryCount,
-        String? path,
-        Iterable<String> fieldRules = const [],
-        Iterable<LabelModelDB> labelValueList = const [],
-        Iterable<String> options = const [],
-        Iterable<String> subOptions = const [],
-        Iterable<TabsDB> tabs = const [],
-        Iterable<AddOnDB> addOns = const [],
-      }) {
+    String uniqueId,
+    String fieldTemplate,
+    String type,
+    String title,
+    String subTitle,
+    String value,
+    bool isMandatory,
+    bool isEditable,
+    String jsonKey,
+    String subJsonKey,
+    int fieldLength,
+    String prefix,
+    String validation,
+    String defaultOption,
+    String defaultSubOption,
+    String masterCode,
+    bool isChecked,
+    bool isVerified,
+    String suffixHelperText,
+    String iconTemplate,
+    String docId,
+    bool isActive, {
+    String? dealerPayoutAmount,
+    SalesmanPayoutDB? salesmanPayout,
+    int? retryCount,
+    String? path,
+    Iterable<String> fieldRules = const [],
+    Iterable<LabelModelDB> labelValueList = const [],
+    Iterable<String> options = const [],
+    Iterable<String> subOptions = const [],
+    Iterable<TabsDB> tabs = const [],
+    Iterable<AddOnDB> addOns = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'fieldTemplate', fieldTemplate);
     RealmObjectBase.set(this, 'type', type);
@@ -3195,7 +3181,7 @@ class FieldsDB extends _FieldsDB
   @override
   RealmList<LabelModelDB> get labelValueList =>
       RealmObjectBase.get<LabelModelDB>(this, 'labelValueList')
-      as RealmList<LabelModelDB>;
+          as RealmList<LabelModelDB>;
   @override
   set labelValueList(covariant RealmList<LabelModelDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3283,7 +3269,7 @@ class FieldsDB extends _FieldsDB
   @override
   SalesmanPayoutDB? get salesmanPayout =>
       RealmObjectBase.get<SalesmanPayoutDB>(this, 'salesmanPayout')
-      as SalesmanPayoutDB?;
+          as SalesmanPayoutDB?;
   @override
   set salesmanPayout(covariant SalesmanPayoutDB? value) =>
       RealmObjectBase.set(this, 'salesmanPayout', value);
@@ -3311,7 +3297,7 @@ class FieldsDB extends _FieldsDB
   @override
   RealmResults<SubStagesDB> get linkedSubStages =>
       RealmObjectBase.get<SubStagesDB>(this, 'linkedSubStages')
-      as RealmResults<SubStagesDB>;
+          as RealmResults<SubStagesDB>;
   @override
   set linkedSubStages(covariant RealmResults<SubStagesDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3378,13 +3364,13 @@ class FieldsDB extends _FieldsDB
 
 class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
   TabsDB(
-      String uniqueId,
-      String title,
-      bool isEditable,
-      String jsonKey,
-      bool isActive, {
-        Iterable<TabFieldsDB> tabFields = const [],
-      }) {
+    String uniqueId,
+    String title,
+    bool isEditable,
+    String jsonKey,
+    bool isActive, {
+    Iterable<TabFieldsDB> tabFields = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'isEditable', isEditable);
@@ -3420,7 +3406,7 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
   @override
   RealmList<TabFieldsDB> get tabFields =>
       RealmObjectBase.get<TabFieldsDB>(this, 'tabFields')
-      as RealmList<TabFieldsDB>;
+          as RealmList<TabFieldsDB>;
   @override
   set tabFields(covariant RealmList<TabFieldsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3433,7 +3419,7 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
   @override
   RealmResults<FieldsDB> get linkedFields =>
       RealmObjectBase.get<FieldsDB>(this, 'linkedFields')
-      as RealmResults<FieldsDB>;
+          as RealmResults<FieldsDB>;
   @override
   set linkedFields(covariant RealmResults<FieldsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3467,12 +3453,12 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
 
 class AddOnDB extends _AddOnDB with RealmEntity, RealmObjectBase, RealmObject {
   AddOnDB(
-      String uniqueId,
-      String type,
-      String cost,
-      String financialAmount,
-      bool isActive,
-      ) {
+    String uniqueId,
+    String type,
+    String cost,
+    String financialAmount,
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'type', type);
     RealmObjectBase.set(this, 'cost', cost);
@@ -3513,7 +3499,7 @@ class AddOnDB extends _AddOnDB with RealmEntity, RealmObjectBase, RealmObject {
   @override
   RealmResults<FieldsDB> get linkedFields =>
       RealmObjectBase.get<FieldsDB>(this, 'linkedFields')
-      as RealmResults<FieldsDB>;
+          as RealmResults<FieldsDB>;
   @override
   set linkedFields(covariant RealmResults<FieldsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3546,11 +3532,11 @@ class AddOnDB extends _AddOnDB with RealmEntity, RealmObjectBase, RealmObject {
 class LabelModelDB extends _LabelModelDB
     with RealmEntity, RealmObjectBase, RealmObject {
   LabelModelDB(
-      String uniqueId,
-      String name,
-      String amount,
-      bool isActive,
-      ) {
+    String uniqueId,
+    String name,
+    String amount,
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'amount', amount);
@@ -3604,12 +3590,12 @@ class LabelModelDB extends _LabelModelDB
 class SalesmanPayoutDB extends _SalesmanPayoutDB
     with RealmEntity, RealmObjectBase, RealmObject {
   SalesmanPayoutDB(
-      String uniqueId,
-      String title,
-      String maxPayout,
-      bool isActive, {
-        Iterable<SalesmanDB> salesmanList = const [],
-      }) {
+    String uniqueId,
+    String title,
+    String maxPayout,
+    bool isActive, {
+    Iterable<SalesmanDB> salesmanList = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'maxPayout', maxPayout);
@@ -3640,7 +3626,7 @@ class SalesmanPayoutDB extends _SalesmanPayoutDB
   @override
   RealmList<SalesmanDB> get salesmanList =>
       RealmObjectBase.get<SalesmanDB>(this, 'salesmanList')
-      as RealmList<SalesmanDB>;
+          as RealmList<SalesmanDB>;
   @override
   set salesmanList(covariant RealmList<SalesmanDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3677,12 +3663,12 @@ class SalesmanPayoutDB extends _SalesmanPayoutDB
 class SalesmanDB extends _SalesmanDB
     with RealmEntity, RealmObjectBase, RealmObject {
   SalesmanDB(
-      String uniqueId,
-      String name,
-      String code,
-      int payoutAmount,
-      bool isActive,
-      ) {
+    String uniqueId,
+    String name,
+    String code,
+    int payoutAmount,
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'code', code);
@@ -3722,7 +3708,7 @@ class SalesmanDB extends _SalesmanDB
   @override
   RealmResults<SalesmanPayoutDB> get linkedSalesmanPayout =>
       RealmObjectBase.get<SalesmanPayoutDB>(this, 'linkedSalesmanPayout')
-      as RealmResults<SalesmanPayoutDB>;
+          as RealmResults<SalesmanPayoutDB>;
   @override
   set linkedSalesmanPayout(covariant RealmResults<SalesmanPayoutDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3756,31 +3742,31 @@ class SalesmanDB extends _SalesmanDB
 class TabFieldsDB extends _TabFieldsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   TabFieldsDB(
-      String uniqueId,
-      String fieldTemplate,
-      String type,
-      String title,
-      String subTitle,
-      String value,
-      bool isMandatory,
-      bool isEditable,
-      String jsonKey,
-      String subJsonKey,
-      int fieldLength,
-      String prefix,
-      String validation,
-      String defaultOption,
-      String defaultSubOption,
-      String masterCode,
-      bool isChecked,
-      bool isVerified,
-      String suffixHelperText,
-      String iconTemplate,
-      bool isActive, {
-        Iterable<String> fieldRules = const [],
-        Iterable<String> options = const [],
-        Iterable<String> subOptions = const [],
-      }) {
+    String uniqueId,
+    String fieldTemplate,
+    String type,
+    String title,
+    String subTitle,
+    String value,
+    bool isMandatory,
+    bool isEditable,
+    String jsonKey,
+    String subJsonKey,
+    int fieldLength,
+    String prefix,
+    String validation,
+    String defaultOption,
+    String defaultSubOption,
+    String masterCode,
+    bool isChecked,
+    bool isVerified,
+    String suffixHelperText,
+    String iconTemplate,
+    bool isActive, {
+    Iterable<String> fieldRules = const [],
+    Iterable<String> options = const [],
+    Iterable<String> subOptions = const [],
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'fieldTemplate', fieldTemplate);
     RealmObjectBase.set(this, 'type', type);
@@ -3821,67 +3807,57 @@ class TabFieldsDB extends _TabFieldsDB
   @override
   String get fieldTemplate =>
       RealmObjectBase.get<String>(this, 'fieldTemplate') as String;
-
   @override
   set fieldTemplate(String value) =>
       RealmObjectBase.set(this, 'fieldTemplate', value);
 
   @override
   String get type => RealmObjectBase.get<String>(this, 'type') as String;
-
   @override
   set type(String value) => RealmObjectBase.set(this, 'type', value);
 
   @override
   String get title => RealmObjectBase.get<String>(this, 'title') as String;
-
   @override
   set title(String value) => RealmObjectBase.set(this, 'title', value);
 
   @override
   String get subTitle =>
       RealmObjectBase.get<String>(this, 'subTitle') as String;
-
   @override
   set subTitle(String value) => RealmObjectBase.set(this, 'subTitle', value);
 
   @override
   String get value => RealmObjectBase.get<String>(this, 'value') as String;
-
   @override
   set value(String value) => RealmObjectBase.set(this, 'value', value);
 
   @override
   bool get isMandatory =>
       RealmObjectBase.get<bool>(this, 'isMandatory') as bool;
-
   @override
   set isMandatory(bool value) =>
       RealmObjectBase.set(this, 'isMandatory', value);
 
   @override
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
-
   @override
   set isEditable(bool value) => RealmObjectBase.set(this, 'isEditable', value);
 
   @override
   String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
-
   @override
   set jsonKey(String value) => RealmObjectBase.set(this, 'jsonKey', value);
 
   @override
   String get subJsonKey =>
       RealmObjectBase.get<String>(this, 'subJsonKey') as String;
-
   @override
   set subJsonKey(String value) =>
       RealmObjectBase.set(this, 'subJsonKey', value);
 
   @override
   int get fieldLength => RealmObjectBase.get<int>(this, 'fieldLength') as int;
-
   @override
   set fieldLength(int value) => RealmObjectBase.set(this, 'fieldLength', value);
 
@@ -3959,21 +3935,18 @@ class TabFieldsDB extends _TabFieldsDB
   @override
   String get iconTemplate =>
       RealmObjectBase.get<String>(this, 'iconTemplate') as String;
-
   @override
   set iconTemplate(String value) =>
       RealmObjectBase.set(this, 'iconTemplate', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
-
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
   RealmResults<TabsDB> get linkedTabs =>
       RealmObjectBase.get<TabsDB>(this, 'linkedTabs') as RealmResults<TabsDB>;
-
   @override
   set linkedTabs(covariant RealmResults<TabsDB> value) =>
       throw RealmUnsupportedSetError();
@@ -3987,10 +3960,10 @@ class TabFieldsDB extends _TabFieldsDB
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
-
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(TabFieldsDB._);
-    return SchemaObject(ObjectType.realmObject, TabFieldsDB, 'TabFieldsDB', [
+    return const SchemaObject(
+        ObjectType.realmObject, TabFieldsDB, 'TabFieldsDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('fieldTemplate', RealmPropertyType.string),
       SchemaProperty('type', RealmPropertyType.string),
@@ -4031,13 +4004,13 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   static var _defaultsSet = false;
 
   NudgeHeaderDB(
-      String uniqueId,
-      String label,
-      String jsonKey,
-      String date,
-      String path, {
-        String stage = "",
-      }) {
+    String uniqueId,
+    String label,
+    String jsonKey,
+    String date,
+    String path, {
+    String stage = "",
+  }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<NudgeHeaderDB>({
         'stage': "",
@@ -4056,37 +4029,31 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   @override
   String get uniqueId =>
       RealmObjectBase.get<String>(this, 'uniqueId') as String;
-
   @override
   set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
 
   @override
   String get label => RealmObjectBase.get<String>(this, 'label') as String;
-
   @override
   set label(String value) => RealmObjectBase.set(this, 'label', value);
 
   @override
   String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
-
   @override
   set jsonKey(String value) => RealmObjectBase.set(this, 'jsonKey', value);
 
   @override
   String get date => RealmObjectBase.get<String>(this, 'date') as String;
-
   @override
   set date(String value) => RealmObjectBase.set(this, 'date', value);
 
   @override
   String get path => RealmObjectBase.get<String>(this, 'path') as String;
-
   @override
   set path(String value) => RealmObjectBase.set(this, 'path', value);
 
   @override
   String get stage => RealmObjectBase.get<String>(this, 'stage') as String;
-
   @override
   set stage(String value) => RealmObjectBase.set(this, 'stage', value);
 
@@ -4099,10 +4066,9 @@ class NudgeHeaderDB extends _NudgeHeaderDB
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
-
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(NudgeHeaderDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, NudgeHeaderDB, 'NudgeHeaderDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('label', RealmPropertyType.string),
@@ -4117,14 +4083,14 @@ class NudgeHeaderDB extends _NudgeHeaderDB
 class DeviationsDB extends _DeviationsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DeviationsDB(
-      String referStatus,
-      String deviationCode,
-      String deviationDescription,
-      String deviationAuthority,
-      String remarks,
-      bool isActive, {
-        Iterable<String> docId = const [],
-      }) {
+    String referStatus,
+    String deviationCode,
+    String deviationDescription,
+    String deviationAuthority,
+    String remarks,
+    bool isActive, {
+    Iterable<String> docId = const [],
+  }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
@@ -4140,7 +4106,6 @@ class DeviationsDB extends _DeviationsDB
   @override
   String get referStatus =>
       RealmObjectBase.get<String>(this, 'referStatus') as String;
-
   @override
   set referStatus(String value) =>
       RealmObjectBase.set(this, 'referStatus', value);
@@ -4148,7 +4113,6 @@ class DeviationsDB extends _DeviationsDB
   @override
   String get deviationCode =>
       RealmObjectBase.get<String>(this, 'deviationCode') as String;
-
   @override
   set deviationCode(String value) =>
       RealmObjectBase.set(this, 'deviationCode', value);
@@ -4156,7 +4120,6 @@ class DeviationsDB extends _DeviationsDB
   @override
   String get deviationDescription =>
       RealmObjectBase.get<String>(this, 'deviationDescription') as String;
-
   @override
   set deviationDescription(String value) =>
       RealmObjectBase.set(this, 'deviationDescription', value);
@@ -4164,36 +4127,31 @@ class DeviationsDB extends _DeviationsDB
   @override
   String get deviationAuthority =>
       RealmObjectBase.get<String>(this, 'deviationAuthority') as String;
-
   @override
   set deviationAuthority(String value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
 
   @override
   String get remarks => RealmObjectBase.get<String>(this, 'remarks') as String;
-
   @override
   set remarks(String value) => RealmObjectBase.set(this, 'remarks', value);
 
   @override
   RealmList<String> get docId =>
       RealmObjectBase.get<String>(this, 'docId') as RealmList<String>;
-
   @override
   set docId(covariant RealmList<String> value) =>
       throw RealmUnsupportedSetError();
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
-
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
   RealmResults<OfferDataDB> get linkedOfferDataDB =>
       RealmObjectBase.get<OfferDataDB>(this, 'linkedOfferDataDB')
-      as RealmResults<OfferDataDB>;
-
+          as RealmResults<OfferDataDB>;
   @override
   set linkedOfferDataDB(covariant RealmResults<OfferDataDB> value) =>
       throw RealmUnsupportedSetError();
@@ -4207,10 +4165,10 @@ class DeviationsDB extends _DeviationsDB
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
-
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DeviationsDB._);
-    return SchemaObject(ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
+    return const SchemaObject(
+        ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
       SchemaProperty('referStatus', RealmPropertyType.string),
       SchemaProperty('deviationCode', RealmPropertyType.string),
       SchemaProperty('deviationDescription', RealmPropertyType.string),
@@ -4230,12 +4188,12 @@ class DeviationsDB extends _DeviationsDB
 class ConditionsDB extends _ConditionsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ConditionsDB(
-      String conditionKey,
-      String conditionValue,
-      String remarks,
-      bool isActive, {
-        Iterable<String> docId = const [],
-      }) {
+    String conditionKey,
+    String conditionValue,
+    String remarks,
+    bool isActive, {
+    Iterable<String> docId = const [],
+  }) {
     RealmObjectBase.set(this, 'conditionKey', conditionKey);
     RealmObjectBase.set(this, 'conditionValue', conditionValue);
     RealmObjectBase.set(this, 'remarks', remarks);
@@ -4249,7 +4207,6 @@ class ConditionsDB extends _ConditionsDB
   @override
   String get conditionKey =>
       RealmObjectBase.get<String>(this, 'conditionKey') as String;
-
   @override
   set conditionKey(String value) =>
       RealmObjectBase.set(this, 'conditionKey', value);
@@ -4257,36 +4214,31 @@ class ConditionsDB extends _ConditionsDB
   @override
   String get conditionValue =>
       RealmObjectBase.get<String>(this, 'conditionValue') as String;
-
   @override
   set conditionValue(String value) =>
       RealmObjectBase.set(this, 'conditionValue', value);
 
   @override
   String get remarks => RealmObjectBase.get<String>(this, 'remarks') as String;
-
   @override
   set remarks(String value) => RealmObjectBase.set(this, 'remarks', value);
 
   @override
   RealmList<String> get docId =>
       RealmObjectBase.get<String>(this, 'docId') as RealmList<String>;
-
   @override
   set docId(covariant RealmList<String> value) =>
       throw RealmUnsupportedSetError();
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
-
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
   RealmResults<OfferDataDB> get linkedOfferDataDB =>
       RealmObjectBase.get<OfferDataDB>(this, 'linkedOfferDataDB')
-      as RealmResults<OfferDataDB>;
-
+          as RealmResults<OfferDataDB>;
   @override
   set linkedOfferDataDB(covariant RealmResults<OfferDataDB> value) =>
       throw RealmUnsupportedSetError();
@@ -4300,10 +4252,10 @@ class ConditionsDB extends _ConditionsDB
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
-
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ConditionsDB._);
-    return SchemaObject(ObjectType.realmObject, ConditionsDB, 'ConditionsDB', [
+    return const SchemaObject(
+        ObjectType.realmObject, ConditionsDB, 'ConditionsDB', [
       SchemaProperty('conditionKey', RealmPropertyType.string),
       SchemaProperty('conditionValue', RealmPropertyType.string),
       SchemaProperty('remarks', RealmPropertyType.string),
