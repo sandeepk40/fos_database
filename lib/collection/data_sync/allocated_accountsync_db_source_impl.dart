@@ -5,6 +5,8 @@ import "tables/allocated_account_db.dart";
 import "tables/post_api_db.dart";
 
 abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
+  void setLogs({required Function(String)? logs});
+
   AllocatedAccountDB? findAllocatedAccount(String hpaNumber);
 
   Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
@@ -59,8 +61,8 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
 class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   final Realm _realm;
-
-  AllocatedAccountSyncDBSourceImpl({required int buildNumber})
+  Function(String)? logs;
+  AllocatedAccountSyncDBSourceImpl({required int buildNumber, this.logs})
       : _realm = Realm(Configuration.local(
           [
             AllocatedAccountDB.schema,
@@ -77,6 +79,11 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
           schemaVersion: buildNumber,
         )) {
     openRealms.add(_realm);
+  }
+
+  @override
+  void setLogs({required Function(String)? logs}) {
+    this.logs = logs;
   }
 
   @override
@@ -110,11 +117,12 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       List<AllocatedAccountDB> accounts) async {
     Map<String, dynamic> map = {};
     if (accounts.isEmpty) {
+      logs?.call("storeAllocatedAccountsNew, accounts is empty");
       map["hasData"] = false;
       return map;
     }
     try {
-      await _clearAllocatedAccountsNestedDBNew(
+      await _clearAllocatedAccountsNestedDB(
           accounts.map((e) => e.hpaNumber).toList());
       await _realm.writeAsync(() {
         _realm.addAll(accounts, update: true);
@@ -122,6 +130,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       map["hasData"] = true;
       return map;
     } catch (err) {
+      logs?.call("storeAllocatedAccountsNew, Error => ${err.toString()}");
       map["hasData"] = false;
       map["error"] = err;
       return map;
@@ -222,6 +231,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       }
       return true;
     } catch (err) {
+      logs?.call("_clearAllocatedAccountsNestedDB Error => ${err.toString()}");
       return false;
     }
   }

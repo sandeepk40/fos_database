@@ -18,6 +18,8 @@ class CustomerDetailDB extends _CustomerDetailDB
     String salutation = "",
     String middleName = "",
     String lastName = "",
+    String fatherName = "",
+    String spouseName = "",
     String dob = "",
     String gender = "",
     String nationality = "",
@@ -35,6 +37,8 @@ class CustomerDetailDB extends _CustomerDetailDB
         'salutation': "",
         'middleName': "",
         'lastName': "",
+        'fatherName': "",
+        'spouseName': "",
         'dob': "",
         'gender': "",
         'nationality': "",
@@ -51,6 +55,8 @@ class CustomerDetailDB extends _CustomerDetailDB
     RealmObjectBase.set(this, 'salutation', salutation);
     RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'lastName', lastName);
+    RealmObjectBase.set(this, 'fatherName', fatherName);
+    RealmObjectBase.set(this, 'spouseName', spouseName);
     RealmObjectBase.set(this, 'dob', dob);
     RealmObjectBase.set(this, 'gender', gender);
     RealmObjectBase.set(this, 'nationality', nationality);
@@ -113,6 +119,20 @@ class CustomerDetailDB extends _CustomerDetailDB
       RealmObjectBase.get<String>(this, 'lastName') as String;
   @override
   set lastName(String value) => RealmObjectBase.set(this, 'lastName', value);
+
+  @override
+  String get fatherName =>
+      RealmObjectBase.get<String>(this, 'fatherName') as String;
+  @override
+  set fatherName(String value) =>
+      RealmObjectBase.set(this, 'fatherName', value);
+
+  @override
+  String get spouseName =>
+      RealmObjectBase.get<String>(this, 'spouseName') as String;
+  @override
+  set spouseName(String value) =>
+      RealmObjectBase.set(this, 'spouseName', value);
 
   @override
   String get dob => RealmObjectBase.get<String>(this, 'dob') as String;
@@ -181,7 +201,7 @@ class CustomerDetailDB extends _CustomerDetailDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerDetailDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, CustomerDetailDB, 'CustomerDetailDB', [
       SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('firstName', RealmPropertyType.string),
@@ -192,6 +212,8 @@ class CustomerDetailDB extends _CustomerDetailDB
       SchemaProperty('salutation', RealmPropertyType.string),
       SchemaProperty('middleName', RealmPropertyType.string),
       SchemaProperty('lastName', RealmPropertyType.string),
+      SchemaProperty('fatherName', RealmPropertyType.string),
+      SchemaProperty('spouseName', RealmPropertyType.string),
       SchemaProperty('dob', RealmPropertyType.string),
       SchemaProperty('gender', RealmPropertyType.string),
       SchemaProperty('nationality', RealmPropertyType.string),
@@ -411,7 +433,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerAddressesDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, CustomerAddressesDB, 'CustomerAddressesDB', [
       SchemaProperty('addressType', RealmPropertyType.string),
       SchemaProperty('addressLine1', RealmPropertyType.string),
