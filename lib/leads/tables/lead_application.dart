@@ -179,6 +179,8 @@ class _FieldsListDB {
   late bool isEnabled;
   late List<String> optionsList;
   late String comment;
+  late String errorCode;
+  late String errorMessage;
 
   @Backlink(#fieldsList)
   late Iterable<_DoIssuanceDB> linkedDoIssuance;
