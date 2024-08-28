@@ -12,8 +12,6 @@ class _CustomerDetailDB {
   late String salutation = "";
   late String middleName = "";
   late String lastName = "";
-  late String fatherName = "";
-  late String spouseName = "";
   late String dob = "";
   late String gender = "";
   late String nationality = "";
