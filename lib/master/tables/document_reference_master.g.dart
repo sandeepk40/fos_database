@@ -18,6 +18,7 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     String? applicationStage,
     String? customerStage,
     bool? systemGenerated,
+    String? personaType,
   }) {
     RealmObjectBase.set(this, 'referenceId', referenceId);
     RealmObjectBase.set(this, 'category', category);
@@ -29,6 +30,7 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     RealmObjectBase.set(this, 'applicationStage', applicationStage);
     RealmObjectBase.set(this, 'customerStage', customerStage);
     RealmObjectBase.set(this, 'systemGenerated', systemGenerated);
+    RealmObjectBase.set(this, 'personaType', personaType);
   }
 
   DocumentsReferenceMaster._();
@@ -96,6 +98,13 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       RealmObjectBase.set(this, 'systemGenerated', value);
 
   @override
+  String? get personaType =>
+      RealmObjectBase.get<String>(this, 'personaType') as String?;
+  @override
+  set personaType(String? value) =>
+      RealmObjectBase.set(this, 'personaType', value);
+
+  @override
   Stream<RealmObjectChanges<DocumentsReferenceMaster>> get changes =>
       RealmObjectBase.getChanges<DocumentsReferenceMaster>(this);
 
@@ -107,7 +116,7 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DocumentsReferenceMaster._);
-    return SchemaObject(ObjectType.realmObject, DocumentsReferenceMaster,
+    return const SchemaObject(ObjectType.realmObject, DocumentsReferenceMaster,
         'DocumentsReferenceMaster', [
       SchemaProperty('referenceId', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -122,6 +131,7 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
           optional: true),
       SchemaProperty('customerStage', RealmPropertyType.string, optional: true),
       SchemaProperty('systemGenerated', RealmPropertyType.bool, optional: true),
+      SchemaProperty('personaType', RealmPropertyType.string, optional: true),
     ]);
   }
 }
