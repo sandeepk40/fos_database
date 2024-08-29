@@ -1,7 +1,6 @@
 import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
 import "../master/tables/bank_master.dart";
 import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
