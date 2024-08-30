@@ -4,6 +4,8 @@ import "../tables/document_reference_master.dart";
 
 part "document_reference_model.g.dart";
 
+enum DocumentPersonaType {all, primary,  financialContributor, repayer}
+
 @JsonSerializable()
 class DocumentReferenceMaster {
   @JsonKey(name: "referenceId")
@@ -24,6 +26,8 @@ class DocumentReferenceMaster {
   final String? customerStage;
   @JsonKey(name: "systemGenerated")
   final bool? systemGenerated;
+  @JsonKey(name: "personaType")
+  DocumentPersonaType? personaType;
 
   DocumentReferenceMaster(
       {required this.referenceId,
@@ -34,7 +38,8 @@ class DocumentReferenceMaster {
       required this.displayOnDocUploadScreen,
       required this.applicationStage,
       required this.customerStage,
-      required this.systemGenerated});
+      required this.systemGenerated,
+      this.personaType});
 
   factory DocumentReferenceMaster.fromJson(Map<String, dynamic> json) =>
       _$DocumentReferenceMasterFromJson(json);
@@ -49,5 +54,6 @@ class DocumentReferenceMaster {
       displayOnDocUploadScreen: displayOnDocUploadScreen,
       applicationStage: applicationStage,
       customerStage: customerStage,
-      systemGenerated: systemGenerated);
+      systemGenerated: systemGenerated,
+      personaType: personaType?.name);
 }
