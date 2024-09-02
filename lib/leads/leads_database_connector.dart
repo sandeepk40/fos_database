@@ -17,6 +17,7 @@ import "tables/add_on_product_option_master.dart";
 import "tables/change_request_offer.dart";
 import "tables/customer_detail.dart";
 import "tables/deferred_image_info.dart";
+import '../collection/ecc/ecc_customer_detail.dart';
 import "tables/gender_master.dart";
 import "tables/generate_repayment_schedule.dart";
 import "tables/insurance_combo_option_master.dart";
@@ -146,10 +147,17 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   void addNotificationInDB(List<NotificationMasterDB> notificationMasterDB);
 
+
+
+
   void markNotificationIsReadInDB(String notificationId, bool isRead);
 
   LeadApplicationDB queryLeadByApplicationId(
       {required String applicationId, required customerType});
+
+  List<EccCustomerDetailDB> queryEccCustomerDetails({required String id});
+
+  void addEccCustomerDetailsDB(List<EccCustomerDetailDB> eccCustomerDetailDB);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -830,5 +838,17 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             [applicationId, customerType])
         .toList()
         .first;
+  }
+
+  @override
+  List<EccCustomerDetailDB> queryEccCustomerDetails({required String id}) {
+    // TODO: implement queryEccCustomerDetails
+    final allCustomers = _realm.all<EccCustomerDetailDB>();
+    return allCustomers.toList();
+  }
+
+  @override
+  void addEccCustomerDetailsDB(List<EccCustomerDetailDB> eccCustomerDetailDB) {
+    _realm.write(() => _realm.addAll(eccCustomerDetailDB, update: true));
   }
 }
