@@ -1,3 +1,4 @@
+import "package:database/leads/tables/ecc_result_data.dart";
 import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
@@ -17,7 +18,6 @@ import "tables/add_on_product_option_master.dart";
 import "tables/change_request_offer.dart";
 import "tables/customer_detail.dart";
 import "tables/deferred_image_info.dart";
-import '../collection/ecc/ecc_customer_detail.dart';
 import "tables/gender_master.dart";
 import "tables/generate_repayment_schedule.dart";
 import "tables/insurance_combo_option_master.dart";
@@ -119,6 +119,13 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String applicantId,
       required String imageCategory});
 
+  ECCResultDataDB querySearchECCResultToDB(
+      {required String contractType,
+      required String searchParameterType,
+      required String searchParameterValue,
+      required String leadId,
+      required String persona});
+
   Future<void> deleteDeferredImageInfoInDB(
       {required String leadId,
       required String applicantId,
@@ -147,17 +154,10 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   void addNotificationInDB(List<NotificationMasterDB> notificationMasterDB);
 
-
-
-
   void markNotificationIsReadInDB(String notificationId, bool isRead);
 
   LeadApplicationDB queryLeadByApplicationId(
       {required String applicationId, required customerType});
-
-  List<EccCustomerDetailDB> queryEccCustomerDetails({required String id});
-
-  void addEccCustomerDetailsDB(List<EccCustomerDetailDB> eccCustomerDetailDB);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -839,16 +839,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         .toList()
         .first;
   }
-
+  
   @override
-  List<EccCustomerDetailDB> queryEccCustomerDetails({required String id}) {
-    // TODO: implement queryEccCustomerDetails
-    final allCustomers = _realm.all<EccCustomerDetailDB>();
-    return allCustomers.toList();
+  ECCResultDataDB querySearchECCResultToDB({required String contractType, required String searchParameterType, required String searchParameterValue, required String leadId, required String persona}) {
+    // TODO: implement querySearchECCResultToDB
+    throw UnimplementedError();
   }
 
-  @override
-  void addEccCustomerDetailsDB(List<EccCustomerDetailDB> eccCustomerDetailDB) {
-    _realm.write(() => _realm.addAll(eccCustomerDetailDB, update: true));
-  }
 }
