@@ -292,6 +292,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         }
       }
     }
+
     return dealerLocations
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
   }
