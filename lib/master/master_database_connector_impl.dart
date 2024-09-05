@@ -69,6 +69,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
               BranchMasterDB.schema,
+              ProductMatrixTypeMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -125,6 +126,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
+      _realm.deleteAll<ProductMatrixTypeMasterDB>();
     });
   }
 
