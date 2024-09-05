@@ -1,7 +1,7 @@
-import "package:database/collection/remote_config/tables/remote_config_data.dart";
 import "package:realm/realm.dart";
 
 import "../../utils/core_db_util.dart";
+import "tables/remote_config_data.dart";
 
 abstract class RemoteConfigDataDBSource with CoreDBUtil {
   Future<bool> storeRemoteConfigData(

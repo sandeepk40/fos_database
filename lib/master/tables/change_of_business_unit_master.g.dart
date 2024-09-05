@@ -40,8 +40,8 @@ class ChangeOfBusinessUnitMasterDB extends _ChangeOfBusinessUnitMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ChangeOfBusinessUnitMasterDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        ChangeOfBusinessUnitMasterDB, 'ChangeOfBusinessUnitMasterDB', [
+    return SchemaObject(ObjectType.realmObject, ChangeOfBusinessUnitMasterDB,
+        'ChangeOfBusinessUnitMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),

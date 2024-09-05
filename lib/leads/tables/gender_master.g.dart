@@ -55,7 +55,7 @@ class GenderMasterDB extends _GenderMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(GenderMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, GenderMasterDB, 'GenderMasterDB', [
       SchemaProperty('code', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('gender', RealmPropertyType.string),

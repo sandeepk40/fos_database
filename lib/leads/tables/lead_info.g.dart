@@ -248,8 +248,7 @@ class LeadInfoDB extends _LeadInfoDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LeadInfoDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, LeadInfoDB, 'LeadInfoDB', [
+    return SchemaObject(ObjectType.realmObject, LeadInfoDB, 'LeadInfoDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('leadId', RealmPropertyType.string, optional: true),
