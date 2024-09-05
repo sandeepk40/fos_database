@@ -680,7 +680,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus) {
     RealmResults<ProductMatrixTypeMasterDB> productMatrixMasterData =
     _realm.query<ProductMatrixTypeMasterDB>("vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 ", [vertical, contractType, processType, assetOwnership, liveLoanOf, hypothecationStatus ]);
-
     return productMatrixMasterData.first.decision ?? "";
   }
 }
