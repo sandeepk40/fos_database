@@ -34,6 +34,16 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
+  ECCResultDataDB storeEccResultDB({required ECCResultDataDB details});
+
+  ECCResultDataDB queryEccResultByLeadId({
+    required String leadId,
+  });
+
+  Future<bool> updateEccCustomerDetails(
+      {required String leadId,
+      required List<ECCCustomerDetailDB> customerDetails});
+
   LeadApplicationDB updateNewOfferRequiredStatus(
       {required LeadApplicationDB details, required bool isNewOfferRequired});
 
@@ -227,6 +237,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CpvDB.schema,
           CpvPersonaDB.schema,
           UploadDocumentsDataModelDB.schema,
+          ECCResultDataDB.schema,
+          ECCCustomerDetailDB.schema,
+          ECCCustomerAddressesDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -839,11 +852,51 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         .toList()
         .first;
   }
-  
+
   @override
-  ECCResultDataDB querySearchECCResultToDB({required String contractType, required String searchParameterType, required String searchParameterValue, required String leadId, required String persona}) {
+  ECCResultDataDB querySearchECCResultToDB(
+      {required String contractType,
+      required String searchParameterType,
+      required String searchParameterValue,
+      required String leadId,
+      required String persona}) {
     // TODO: implement querySearchECCResultToDB
     throw UnimplementedError();
   }
 
+  @override
+  ECCResultDataDB storeEccResultDB({required ECCResultDataDB details}) {
+    final eccResultData = _realm.write<ECCResultDataDB>(() {
+      return _realm.add(
+        details,
+        update: true,
+      );
+    });
+    return eccResultData;
+  }
+
+  @override
+  Future<bool>  updateEccCustomerDetails(
+      {required String leadId,
+      required List<ECCCustomerDetailDB> customerDetails}) async{
+
+        try {
+    ECCResultDataDB? resultDB =
+        _realm.find<ECCResultDataDB>(leadId);
+    if (resultDB != null) {
+      await _realm.writeAsync(() {
+        resultDB.eccCustomerDetails.addAll(customerDetails);
+        _realm.add(resultDB, update: true);
+      });
+    }
+      return true;
+  } catch (err) {
+    return false;
+  }
+  }
+
+  @override
+  ECCResultDataDB queryEccResultByLeadId({required String leadId}) {
+    return _realm.query<ECCResultDataDB>("leadId == \$0", [leadId]).first;
+  }
 }

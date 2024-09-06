@@ -7,7 +7,6 @@ part "ecc_result_data.g.dart";
 @RealmModel()
 class _ECCResultDataDB {
   @PrimaryKey()
-  String? uniqueId;
   String? leadId;
   String? contractType;
   String? searchParameterType;
@@ -19,9 +18,8 @@ class _ECCResultDataDB {
 @RealmModel()
 class _ECCCustomerDetailDB {
   @PrimaryKey()
-  String? uniqueId;
-  String? customerType;
   String? customerId;
+  String? customerType;
   String? customerName;
   String? contractNumber;
   String? mobileNo;
@@ -46,8 +44,8 @@ class _ECCCustomerDetailDB {
 
 @RealmModel()
 class _ECCCustomerAddressesDB {
-  @PrimaryKey()
-  String? uniqueId;
+  // @PrimaryKey()
+  // String? uniqueId;
   String? pincode;
   String? addressType;
   String? townOrCityOrVillage;

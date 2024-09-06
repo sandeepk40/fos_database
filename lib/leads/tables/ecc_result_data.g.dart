@@ -10,16 +10,14 @@ part of 'ecc_result_data.dart';
 class ECCResultDataDB extends _ECCResultDataDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ECCResultDataDB(
-    String? uniqueId, {
+    String? leadId, {
     String? contractType,
     String? searchParameterType,
     String? searchParameterValue,
-    String? leadId,
     String? persona,
     Iterable<ECCCustomerDetailDB> eccCustomerDetails = const [],
 
   }) {
-    RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'contractType', contractType);
     RealmObjectBase.set(this, 'searchParameterType', searchParameterType);
     RealmObjectBase.set(this, 'searchParameterValue', searchParameterValue);
@@ -32,10 +30,6 @@ class ECCResultDataDB extends _ECCResultDataDB
 
   ECCResultDataDB._();
 
-@override
-  String? get uniqueId => RealmObjectBase.get<String>(this, 'uniqueId') as String?;
-  @override
-  set uniqueId(String? value) => RealmObjectBase.set(this, 'uniqueId', value);
 
   @override
   String? get contractType => RealmObjectBase.get<String>(this, 'contractType') as String?;
@@ -83,16 +77,14 @@ class ECCResultDataDB extends _ECCResultDataDB
     RealmObjectBase.registerFactory(ECCResultDataDB._);
     return const SchemaObject(
         ObjectType.realmObject, ECCResultDataDB, 'ECCResultDataDB', [
-      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('contractType', RealmPropertyType.string),
       SchemaProperty('searchParameterType', RealmPropertyType.string),
       SchemaProperty('searchParameterValue', RealmPropertyType.string),
-      SchemaProperty('leadId', RealmPropertyType.string),
+      SchemaProperty('leadId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('persona', RealmPropertyType.string),
-          SchemaProperty('eccCustomerDetails', RealmPropertyType.linkingObjects,
-          linkOriginProperty: 'fields',
-          collectionType: RealmCollectionType.list,
-          linkTarget: 'ECCCustomerDetailDB'),
+           SchemaProperty('eccCustomerDetails', RealmPropertyType.object,
+          linkTarget: 'ECCCustomerDetailDB',
+          collectionType: RealmCollectionType.list),
     ]);
   }
 }
@@ -100,11 +92,11 @@ class ECCResultDataDB extends _ECCResultDataDB
 
 class ECCCustomerDetailDB extends _ECCCustomerDetailDB
     with RealmEntity, RealmObjectBase, RealmObject {
+  static var _defaultsSet = false;
 
   ECCCustomerDetailDB(
-  String? uniqueId, {
+  String? customerId, {
   String? customerType,
-  String? customerId,
   String? customerName,
   String? contractNumber,
   String? mobileNo,
@@ -128,7 +120,31 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
 
   }) {
 
-    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    if (!_defaultsSet) {
+      _defaultsSet = RealmObjectBase.setDefaults<ECCCustomerDetailDB>({
+        'customerType': "",
+        'customerName': "",
+        'contractNumber': "",
+        'mobileNo': "",
+        'aadharCardNo': "",
+        'panCardNo': "",
+        'roleInExistingContract': "",
+        'registrationNumber': "",
+        'assetName': "",
+        'kycCompliant': "",
+        'dateOfBirth': "",
+        'gender': "",
+        'customerEligibility': false,
+        'txnAmt': 0.0,
+        'txnAmt12Mon': 0.0,
+        'bankAccCustomerName': "",
+        'debitAccountNo': "",
+        'bankName': "",
+        'beneficiaryName': "",
+        'bankAccount': "",
+      });
+    }
+
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'customerName', customerName);
@@ -154,13 +170,6 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
   }
 
   ECCCustomerDetailDB._();
-
-  @override
-  String? get uniqueId =>
-      RealmObjectBase.get<String>(this, 'uniqueId') as String?;
-  @override
-  set uniqueId(String? value) =>
-      RealmObjectBase.set(this, 'uniqueId', value);
 
         @override
   String? get customerType =>
@@ -293,11 +302,11 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       RealmObjectBase.set(this, 'bankAccount', value);
   
   @override
-  RealmList<ECCCustomerAddressesDB> get addressDetails =>
-      RealmObjectBase.get<ECCCustomerAddressesDB>(this, 'addressDetails')
+  RealmList<ECCCustomerAddressesDB> get customerAddresses =>
+      RealmObjectBase.get<ECCCustomerAddressesDB>(this, 'customerAddresses')
           as RealmList<ECCCustomerAddressesDB>;
   @override
-  set addressDetails(covariant RealmList<ECCCustomerAddressesDB> value) =>
+  set eccCustomerDetails(covariant RealmList<ECCCustomerAddressesDB> value) =>
       throw RealmUnsupportedSetError();
 
 
@@ -315,9 +324,9 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
     RealmObjectBase.registerFactory(ECCCustomerDetailDB._);
     return const SchemaObject(
         ObjectType.realmObject, ECCCustomerDetailDB, 'ECCCustomerDetailDB', [
-      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('customerType', RealmPropertyType.string),
-            SchemaProperty('customerName', RealmPropertyType.string),
+      SchemaProperty('customerName', RealmPropertyType.string),
       SchemaProperty('contractNumber', RealmPropertyType.string),
       SchemaProperty('mobileNo', RealmPropertyType.string),
       SchemaProperty('aadharCardNo', RealmPropertyType.string),
@@ -331,13 +340,12 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       SchemaProperty('customerEligibility', RealmPropertyType.bool),
       SchemaProperty('txnAmt', RealmPropertyType.double),
       SchemaProperty('txnAmt12Mon', RealmPropertyType.double),
-            SchemaProperty('bankAccCustomerName', RealmPropertyType.string),
+      SchemaProperty('bankAccCustomerName', RealmPropertyType.string),
       SchemaProperty('debitAccountNo', RealmPropertyType.string),
       SchemaProperty('bankName', RealmPropertyType.string),
       SchemaProperty('beneficiaryName', RealmPropertyType.string),
       SchemaProperty('bankAccount', RealmPropertyType.string),
-
-      SchemaProperty('addressDetails', RealmPropertyType.object,
+      SchemaProperty('customerAddresses', RealmPropertyType.object,
           linkTarget: 'ECCCustomerAddressesDB',
           collectionType: RealmCollectionType.list),
 
@@ -350,7 +358,7 @@ class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
   static var _defaultsSet = false;
 
   ECCCustomerAddressesDB(
-    String? uniqueId, {
+    bool isActive, {
     String? pinCode,
     String? townOrCityOrVillage,
     String? addressType,
@@ -358,7 +366,17 @@ class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
     String? district,
     String? state,
   }) {
-    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+     if (!_defaultsSet) {
+      _defaultsSet = RealmObjectBase.setDefaults<ECCCustomerAddressesDB>({
+        'pinCode': "",
+        'townOrCityOrVillage': "",
+        'addressType': "",
+        'taluk': "",
+        'district': "",
+        'state': ""
+      });
+    }
+    RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'pinCode', pinCode);
     RealmObjectBase.set(this, 'townOrCityOrVillage', townOrCityOrVillage);
     RealmObjectBase.set(this, 'addressType', addressType);
@@ -369,12 +387,10 @@ class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
 
   ECCCustomerAddressesDB._();
 
- @override
-  String? get uniqueId =>
-      RealmObjectBase.get<String>(this, 'uniqueId') as String?;
   @override
-  set uniqueId(String? value) =>
-      RealmObjectBase.set(this, 'uniqueId', value);
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
   @override
   String? get pinCode =>
       RealmObjectBase.get<String>(this, 'pinCode') as String?;
@@ -428,13 +444,13 @@ class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
     RealmObjectBase.registerFactory(ECCCustomerAddressesDB._);
     return const SchemaObject(
         ObjectType.realmObject, ECCCustomerAddressesDB, 'ECCCustomerAddressesDB', [
-      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('pinCode', RealmPropertyType.string),
       SchemaProperty('townOrCityOrVillage', RealmPropertyType.string),
       SchemaProperty('addressType', RealmPropertyType.string),
       SchemaProperty('taluk', RealmPropertyType.string),
       SchemaProperty('district', RealmPropertyType.string),
       SchemaProperty('state', RealmPropertyType.string),
+      SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
 }
