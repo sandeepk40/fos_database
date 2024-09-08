@@ -47,6 +47,9 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   LeadApplicationDB updateNewOfferRequiredStatus(
       {required LeadApplicationDB details, required bool isNewOfferRequired});
 
+  bool deleteEccCustomerDetails(
+      {required String leadId});
+
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId});
 
@@ -128,13 +131,6 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       {required String leadId,
       required String applicantId,
       required String imageCategory});
-
-  ECCResultDataDB querySearchECCResultToDB(
-      {required String contractType,
-      required String searchParameterType,
-      required String searchParameterValue,
-      required String leadId,
-      required String persona});
 
   Future<void> deleteDeferredImageInfoInDB(
       {required String leadId,
@@ -854,17 +850,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  ECCResultDataDB querySearchECCResultToDB(
-      {required String contractType,
-      required String searchParameterType,
-      required String searchParameterValue,
-      required String leadId,
-      required String persona}) {
-    // TODO: implement querySearchECCResultToDB
-    throw UnimplementedError();
-  }
-
-  @override
   ECCResultDataDB storeEccResultDB({required ECCResultDataDB details}) {
     final eccResultData = _realm.write<ECCResultDataDB>(() {
       return _realm.add(
@@ -876,23 +861,37 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  Future<bool>  updateEccCustomerDetails(
+  Future<bool> updateEccCustomerDetails(
       {required String leadId,
-      required List<ECCCustomerDetailDB> customerDetails}) async{
-
-        try {
-    ECCResultDataDB? resultDB =
-        _realm.find<ECCResultDataDB>(leadId);
-    if (resultDB != null) {
-      await _realm.writeAsync(() {
-        resultDB.eccCustomerDetails.addAll(customerDetails);
-        _realm.add(resultDB, update: true);
-      });
-    }
+      required List<ECCCustomerDetailDB> customerDetails}) async {
+    try {
+      ECCResultDataDB? resultDB = _realm.find<ECCResultDataDB>(leadId);
+      if (resultDB != null) {
+        await _realm.writeAsync(() {
+          resultDB.eccCustomerDetails.addAll(customerDetails);
+          _realm.add(resultDB, update: true);
+        });
+      }
       return true;
-  } catch (err) {
-    return false;
+    } catch (err) {
+      return false;
+    }
   }
+
+  @override
+  bool deleteEccCustomerDetails(
+      {required String leadId})  {
+    try {
+      ECCResultDataDB? resultDB = _realm.find<ECCResultDataDB>(leadId);
+      if (resultDB != null) {
+         _realm.write(() => {
+            {_realm.delete(resultDB)}
+          });
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
   @override

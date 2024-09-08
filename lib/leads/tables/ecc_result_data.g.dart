@@ -95,7 +95,8 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
   static var _defaultsSet = false;
 
   ECCCustomerDetailDB(
-  String? customerId, {
+    bool isActive, {
+  String? customerId, 
   String? customerType,
   String? customerName,
   String? contractNumber,
@@ -122,6 +123,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
 
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<ECCCustomerDetailDB>({
+        'customerId': "",
         'customerType': "",
         'customerName': "",
         'contractNumber': "",
@@ -300,6 +302,11 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
   @override
   set bankAccount(String? value) =>
       RealmObjectBase.set(this, 'bankAccount', value);
+
+        @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
   
   @override
   RealmList<ECCCustomerAddressesDB> get customerAddresses =>
@@ -324,7 +331,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
     RealmObjectBase.registerFactory(ECCCustomerDetailDB._);
     return const SchemaObject(
         ObjectType.realmObject, ECCCustomerDetailDB, 'ECCCustomerDetailDB', [
-      SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('customerId', RealmPropertyType.string),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('customerName', RealmPropertyType.string),
       SchemaProperty('contractNumber', RealmPropertyType.string),
@@ -345,6 +352,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       SchemaProperty('bankName', RealmPropertyType.string),
       SchemaProperty('beneficiaryName', RealmPropertyType.string),
       SchemaProperty('bankAccount', RealmPropertyType.string),
+            SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerAddresses', RealmPropertyType.object,
           linkTarget: 'ECCCustomerAddressesDB',
           collectionType: RealmCollectionType.list),

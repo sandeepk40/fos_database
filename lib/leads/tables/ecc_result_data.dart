@@ -17,7 +17,7 @@ class _ECCResultDataDB {
 
 @RealmModel()
 class _ECCCustomerDetailDB {
-  @PrimaryKey()
+  // @PrimaryKey()
   String? customerId;
   String? customerType;
   String? customerName;
