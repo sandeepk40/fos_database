@@ -3096,6 +3096,7 @@ class FieldsDB extends _FieldsDB
     String title,
     String subTitle,
     String value,
+    String minValue,
     bool isMandatory,
     bool isEditable,
     String jsonKey,
@@ -3129,6 +3130,7 @@ class FieldsDB extends _FieldsDB
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
     RealmObjectBase.set(this, 'value', value);
+    RealmObjectBase.set(this, 'minValue', minValue);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'isEditable', isEditable);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
@@ -3198,6 +3200,11 @@ class FieldsDB extends _FieldsDB
   String get value => RealmObjectBase.get<String>(this, 'value') as String;
   @override
   set value(String value) => RealmObjectBase.set(this, 'value', value);
+
+  @override
+  String get minValue => RealmObjectBase.get<String>(this, 'minValue') as String;
+  @override
+  set minValue(String value) => RealmObjectBase.set(this, 'minValue', value);
 
   @override
   bool get isMandatory =>
@@ -3389,6 +3396,7 @@ class FieldsDB extends _FieldsDB
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('subTitle', RealmPropertyType.string),
       SchemaProperty('value', RealmPropertyType.string),
+      SchemaProperty('minValue', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
       SchemaProperty('jsonKey', RealmPropertyType.string),

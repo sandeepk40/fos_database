@@ -454,6 +454,7 @@ class _FieldsDB {
   late String title;
   late String subTitle;
   late String value;
+  late String minValue;
   late bool isMandatory;
   late bool isEditable;
   late String jsonKey;
