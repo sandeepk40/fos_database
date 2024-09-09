@@ -443,8 +443,7 @@ class RecordPtpDB extends $RecordPtpDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(RecordPtpDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, RecordPtpDB, 'RecordPtpDB', [
+    return SchemaObject(ObjectType.realmObject, RecordPtpDB, 'RecordPtpDB', [
       SchemaProperty('autoFollowupUnpaid', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('hpaNumber', RealmPropertyType.string, optional: true),
@@ -566,7 +565,7 @@ class RecordPtpFileDB extends _RecordPtpFileDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(RecordPtpFileDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, RecordPtpFileDB, 'RecordPtpFileDB', [
       SchemaProperty('filePath', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('fileName', RealmPropertyType.string, optional: true),
@@ -620,8 +619,8 @@ class RecordPtpTransactionDetailDB extends _RecordPtpTransactionDetailDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(RecordPtpTransactionDetailDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        RecordPtpTransactionDetailDB, 'RecordPtpTransactionDetailDB', [
+    return SchemaObject(ObjectType.realmObject, RecordPtpTransactionDetailDB,
+        'RecordPtpTransactionDetailDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('transactionTypeDesc', RealmPropertyType.string,
           optional: true),

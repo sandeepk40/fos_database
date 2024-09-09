@@ -118,7 +118,7 @@ class UserProfileDB extends _UserProfileDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(UserProfileDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, UserProfileDB, 'UserProfileDB', [
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('email', RealmPropertyType.string),
@@ -183,7 +183,7 @@ class ReporteeModel extends _ReporteeModel
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ReporteeModel._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, ReporteeModel, 'ReporteeModel', [
       SchemaProperty('reporteeId', RealmPropertyType.objectid,
           primaryKey: true),
