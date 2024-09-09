@@ -1,5 +1,3 @@
-import "package:database/leads/tables/ecc_result_data.dart";
-import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -13,11 +11,13 @@ import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
+import "../upload_document/tables/upload_document_db.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_request_offer.dart";
 import "tables/customer_detail.dart";
 import "tables/deferred_image_info.dart";
+import "tables/ecc_result_data.dart";
 import "tables/gender_master.dart";
 import "tables/generate_repayment_schedule.dart";
 import "tables/insurance_combo_option_master.dart";
@@ -47,8 +47,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   LeadApplicationDB updateNewOfferRequiredStatus(
       {required LeadApplicationDB details, required bool isNewOfferRequired});
 
-  bool deleteEccCustomerDetails(
-      {required String leadId});
+  bool deleteEccCustomerDetails({required String leadId});
 
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId});
@@ -147,6 +146,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   String queryApplicantId({required String leadId});
 
   String queryVertical({required String leadId});
+  String queryContractTypeCode({required String leadId});
 
   Future<void> addOfferToGenerateRepaymentScheduleDB(
       GenerateRepaymentScheduleDB generateRepaymentScheduleDB);
@@ -333,6 +333,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     final applicationData =
         _realm.query<LeadInfoDB>("leadId == \$0", [leadId]).first;
     return applicationData.vertical ?? "";
+  }
+
+  @override
+  String queryContractTypeCode({required String leadId}) {
+    final applicationData =
+        _realm.query<LeadInfoDB>("leadId == \$0", [leadId]).first;
+    return applicationData.contractType ?? "";
   }
 
   @override
@@ -879,14 +886,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  bool deleteEccCustomerDetails(
-      {required String leadId})  {
+  bool deleteEccCustomerDetails({required String leadId}) {
     try {
       ECCResultDataDB? resultDB = _realm.find<ECCResultDataDB>(leadId);
       if (resultDB != null) {
-         _realm.write(() => {
-            {_realm.delete(resultDB)}
-          });
+        _realm.write(() => {
+              {_realm.delete(resultDB)}
+            });
       }
       return true;
     } catch (err) {
