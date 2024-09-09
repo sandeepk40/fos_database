@@ -138,6 +138,7 @@ class _InsurerDataDB {
   late String? name;
   late String? gender;
   late String? dob;
+  late int? age;
   late String? relationship;
 
   @Backlink(#primaryInsurer)

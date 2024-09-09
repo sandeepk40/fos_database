@@ -987,11 +987,13 @@ class InsurerDataDB extends _InsurerDataDB
     String? name,
     String? gender,
     String? dob,
+    int? age,
     String? relationship,
   }) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'gender', gender);
     RealmObjectBase.set(this, 'dob', dob);
+    RealmObjectBase.set(this, 'age', age);
     RealmObjectBase.set(this, 'relationship', relationship);
   }
 
@@ -1011,6 +1013,11 @@ class InsurerDataDB extends _InsurerDataDB
   String? get dob => RealmObjectBase.get<String>(this, 'dob') as String?;
   @override
   set dob(String? value) => RealmObjectBase.set(this, 'dob', value);
+
+  @override
+  int? get age => RealmObjectBase.get<int>(this, 'age') as int?;
+  @override
+  set age(int? value) => RealmObjectBase.set(this, 'age', value);
 
   @override
   String? get relationship =>
@@ -1043,6 +1050,7 @@ class InsurerDataDB extends _InsurerDataDB
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('gender', RealmPropertyType.string, optional: true),
       SchemaProperty('dob', RealmPropertyType.string, optional: true),
+      SchemaProperty('age', RealmPropertyType.int, optional: true),
       SchemaProperty('relationship', RealmPropertyType.string, optional: true),
       SchemaProperty('linkedOfferDataDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'primaryInsurer',
