@@ -399,7 +399,7 @@ class _CpvPersonaDB {
   @PrimaryKey()
   late String customerId;
   late bool verified;
-
+  late bool verifiedAtleastOneAddress;
   late bool isActive;
 }
 
@@ -495,6 +495,8 @@ class _TabsDB {
   late String title;
   late bool isEditable;
   late String jsonKey;
+  late String? applicantId;
+  late String? customerId;
   late List<_TabFieldsDB> tabFields;
 
   @Backlink(#tabs)

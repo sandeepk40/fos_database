@@ -78,7 +78,7 @@ class InsuranceFamilyConstructMasterDB extends _InsuranceFamilyConstructMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(InsuranceFamilyConstructMasterDB._);
-    return const SchemaObject(ObjectType.realmObject,
+    return SchemaObject(ObjectType.realmObject,
         InsuranceFamilyConstructMasterDB, 'InsuranceFamilyConstructMasterDB', [
       SchemaProperty('code', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('planOptionType', RealmPropertyType.string),
