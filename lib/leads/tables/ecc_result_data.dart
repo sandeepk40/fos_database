@@ -17,7 +17,6 @@ class _ECCResultDataDB {
 
 @RealmModel()
 class _ECCCustomerDetailDB {
-  // @PrimaryKey()
   String? customerId;
   String? customerType;
   String? customerName;
@@ -44,8 +43,6 @@ class _ECCCustomerDetailDB {
 
 @RealmModel()
 class _ECCCustomerAddressesDB {
-  // @PrimaryKey()
-  // String? uniqueId;
   String? pincode;
   String? addressType;
   String? townOrCityOrVillage;
