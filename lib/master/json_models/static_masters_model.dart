@@ -10,6 +10,7 @@ import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
 import "../tables/language_master.dart";
 import "../tables/marital_status_master.dart";
+import "../tables/mitigants_master.dart";
 import "../tables/poa_type_master.dart";
 import "../tables/residence_ownership_master.dart";
 import "../tables/residency_type_master.dart";
@@ -27,6 +28,9 @@ class StaticMastersModel {
 
   @JsonKey(name: "customer_segment")
   List<CustomerSegmentModel>? customerSegment;
+
+  // @JsonKey(name: "customer_segment")
+  // List<MitigantModel>? mitigants;
 
   @JsonKey(name: "relationship")
   List<RelationShipModel>? relationShip;
@@ -95,6 +99,7 @@ class StaticMastersModel {
     this.residenceType,
     this.residenceOwnerShip,
     this.customerSegment,
+    //this.mitigants,
     this.relationShip,
     this.gender,
     this.coverage,
