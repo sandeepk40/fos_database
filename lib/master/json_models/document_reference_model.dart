@@ -4,7 +4,7 @@ import "../tables/document_reference_master.dart";
 
 part "document_reference_model.g.dart";
 
-enum DocumentPersonaType {all, primary,  financialContributor, repayer}
+enum DocumentPersonaType { all, primary, financialContributor, repayer }
 
 @JsonSerializable()
 class DocumentReferenceMaster {
@@ -26,7 +26,8 @@ class DocumentReferenceMaster {
   final String? customerStage;
   @JsonKey(name: "systemGenerated")
   final bool? systemGenerated;
-  @JsonKey(name: "personaType")
+  @JsonKey(
+      name: "personaType", unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   DocumentPersonaType? personaType;
 
   DocumentReferenceMaster(

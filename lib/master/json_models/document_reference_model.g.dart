@@ -18,8 +18,9 @@ DocumentReferenceMaster _$DocumentReferenceMasterFromJson(
       applicationStage: json['applicationStage'] as String?,
       customerStage: json['customerStage'] as String?,
       systemGenerated: json['systemGenerated'] as bool?,
-      personaType:
-          $enumDecodeNullable(_$PersonaTypeEnumMap, json['personaType']),
+      personaType: $enumDecodeNullable(
+          _$DocumentPersonaTypeEnumMap, json['personaType'],
+          unknownValue: JsonKey.nullForUndefinedEnumValue),
     );
 
 Map<String, dynamic> _$DocumentReferenceMasterToJson(
@@ -34,10 +35,10 @@ Map<String, dynamic> _$DocumentReferenceMasterToJson(
       'applicationStage': instance.applicationStage,
       'customerStage': instance.customerStage,
       'systemGenerated': instance.systemGenerated,
-      'personaType': _$PersonaTypeEnumMap[instance.personaType],
+      'personaType': _$DocumentPersonaTypeEnumMap[instance.personaType],
     };
 
-const _$PersonaTypeEnumMap = {
+const _$DocumentPersonaTypeEnumMap = {
   DocumentPersonaType.all: 'all',
   DocumentPersonaType.primary: 'primary',
   DocumentPersonaType.financialContributor: 'financialContributor',
