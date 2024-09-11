@@ -94,9 +94,8 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
     with RealmEntity, RealmObjectBase, RealmObject {
   static var _defaultsSet = false;
 
-  ECCCustomerDetailDB(
-    bool isActive, {
-  String? customerId, 
+  ECCCustomerDetailDB({
+    String? customerId,
   String? customerType,
   String? customerName,
   String? contractNumber,
@@ -302,11 +301,6 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
   @override
   set bankAccount(String? value) =>
       RealmObjectBase.set(this, 'bankAccount', value);
-
-        @override
-  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
-  @override
-  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
   
   @override
   RealmList<ECCCustomerAddressesDB> get customerAddresses =>
@@ -352,7 +346,6 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       SchemaProperty('bankName', RealmPropertyType.string),
       SchemaProperty('beneficiaryName', RealmPropertyType.string),
       SchemaProperty('bankAccount', RealmPropertyType.string),
-            SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerAddresses', RealmPropertyType.object,
           linkTarget: 'ECCCustomerAddressesDB',
           collectionType: RealmCollectionType.list),
