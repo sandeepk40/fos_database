@@ -21,6 +21,7 @@ DocumentReferenceMaster _$DocumentReferenceMasterFromJson(
       personaType: $enumDecodeNullable(
           _$DocumentPersonaTypeEnumMap, json['personaType'],
           unknownValue: JsonKey.nullForUndefinedEnumValue),
+      approverLevel: json['approvingLevel'] as String?,
     );
 
 Map<String, dynamic> _$DocumentReferenceMasterToJson(
@@ -36,6 +37,7 @@ Map<String, dynamic> _$DocumentReferenceMasterToJson(
       'customerStage': instance.customerStage,
       'systemGenerated': instance.systemGenerated,
       'personaType': _$DocumentPersonaTypeEnumMap[instance.personaType],
+      'approvingLevel': instance.approverLevel,
     };
 
 const _$DocumentPersonaTypeEnumMap = {

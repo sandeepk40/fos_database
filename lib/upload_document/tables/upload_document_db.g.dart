@@ -92,6 +92,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     bool systemGenerated,
     bool isManualSign,
     bool isEligibleForReupload,
+      String approverLevel,
   ) {
     RealmObjectBase.set(this, 'applicantID', applicantID);
     RealmObjectBase.set(this, 'docReferenceId', docReferenceId);
@@ -118,6 +119,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     RealmObjectBase.set(this, 'systemGenerated', systemGenerated);
     RealmObjectBase.set(this, 'isManualSign', isManualSign);
     RealmObjectBase.set(this, 'isEligibleForReupload', isEligibleForReupload);
+    RealmObjectBase.set(this, 'approverLevel', approverLevel);
   }
 
   UploadDocumentsDataModelDB._();
@@ -275,6 +277,12 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       RealmObjectBase.set(this, 'isEligibleForReupload', value);
 
   @override
+  String get approverLevel => RealmObjectBase.get<String>(this, 'approverLevel') as String;
+
+  @override
+  set approverLevel(String value) => RealmObjectBase.set(this, 'approverLevel', value);
+
+  @override
   Stream<RealmObjectChanges<UploadDocumentsDataModelDB>> get changes =>
       RealmObjectBase.getChanges<UploadDocumentsDataModelDB>(this);
 
@@ -312,6 +320,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       SchemaProperty('systemGenerated', RealmPropertyType.bool),
       SchemaProperty('isManualSign', RealmPropertyType.bool),
       SchemaProperty('isEligibleForReupload', RealmPropertyType.bool),
+      SchemaProperty('approverLevel', RealmPropertyType.string),
     ]);
   }
 }
