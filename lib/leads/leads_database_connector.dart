@@ -14,6 +14,7 @@ import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
+import "tables/bre_charges.dart";
 import "tables/change_request_offer.dart";
 import "tables/customer_detail.dart";
 import "tables/deferred_image_info.dart";
@@ -157,6 +158,12 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String leadId,
       required String addressType,
       required String customerId});
+
+  List<BREChargesDB> getAllBreCharges();
+
+  void addBreChargesToDB(List<BREChargesDB> breCharges);
+
+  String getChargeIdForSelectedChargeName(String chargeName);
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -226,6 +233,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CpvDB.schema,
           CpvPersonaDB.schema,
           UploadDocumentsDataModelDB.schema,
+          BREChargesDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -859,5 +867,29 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         }
       });
     }
+  }
+
+  @override
+  List<BREChargesDB> getAllBreCharges() {
+    return _realm.all<BREChargesDB>().toList();
+  }
+
+  @override
+  void addBreChargesToDB(List<BREChargesDB> breCharges) {
+    _realm.writeAsync(() {
+      _realm.addAll(breCharges, update: true);
+    });
+  }
+
+  @override
+  String getChargeIdForSelectedChargeName(String chargeName) {
+    String chargeId = "";
+    _realm.query<BREChargesDB>("chargeName == \$0", [chargeName]).forEach(
+        (element) {
+      if (element.chargeName == chargeName) {
+        chargeId = element.chargeId;
+      }
+    });
+    return chargeId;
   }
 }
