@@ -8,7 +8,7 @@ part of 'document_reference_master.dart';
 
 class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     with RealmEntity, RealmObjectBase, RealmObject {
-  ,DocumentsReferenceMaster(
+  DocumentsReferenceMaster(
     String? referenceId, {
     String? category,
     String? subCategory,
