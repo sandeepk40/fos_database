@@ -49,7 +49,7 @@ class DeferralReasonMasterDB extends _DeferralReasonMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DeferralReasonMasterDB._);
-    return const SchemaObject(ObjectType.realmObject, DeferralReasonMasterDB,
+    return SchemaObject(ObjectType.realmObject, DeferralReasonMasterDB,
         'DeferralReasonMasterDB', [
       SchemaProperty('code', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('description', RealmPropertyType.string),
@@ -101,7 +101,7 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DeferralReasonMasterDB1._);
-    return const SchemaObject(ObjectType.realmObject, DeferralReasonMasterDB1,
+    return SchemaObject(ObjectType.realmObject, DeferralReasonMasterDB1,
         'DeferralReasonMasterDB1', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),

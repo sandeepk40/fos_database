@@ -40,7 +40,7 @@ class ConstitutionMasterDB extends _ConstitutionMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ConstitutionMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, ConstitutionMasterDB, 'ConstitutionMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

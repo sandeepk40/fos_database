@@ -40,7 +40,7 @@ class CropTypeMasterDB extends _CropTypeMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CropTypeMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, CropTypeMasterDB, 'CropTypeMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
