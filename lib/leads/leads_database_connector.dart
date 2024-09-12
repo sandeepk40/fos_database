@@ -35,7 +35,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
-  ECCResultDataDB storeEccResultDB({required ECCResultDataDB details});
+  ECCResultDataDB storeEccResult({required ECCResultDataDB details});
 
   ECCResultDataDB queryEccResultByLeadId({
     required String leadId,
@@ -872,7 +872,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  ECCResultDataDB storeEccResultDB({required ECCResultDataDB details}) {
+  ECCResultDataDB storeEccResult({required ECCResultDataDB details}) {
     final eccResultData = _realm.write<ECCResultDataDB>(() {
       return _realm.add(
         details,
