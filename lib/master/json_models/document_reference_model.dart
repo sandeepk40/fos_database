@@ -29,32 +29,39 @@ class DocumentReferenceMaster {
   @JsonKey(
       name: "personaType", unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   DocumentPersonaType? personaType;
+  @JsonKey(name: "approvingLevel")
+  final String? approverLevel;
 
-  DocumentReferenceMaster(
-      {required this.referenceId,
-      required this.category,
-      required this.subCategory,
-      required this.eligibleForDeferral,
-      required this.autoDeferral,
-      required this.displayOnDocUploadScreen,
-      required this.applicationStage,
-      required this.customerStage,
-      required this.systemGenerated,
-      this.personaType});
+  DocumentReferenceMaster({
+    required this.referenceId,
+    required this.category,
+    required this.subCategory,
+    required this.eligibleForDeferral,
+    required this.autoDeferral,
+    required this.displayOnDocUploadScreen,
+    required this.applicationStage,
+    required this.customerStage,
+    required this.systemGenerated,
+    this.personaType,
+    this.approverLevel,
+  });
 
   factory DocumentReferenceMaster.fromJson(Map<String, dynamic> json) =>
       _$DocumentReferenceMasterFromJson(json);
 
   Map<String, dynamic> toJson() => _$DocumentReferenceMasterToJson(this);
 
-  DocumentsReferenceMaster get dbObject => DocumentsReferenceMaster(referenceId,
-      category: category,
-      subCategory: subCategory,
-      eligibleForDeferral: eligibleForDeferral,
-      autoDeferral: autoDeferral,
-      displayOnDocUploadScreen: displayOnDocUploadScreen,
-      applicationStage: applicationStage,
-      customerStage: customerStage,
-      systemGenerated: systemGenerated,
-      personaType: personaType?.name);
+  DocumentsReferenceMaster get dbObject => DocumentsReferenceMaster(
+        referenceId,
+        category: category,
+        subCategory: subCategory,
+        eligibleForDeferral: eligibleForDeferral,
+        autoDeferral: autoDeferral,
+        displayOnDocUploadScreen: displayOnDocUploadScreen,
+        applicationStage: applicationStage,
+        customerStage: customerStage,
+        systemGenerated: systemGenerated,
+        personaType: personaType?.name,
+        approverLevel: approverLevel,
+      );
 }
