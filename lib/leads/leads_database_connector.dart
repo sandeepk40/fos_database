@@ -1,4 +1,3 @@
-import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -12,12 +11,14 @@ import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
+import "../upload_document/tables/upload_document_db.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/bre_charges.dart";
 import "tables/change_request_offer.dart";
 import "tables/customer_detail.dart";
 import "tables/deferred_image_info.dart";
+import "tables/ecc_result_data.dart";
 import "tables/gender_master.dart";
 import "tables/generate_repayment_schedule.dart";
 import "tables/insurance_combo_option_master.dart";
@@ -34,8 +35,20 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
+  ECCResultDataDB storeEccResult({required ECCResultDataDB details});
+
+  ECCResultDataDB queryEccResultByLeadId({
+    required String leadId,
+  });
+
+  Future<bool> updateEccCustomerDetails(
+      {required String leadId,
+      required List<ECCCustomerDetailDB> customerDetails});
+
   LeadApplicationDB updateNewOfferRequiredStatus(
       {required LeadApplicationDB details, required bool isNewOfferRequired});
+
+  bool deleteEccCustomerDetails({required String leadId});
 
   LeadApplicationDB queryLeadByApplicantId(
       {required String leadId, required String applicantId});
@@ -134,6 +147,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   String queryApplicantId({required String leadId});
 
   String queryVertical({required String leadId});
+  String queryContractTypeCode({required String leadId});
 
   Future<void> addOfferToGenerateRepaymentScheduleDB(
       GenerateRepaymentScheduleDB generateRepaymentScheduleDB);
@@ -233,6 +247,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CpvDB.schema,
           CpvPersonaDB.schema,
           UploadDocumentsDataModelDB.schema,
+          ECCResultDataDB.schema,
+          ECCCustomerDetailDB.schema,
+          ECCCustomerAddressesDB.schema,
           BREChargesDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
@@ -331,6 +348,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     final applicationData =
         _realm.query<LeadInfoDB>("leadId == \$0", [leadId]).first;
     return applicationData.vertical ?? "";
+  }
+
+  @override
+  String queryContractTypeCode({required String leadId}) {
+    final applicationData =
+        _realm.query<LeadInfoDB>("leadId == \$0", [leadId]).first;
+    return applicationData.contractType ?? "";
   }
 
   @override
@@ -845,6 +869,55 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             [applicationId, customerType])
         .toList()
         .first;
+  }
+
+  @override
+  ECCResultDataDB storeEccResult({required ECCResultDataDB details}) {
+    final eccResultData = _realm.write<ECCResultDataDB>(() {
+      return _realm.add(
+        details,
+        update: true,
+      );
+    });
+    return eccResultData;
+  }
+
+  @override
+  Future<bool> updateEccCustomerDetails(
+      {required String leadId,
+      required List<ECCCustomerDetailDB> customerDetails}) async {
+    try {
+      ECCResultDataDB? resultDB = _realm.find<ECCResultDataDB>(leadId);
+      if (resultDB != null) {
+        await _realm.writeAsync(() {
+          resultDB.eccCustomerDetails.addAll(customerDetails);
+          _realm.add(resultDB, update: true);
+        });
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  bool deleteEccCustomerDetails({required String leadId}) {
+    try {
+      ECCResultDataDB? resultDB = _realm.find<ECCResultDataDB>(leadId);
+      if (resultDB != null) {
+        _realm.write(() => {
+              {_realm.delete(resultDB)}
+            });
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  ECCResultDataDB queryEccResultByLeadId({required String leadId}) {
+    return _realm.query<ECCResultDataDB>("leadId == \$0", [leadId]).first;
   }
 
   @override
