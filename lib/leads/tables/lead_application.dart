@@ -373,7 +373,7 @@ class _OfferDataDB {
   late bool? isInvalidOffer;
   late bool? isSelected;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
-  late List<_DeviationsDB> offerDeviations;
+  late List<_PersonaDeviationsDB> offerDeviations;
   late List<_ConditionsDB> offerConditions;
   late _InsurerDataDB? primaryInsurer;
   late _CpvDB? cpv;
@@ -611,6 +611,18 @@ class _DeviationsDB {
   late String deviationCode;
   late String deviationDescription;
   late String deviationAuthority;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _PersonaDeviationsDB {
+  late String personaType;
+  late String personaName;
+  late String customerId;
+  late String deviationPersona;
+  late List<_DeviationsDB> deviations;
   late String remarks;
   late List<String> docId;
 

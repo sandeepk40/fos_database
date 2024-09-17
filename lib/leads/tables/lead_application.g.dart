@@ -2385,7 +2385,7 @@ class OfferDataDB extends _OfferDataDB
     double? agreementValue,
     double? sanctionAmountMaxCap,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
-    Iterable<DeviationsDB> offerDeviations = const [],
+    Iterable<PersonaDeviationsDB> offerDeviations = const [],
     Iterable<ConditionsDB> offerConditions = const [],
   }) {
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -2424,8 +2424,8 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
         'cpvStatusOutcomes', RealmList<CpvStatusOutcomeDB>(cpvStatusOutcomes));
-    RealmObjectBase.set<RealmList<DeviationsDB>>(
-        this, 'offerDeviations', RealmList<DeviationsDB>(offerDeviations));
+    RealmObjectBase.set<RealmList<PersonaDeviationsDB>>(this, 'offerDeviations',
+        RealmList<PersonaDeviationsDB>(offerDeviations));
     RealmObjectBase.set<RealmList<ConditionsDB>>(
         this, 'offerConditions', RealmList<ConditionsDB>(offerConditions));
   }
@@ -2606,11 +2606,11 @@ class OfferDataDB extends _OfferDataDB
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<DeviationsDB> get offerDeviations =>
-      RealmObjectBase.get<DeviationsDB>(this, 'offerDeviations')
-          as RealmList<DeviationsDB>;
+  RealmList<PersonaDeviationsDB> get offerDeviations =>
+      RealmObjectBase.get<PersonaDeviationsDB>(this, 'offerDeviations')
+          as RealmList<PersonaDeviationsDB>;
   @override
-  set offerDeviations(covariant RealmList<DeviationsDB> value) =>
+  set offerDeviations(covariant RealmList<PersonaDeviationsDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -2710,7 +2710,8 @@ class OfferDataDB extends _OfferDataDB
           linkTarget: 'CpvStatusOutcomeDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('offerDeviations', RealmPropertyType.object,
-          linkTarget: 'DeviationsDB', collectionType: RealmCollectionType.list),
+          linkTarget: 'PersonaDeviationsDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('offerConditions', RealmPropertyType.object,
           linkTarget: 'ConditionsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('primaryInsurer', RealmPropertyType.object,
@@ -3467,9 +3468,9 @@ class TabsDB extends _TabsDB with RealmEntity, RealmObjectBase, RealmObject {
     String title,
     bool isEditable,
     String jsonKey,
+    bool isActive, {
     String? applicantId,
     String? customerId,
-    bool isActive, {
     Iterable<TabFieldsDB> tabFields = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -4206,18 +4207,13 @@ class DeviationsDB extends _DeviationsDB
     String deviationCode,
     String deviationDescription,
     String deviationAuthority,
-    String remarks,
-    bool isActive, {
-    Iterable<String> docId = const [],
-  }) {
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
     RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
-    RealmObjectBase.set(this, 'remarks', remarks);
     RealmObjectBase.set(this, 'isActive', isActive);
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'docId', RealmList<String>(docId));
   }
 
   DeviationsDB._();
@@ -4251,6 +4247,95 @@ class DeviationsDB extends _DeviationsDB
       RealmObjectBase.set(this, 'deviationAuthority', value);
 
   @override
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  @override
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  Stream<RealmObjectChanges<DeviationsDB>> get changes =>
+      RealmObjectBase.getChanges<DeviationsDB>(this);
+
+  @override
+  DeviationsDB freeze() => RealmObjectBase.freezeObject<DeviationsDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(DeviationsDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
+      SchemaProperty('referStatus', RealmPropertyType.string),
+      SchemaProperty('deviationCode', RealmPropertyType.string),
+      SchemaProperty('deviationDescription', RealmPropertyType.string),
+      SchemaProperty('deviationAuthority', RealmPropertyType.string),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+    ]);
+  }
+}
+
+class PersonaDeviationsDB extends _PersonaDeviationsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  PersonaDeviationsDB(
+    String personaType,
+    String personaName,
+    String customerId,
+    String deviationPersona,
+    String remarks,
+    bool isActive, {
+    Iterable<DeviationsDB> deviations = const [],
+    Iterable<String> docId = const [],
+  }) {
+    RealmObjectBase.set(this, 'personaType', personaType);
+    RealmObjectBase.set(this, 'personaName', personaName);
+    RealmObjectBase.set(this, 'customerId', customerId);
+    RealmObjectBase.set(this, 'deviationPersona', deviationPersona);
+    RealmObjectBase.set(this, 'remarks', remarks);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<DeviationsDB>>(
+        this, 'deviations', RealmList<DeviationsDB>(deviations));
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'docId', RealmList<String>(docId));
+  }
+
+  PersonaDeviationsDB._();
+
+  @override
+  String get personaType =>
+      RealmObjectBase.get<String>(this, 'personaType') as String;
+  @override
+  set personaType(String value) =>
+      RealmObjectBase.set(this, 'personaType', value);
+
+  @override
+  String get personaName =>
+      RealmObjectBase.get<String>(this, 'personaName') as String;
+  @override
+  set personaName(String value) =>
+      RealmObjectBase.set(this, 'personaName', value);
+
+  @override
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
+  @override
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
+
+  @override
+  String get deviationPersona =>
+      RealmObjectBase.get<String>(this, 'deviationPersona') as String;
+  @override
+  set deviationPersona(String value) =>
+      RealmObjectBase.set(this, 'deviationPersona', value);
+
+  @override
+  RealmList<DeviationsDB> get deviations =>
+      RealmObjectBase.get<DeviationsDB>(this, 'deviations')
+          as RealmList<DeviationsDB>;
+  @override
+  set deviations(covariant RealmList<DeviationsDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   String get remarks => RealmObjectBase.get<String>(this, 'remarks') as String;
   @override
   set remarks(String value) => RealmObjectBase.set(this, 'remarks', value);
@@ -4276,22 +4361,25 @@ class DeviationsDB extends _DeviationsDB
       throw RealmUnsupportedSetError();
 
   @override
-  Stream<RealmObjectChanges<DeviationsDB>> get changes =>
-      RealmObjectBase.getChanges<DeviationsDB>(this);
+  Stream<RealmObjectChanges<PersonaDeviationsDB>> get changes =>
+      RealmObjectBase.getChanges<PersonaDeviationsDB>(this);
 
   @override
-  DeviationsDB freeze() => RealmObjectBase.freezeObject<DeviationsDB>(this);
+  PersonaDeviationsDB freeze() =>
+      RealmObjectBase.freezeObject<PersonaDeviationsDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(DeviationsDB._);
+    RealmObjectBase.registerFactory(PersonaDeviationsDB._);
     return const SchemaObject(
-        ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
-      SchemaProperty('referStatus', RealmPropertyType.string),
-      SchemaProperty('deviationCode', RealmPropertyType.string),
-      SchemaProperty('deviationDescription', RealmPropertyType.string),
-      SchemaProperty('deviationAuthority', RealmPropertyType.string),
+        ObjectType.realmObject, PersonaDeviationsDB, 'PersonaDeviationsDB', [
+      SchemaProperty('personaType', RealmPropertyType.string),
+      SchemaProperty('personaName', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('deviationPersona', RealmPropertyType.string),
+      SchemaProperty('deviations', RealmPropertyType.object,
+          linkTarget: 'DeviationsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('remarks', RealmPropertyType.string),
       SchemaProperty('docId', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
