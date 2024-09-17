@@ -8,6 +8,8 @@ part of 'user_profile_db.dart';
 
 class UserProfileDB extends _UserProfileDB
     with RealmEntity, RealmObjectBase, RealmObject {
+  static var _defaultsSet = false;
+
   UserProfileDB(
     String name,
     String email,
@@ -19,8 +21,14 @@ class UserProfileDB extends _UserProfileDB
     String? userRole,
     String? verticalCode,
     String? userAccessType,
+    bool? isConsentRequired = true,
     Iterable<ReporteeModel> reporteesList = const [],
   }) {
+    if (!_defaultsSet) {
+      _defaultsSet = RealmObjectBase.setDefaults<UserProfileDB>({
+        'isConsentRequired': true,
+      });
+    }
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'email', email);
     RealmObjectBase.set(this, 'sub', sub);
@@ -31,6 +39,7 @@ class UserProfileDB extends _UserProfileDB
     RealmObjectBase.set(this, 'userRole', userRole);
     RealmObjectBase.set(this, 'verticalCode', verticalCode);
     RealmObjectBase.set(this, 'userAccessType', userAccessType);
+    RealmObjectBase.set(this, 'isConsentRequired', isConsentRequired);
     RealmObjectBase.set<RealmList<ReporteeModel>>(
         this, 'reporteesList', RealmList<ReporteeModel>(reporteesList));
   }
@@ -108,6 +117,13 @@ class UserProfileDB extends _UserProfileDB
       RealmObjectBase.set(this, 'userAccessType', value);
 
   @override
+  bool? get isConsentRequired =>
+      RealmObjectBase.get<bool>(this, 'isConsentRequired') as bool?;
+  @override
+  set isConsentRequired(bool? value) =>
+      RealmObjectBase.set(this, 'isConsentRequired', value);
+
+  @override
   Stream<RealmObjectChanges<UserProfileDB>> get changes =>
       RealmObjectBase.getChanges<UserProfileDB>(this);
 
@@ -118,7 +134,7 @@ class UserProfileDB extends _UserProfileDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(UserProfileDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, UserProfileDB, 'UserProfileDB', [
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('email', RealmPropertyType.string),
@@ -134,6 +150,8 @@ class UserProfileDB extends _UserProfileDB
       SchemaProperty('userRole', RealmPropertyType.string, optional: true),
       SchemaProperty('verticalCode', RealmPropertyType.string, optional: true),
       SchemaProperty('userAccessType', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('isConsentRequired', RealmPropertyType.bool,
           optional: true),
     ]);
   }
@@ -183,7 +201,7 @@ class ReporteeModel extends _ReporteeModel
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ReporteeModel._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, ReporteeModel, 'ReporteeModel', [
       SchemaProperty('reporteeId', RealmPropertyType.objectid,
           primaryKey: true),

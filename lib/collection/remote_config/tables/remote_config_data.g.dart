@@ -18,6 +18,8 @@ class RemoteConfigData extends _RemoteConfigData
     bool? forceUpdate,
     bool? fosAppMaintanceMode,
     bool? enableRootDetection,
+    bool? enableDaemonApp,
+    int? demonAppVersion,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'forceUpdateTitle', forceUpdateTitle);
@@ -28,6 +30,8 @@ class RemoteConfigData extends _RemoteConfigData
     RealmObjectBase.set(this, 'forceUpdate', forceUpdate);
     RealmObjectBase.set(this, 'fosAppMaintanceMode', fosAppMaintanceMode);
     RealmObjectBase.set(this, 'enableRootDetection', enableRootDetection);
+    RealmObjectBase.set(this, 'enableDaemonApp', enableDaemonApp);
+    RealmObjectBase.set(this, 'demonAppVersion', demonAppVersion);
   }
 
   RemoteConfigData._();
@@ -94,6 +98,20 @@ class RemoteConfigData extends _RemoteConfigData
       RealmObjectBase.set(this, 'enableRootDetection', value);
 
   @override
+  bool? get enableDaemonApp =>
+      RealmObjectBase.get<bool>(this, 'enableDaemonApp') as bool?;
+  @override
+  set enableDaemonApp(bool? value) =>
+      RealmObjectBase.set(this, 'enableDaemonApp', value);
+
+  @override
+  int? get demonAppVersion =>
+      RealmObjectBase.get<int>(this, 'demonAppVersion') as int?;
+  @override
+  set demonAppVersion(int? value) =>
+      RealmObjectBase.set(this, 'demonAppVersion', value);
+
+  @override
   Stream<RealmObjectChanges<RemoteConfigData>> get changes =>
       RealmObjectBase.getChanges<RemoteConfigData>(this);
 
@@ -105,7 +123,7 @@ class RemoteConfigData extends _RemoteConfigData
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(RemoteConfigData._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, RemoteConfigData, 'RemoteConfigData', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('forceUpdateTitle', RealmPropertyType.string,
@@ -121,6 +139,8 @@ class RemoteConfigData extends _RemoteConfigData
           optional: true),
       SchemaProperty('enableRootDetection', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('enableDaemonApp', RealmPropertyType.bool, optional: true),
+      SchemaProperty('demonAppVersion', RealmPropertyType.int, optional: true),
     ]);
   }
 }
