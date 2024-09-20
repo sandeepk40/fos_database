@@ -6,6 +6,10 @@ class _CustomerSegmentMasterDB {
   @PrimaryKey()
   String? code;
   String? name;
+  bool? isPV;
+  bool? isFES;
+  bool? isPOCL;
+  bool? isSOT;
   late List<_CustomerSubSegmentMasterDB> subSegments;
 }
 
@@ -14,6 +18,10 @@ class _CustomerSubSegmentMasterDB {
   @PrimaryKey()
   String? code;
   String? name;
+  bool? isPV;
+  bool? isFES;
+  bool? isPOCL;
+  bool? isSOT;
 
   @Backlink(#subSegments)
   late Iterable<_CustomerSegmentMasterDB> linkedCustomerSegment;
