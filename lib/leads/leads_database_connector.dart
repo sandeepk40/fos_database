@@ -226,6 +226,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           RepaymentScheduleDetailDB.schema,
           CpvStatusOutcomeDB.schema,
           RelationshipMasterDB.schema,
+          PersonaDeviationsDB.schema,
           DeviationsDB.schema,
           ConditionsDB.schema,
           InsurerDataDB.schema,
