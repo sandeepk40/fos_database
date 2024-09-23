@@ -1,4 +1,5 @@
 import "package:database/master/tables/branch_master.dart";
+import "package:database/master/tables/process_selection_matrix_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -143,6 +144,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   String queryCustomerRelationKey(String relation);
 
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
+
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source, String processType);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
 }
