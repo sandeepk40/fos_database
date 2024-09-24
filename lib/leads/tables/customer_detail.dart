@@ -46,4 +46,5 @@ class _CustomerAddressesDB {
   late bool isActive;
   late int locationFailureRetryCount = 0;
   late int locateOnMapRetryCount = 0;
+  late bool isApplicantSameAsPrimary = false;
 }

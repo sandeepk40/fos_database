@@ -191,7 +191,7 @@ class CustomerDetailDB extends _CustomerDetailDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerDetailDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, CustomerDetailDB, 'CustomerDetailDB', [
       SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('firstName', RealmPropertyType.string),
@@ -240,6 +240,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     String geoLocation = "",
     int locationFailureRetryCount = 0,
     int locateOnMapRetryCount = 0,
+    bool isApplicantSameAsPrimary = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<CustomerAddressesDB>({
@@ -261,6 +262,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
         'geoLocation': "",
         'locationFailureRetryCount': 0,
         'locateOnMapRetryCount': 0,
+        'isApplicantSameAsPrimary': false,
       });
     }
     RealmObjectBase.set(this, 'addressType', addressType);
@@ -285,6 +287,8 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     RealmObjectBase.set(
         this, 'locationFailureRetryCount', locationFailureRetryCount);
     RealmObjectBase.set(this, 'locateOnMapRetryCount', locateOnMapRetryCount);
+    RealmObjectBase.set(
+        this, 'isApplicantSameAsPrimary', isApplicantSameAsPrimary);
   }
 
   CustomerAddressesDB._();
@@ -411,6 +415,13 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       RealmObjectBase.set(this, 'locateOnMapRetryCount', value);
 
   @override
+  bool get isApplicantSameAsPrimary =>
+      RealmObjectBase.get<bool>(this, 'isApplicantSameAsPrimary') as bool;
+  @override
+  set isApplicantSameAsPrimary(bool value) =>
+      RealmObjectBase.set(this, 'isApplicantSameAsPrimary', value);
+
+  @override
   Stream<RealmObjectChanges<CustomerAddressesDB>> get changes =>
       RealmObjectBase.getChanges<CustomerAddressesDB>(this);
 
@@ -422,7 +433,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerAddressesDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, CustomerAddressesDB, 'CustomerAddressesDB', [
       SchemaProperty('addressType', RealmPropertyType.string),
       SchemaProperty('addressLine1', RealmPropertyType.string),
@@ -443,6 +454,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('locationFailureRetryCount', RealmPropertyType.int),
       SchemaProperty('locateOnMapRetryCount', RealmPropertyType.int),
+      SchemaProperty('isApplicantSameAsPrimary', RealmPropertyType.bool),
     ]);
   }
 }
