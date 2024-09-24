@@ -11,6 +11,7 @@ import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
+import "../user/user_profile_db.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/change_request_offer.dart";
@@ -222,7 +223,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           InsurerDataDB.schema,
           NotificationMasterDB.schema,
           CpvDB.schema,
-          CpvPersonaDB.schema
+          CpvPersonaDB.schema,
+          /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
+          UserProfileDB.schema,
+          ReporteeModel.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
