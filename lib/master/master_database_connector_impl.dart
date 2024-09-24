@@ -677,9 +677,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<BranchMasterDB>().toList();
 
   @override
-  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source, String processType) {
-    // TODO: implement queryProcessSelectionMatrix
-    throw UnimplementedError();
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source) {
+    final processSelectionMatrixData =  _realm.query<ProcessSelectionMatrixMasterDB>("vertical == \$0 AND contractType == \$1 AND source == \$2", [vertical, contractType, source ]).toList();
+    return processSelectionMatrixData;
   }
+
 
 }
