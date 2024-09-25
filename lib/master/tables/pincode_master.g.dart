@@ -62,7 +62,7 @@ class PinCodeMasterDB extends _PinCodeMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PinCodeMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, PinCodeMasterDB, 'PinCodeMasterDB', [
       SchemaProperty('pincode', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('city', RealmPropertyType.string),

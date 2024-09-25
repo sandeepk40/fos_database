@@ -40,7 +40,7 @@ class LanguageMasterDB extends _LanguageMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LanguageMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, LanguageMasterDB, 'LanguageMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

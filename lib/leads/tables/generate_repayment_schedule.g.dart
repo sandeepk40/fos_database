@@ -48,8 +48,8 @@ class GenerateRepaymentScheduleDB extends _GenerateRepaymentScheduleDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(GenerateRepaymentScheduleDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        GenerateRepaymentScheduleDB, 'GenerateRepaymentScheduleDB', [
+    return SchemaObject(ObjectType.realmObject, GenerateRepaymentScheduleDB,
+        'GenerateRepaymentScheduleDB', [
       SchemaProperty('offerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('repaymentScheduleDetails', RealmPropertyType.object,
           linkTarget: 'RepaymentScheduleDetailDB',
@@ -124,7 +124,7 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(RepaymentScheduleDetailDB._);
-    return const SchemaObject(ObjectType.realmObject, RepaymentScheduleDetailDB,
+    return SchemaObject(ObjectType.realmObject, RepaymentScheduleDetailDB,
         'RepaymentScheduleDetailDB', [
       SchemaProperty('uniqueId', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('installmentNo', RealmPropertyType.int),
