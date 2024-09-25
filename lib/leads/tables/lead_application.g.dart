@@ -30,6 +30,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     bool isNewOfferRequired = false,
     bool isActive = false,
     String customerType = "",
+    bool enableRepaymentSchedule = false,
+    bool enablePayoutDetail = false,
     Iterable<PrimaryStagesDB> stages = const [],
     Iterable<SecondaryApplicantsDB> coApplicants = const [],
     Iterable<SecondaryApplicantsDB> guarantors = const [],
@@ -52,6 +54,8 @@ class LeadApplicationDB extends _LeadApplicationDB
         'isNewOfferRequired': false,
         'isActive': false,
         'customerType': "",
+        'enableRepaymentSchedule': false,
+        'enablePayoutDetail': false,
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -74,6 +78,9 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(
+        this, 'enableRepaymentSchedule', enableRepaymentSchedule);
+    RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
         this, 'stages', RealmList<PrimaryStagesDB>(stages));
     RealmObjectBase.set<RealmList<SecondaryApplicantsDB>>(
@@ -238,6 +245,20 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
+  bool get enableRepaymentSchedule =>
+      RealmObjectBase.get<bool>(this, 'enableRepaymentSchedule') as bool;
+  @override
+  set enableRepaymentSchedule(bool value) =>
+      RealmObjectBase.set(this, 'enableRepaymentSchedule', value);
+
+  @override
+  bool get enablePayoutDetail =>
+      RealmObjectBase.get<bool>(this, 'enablePayoutDetail') as bool;
+  @override
+  set enablePayoutDetail(bool value) =>
+      RealmObjectBase.set(this, 'enablePayoutDetail', value);
+
+  @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
       RealmObjectBase.getChanges<LeadApplicationDB>(this);
 
@@ -285,6 +306,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
+      SchemaProperty('enableRepaymentSchedule', RealmPropertyType.bool),
+      SchemaProperty('enablePayoutDetail', RealmPropertyType.bool),
     ]);
   }
 }
