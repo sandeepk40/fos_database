@@ -240,7 +240,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     String geoLocation = "",
     int locationFailureRetryCount = 0,
     int locateOnMapRetryCount = 0,
-    bool isApplicantSameAsPrimary = false,
+    bool isAddressSameAsPrimary = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<CustomerAddressesDB>({
@@ -262,7 +262,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
         'geoLocation': "",
         'locationFailureRetryCount': 0,
         'locateOnMapRetryCount': 0,
-        'isApplicantSameAsPrimary': false,
+        'isAddressSameAsPrimary': false,
       });
     }
     RealmObjectBase.set(this, 'addressType', addressType);
@@ -287,8 +287,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     RealmObjectBase.set(
         this, 'locationFailureRetryCount', locationFailureRetryCount);
     RealmObjectBase.set(this, 'locateOnMapRetryCount', locateOnMapRetryCount);
-    RealmObjectBase.set(
-        this, 'isApplicantSameAsPrimary', isApplicantSameAsPrimary);
+    RealmObjectBase.set(this, 'isAddressSameAsPrimary', isAddressSameAsPrimary);
   }
 
   CustomerAddressesDB._();
@@ -415,11 +414,11 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       RealmObjectBase.set(this, 'locateOnMapRetryCount', value);
 
   @override
-  bool get isApplicantSameAsPrimary =>
-      RealmObjectBase.get<bool>(this, 'isApplicantSameAsPrimary') as bool;
+  bool get isAddressSameAsPrimary =>
+      RealmObjectBase.get<bool>(this, 'isAddressSameAsPrimary') as bool;
   @override
-  set isApplicantSameAsPrimary(bool value) =>
-      RealmObjectBase.set(this, 'isApplicantSameAsPrimary', value);
+  set isAddressSameAsPrimary(bool value) =>
+      RealmObjectBase.set(this, 'isAddressSameAsPrimary', value);
 
   @override
   Stream<RealmObjectChanges<CustomerAddressesDB>> get changes =>
@@ -454,7 +453,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('locationFailureRetryCount', RealmPropertyType.int),
       SchemaProperty('locateOnMapRetryCount', RealmPropertyType.int),
-      SchemaProperty('isApplicantSameAsPrimary', RealmPropertyType.bool),
+      SchemaProperty('isAddressSameAsPrimary', RealmPropertyType.bool),
     ]);
   }
 }
