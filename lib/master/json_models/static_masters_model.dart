@@ -1,10 +1,10 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/address_proof_type_master.dart";
 import "../tables/change_of_business_unit_master.dart";
 import "../tables/constitution_master.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
-import "../tables/address_proof_type_master.dart";
 import "../tables/customer_relationship_master.dart";
 import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";

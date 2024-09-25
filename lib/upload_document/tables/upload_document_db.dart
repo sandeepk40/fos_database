@@ -37,6 +37,7 @@ class _UploadDocumentsDataModelDB {
   late bool systemGenerated;
   late bool isManualSign;
   late bool isEligibleForReupload;
+  late String approverLevel;
 }
 
 enum DocumentKebabOption {

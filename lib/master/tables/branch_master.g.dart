@@ -39,7 +39,7 @@ class BranchMasterDB extends _BranchMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(BranchMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, BranchMasterDB, 'BranchMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

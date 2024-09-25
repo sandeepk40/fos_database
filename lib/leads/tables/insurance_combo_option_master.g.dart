@@ -60,8 +60,8 @@ class InsuranceComboOptionMasterDB extends _InsuranceComboOptionMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(InsuranceComboOptionMasterDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        InsuranceComboOptionMasterDB, 'InsuranceComboOptionMasterDB', [
+    return SchemaObject(ObjectType.realmObject, InsuranceComboOptionMasterDB,
+        'InsuranceComboOptionMasterDB', [
       SchemaProperty('premiumId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('familyConstructCode', RealmPropertyType.string),
       SchemaProperty('comboCoverageOptionName', RealmPropertyType.string),
