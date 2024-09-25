@@ -145,6 +145,4 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
-
-  String queryAssetRegistrableInAssetMaster({required String assetName});
 }

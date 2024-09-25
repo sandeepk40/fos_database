@@ -14,14 +14,12 @@ class AssetMasterDB extends _AssetMasterDB
     double? cost,
     String? vertical,
     bool? isActive,
-    String? assetRegistrable
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'cost', cost);
     RealmObjectBase.set(this, 'vertical', vertical);
     RealmObjectBase.set(this, 'isActive', isActive);
-    RealmObjectBase.set(this, 'assetRegistrable', assetRegistrable);
   }
 
   AssetMasterDB._();
@@ -53,13 +51,6 @@ class AssetMasterDB extends _AssetMasterDB
   set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
-  String? get assetRegistrable =>
-      RealmObjectBase.get<String>(this, 'assetRegistrable') as String?;
-  @override
-  set assetRegistrable(String? value) => RealmObjectBase.set(this, 'assetRegistrable', value);
-
-
-  @override
   Stream<RealmObjectChanges<AssetMasterDB>> get changes =>
       RealmObjectBase.getChanges<AssetMasterDB>(this);
 
@@ -78,8 +69,6 @@ class AssetMasterDB extends _AssetMasterDB
       SchemaProperty('cost', RealmPropertyType.double, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
-      SchemaProperty('assetRegistrable', RealmPropertyType.string, optional: true),
-
     ]);
   }
 }

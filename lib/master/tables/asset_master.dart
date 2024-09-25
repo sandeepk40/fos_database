@@ -12,5 +12,4 @@ class _AssetMasterDB {
 
   // Maintainable field
   late bool? isActive;
-  late String? assetRegistrable;
 }
