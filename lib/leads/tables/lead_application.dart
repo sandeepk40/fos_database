@@ -81,6 +81,8 @@ class _SecondaryApplicantsDB {
   // Maintainable field
   late bool isActive;
   late String customerType;
+  late bool isRepayer;
+  late int age;
 }
 
 @RealmModel()
