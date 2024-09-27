@@ -14,4 +14,6 @@ class _DocumentsReferenceMaster {
   String? applicationStage;
   String? customerStage;
   bool? systemGenerated;
+  String? personaType;
+  String? approverLevel;
 }

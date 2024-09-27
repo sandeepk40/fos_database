@@ -59,7 +59,7 @@ class OutboundSyncEventDB extends _OutboundSyncEventDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(OutboundSyncEventDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, OutboundSyncEventDB, 'OutboundSyncEventDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('recordType', RealmPropertyType.string),

@@ -51,7 +51,7 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerSegmentMasterDB._);
-    return const SchemaObject(ObjectType.realmObject, CustomerSegmentMasterDB,
+    return SchemaObject(ObjectType.realmObject, CustomerSegmentMasterDB,
         'CustomerSegmentMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -107,8 +107,8 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerSubSegmentMasterDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        CustomerSubSegmentMasterDB, 'CustomerSubSegmentMasterDB', [
+    return SchemaObject(ObjectType.realmObject, CustomerSubSegmentMasterDB,
+        'CustomerSubSegmentMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),

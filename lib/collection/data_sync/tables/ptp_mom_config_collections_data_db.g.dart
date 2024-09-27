@@ -48,8 +48,8 @@ class PTPMOMConfigCollectionsDataDB extends _PTPMOMConfigCollectionsDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PTPMOMConfigCollectionsDataDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        PTPMOMConfigCollectionsDataDB, 'PTPMOMConfigCollectionsDataDB', [
+    return SchemaObject(ObjectType.realmObject, PTPMOMConfigCollectionsDataDB,
+        'PTPMOMConfigCollectionsDataDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('configListData', RealmPropertyType.object,
           linkTarget: 'ConfigurationsResponseListDataDB',
@@ -104,7 +104,7 @@ class ConfigurationsResponseListDataDB extends _ConfigurationsResponseListDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ConfigurationsResponseListDataDB._);
-    return const SchemaObject(ObjectType.realmObject,
+    return SchemaObject(ObjectType.realmObject,
         ConfigurationsResponseListDataDB, 'ConfigurationsResponseListDataDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('configName', RealmPropertyType.string),

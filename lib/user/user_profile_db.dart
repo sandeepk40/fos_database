@@ -34,8 +34,10 @@ class _ReporteeModel {
 
 enum VerticalCode {
   pv("BLM"),
-  fes("BFE");
-
+  pv1("BAU"),
+  fes("BFE"),
+  sot("BSO"),
+  pocl("BRE");
   final String name;
   const VerticalCode(this.name);
 
