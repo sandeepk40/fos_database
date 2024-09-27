@@ -1,15 +1,15 @@
-import "package:database/master/tables/branch_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
 import "tables/add_on_products_master.dart";
+import "tables/address_proof_type_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
+import "tables/branch_master.dart";
 import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
-import "tables/address_proof_type_master.dart";
 import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";

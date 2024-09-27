@@ -65,7 +65,7 @@ class ZipCodeTalukMasterDB extends _ZipCodeTalukMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ZipCodeTalukMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, ZipCodeTalukMasterDB, 'ZipCodeTalukMasterDB', [
       SchemaProperty('id', RealmPropertyType.int,
           optional: true, primaryKey: true),
