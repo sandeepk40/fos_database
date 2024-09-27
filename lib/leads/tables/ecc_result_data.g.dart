@@ -144,7 +144,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
         'bankName': "",
         'beneficiaryName': "",
         'bankAccount': "",
-        'eccSelectedAs':"",
+        'eccSelectedAs':""
       });
     }
 
@@ -168,7 +168,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
     RealmObjectBase.set(this, 'debitAccountNo', debitAccountNo);
     RealmObjectBase.set(this, 'bankName', bankName);
     RealmObjectBase.set(this, 'bankAccount', bankAccount);
-    RealmObjectBase.set(this, 'eccSelectedAs', eccSelectedAs)
+    RealmObjectBase.set(this, 'eccSelectedAs', eccSelectedAs);
     RealmObjectBase.set<RealmList<ECCCustomerAddressesDB>>(this,
         'customerAddresses', RealmList<ECCCustomerAddressesDB>(customerAddresses));
   }
