@@ -116,6 +116,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
   String? bankName,
   String? beneficiaryName,
   String? bankAccount,
+  String? eccSelectedAs,
   Iterable<ECCCustomerAddressesDB> customerAddresses = const [],
 
   }) {
@@ -143,6 +144,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
         'bankName': "",
         'beneficiaryName': "",
         'bankAccount': "",
+        'eccSelectedAs':"",
       });
     }
 
@@ -166,6 +168,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
     RealmObjectBase.set(this, 'debitAccountNo', debitAccountNo);
     RealmObjectBase.set(this, 'bankName', bankName);
     RealmObjectBase.set(this, 'bankAccount', bankAccount);
+    RealmObjectBase.set(this, 'eccSelectedAs', eccSelectedAs)
     RealmObjectBase.set<RealmList<ECCCustomerAddressesDB>>(this,
         'customerAddresses', RealmList<ECCCustomerAddressesDB>(customerAddresses));
   }
@@ -301,6 +304,12 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
   @override
   set bankAccount(String? value) =>
       RealmObjectBase.set(this, 'bankAccount', value);
+
+      String? get eccSelectedAs =>
+      RealmObjectBase.get<String>(this, 'eccSelectedAs') as String?;
+  @override
+  set eccSelectedAs(String? value) =>
+      RealmObjectBase.set(this, 'eccSelectedAs', value); 
   
   @override
   RealmList<ECCCustomerAddressesDB> get customerAddresses =>
@@ -346,6 +355,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       SchemaProperty('bankName', RealmPropertyType.string),
       SchemaProperty('beneficiaryName', RealmPropertyType.string),
       SchemaProperty('bankAccount', RealmPropertyType.string),
+      SchemaProperty('eccSelectedAs', RealmPropertyType.string),
       SchemaProperty('customerAddresses', RealmPropertyType.object,
           linkTarget: 'ECCCustomerAddressesDB',
           collectionType: RealmCollectionType.list),
