@@ -1,0 +1,21 @@
+import "package:realm/realm.dart";
+
+part "document_category_master.g.dart";
+
+@RealmModel()
+class _DocumentsCategoryMaster {
+  String? documentReferenceId;
+  String? pv;
+  String? fesNew;
+  String? fesSP;
+  String? fesEr;
+  String? fesItbt;
+  String? fesItrf;
+  String? poclSp;
+  String? poclEr;
+  String? poclItbt;
+  String? poclItrf;
+  String? sot;
+  String? coapp;
+  String? guarantor;
+}

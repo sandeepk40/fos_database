@@ -20,6 +20,11 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     bool? systemGenerated,
     String? personaType,
     String? approverLevel,
+    String? autoPdd,
+    String? source,
+    String? osv,
+    String? osvFinalStage,
+    String? verticalContractType,
   }) {
     RealmObjectBase.set(this, 'referenceId', referenceId);
     RealmObjectBase.set(this, 'category', category);
@@ -33,6 +38,11 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     RealmObjectBase.set(this, 'systemGenerated', systemGenerated);
     RealmObjectBase.set(this, 'personaType', personaType);
     RealmObjectBase.set(this, 'approverLevel', approverLevel);
+    RealmObjectBase.set(this, 'autoPdd', autoPdd);
+    RealmObjectBase.set(this, 'source', source);
+    RealmObjectBase.set(this, 'osv', osv);
+    RealmObjectBase.set(this, 'osvFinalStage', osvFinalStage);
+    RealmObjectBase.set(this, 'verticalContractType', verticalContractType);
   }
 
   DocumentsReferenceMaster._();
@@ -114,6 +124,36 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       RealmObjectBase.set(this, 'approverLevel', value);
 
   @override
+  String? get autoPdd =>
+      RealmObjectBase.get<String>(this, 'autoPdd') as String?;
+  @override
+  set autoPdd(String? value) => RealmObjectBase.set(this, 'autoPdd', value);
+
+  @override
+  String? get source => RealmObjectBase.get<String>(this, 'source') as String?;
+  @override
+  set source(String? value) => RealmObjectBase.set(this, 'source', value);
+
+  @override
+  String? get osv => RealmObjectBase.get<String>(this, 'osv') as String?;
+  @override
+  set osv(String? value) => RealmObjectBase.set(this, 'osv', value);
+
+  @override
+  String? get osvFinalStage =>
+      RealmObjectBase.get<String>(this, 'osvFinalStage') as String?;
+  @override
+  set osvFinalStage(String? value) =>
+      RealmObjectBase.set(this, 'osvFinalStage', value);
+
+  @override
+  String? get verticalContractType =>
+      RealmObjectBase.get<String>(this, 'verticalContractType') as String?;
+  @override
+  set verticalContractType(String? value) =>
+      RealmObjectBase.set(this, 'verticalContractType', value);
+
+  @override
   Stream<RealmObjectChanges<DocumentsReferenceMaster>> get changes =>
       RealmObjectBase.getChanges<DocumentsReferenceMaster>(this);
 
@@ -142,6 +182,12 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       SchemaProperty('systemGenerated', RealmPropertyType.bool, optional: true),
       SchemaProperty('personaType', RealmPropertyType.string, optional: true),
       SchemaProperty('approverLevel', RealmPropertyType.string, optional: true),
+      SchemaProperty('autoPdd', RealmPropertyType.string, optional: true),
+      SchemaProperty('source', RealmPropertyType.string, optional: true),
+      SchemaProperty('osv', RealmPropertyType.string, optional: true),
+      SchemaProperty('osvFinalStage', RealmPropertyType.string, optional: true),
+      SchemaProperty('verticalContractType', RealmPropertyType.string,
+          optional: true),
     ]);
   }
 }
