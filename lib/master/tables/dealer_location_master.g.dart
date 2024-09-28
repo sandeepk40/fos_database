@@ -64,7 +64,7 @@ class DealerMasterDB extends _DealerMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DealerMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, DealerMasterDB, 'DealerMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -84,7 +84,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     String? code, {
     String? name,
     String? modelCode,
-    int? salesmanCappingAmt,
+    double? salesmanCappingAmt,
     String? dealerCappingPercentage,
   }) {
     RealmObjectBase.set(this, 'code', code);
@@ -114,10 +114,10 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   set modelCode(String? value) => RealmObjectBase.set(this, 'modelCode', value);
 
   @override
-  int? get salesmanCappingAmt =>
-      RealmObjectBase.get<int>(this, 'salesmanCappingAmt') as int?;
+  double? get salesmanCappingAmt =>
+      RealmObjectBase.get<double>(this, 'salesmanCappingAmt') as double?;
   @override
-  set salesmanCappingAmt(int? value) =>
+  set salesmanCappingAmt(double? value) =>
       RealmObjectBase.set(this, 'salesmanCappingAmt', value);
 
   @override
@@ -139,13 +139,13 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DealerLocationMasterDB._);
-    return const SchemaObject(ObjectType.realmObject, DealerLocationMasterDB,
+    return SchemaObject(ObjectType.realmObject, DealerLocationMasterDB,
         'DealerLocationMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('modelCode', RealmPropertyType.string, optional: true),
-      SchemaProperty('salesmanCappingAmt', RealmPropertyType.int,
+      SchemaProperty('salesmanCappingAmt', RealmPropertyType.double,
           optional: true),
       SchemaProperty('dealerCappingPercentage', RealmPropertyType.string,
           optional: true),

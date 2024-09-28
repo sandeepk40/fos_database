@@ -1,10 +1,10 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../tables/address_proof_type_master.dart";
 import "../tables/change_of_business_unit_master.dart";
 import "../tables/constitution_master.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
-import "../tables/address_proof_type_master.dart";
 import "../tables/customer_relationship_master.dart";
 import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
@@ -169,10 +169,29 @@ class CustomerSegmentModel {
   @JsonKey(name: "name")
   String? name;
 
+  @JsonKey(name: "isPV")
+  bool? isPV;
+
+  @JsonKey(name: "isFES")
+  bool? isFES;
+
+  @JsonKey(name: "isPOCL")
+  bool? isPOCL;
+
+  @JsonKey(name: "isSOT")
+  bool? isSOT;
+
   @JsonKey(name: "subSegment")
   List<CustomerSubSegmentModel>? subSegments;
 
-  CustomerSegmentModel({this.code, this.name, this.subSegments});
+  CustomerSegmentModel(
+      {this.code,
+        this.name,
+        this.isPV,
+        this.isFES,
+        this.isPOCL,
+        this.isSOT,
+        this.subSegments});
 
   factory CustomerSegmentModel.fromJson(Map<String, dynamic> json) =>
       _$CustomerSegmentModelFromJson(json);
@@ -181,6 +200,10 @@ class CustomerSegmentModel {
 
   CustomerSegmentMasterDB get dbObject => CustomerSegmentMasterDB(code,
       name: name,
+      isPV: isPV,
+      isFES: isFES,
+      isPOCL: isPOCL,
+      isSOT: isSOT,
       subSegments: subSegments?.map((e) => e.dbObject).toList() ?? []);
 }
 
@@ -192,7 +215,22 @@ class CustomerSubSegmentModel {
   @JsonKey(name: "name")
   String? name;
 
-  CustomerSubSegmentModel({this.code, this.name});
+  @JsonKey(name: "isPV")
+  bool? isPV;
+  @JsonKey(name: "isFES")
+  bool? isFES;
+  @JsonKey(name: "isPOCL")
+  bool? isPOCL;
+  @JsonKey(name: "isSOT")
+  bool? isSOT;
+  CustomerSubSegmentModel(
+      {this.code,
+        this.name,
+        this.isPV,
+        this.isFES,
+        this.isPOCL,
+        this.isSOT,
+      });
 
   factory CustomerSubSegmentModel.fromJson(Map<String, dynamic> json) =>
       _$CustomerSubSegmentModelFromJson(json);
@@ -200,7 +238,12 @@ class CustomerSubSegmentModel {
   Map<String, dynamic> toJson() => _$CustomerSubSegmentModelToJson(this);
 
   CustomerSubSegmentMasterDB get dbObject =>
-      CustomerSubSegmentMasterDB(code, name: name);
+      CustomerSubSegmentMasterDB(code, name: name,
+        isPV: isPV,
+        isFES: isFES,
+        isPOCL: isPOCL,
+        isSOT: isSOT,);
+
 }
 
 @JsonSerializable()

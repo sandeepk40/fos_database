@@ -21,6 +21,7 @@ class _CustomerDetailDB {
   late String entityCode = "";
   late bool isActive;
   late String customerType = "";
+  late String applicantId = "";
 }
 
 @RealmModel()
@@ -43,4 +44,6 @@ class _CustomerAddressesDB {
   late String geoLocation = "";
 
   late bool isActive;
+  late int locationFailureRetryCount = 0;
+  late int locateOnMapRetryCount = 0;
 }

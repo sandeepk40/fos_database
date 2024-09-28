@@ -83,7 +83,7 @@ class CityDistrictStateMasterDB extends _CityDistrictStateMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CityDistrictStateMasterDB._);
-    return const SchemaObject(ObjectType.realmObject, CityDistrictStateMasterDB,
+    return SchemaObject(ObjectType.realmObject, CityDistrictStateMasterDB,
         'CityDistrictStateMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),

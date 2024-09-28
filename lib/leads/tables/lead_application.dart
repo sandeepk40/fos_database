@@ -81,6 +81,8 @@ class _SecondaryApplicantsDB {
   // Maintainable field
   late bool isActive;
   late String customerType;
+  late bool isRepayer;
+  late int age;
 }
 
 @RealmModel()
@@ -138,6 +140,7 @@ class _InsurerDataDB {
   late String? name;
   late String? gender;
   late String? dob;
+  late int? age;
   late String? relationship;
 
   @Backlink(#primaryInsurer)
@@ -372,7 +375,7 @@ class _OfferDataDB {
   late bool? isInvalidOffer;
   late bool? isSelected;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
-  late List<_DeviationsDB> offerDeviations;
+  late List<_PersonaDeviationsDB> offerDeviations;
   late List<_ConditionsDB> offerConditions;
   late _InsurerDataDB? primaryInsurer;
   late _CpvDB? cpv;
@@ -383,6 +386,7 @@ class _OfferDataDB {
 
   // Maintainable field
   late bool isActive;
+  late bool? enableInsuranceAddOn;
 }
 
 @RealmModel()
@@ -399,7 +403,7 @@ class _CpvPersonaDB {
   @PrimaryKey()
   late String customerId;
   late bool verified;
-
+  late bool verifiedAtleastOneAddress;
   late bool isActive;
 }
 
@@ -494,6 +498,8 @@ class _TabsDB {
   late String title;
   late bool isEditable;
   late String jsonKey;
+  late String? applicantId;
+  late String? customerId;
   late List<_TabFieldsDB> tabFields;
 
   @Backlink(#tabs)
@@ -607,6 +613,18 @@ class _DeviationsDB {
   late String deviationCode;
   late String deviationDescription;
   late String deviationAuthority;
+
+  // Maintainable field
+  late bool isActive;
+}
+
+@RealmModel()
+class _PersonaDeviationsDB {
+  late String personaType;
+  late String personaName;
+  late String customerId;
+  late String deviationPersona;
+  late List<_DeviationsDB> deviations;
   late String remarks;
   late List<String> docId;
 
