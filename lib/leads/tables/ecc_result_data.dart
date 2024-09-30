@@ -1,4 +1,3 @@
-import "dart:ffi";
 
 import "package:realm/realm.dart";
 
@@ -39,6 +38,7 @@ class _ECCCustomerDetailDB {
   String? bankName;
   String? beneficiaryName;
   String? bankAccount;
+  String? eccSelectedAs;
   List<_ECCCustomerAddressesDB>? customerAddresses;
 }
 

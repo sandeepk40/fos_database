@@ -191,12 +191,12 @@ class CustomerSegmentModel {
 
   CustomerSegmentModel(
       {this.code,
-      this.name,
-      this.isPV,
-      this.isFES,
-      this.isPOCL,
-      this.isSOT,
-      this.subSegments});
+        this.name,
+        this.isPV,
+        this.isFES,
+        this.isPOCL,
+        this.isSOT,
+        this.subSegments});
 
   factory CustomerSegmentModel.fromJson(Map<String, dynamic> json) =>
       _$CustomerSegmentModelFromJson(json);
@@ -222,32 +222,33 @@ class CustomerSubSegmentModel {
 
   @JsonKey(name: "isPV")
   bool? isPV;
-
   @JsonKey(name: "isFES")
   bool? isFES;
-
   @JsonKey(name: "isPOCL")
   bool? isPOCL;
-
   @JsonKey(name: "isSOT")
   bool? isSOT;
-
-  CustomerSubSegmentModel({
-    this.code,
-    this.name,
-    this.isPV,
-    this.isFES,
-    this.isPOCL,
-    this.isSOT,
-  });
+  CustomerSubSegmentModel(
+      {this.code,
+        this.name,
+        this.isPV,
+        this.isFES,
+        this.isPOCL,
+        this.isSOT,
+      });
 
   factory CustomerSubSegmentModel.fromJson(Map<String, dynamic> json) =>
       _$CustomerSubSegmentModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$CustomerSubSegmentModelToJson(this);
 
-  CustomerSubSegmentMasterDB get dbObject => CustomerSubSegmentMasterDB(code,
-      name: name, isPV: isPV, isFES: isFES, isPOCL: isPOCL, isSOT: isSOT);
+  CustomerSubSegmentMasterDB get dbObject =>
+      CustomerSubSegmentMasterDB(code, name: name,
+        isPV: isPV,
+        isFES: isFES,
+        isPOCL: isPOCL,
+        isSOT: isSOT,);
+
 }
 
 @JsonSerializable()

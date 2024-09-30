@@ -31,31 +31,37 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
 
   @override
   String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
+
   @override
   set code(String? value) => RealmObjectBase.set(this, 'code', value);
 
   @override
   String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
+
   @override
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
   bool? get isPV => RealmObjectBase.get<bool>(this, 'isPV') as bool?;
+
   @override
   set isPV(bool? value) => RealmObjectBase.set(this, 'isPV', value);
 
   @override
   bool? get isFES => RealmObjectBase.get<bool>(this, 'isFES') as bool?;
+
   @override
   set isFES(bool? value) => RealmObjectBase.set(this, 'isFES', value);
 
   @override
   bool? get isPOCL => RealmObjectBase.get<bool>(this, 'isPOCL') as bool?;
+
   @override
   set isPOCL(bool? value) => RealmObjectBase.set(this, 'isPOCL', value);
 
   @override
   bool? get isSOT => RealmObjectBase.get<bool>(this, 'isSOT') as bool?;
+
   @override
   set isSOT(bool? value) => RealmObjectBase.set(this, 'isSOT', value);
 
@@ -63,6 +69,7 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
   RealmList<CustomerSubSegmentMasterDB> get subSegments =>
       RealmObjectBase.get<CustomerSubSegmentMasterDB>(this, 'subSegments')
           as RealmList<CustomerSubSegmentMasterDB>;
+
   @override
   set subSegments(covariant RealmList<CustomerSubSegmentMasterDB> value) =>
       throw RealmUnsupportedSetError();
@@ -77,9 +84,10 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
+
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerSegmentMasterDB._);
-    return const SchemaObject(ObjectType.realmObject, CustomerSegmentMasterDB,
+    return SchemaObject(ObjectType.realmObject, CustomerSegmentMasterDB,
         'CustomerSegmentMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -117,31 +125,37 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
 
   @override
   String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
+
   @override
   set code(String? value) => RealmObjectBase.set(this, 'code', value);
 
   @override
   String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
+
   @override
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
   bool? get isPV => RealmObjectBase.get<bool>(this, 'isPV') as bool?;
+
   @override
   set isPV(bool? value) => RealmObjectBase.set(this, 'isPV', value);
 
   @override
   bool? get isFES => RealmObjectBase.get<bool>(this, 'isFES') as bool?;
+
   @override
   set isFES(bool? value) => RealmObjectBase.set(this, 'isFES', value);
 
   @override
   bool? get isPOCL => RealmObjectBase.get<bool>(this, 'isPOCL') as bool?;
+
   @override
   set isPOCL(bool? value) => RealmObjectBase.set(this, 'isPOCL', value);
 
   @override
   bool? get isSOT => RealmObjectBase.get<bool>(this, 'isSOT') as bool?;
+
   @override
   set isSOT(bool? value) => RealmObjectBase.set(this, 'isSOT', value);
 
@@ -150,6 +164,7 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
       RealmObjectBase.get<CustomerSegmentMasterDB>(
               this, 'linkedCustomerSegment')
           as RealmResults<CustomerSegmentMasterDB>;
+
   @override
   set linkedCustomerSegment(
           covariant RealmResults<CustomerSegmentMasterDB> value) =>
@@ -165,10 +180,11 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
+
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CustomerSubSegmentMasterDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        CustomerSubSegmentMasterDB, 'CustomerSubSegmentMasterDB', [
+    return SchemaObject(ObjectType.realmObject, CustomerSubSegmentMasterDB,
+        'CustomerSubSegmentMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
