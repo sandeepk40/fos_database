@@ -2588,8 +2588,7 @@ class OfferDataDB extends _OfferDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(OfferDataDB._);
-    return const SchemaObject(
-        ObjectType.realmObject, OfferDataDB, 'OfferDataDB', [
+    return SchemaObject(ObjectType.realmObject, OfferDataDB, 'OfferDataDB', [
       SchemaProperty('agreementValue', RealmPropertyType.double,
           optional: true),
       SchemaProperty('offerId', RealmPropertyType.string, primaryKey: true),
