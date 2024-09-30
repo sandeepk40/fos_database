@@ -542,6 +542,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String customerId,
     bool isActive,
     String customerType,
+    bool isRepayer,
+    int age,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -552,6 +554,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(this, 'isRepayer', isRepayer);
+    RealmObjectBase.set(this, 'age', age);
   }
 
   SecondaryApplicantsDB._();
@@ -615,6 +619,16 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
+  bool get isRepayer => RealmObjectBase.get<bool>(this, 'isRepayer') as bool;
+  @override
+  set isRepayer(bool value) => RealmObjectBase.set(this, 'isRepayer', value);
+
+  @override
+  int get age => RealmObjectBase.get<int>(this, 'age') as int;
+  @override
+  set age(int value) => RealmObjectBase.set(this, 'age', value);
+
+  @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
       RealmObjectBase.getChanges<SecondaryApplicantsDB>(this);
 
@@ -637,6 +651,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('customerId', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
+      SchemaProperty('isRepayer', RealmPropertyType.bool),
+      SchemaProperty('age', RealmPropertyType.int),
     ]);
   }
 }
