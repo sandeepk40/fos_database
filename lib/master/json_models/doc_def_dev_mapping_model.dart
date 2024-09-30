@@ -1,6 +1,8 @@
-import 'package:json_annotation/json_annotation.dart';
+import "package:json_annotation/json_annotation.dart";
 
-part 'doc_def_dev_mapping_model.g.dart';
+import "../tables/doc_def_dev_mapping_master.dart";
+
+part "doc_def_dev_mapping_model.g.dart";
 
 @JsonSerializable()
 class DocumentDefferralDeviationMapping {
@@ -37,14 +39,15 @@ class DocumentDefferralDeviationMapping {
 
   Map<String, dynamic> toJson() => _$DocumentDefferralDeviationMappingToJson(this);
 
-  DocumentDefferralDeviationMapping get dbObject => DocumentDefferralDeviationMapping(
-    documentReferenceId: documentReferenceId,
-    lob: lob,
-    vertical: vertical,
-    eligibleForDeviation: eligibleForDeviation,
-    deviationApprovalLevel: deviationApprovalLevel,
-    eligibleForDeferel: eligibleForDeferel,
-    deferralApprovalLevel: deferralApprovalLevel,
-    autoDeferral: autoDeferral,
-  );
+  DocumentDefferralDeviationMappingMaster get dbObject =>
+      DocumentDefferralDeviationMappingMaster(
+        documentReferenceId,
+        lob: lob,
+        vertical: vertical,
+        eligibleForDeviation: eligibleForDeviation,
+        deviationApprovalLevel: deviationApprovalLevel,
+        eligibleForDeferel: eligibleForDeferel,
+        deferralApprovalLevel: deferralApprovalLevel,
+        autoDeferral: autoDeferral,
+      );
 }
