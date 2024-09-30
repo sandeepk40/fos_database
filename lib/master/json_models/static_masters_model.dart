@@ -10,6 +10,7 @@ import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
 import "../tables/language_master.dart";
 import "../tables/marital_status_master.dart";
+import "../tables/mitigants_master.dart";
 import "../tables/poa_type_master.dart";
 import "../tables/residence_ownership_master.dart";
 import "../tables/residency_type_master.dart";
@@ -27,6 +28,9 @@ class StaticMastersModel {
 
   @JsonKey(name: "customer_segment")
   List<CustomerSegmentModel>? customerSegment;
+
+  @JsonKey(name: "mitigant_segment")
+  List<MitigantModel>? mitigants;
 
   @JsonKey(name: "relationship")
   List<RelationShipModel>? relationShip;
@@ -95,6 +99,7 @@ class StaticMastersModel {
     this.residenceType,
     this.residenceOwnerShip,
     this.customerSegment,
+    this.mitigants,
     this.relationShip,
     this.gender,
     this.coverage,
@@ -244,6 +249,50 @@ class CustomerSubSegmentModel {
   CustomerSubSegmentMasterDB get dbObject => CustomerSubSegmentMasterDB(code,
       name: name, isPV: isPV, isFES: isFES, isPOCL: isPOCL, isSOT: isSOT);
 }
+
+@JsonSerializable()
+class MitigantModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  @JsonKey(name: "mitigant-subSegment")
+  List<DocumentTypeModel>? subSegments;
+
+  MitigantModel({this.code, this.name, this.subSegments});
+
+  factory MitigantModel.fromJson(Map<String, dynamic> json) =>
+      _$MitigantModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MitigantModelToJson(this);
+
+  MitigantsMasterDB get dbObject => MitigantsMasterDB(code,
+      name: name,
+      documentType: subSegments?.map((e) => e.dbObject).toList() ?? []);
+}
+
+@JsonSerializable()
+class DocumentTypeModel {
+  @JsonKey(name: "code")
+  String? code;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  DocumentTypeModel({this.code, this.name});
+
+  factory DocumentTypeModel.fromJson(Map<String, dynamic> json) =>
+      _$DocumentTypeModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DocumentTypeModelToJson(this);
+
+  DocumentTypeMasterDB get dbObject =>
+      DocumentTypeMasterDB(code, name: name);
+}
+
+
 
 @JsonSerializable()
 class RelationShipModel {
