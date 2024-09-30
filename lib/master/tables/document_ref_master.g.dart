@@ -19,7 +19,7 @@ class DocumentsRefMaster extends _DocumentsRefMaster
     String? customerStage,
     bool? systemGenerated,
     String? personaType,
-    String? approverLevel,
+    String? approvingLevel,
     String? autoPdd,
     String? source,
     String? osv,
@@ -37,7 +37,7 @@ class DocumentsRefMaster extends _DocumentsRefMaster
     RealmObjectBase.set(this, 'customerStage', customerStage);
     RealmObjectBase.set(this, 'systemGenerated', systemGenerated);
     RealmObjectBase.set(this, 'personaType', personaType);
-    RealmObjectBase.set(this, 'approverLevel', approverLevel);
+    RealmObjectBase.set(this, 'approvingLevel', approvingLevel);
     RealmObjectBase.set(this, 'autoPdd', autoPdd);
     RealmObjectBase.set(this, 'source', source);
     RealmObjectBase.set(this, 'osv', osv);
@@ -117,11 +117,11 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       RealmObjectBase.set(this, 'personaType', value);
 
   @override
-  String? get approverLevel =>
-      RealmObjectBase.get<String>(this, 'approverLevel') as String?;
+  String? get approvingLevel =>
+      RealmObjectBase.get<String>(this, 'approvingLevel') as String?;
   @override
-  set approverLevel(String? value) =>
-      RealmObjectBase.set(this, 'approverLevel', value);
+  set approvingLevel(String? value) =>
+      RealmObjectBase.set(this, 'approvingLevel', value);
 
   @override
   String? get autoPdd =>
@@ -181,7 +181,8 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       SchemaProperty('customerStage', RealmPropertyType.string, optional: true),
       SchemaProperty('systemGenerated', RealmPropertyType.bool, optional: true),
       SchemaProperty('personaType', RealmPropertyType.string, optional: true),
-      SchemaProperty('approverLevel', RealmPropertyType.string, optional: true),
+      SchemaProperty('approvingLevel', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('autoPdd', RealmPropertyType.string, optional: true),
       SchemaProperty('source', RealmPropertyType.string, optional: true),
       SchemaProperty('osv', RealmPropertyType.string, optional: true),

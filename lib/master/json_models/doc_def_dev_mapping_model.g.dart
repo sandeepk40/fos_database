@@ -6,9 +6,9 @@ part of 'doc_def_dev_mapping_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-DocDefDevMappingMaster _$DocDefDevMappingMasterFromJson(
+DocumentDefferralDeviationMapping _$DocumentDefferralDeviationMappingFromJson(
         Map<String, dynamic> json) =>
-    DocDefDevMappingMaster(
+    DocumentDefferralDeviationMapping(
       documentReferenceId: json['documentReferenceId'] as String?,
       lob: json['lob'] as String?,
       vertical: json['vertical'] as String?,
@@ -19,8 +19,8 @@ DocDefDevMappingMaster _$DocDefDevMappingMasterFromJson(
       autoDeferral: json['autoDeferral'] as bool?,
     );
 
-Map<String, dynamic> _$DocDefDevMappingMasterToJson(
-        DocDefDevMappingMaster instance) =>
+Map<String, dynamic> _$DocumentDefferralDeviationMappingToJson(
+        DocumentDefferralDeviationMapping instance) =>
     <String, dynamic>{
       'documentReferenceId': instance.documentReferenceId,
       'lob': instance.lob,

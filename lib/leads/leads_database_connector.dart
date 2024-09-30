@@ -79,10 +79,10 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsCategoryMaster> getDocumentCategoryFromMaster();
 
-  List<DocDefDevMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
       String docRefId);
 
-  List<DocDefDevMappingMaster> getDocDefDevFromMaster();
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster();
 
   List<DocumentsRefMaster> getDocumentRefFromMaster();
 
@@ -734,10 +734,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<DocDefDevMappingMaster> getDocDefDevFromMaster() {
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster() {
     try {
-      List<DocDefDevMappingMaster> documentCategory = _realm
-          .all<DocDefDevMappingMaster>()
+      List<DocumentDefferralDeviationMappingMaster> documentCategory = _realm
+          .all<DocumentDefferralDeviationMappingMaster>()
           .toList();
 
       return documentCategory;
@@ -747,11 +747,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<DocDefDevMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
       String docRefId) {
     try {
-      List<DocDefDevMappingMaster> docDefDev = _realm
-          .all<DocDefDevMappingMaster>()
+      List<DocumentDefferralDeviationMappingMaster> docDefDev = _realm
+          .all<DocumentDefferralDeviationMappingMaster>()
           .where((element) =>
       element.documentReferenceId == docRefId.trim())
           .toList();

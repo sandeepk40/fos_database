@@ -30,7 +30,7 @@ class DocumentRefMaster {
       name: "personaType", unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   DocumentPersonaType? personaType;
   @JsonKey(name: "approvingLevel")
-  final String? approverLevel;
+  final String? approvingLevel;
 
   @JsonKey(name: "autoPdd")
   final String? autoPdd;
@@ -54,7 +54,7 @@ class DocumentRefMaster {
     required this.customerStage,
     required this.systemGenerated,
     this.personaType,
-    this.approverLevel,
+    this.approvingLevel,
     this.autoPdd,
     this.source,
     this.osv,
@@ -78,7 +78,7 @@ class DocumentRefMaster {
     customerStage: customerStage,
     systemGenerated: systemGenerated,
     personaType: personaType?.name,
-    approverLevel: approverLevel,
+    approvingLevel: approvingLevel,
     autoPdd: autoPdd,
     source: source,
     osv: osv,

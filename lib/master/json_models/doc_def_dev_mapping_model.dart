@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'doc_def_dev_mapping_model.g.dart';
 
 @JsonSerializable()
-class DocDefDevMappingMaster {
+class DocumentDefferralDeviationMapping {
   @JsonKey(name: "documentReferenceId")
   final String? documentReferenceId;
   @JsonKey(name: "lob")
@@ -21,7 +21,7 @@ class DocDefDevMappingMaster {
   @JsonKey(name: "autoDeferral")
   final bool? autoDeferral;
 
-  DocDefDevMappingMaster({
+  DocumentDefferralDeviationMapping({
      this.documentReferenceId,
      this.lob,
      this.vertical,
@@ -32,12 +32,12 @@ class DocDefDevMappingMaster {
      this.autoDeferral,
   });
 
-  factory DocDefDevMappingMaster.fromJson(Map<String, dynamic> json) =>
-      _$DocDefDevMappingMasterFromJson(json);
+  factory DocumentDefferralDeviationMapping.fromJson(Map<String, dynamic> json) =>
+      _$DocumentDefferralDeviationMappingFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DocDefDevMappingMasterToJson(this);
+  Map<String, dynamic> toJson() => _$DocumentDefferralDeviationMappingToJson(this);
 
-  DocDefDevMappingMaster get dbObject => DocDefDevMappingMaster(
+  DocumentDefferralDeviationMapping get dbObject => DocumentDefferralDeviationMapping(
     documentReferenceId: documentReferenceId,
     lob: lob,
     vertical: vertical,

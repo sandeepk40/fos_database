@@ -20,7 +20,7 @@ DocumentRefMaster _$DocumentRefMasterFromJson(Map<String, dynamic> json) =>
       personaType: $enumDecodeNullable(
           _$DocumentPersonaTypeEnumMap, json['personaType'],
           unknownValue: JsonKey.nullForUndefinedEnumValue),
-      approverLevel: json['approvingLevel'] as String?,
+      approvingLevel: json['approvingLevel'] as String?,
       autoPdd: json['autoPdd'] as String?,
       source: json['source'] as String?,
       osv: json['osv'] as String?,
@@ -40,7 +40,7 @@ Map<String, dynamic> _$DocumentRefMasterToJson(DocumentRefMaster instance) =>
       'customerStage': instance.customerStage,
       'systemGenerated': instance.systemGenerated,
       'personaType': _$DocumentPersonaTypeEnumMap[instance.personaType],
-      'approvingLevel': instance.approverLevel,
+      'approvingLevel': instance.approvingLevel,
       'autoPdd': instance.autoPdd,
       'source': instance.source,
       'osv': instance.osv,

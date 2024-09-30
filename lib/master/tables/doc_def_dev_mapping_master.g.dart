@@ -6,17 +6,18 @@ part of 'doc_def_dev_mapping_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
-class DocDefDevMappingMaster extends _DocDefDevMappingMaster
+class DocumentDefferralDeviationMappingMaster
+    extends _DocumentDefferralDeviationMappingMaster
     with RealmEntity, RealmObjectBase, RealmObject {
-  DocDefDevMappingMaster({
-    String? documentReferenceId,
+  DocumentDefferralDeviationMappingMaster(
+    String? documentReferenceId, {
     String? lob,
     String? vertical,
-    String? eligibleForDeviation,
+    bool? eligibleForDeviation,
     String? deviationApprovalLevel,
-    String? eligibleForDeferel,
+    bool? eligibleForDeferel,
     String? deferralApprovalLevel,
-    String? autoDeferral,
+    bool? autoDeferral,
   }) {
     RealmObjectBase.set(this, 'documentReferenceId', documentReferenceId);
     RealmObjectBase.set(this, 'lob', lob);
@@ -28,7 +29,7 @@ class DocDefDevMappingMaster extends _DocDefDevMappingMaster
     RealmObjectBase.set(this, 'autoDeferral', autoDeferral);
   }
 
-  DocDefDevMappingMaster._();
+  DocumentDefferralDeviationMappingMaster._();
 
   @override
   String? get documentReferenceId =>
@@ -49,10 +50,10 @@ class DocDefDevMappingMaster extends _DocDefDevMappingMaster
   set vertical(String? value) => RealmObjectBase.set(this, 'vertical', value);
 
   @override
-  String? get eligibleForDeviation =>
-      RealmObjectBase.get<String>(this, 'eligibleForDeviation') as String?;
+  bool? get eligibleForDeviation =>
+      RealmObjectBase.get<bool>(this, 'eligibleForDeviation') as bool?;
   @override
-  set eligibleForDeviation(String? value) =>
+  set eligibleForDeviation(bool? value) =>
       RealmObjectBase.set(this, 'eligibleForDeviation', value);
 
   @override
@@ -63,10 +64,10 @@ class DocDefDevMappingMaster extends _DocDefDevMappingMaster
       RealmObjectBase.set(this, 'deviationApprovalLevel', value);
 
   @override
-  String? get eligibleForDeferel =>
-      RealmObjectBase.get<String>(this, 'eligibleForDeferel') as String?;
+  bool? get eligibleForDeferel =>
+      RealmObjectBase.get<bool>(this, 'eligibleForDeferel') as bool?;
   @override
-  set eligibleForDeferel(String? value) =>
+  set eligibleForDeferel(bool? value) =>
       RealmObjectBase.set(this, 'eligibleForDeferel', value);
 
   @override
@@ -77,39 +78,44 @@ class DocDefDevMappingMaster extends _DocDefDevMappingMaster
       RealmObjectBase.set(this, 'deferralApprovalLevel', value);
 
   @override
-  String? get autoDeferral =>
-      RealmObjectBase.get<String>(this, 'autoDeferral') as String?;
+  bool? get autoDeferral =>
+      RealmObjectBase.get<bool>(this, 'autoDeferral') as bool?;
   @override
-  set autoDeferral(String? value) =>
+  set autoDeferral(bool? value) =>
       RealmObjectBase.set(this, 'autoDeferral', value);
 
   @override
-  Stream<RealmObjectChanges<DocDefDevMappingMaster>> get changes =>
-      RealmObjectBase.getChanges<DocDefDevMappingMaster>(this);
+  Stream<RealmObjectChanges<DocumentDefferralDeviationMappingMaster>>
+      get changes =>
+          RealmObjectBase.getChanges<DocumentDefferralDeviationMappingMaster>(
+              this);
 
   @override
-  DocDefDevMappingMaster freeze() =>
-      RealmObjectBase.freezeObject<DocDefDevMappingMaster>(this);
+  DocumentDefferralDeviationMappingMaster freeze() =>
+      RealmObjectBase.freezeObject<DocumentDefferralDeviationMappingMaster>(
+          this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(DocDefDevMappingMaster._);
-    return const SchemaObject(ObjectType.realmObject, DocDefDevMappingMaster,
-        'DocDefDevMappingMaster', [
+    RealmObjectBase.registerFactory(DocumentDefferralDeviationMappingMaster._);
+    return const SchemaObject(
+        ObjectType.realmObject,
+        DocumentDefferralDeviationMappingMaster,
+        'DocumentDefferralDeviationMappingMaster', [
       SchemaProperty('documentReferenceId', RealmPropertyType.string,
-          optional: true),
+          optional: true, primaryKey: true),
       SchemaProperty('lob', RealmPropertyType.string, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
-      SchemaProperty('eligibleForDeviation', RealmPropertyType.string,
+      SchemaProperty('eligibleForDeviation', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('deviationApprovalLevel', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('eligibleForDeferel', RealmPropertyType.string,
+      SchemaProperty('eligibleForDeferel', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('deferralApprovalLevel', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('autoDeferral', RealmPropertyType.string, optional: true),
+      SchemaProperty('autoDeferral', RealmPropertyType.bool, optional: true),
     ]);
   }
 }

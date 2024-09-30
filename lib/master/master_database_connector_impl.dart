@@ -72,7 +72,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               BranchMasterDB.schema,
               DocumentsRefMaster.schema,
               DocumentsCategoryMaster.schema,
-              DocDefDevMappingMaster.schema,
+              DocumentDefferralDeviationMappingMaster.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -131,7 +131,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<LanguageMasterDB>();
       _realm.deleteAll<DocumentsRefMaster>();
       _realm.deleteAll<DocumentsCategoryMaster>();
-      _realm.deleteAll<DocDefDevMappingMaster>();
+      _realm.deleteAll<DocumentDefferralDeviationMappingMaster>();
     });
   }
 
@@ -166,7 +166,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       if (documentRef == false) return documentRef;
       final documentCatMaster = _realm.all<DocumentsCategoryMaster>().isNotEmpty;
       if (documentCatMaster == false) return documentCatMaster;
-      final docDefMappMaster = _realm.all<DocDefDevMappingMaster>().isNotEmpty;
+      final docDefMappMaster = _realm.all<DocumentDefferralDeviationMappingMaster>().isNotEmpty;
       if (docDefMappMaster == false) return docDefMappMaster;
     }
     final cityDistrictStateMaster =
