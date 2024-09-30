@@ -14,6 +14,7 @@ import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/educational_qualification_master.dart";
+import "tables/external_agency_name_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
@@ -145,4 +146,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
+
+  List<String?> queryExternalAgencyNameSmartSearch(String searchString);
 }
