@@ -57,7 +57,7 @@ class DocumentCategoryMaster {
 
   Map<String, dynamic> toJson() => _$DocumentCategoryMasterToJson(this);
 
-  DocumentCategoryMaster get dbObject => DocumentCategoryMaster(
+  DocumentsCategoryMaster get dbObject => DocumentsCategoryMaster(
     documentReferenceId: documentReferenceId,
     pv: pv,
     fesNew: fesNew,
