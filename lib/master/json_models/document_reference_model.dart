@@ -32,17 +32,6 @@ class DocumentReferenceMaster {
   @JsonKey(name: "approvingLevel")
   final String? approverLevel;
 
-  @JsonKey(name: "autoPdd")
-  final String? autoPdd;
-  @JsonKey(name: "source")
-  final String? source;
-  @JsonKey(name: "osv")
-  final String? osv;
-  @JsonKey(name: "osvFinalStage")
-  final String? osvFinalStage;
-  @JsonKey(name: "verticalContractType")
-  final String? verticalContractType;
-
   DocumentReferenceMaster({
     required this.referenceId,
     required this.category,
@@ -55,11 +44,6 @@ class DocumentReferenceMaster {
     required this.systemGenerated,
     this.personaType,
     this.approverLevel,
-    this.autoPdd,
-    this.source,
-    this.osv,
-    this.osvFinalStage,
-    this.verticalContractType,
   });
 
   factory DocumentReferenceMaster.fromJson(Map<String, dynamic> json) =>
@@ -79,10 +63,5 @@ class DocumentReferenceMaster {
         systemGenerated: systemGenerated,
         personaType: personaType?.name,
         approverLevel: approverLevel,
-        autoPdd: autoPdd,
-        source: source,
-        osv: osv,
-        osvFinalStage:osvFinalStage,
-        verticalContractType: verticalContractType,
       );
 }

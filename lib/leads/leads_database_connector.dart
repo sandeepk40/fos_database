@@ -9,6 +9,9 @@ import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
 import "../master/tables/customer_relationship_master.dart";
 import "../master/tables/deferral_reason_master.dart";
+import "../master/tables/document_category_master.dart";
+import "../master/tables/doc_def_dev_mapping_master.dart";
+import "../master/tables/document_ref_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
@@ -70,6 +73,21 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   Future<void> addComboDataOptionsToMasterDB();
 
   Future<void> addDeferralReasonDataToMasterDB();
+
+  List<DocumentsCategoryMaster> getDocumentCategoryForDocRefIdFromMaster(
+      String docRefId);
+
+  List<DocumentsCategoryMaster> getDocumentCategoryFromMaster();
+
+  List<DocDefDevMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
+      String docRefId);
+
+  List<DocDefDevMappingMaster> getDocDefDevFromMaster();
+
+  List<DocumentsRefMaster> getDocumentRefFromMaster();
+
+  List<DocumentsRefMaster> getDocumentRefForCategoryFromMaster(
+      String category, String subCategory);
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
@@ -713,6 +731,92 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     _realm.write(() {
       _realm.delete(deferredImageInfoDB);
     });
+  }
+
+  @override
+  List<DocDefDevMappingMaster> getDocDefDevFromMaster() {
+    try {
+      List<DocDefDevMappingMaster> documentCategory = _realm
+          .all<DocDefDevMappingMaster>()
+          .toList();
+
+      return documentCategory;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocDefDevMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
+      String docRefId) {
+    try {
+      List<DocDefDevMappingMaster> docDefDev = _realm
+          .all<DocDefDevMappingMaster>()
+          .where((element) =>
+      element.documentReferenceId == docRefId.trim())
+          .toList();
+      return docDefDev;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsCategoryMaster> getDocumentCategoryFromMaster() {
+    try {
+      List<DocumentsCategoryMaster> documentCategory = _realm
+          .all<DocumentsCategoryMaster>()
+          .toList();
+
+      return documentCategory;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsCategoryMaster> getDocumentCategoryForDocRefIdFromMaster(
+      String docRefId) {
+    try {
+      List<DocumentsCategoryMaster> documentCategory = _realm
+          .all<DocumentsCategoryMaster>()
+          .where((element) =>
+      element.documentReferenceId == docRefId.trim())
+          .toList();
+      return documentCategory;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsRefMaster> getDocumentRefFromMaster() {
+    try {
+      List<DocumentsRefMaster> documentCheckList = _realm
+          .query<DocumentsRefMaster>("displayOnDocUploadScreen == true")
+          .toList();
+
+      return documentCheckList;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsRefMaster> getDocumentRefForCategoryFromMaster(
+      String category, String subCategory) {
+    try {
+      List<DocumentsRefMaster> documentRef = _realm
+          .all<DocumentsRefMaster>()
+          .where((element) =>
+      element.category == category.trim() &&
+          element.subCategory == subCategory.trim() &&
+          element.displayOnDocUploadScreen == true)
+          .toList();
+      return documentRef;
+    } catch (e) {
+      return [];
+    }
   }
 
   @override

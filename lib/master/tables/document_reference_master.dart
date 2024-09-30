@@ -16,9 +16,4 @@ class _DocumentsReferenceMaster {
   bool? systemGenerated;
   String? personaType;
   String? approverLevel;
-  String? autoPdd;
-  String? source;
-  String? osv;
-  String? osvFinalStage;
-  String? verticalContractType;
 }

@@ -20,6 +20,7 @@ import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/doc_def_dev_mapping_master.dart";
 import "tables/document_category_master.dart";
+import "tables/document_ref_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
@@ -69,6 +70,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
               BranchMasterDB.schema,
+              DocumentsRefMaster.schema,
               DocumentsCategoryMaster.schema,
               DocDefDevMappingMaster.schema,
             ], schemaVersion: buildNumber)) {
@@ -127,6 +129,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
+      _realm.deleteAll<DocumentsRefMaster>();
       _realm.deleteAll<DocumentsCategoryMaster>();
       _realm.deleteAll<DocDefDevMappingMaster>();
     });
@@ -159,6 +162,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       if (documentMaster == false) return documentMaster;
       final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
       if (addonMaster == false) return addonMaster;
+      final documentRef = _realm.all<DocumentsRefMaster>().isNotEmpty;
+      if (documentRef == false) return documentRef;
       final documentCatMaster = _realm.all<DocumentsCategoryMaster>().isNotEmpty;
       if (documentCatMaster == false) return documentCatMaster;
       final docDefMappMaster = _realm.all<DocDefDevMappingMaster>().isNotEmpty;

@@ -22,11 +22,6 @@ DocumentReferenceMaster _$DocumentReferenceMasterFromJson(
           _$DocumentPersonaTypeEnumMap, json['personaType'],
           unknownValue: JsonKey.nullForUndefinedEnumValue),
       approverLevel: json['approvingLevel'] as String?,
-      autoPdd: json['autoPdd'] as String?,
-      source: json['source'] as String?,
-      osv: json['osv'] as String?,
-      osvFinalStage: json['osvFinalStage'] as String?,
-      verticalContractType: json['verticalContractType'] as String?,
     );
 
 Map<String, dynamic> _$DocumentReferenceMasterToJson(
@@ -43,11 +38,6 @@ Map<String, dynamic> _$DocumentReferenceMasterToJson(
       'systemGenerated': instance.systemGenerated,
       'personaType': _$DocumentPersonaTypeEnumMap[instance.personaType],
       'approvingLevel': instance.approverLevel,
-      'autoPdd': instance.autoPdd,
-      'source': instance.source,
-      'osv': instance.osv,
-      'osvFinalStage': instance.osvFinalStage,
-      'verticalContractType': instance.verticalContractType,
     };
 
 const _$DocumentPersonaTypeEnumMap = {
