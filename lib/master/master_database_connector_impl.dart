@@ -202,12 +202,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String?> queryExternalAgencyNameSmartSearch(String searchString) {
+  List<String> queryExternalAgencyNameSmartSearch({required String searchString}) {
     final externalAgencyNamesList = _realm
         .query<ExternalAgencyNameMasterDB>("externalAgencyName CONTAINS[c] \$0", [searchString])
-        .map((item) => item.externalAgencyName)
+        .map((item) => item.externalAgencyName ?? "")
         .toList()
-      ..sort((a, b) => a!.toLowerCase().compareTo(b!.toLowerCase()));
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
 
     return externalAgencyNamesList;
 

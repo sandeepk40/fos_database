@@ -147,5 +147,5 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
 
-  List<String?> queryExternalAgencyNameSmartSearch(String searchString);
+  List<String> queryExternalAgencyNameSmartSearch({required String searchString});
 }
