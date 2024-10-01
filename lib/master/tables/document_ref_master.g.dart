@@ -19,10 +19,9 @@ class DocumentsRefMaster extends _DocumentsRefMaster
     String? customerStage,
     bool? systemGenerated,
     String? personaType,
-    String? approvingLevel,
-    String? autoPdd,
+    bool? autoPdd,
     String? source,
-    String? osv,
+    bool? osv,
     String? osvFinalStage,
     String? verticalContractType,
   }) {
@@ -37,7 +36,6 @@ class DocumentsRefMaster extends _DocumentsRefMaster
     RealmObjectBase.set(this, 'customerStage', customerStage);
     RealmObjectBase.set(this, 'systemGenerated', systemGenerated);
     RealmObjectBase.set(this, 'personaType', personaType);
-    RealmObjectBase.set(this, 'approvingLevel', approvingLevel);
     RealmObjectBase.set(this, 'autoPdd', autoPdd);
     RealmObjectBase.set(this, 'source', source);
     RealmObjectBase.set(this, 'osv', osv);
@@ -117,17 +115,10 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       RealmObjectBase.set(this, 'personaType', value);
 
   @override
-  String? get approvingLevel =>
-      RealmObjectBase.get<String>(this, 'approvingLevel') as String?;
+  bool? get autoPdd =>
+      RealmObjectBase.get<bool>(this, 'autoPdd') as bool?;
   @override
-  set approvingLevel(String? value) =>
-      RealmObjectBase.set(this, 'approvingLevel', value);
-
-  @override
-  String? get autoPdd =>
-      RealmObjectBase.get<String>(this, 'autoPdd') as String?;
-  @override
-  set autoPdd(String? value) => RealmObjectBase.set(this, 'autoPdd', value);
+  set autoPdd(bool? value) => RealmObjectBase.set(this, 'autoPdd', value);
 
   @override
   String? get source => RealmObjectBase.get<String>(this, 'source') as String?;
@@ -135,9 +126,9 @@ class DocumentsRefMaster extends _DocumentsRefMaster
   set source(String? value) => RealmObjectBase.set(this, 'source', value);
 
   @override
-  String? get osv => RealmObjectBase.get<String>(this, 'osv') as String?;
+  bool? get osv => RealmObjectBase.get<bool>(this, 'osv') as bool?;
   @override
-  set osv(String? value) => RealmObjectBase.set(this, 'osv', value);
+  set osv(bool? value) => RealmObjectBase.set(this, 'osv', value);
 
   @override
   String? get osvFinalStage =>
@@ -181,11 +172,9 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       SchemaProperty('customerStage', RealmPropertyType.string, optional: true),
       SchemaProperty('systemGenerated', RealmPropertyType.bool, optional: true),
       SchemaProperty('personaType', RealmPropertyType.string, optional: true),
-      SchemaProperty('approvingLevel', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('autoPdd', RealmPropertyType.string, optional: true),
+      SchemaProperty('autoPdd', RealmPropertyType.bool, optional: true),
       SchemaProperty('source', RealmPropertyType.string, optional: true),
-      SchemaProperty('osv', RealmPropertyType.string, optional: true),
+      SchemaProperty('osv', RealmPropertyType.bool, optional: true),
       SchemaProperty('osvFinalStage', RealmPropertyType.string, optional: true),
       SchemaProperty('verticalContractType', RealmPropertyType.string,
           optional: true),

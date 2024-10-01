@@ -29,15 +29,12 @@ class DocumentRefMaster {
   @JsonKey(
       name: "personaType", unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   DocumentPersonaType? personaType;
-  @JsonKey(name: "approvingLevel")
-  final String? approvingLevel;
-
   @JsonKey(name: "autoPdd")
-  final String? autoPdd;
+  final bool? autoPdd;
   @JsonKey(name: "source")
   final String? source;
   @JsonKey(name: "osv")
-  final String? osv;
+  final bool? osv;
   @JsonKey(name: "osvFinalStage")
   final String? osvFinalStage;
   @JsonKey(name: "verticalContractType")
@@ -54,7 +51,6 @@ class DocumentRefMaster {
     required this.customerStage,
     required this.systemGenerated,
     this.personaType,
-    this.approvingLevel,
     this.autoPdd,
     this.source,
     this.osv,
@@ -78,7 +74,6 @@ class DocumentRefMaster {
     customerStage: customerStage,
     systemGenerated: systemGenerated,
     personaType: personaType?.name,
-    approvingLevel: approvingLevel,
     autoPdd: autoPdd,
     source: source,
     osv: osv,

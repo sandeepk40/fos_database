@@ -15,10 +15,9 @@ class _DocumentsRefMaster {
   String? customerStage;
   bool? systemGenerated;
   String? personaType;
-  String? approvingLevel;
-  String? autoPdd;
+  bool? autoPdd;
   String? source;
-  String? osv;
+  bool? osv;
   String? osvFinalStage;
   String? verticalContractType;
 }
