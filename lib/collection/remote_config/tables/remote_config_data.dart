@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "remote_config_data.g.dart";
+part "remote_config_data.realm.dart";
 
 @RealmModel()
 class _RemoteConfigData {
