@@ -150,6 +150,10 @@ CustomerSegmentModel _$CustomerSegmentModelFromJson(
     CustomerSegmentModel(
       code: json['code'] as String?,
       name: json['name'] as String?,
+      isPV: json['isPV'] as bool?,
+      isFES: json['isFES'] as bool?,
+      isPOCL: json['isPOCL'] as bool?,
+      isSOT: json['isSOT'] as bool?,
       subSegments: (json['subSegment'] as List<dynamic>?)
           ?.map((e) =>
               CustomerSubSegmentModel.fromJson(e as Map<String, dynamic>))
@@ -161,6 +165,10 @@ Map<String, dynamic> _$CustomerSegmentModelToJson(
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,
+      'isPV': instance.isPV,
+      'isFES': instance.isFES,
+      'isPOCL': instance.isPOCL,
+      'isSOT': instance.isSOT,
       'subSegment': instance.subSegments,
     };
 
@@ -169,6 +177,10 @@ CustomerSubSegmentModel _$CustomerSubSegmentModelFromJson(
     CustomerSubSegmentModel(
       code: json['code'] as String?,
       name: json['name'] as String?,
+      isPV: json['isPV'] as bool?,
+      isFES: json['isFES'] as bool?,
+      isPOCL: json['isPOCL'] as bool?,
+      isSOT: json['isSOT'] as bool?,
     );
 
 Map<String, dynamic> _$CustomerSubSegmentModelToJson(
@@ -176,6 +188,10 @@ Map<String, dynamic> _$CustomerSubSegmentModelToJson(
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,
+      'isPV': instance.isPV,
+      'isFES': instance.isFES,
+      'isPOCL': instance.isPOCL,
+      'isSOT': instance.isSOT,
     };
 
 RelationShipModel _$RelationShipModelFromJson(Map<String, dynamic> json) =>
