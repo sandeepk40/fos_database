@@ -98,6 +98,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsRefMaster> getDocumentRefFromMaster();
 
+  List<DocumentsRefMaster> getFilterDocumentCategoryListFromMaster(String catVerticalKey);
+
   List<DocumentsRefMaster> getDocumentRefForCategoryFromMaster(
       String category, String subCategory);
 
@@ -822,6 +824,19 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           .toList();
 
       return documentCheckList;
+    } catch (e) {
+      return [];
+    }
+  }
+  @override
+  List<DocumentsRefMaster> getFilterDocumentCategoryListFromMaster(String catVerticalKey) {
+    try {
+      final results = _realm.query<DocumentsRefMaster>(
+          'displayOnDocUploadScreen == true AND documentReferenceId IN {'
+              'SELECT documentReferenceId FROM DocumentsCategoryMaster WHERE $catVerticalKey != "NA"}'
+      ).toList();
+
+      return results;
     } catch (e) {
       return [];
     }

@@ -18,6 +18,9 @@ StaticMastersModel _$StaticMastersModelFromJson(Map<String, dynamic> json) =>
       customerSegment: (json['customer_segment'] as List<dynamic>?)
           ?.map((e) => CustomerSegmentModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      mitigants: (json['mitigant_segment'] as List<dynamic>?)
+          ?.map((e) => MitigantModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
       relationShip: (json['relationship'] as List<dynamic>?)
           ?.map((e) => RelationShipModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -96,6 +99,7 @@ Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
       'residence_type': instance.residenceType,
       'residence_ownership': instance.residenceOwnerShip,
       'customer_segment': instance.customerSegment,
+      'mitigant_segment': instance.mitigants,
       'relationship': instance.relationShip,
       'gender': instance.gender,
       'coverage': instance.coverage,
@@ -192,6 +196,34 @@ Map<String, dynamic> _$CustomerSubSegmentModelToJson(
       'isFES': instance.isFES,
       'isPOCL': instance.isPOCL,
       'isSOT': instance.isSOT,
+    };
+
+MitigantModel _$MitigantModelFromJson(Map<String, dynamic> json) =>
+    MitigantModel(
+      code: json['code'] as String?,
+      name: json['name'] as String?,
+      subSegments: (json['mitigant-subSegment'] as List<dynamic>?)
+          ?.map((e) => DocumentTypeModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$MitigantModelToJson(MitigantModel instance) =>
+    <String, dynamic>{
+      'code': instance.code,
+      'name': instance.name,
+      'mitigant-subSegment': instance.subSegments,
+    };
+
+DocumentTypeModel _$DocumentTypeModelFromJson(Map<String, dynamic> json) =>
+    DocumentTypeModel(
+      code: json['code'] as String?,
+      name: json['name'] as String?,
+    );
+
+Map<String, dynamic> _$DocumentTypeModelToJson(DocumentTypeModel instance) =>
+    <String, dynamic>{
+      'code': instance.code,
+      'name': instance.name,
     };
 
 RelationShipModel _$RelationShipModelFromJson(Map<String, dynamic> json) =>
