@@ -64,7 +64,7 @@ class DealerMasterDB extends _DealerMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DealerMasterDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, DealerMasterDB, 'DealerMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -86,6 +86,8 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     String? modelCode,
     double? salesmanCappingAmt,
     String? dealerCappingPercentage,
+    String? salesmanPayoutType,
+    String? dealerPayoutType,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
@@ -93,6 +95,8 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     RealmObjectBase.set(this, 'salesmanCappingAmt', salesmanCappingAmt);
     RealmObjectBase.set(
         this, 'dealerCappingPercentage', dealerCappingPercentage);
+    RealmObjectBase.set(this, 'salesmanPayoutType', salesmanPayoutType);
+    RealmObjectBase.set(this, 'dealerPayoutType', dealerPayoutType);
   }
 
   DealerLocationMasterDB._();
@@ -128,6 +132,20 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       RealmObjectBase.set(this, 'dealerCappingPercentage', value);
 
   @override
+  String? get salesmanPayoutType =>
+      RealmObjectBase.get<String>(this, 'salesmanPayoutType') as String?;
+  @override
+  set salesmanPayoutType(String? value) =>
+      RealmObjectBase.set(this, 'salesmanPayoutType', value);
+
+  @override
+  String? get dealerPayoutType =>
+      RealmObjectBase.get<String>(this, 'dealerPayoutType') as String?;
+  @override
+  set dealerPayoutType(String? value) =>
+      RealmObjectBase.set(this, 'dealerPayoutType', value);
+
+  @override
   Stream<RealmObjectChanges<DealerLocationMasterDB>> get changes =>
       RealmObjectBase.getChanges<DealerLocationMasterDB>(this);
 
@@ -139,7 +157,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DealerLocationMasterDB._);
-    return SchemaObject(ObjectType.realmObject, DealerLocationMasterDB,
+    return const SchemaObject(ObjectType.realmObject, DealerLocationMasterDB,
         'DealerLocationMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -148,6 +166,10 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       SchemaProperty('salesmanCappingAmt', RealmPropertyType.double,
           optional: true),
       SchemaProperty('dealerCappingPercentage', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('salesmanPayoutType', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('dealerPayoutType', RealmPropertyType.string,
           optional: true),
     ]);
   }
