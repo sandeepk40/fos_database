@@ -21,7 +21,6 @@ import "tables/deferral_reason_master.dart";
 import "tables/doc_def_dev_mapping_master.dart";
 import "tables/document_category_master.dart";
 import "tables/document_ref_master.dart";
-import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
@@ -46,7 +45,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               BankMasterDB.schema,
               ChargeMasterDB.schema,
               DeferralReasonMasterDB1.schema,
-              DocumentsReferenceMaster.schema,
               AssetMasterDB.schema,
               DealerMasterDB.schema,
               DealerAssetMasterDB.schema,
@@ -106,7 +104,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<BankMasterDB>();
       _realm.deleteAll<ChargeMasterDB>();
       _realm.deleteAll<DeferralReasonMasterDB1>();
-      _realm.deleteAll<DocumentsReferenceMaster>();
       _realm.deleteAll<AssetMasterDB>();
       _realm.deleteAll<DealerMasterDB>();
       _realm.deleteAll<DealerAssetMasterDB>();
@@ -158,8 +155,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       if (dealerStata == false) return dealerStata;
       final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
       if (salesManMaster == false) return salesManMaster;
-      final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
-      if (documentMaster == false) return documentMaster;
       final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
       if (addonMaster == false) return addonMaster;
       final documentRef = _realm.all<DocumentsRefMaster>().isNotEmpty;
