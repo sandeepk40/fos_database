@@ -1,5 +1,6 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
+
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -25,13 +26,13 @@ import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
 import "tables/mitigants_master.dart";
 import "tables/poa_type_master.dart";
+import "tables/process_selection_matrix_master.dart";
 import "tables/product_matrix_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
 import "tables/withdraw_reason_master.dart";
 import "tables/zipcode_taluk_master.dart";
-import "tables/process_selection_matrix_master.dart";
 
 MasterDatabaseConnector? masterDataBaseConnectorInIsolates;
 
