@@ -105,7 +105,7 @@ class RemoteConfigData extends _RemoteConfigData
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(RemoteConfigData._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, RemoteConfigData, 'RemoteConfigData', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('forceUpdateTitle', RealmPropertyType.string,

@@ -18,6 +18,8 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     String? applicationStage,
     String? customerStage,
     bool? systemGenerated,
+    String? personaType,
+    String? approverLevel,
   }) {
     RealmObjectBase.set(this, 'referenceId', referenceId);
     RealmObjectBase.set(this, 'category', category);
@@ -29,6 +31,8 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     RealmObjectBase.set(this, 'applicationStage', applicationStage);
     RealmObjectBase.set(this, 'customerStage', customerStage);
     RealmObjectBase.set(this, 'systemGenerated', systemGenerated);
+    RealmObjectBase.set(this, 'personaType', personaType);
+    RealmObjectBase.set(this, 'approverLevel', approverLevel);
   }
 
   DocumentsReferenceMaster._();
@@ -96,6 +100,20 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
       RealmObjectBase.set(this, 'systemGenerated', value);
 
   @override
+  String? get personaType =>
+      RealmObjectBase.get<String>(this, 'personaType') as String?;
+  @override
+  set personaType(String? value) =>
+      RealmObjectBase.set(this, 'personaType', value);
+
+  @override
+  String? get approverLevel =>
+      RealmObjectBase.get<String>(this, 'approverLevel') as String?;
+  @override
+  set approverLevel(String? value) =>
+      RealmObjectBase.set(this, 'approverLevel', value);
+
+  @override
   Stream<RealmObjectChanges<DocumentsReferenceMaster>> get changes =>
       RealmObjectBase.getChanges<DocumentsReferenceMaster>(this);
 
@@ -122,6 +140,8 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
           optional: true),
       SchemaProperty('customerStage', RealmPropertyType.string, optional: true),
       SchemaProperty('systemGenerated', RealmPropertyType.bool, optional: true),
+      SchemaProperty('personaType', RealmPropertyType.string, optional: true),
+      SchemaProperty('approverLevel', RealmPropertyType.string, optional: true),
     ]);
   }
 }

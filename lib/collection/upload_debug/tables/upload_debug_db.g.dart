@@ -41,7 +41,7 @@ class UploadDebugDB extends _UploadDebugDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(UploadDebugDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, UploadDebugDB, 'UploadDebugDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('requestBody', RealmPropertyType.string),

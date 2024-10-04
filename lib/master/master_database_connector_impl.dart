@@ -1,6 +1,5 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -24,6 +23,7 @@ import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
+import "tables/mitigants_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/product_matrix_master.dart";
 import "tables/residence_ownership_master.dart";
@@ -64,6 +64,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               EducationalQualificationMasterDB.schema,
               CustomerSegmentMasterDB.schema,
               CustomerSubSegmentMasterDB.schema,
+              MitigantsMasterDB.schema,
+              DocumentTypeMasterDB.schema,
               WithdrawReasonMasterDB.schema,
               ChangeOfBusinessUnitMasterDB.schema,
               LanguageMasterDB.schema,
@@ -122,6 +124,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<WithdrawReasonMasterDB>();
       _realm.deleteAll<CustomerSubSegmentMasterDB>();
       _realm.deleteAll<CustomerSegmentMasterDB>();
+      _realm.deleteAll<MitigantsMasterDB>();
+      _realm.deleteAll<DocumentTypeMasterDB>();
       _realm.deleteAll<ConstitutionMasterDB>();
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
@@ -675,6 +679,21 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<BranchMasterDB> queryBranchMaster() =>
       _realm.all<BranchMasterDB>().toList();
+
+  @override
+  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(String mitigantCode) {
+    var mitigants = _realm
+        .query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
+
+    if (mitigants.isNotEmpty) {
+      return mitigants.first.documentType;
+    }
+    return [];
+  }
+
+  @override
+  List<MitigantsMasterDB> queryMitigantsMasterDB() =>
+      _realm.all<MitigantsMasterDB>().toList();
 
   @override
   String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus) {

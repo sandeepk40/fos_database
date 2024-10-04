@@ -40,7 +40,7 @@ class PoaTypeMasterDB extends _PoaTypeMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PoaTypeMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, PoaTypeMasterDB, 'PoaTypeMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
