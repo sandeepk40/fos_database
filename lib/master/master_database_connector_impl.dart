@@ -31,6 +31,7 @@ import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
 import "tables/withdraw_reason_master.dart";
 import "tables/zipcode_taluk_master.dart";
+import "tables/process_selection_matrix_master.dart";
 
 MasterDatabaseConnector? masterDataBaseConnectorInIsolates;
 
@@ -71,6 +72,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
               BranchMasterDB.schema,
+              ProcessSelectionMatrixMasterDB.schema,
               ProductMatrixTypeMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
@@ -130,6 +132,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
+      _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
       _realm.deleteAll<ProductMatrixTypeMasterDB>();
     });
   }
@@ -694,6 +697,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<MitigantsMasterDB> queryMitigantsMasterDB() =>
       _realm.all<MitigantsMasterDB>().toList();
+
+  @override
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source) {
+    final processSelectionMatrixData =  _realm.query<ProcessSelectionMatrixMasterDB>("vertical == \$0 AND contractType == \$1 AND source == \$2", [vertical, contractType, source ]).toList();
+    return processSelectionMatrixData;
+  }
 
   @override
   String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus) {
