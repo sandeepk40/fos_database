@@ -98,7 +98,9 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsRefMaster> getDocumentRefFromMaster();
 
-  List<DocumentsRefMaster> getFilterDocumentCategoryListFromMaster(String catVerticalKey);
+  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(String catVerticalKey, String contractType);
+
+  List<DocumentsRefMaster> getDocumentRefFromID(String docRefId);
 
   List<DocumentsRefMaster> getDocumentRefForCategoryFromMaster(
       String category, String subCategory);
@@ -828,15 +830,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       return [];
     }
   }
-  @override
-  List<DocumentsRefMaster> getFilterDocumentCategoryListFromMaster(String catVerticalKey) {
-    try {
-      final results = _realm.query<DocumentsRefMaster>(
-          'displayOnDocUploadScreen == true AND documentReferenceId IN {'
-              'SELECT documentReferenceId FROM DocumentsCategoryMaster WHERE $catVerticalKey != "NA"}'
-      ).toList();
 
-      return results;
+  @override
+  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(
+      String catVerticalKey, String contractType) {
+    String verticalKey = getVerticalType(catVerticalKey, contractType).toString();
+    try {
+      List<DocumentsCategoryMaster> documentCheckList = _realm
+          .query<DocumentsCategoryMaster>("$verticalKey != 'NA'")
+          .toList();
+      return documentCheckList;
     } catch (e) {
       return [];
     }
@@ -1085,5 +1088,65 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       }
     });
     return chargeId;
+  }
+
+  @override
+  List<DocumentsRefMaster> getDocumentRefFromID(String docRefId) {
+    try {
+      List<DocumentsRefMaster> documentCheckList = _realm
+          .query<DocumentsRefMaster>("referenceId == \$0", [docRefId])
+          .toList();
+
+      return documentCheckList;
+    } catch (e) {
+      return [];
+    }
+  }
+}
+
+enum VerticalType {
+  baunew,
+  blmnew,
+  bfenew,
+  bfesp,
+  bfeitbt,
+  bfeitrf,
+  bresp,
+  breer,
+  breitbt,
+  breitrf,
+  bso
+}
+
+String getVerticalType(String vertical, String contractType) {
+  String stringType = vertical.toLowerCase() + contractType.toLowerCase();
+  VerticalType? verticalType = VerticalType.values.firstWhere(
+        (e) => e.name == stringType,
+  );
+  switch (verticalType) {
+    case VerticalType.baunew:
+      return "pv";
+    case VerticalType.blmnew:
+      return "pv";
+    case VerticalType.bfenew:
+      return "fesNew";
+    case VerticalType.bfesp:
+      return "fesEr";
+    case VerticalType.bfeitbt:
+      return "fesItbt";
+    case VerticalType.bfeitrf:
+      return "fesItrf";
+    case VerticalType.bresp:
+      return "poclSp";
+    case VerticalType.breer:
+      return "poclEr";
+    case VerticalType.breitbt:
+      return "poclItbt";
+    case VerticalType.breitrf:
+      return "poclItrf";
+    case VerticalType.bso:
+      return "sot";
+    default:
+      return "unknown";
   }
 }
