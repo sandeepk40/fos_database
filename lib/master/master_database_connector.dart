@@ -155,4 +155,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
+
+  String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus);
 }
