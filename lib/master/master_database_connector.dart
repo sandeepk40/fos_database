@@ -17,6 +17,7 @@ import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
+import "tables/mitigants_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
@@ -131,8 +132,13 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<CustomerSegmentMasterDB> queryCustomerSegmentMasterDB();
 
+  List<MitigantsMasterDB> queryMitigantsMasterDB();
+
   List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
       String customerSegmentCode);
+
+  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(
+      String mitigantCode);
 
   List<String> queryWithdrawOptions();
 
