@@ -98,7 +98,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsRefMaster> getDocumentRefFromMaster();
 
-  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(String catVerticalKey, String contractType);
+  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(String catVerticalKey, String contractType,  String customerType);
 
   List<DocumentsRefMaster> getDocumentRefFromID(String docRefId);
 
@@ -833,11 +833,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(
-      String catVerticalKey, String contractType) {
-    String verticalColumn = getVerticalType(catVerticalKey, contractType).toString();
+      String catVerticalKey, String contractType,  String customerType) {
+    String selectedDocCategoryColumn = getSelectedDocCategoryColumn(catVerticalKey, contractType, customerType).toString();
     try {
       List<DocumentsCategoryMaster> documentCheckList = _realm
-          .query<DocumentsCategoryMaster>("$verticalColumn != 'NA'")
+          .query<DocumentsCategoryMaster>("$selectedDocCategoryColumn != 'NA'")
           .toList();
       return documentCheckList;
     } catch (e) {
@@ -1115,11 +1115,27 @@ enum VerticalType {
   breer,
   breitbt,
   breitrf,
-  bso
+  bso,
+  guarantorbau,
+  guarantorblm,
+  guarantorbfe,
+  guarantorbre,
+  guarantorbso,
+  coapplicantbau,
+  coapplicantblm,
+  coapplicantbfe,
+  coapplicantbre,
+  coapplicantbso,
 }
 
-String getVerticalType(String vertical, String contractType) {
-  String stringType = vertical.toLowerCase() + contractType.toLowerCase();
+String getSelectedDocCategoryColumn(String vertical, String contractType, String customerType) {
+  String stringType = "";
+  if (customerType == "GUARANTOR" || customerType == "COAPPLICANT") {
+    stringType = customerType.toLowerCase() + vertical.toLowerCase();
+  } else if (customerType == "PRIMARY") {
+    stringType = vertical.toLowerCase() + contractType.toLowerCase();
+  }
+
   VerticalType? verticalType = VerticalType.values.firstWhere(
         (e) => e.name == stringType,
   );
@@ -1146,6 +1162,26 @@ String getVerticalType(String vertical, String contractType) {
       return "poclItrf";
     case VerticalType.bso:
       return "sot";
+    case VerticalType.guarantorbau:
+      return "guarantorPV";
+    case VerticalType.guarantorblm:
+      return "guarantorPV";
+    case VerticalType.guarantorbfe:
+      return "guarantorFES";
+    case VerticalType.guarantorbre:
+      return "guarantorPOCL";
+    case VerticalType.guarantorbso:
+      return "guarantorSOT";
+    case VerticalType.coapplicantbau:
+      return "coappPV";
+    case VerticalType.coapplicantblm:
+      return "coappPV";
+    case VerticalType.coapplicantbfe:
+      return "coappFES";
+    case VerticalType.coapplicantbre:
+      return "coappPOCL";
+    case VerticalType.coapplicantbso:
+      return "coappSOT";
     default:
       return "unknown";
   }
