@@ -21,8 +21,14 @@ DocumentCategoryMaster _$DocumentCategoryMasterFromJson(
       poclItbt: json['poclItbt'] as String?,
       poclItrf: json['poclItrf'] as String?,
       sot: json['sot'] as String?,
-      coapp: json['coapp'] as String?,
-      guarantor: json['guarantor'] as String?,
+      coappPV: json['coappPV'] as String?,
+      coappFES: json['coappFES'] as String?,
+      coappPOCL: json['coappPOCL'] as String?,
+      coappSOT: json['coappSOT'] as String?,
+      guarantorFES: json['guarantorFES'] as String?,
+      guarantorPOCL: json['guarantorPOCL'] as String?,
+      guarantorSOT: json['guarantorSOT'] as String?,
+      guarantorPV: json['guarantorPV'] as String?,
     );
 
 Map<String, dynamic> _$DocumentCategoryMasterToJson(
@@ -40,6 +46,12 @@ Map<String, dynamic> _$DocumentCategoryMasterToJson(
       'poclItbt': instance.poclItbt,
       'poclItrf': instance.poclItrf,
       'sot': instance.sot,
-      'coapp': instance.coapp,
-      'guarantor': instance.guarantor,
+      'coappPV': instance.coappPV,
+      'coappFES': instance.coappFES,
+      'coappPOCL': instance.coappPOCL,
+      'coappSOT': instance.coappSOT,
+      'guarantorFES': instance.guarantorFES,
+      'guarantorPOCL': instance.guarantorPOCL,
+      'guarantorSOT': instance.guarantorSOT,
+      'guarantorPV': instance.guarantorPV,
     };

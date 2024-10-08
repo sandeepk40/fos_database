@@ -21,8 +21,14 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
     String? poclItbt,
     String? poclItrf,
     String? sot,
-    String? coapp,
-    String? guarantor,
+    String? coappPV,
+    String? coappFES,
+    String? coappPOCL,
+    String? coappSOT,
+    String? guarantorPV,
+    String? guarantorFES,
+    String? guarantorPOCL,
+    String? guarantorSOT,
   }) {
     RealmObjectBase.set(this, 'documentReferenceId', documentReferenceId);
     RealmObjectBase.set(this, 'pv', pv);
@@ -36,8 +42,14 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
     RealmObjectBase.set(this, 'poclItbt', poclItbt);
     RealmObjectBase.set(this, 'poclItrf', poclItrf);
     RealmObjectBase.set(this, 'sot', sot);
-    RealmObjectBase.set(this, 'coapp', coapp);
-    RealmObjectBase.set(this, 'guarantor', guarantor);
+    RealmObjectBase.set(this, 'coappPV', coappPV);
+    RealmObjectBase.set(this, 'coappFES', coappFES);
+    RealmObjectBase.set(this, 'coappPOCL', coappPOCL);
+    RealmObjectBase.set(this, 'coappSOT', coappSOT);
+    RealmObjectBase.set(this, 'guarantorPV', guarantorPV);
+    RealmObjectBase.set(this, 'guarantorFES', guarantorFES);
+    RealmObjectBase.set(this, 'guarantorPOCL', guarantorPOCL);
+    RealmObjectBase.set(this, 'guarantorSOT', guarantorSOT);
   }
 
   DocumentsCategoryMaster._();
@@ -109,15 +121,48 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
   set sot(String? value) => RealmObjectBase.set(this, 'sot', value);
 
   @override
-  String? get coapp => RealmObjectBase.get<String>(this, 'coapp') as String?;
+  String? get coappPV => RealmObjectBase.get<String>(this, 'coappPV') as String?;
   @override
-  set coapp(String? value) => RealmObjectBase.set(this, 'coapp', value);
+  set coappPV(String? value) => RealmObjectBase.set(this, 'coappPV', value);
 
   @override
-  String? get guarantor =>
-      RealmObjectBase.get<String>(this, 'guarantor') as String?;
+  String? get coappFES =>
+      RealmObjectBase.get<String>(this, 'coappFES') as String?;
   @override
-  set guarantor(String? value) => RealmObjectBase.set(this, 'guarantor', value);
+  set coappFES(String? value) => RealmObjectBase.set(this, 'coappFES', value);
+
+  @override
+  String? get coappPOCL => RealmObjectBase.get<String>(this, 'coappPOCL') as String?;
+  @override
+  set coappPOCL(String? value) => RealmObjectBase.set(this, 'coappPOCL', value);
+
+  @override
+  String? get coappSOT =>
+      RealmObjectBase.get<String>(this, 'coappSOT') as String?;
+  @override
+  set coappSOT(String? value) => RealmObjectBase.set(this, 'coappSOT', value);
+
+  @override
+  String? get guarantorPV => RealmObjectBase.get<String>(this, 'guarantorPV') as String?;
+  @override
+  set guarantorPV(String? value) => RealmObjectBase.set(this, 'guarantorPV', value);
+
+  @override
+  String? get guarantorFES =>
+      RealmObjectBase.get<String>(this, 'guarantorFES') as String?;
+  @override
+  set guarantorFES(String? value) => RealmObjectBase.set(this, 'guarantorFES', value);
+
+  @override
+  String? get guarantorPOCL => RealmObjectBase.get<String>(this, 'guarantorPOCL') as String?;
+  @override
+  set guarantorPOCL(String? value) => RealmObjectBase.set(this, 'guarantorPOCL', value);
+
+  @override
+  String? get guarantorSOT =>
+      RealmObjectBase.get<String>(this, 'guarantorSOT') as String?;
+  @override
+  set guarantorSOT(String? value) => RealmObjectBase.set(this, 'guarantorSOT', value);
 
   @override
   Stream<RealmObjectChanges<DocumentsCategoryMaster>> get changes =>
@@ -146,8 +191,14 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
       SchemaProperty('poclItbt', RealmPropertyType.string, optional: true),
       SchemaProperty('poclItrf', RealmPropertyType.string, optional: true),
       SchemaProperty('sot', RealmPropertyType.string, optional: true),
-      SchemaProperty('coapp', RealmPropertyType.string, optional: true),
-      SchemaProperty('guarantor', RealmPropertyType.string, optional: true),
-    ]);
+      SchemaProperty('coappPV', RealmPropertyType.string, optional: true),
+      SchemaProperty('coappFES', RealmPropertyType.string, optional: true),
+      SchemaProperty('coappPOCL', RealmPropertyType.string, optional: true),
+      SchemaProperty('coappSOT', RealmPropertyType.string, optional: true),
+      SchemaProperty('guarantorPV', RealmPropertyType.string, optional: true),
+      SchemaProperty('guarantorFES', RealmPropertyType.string, optional: true),
+      SchemaProperty('guarantorPOCL', RealmPropertyType.string, optional: true),
+      SchemaProperty('guarantorSOT', RealmPropertyType.string, optional: true),
+        ]);
   }
 }
