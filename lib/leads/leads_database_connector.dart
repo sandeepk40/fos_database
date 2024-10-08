@@ -834,10 +834,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(
       String catVerticalKey, String contractType) {
-    String verticalKey = getVerticalType(catVerticalKey, contractType).toString();
+    String verticalColumn = getVerticalType(catVerticalKey, contractType).toString();
     try {
       List<DocumentsCategoryMaster> documentCheckList = _realm
-          .query<DocumentsCategoryMaster>("$verticalKey != 'NA'")
+          .query<DocumentsCategoryMaster>("$verticalColumn != 'NA'")
           .toList();
       return documentCheckList;
     } catch (e) {
