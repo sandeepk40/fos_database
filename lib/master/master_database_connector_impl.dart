@@ -674,10 +674,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<BranchMasterDB>().toList();
 
   @override
-  String queryAssetRegistrableInAssetMaster({required String assetName}) {
-    RealmResults<AssetMasterDB> assetMasterData =
+  AssetMasterDB queryAssetRegistrableInAssetMaster(
+      {required String assetName}) {
+    RealmResults<AssetMasterDB> assetMasterDB =
         _realm.query<AssetMasterDB>("name == \$0", [assetName]);
 
-    return assetMasterData.first.assetRegistrable ?? "";
+    return assetMasterDB.first;
   }
 }
