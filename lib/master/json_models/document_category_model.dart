@@ -30,10 +30,23 @@ class DocumentCategoryMaster {
   final String? poclItrf;
   @JsonKey(name: "sot")
   final String? sot;
-  @JsonKey(name: "coapp")
-  final String? coapp;
-  @JsonKey(name: "guarantor")
-  final String? guarantor;
+  @JsonKey(name: "coappPV")
+  final String? coappPV;
+  @JsonKey(name: "coappFES")
+  final String? coappFES;
+  @JsonKey(name: "coappPOCL")
+  final String? coappPOCL;
+  @JsonKey(name: "coappSOT")
+  final String? coappSOT;
+  @JsonKey(name: "guarantorPV")
+  final String? guarantorPV;
+  @JsonKey(name: "guarantorFES")
+  final String? guarantorFES;
+  @JsonKey(name: "guarantorPOCL")
+  final String? guarantorPOCL;
+  @JsonKey(name: "guarantorSOT")
+  final String? guarantorSOT;
+
 
   DocumentCategoryMaster({
      this.documentReferenceId,
@@ -48,8 +61,14 @@ class DocumentCategoryMaster {
      this.poclItbt,
      this.poclItrf,
      this.sot,
-     this.coapp,
-     this.guarantor,
+     this.coappPV,
+     this.coappFES,
+     this.coappPOCL,
+     this.coappSOT,
+     this.guarantorPV,
+     this.guarantorFES,
+     this.guarantorPOCL,
+     this.guarantorSOT,
   });
 
   factory DocumentCategoryMaster.fromJson(Map<String, dynamic> json) =>
@@ -70,7 +89,13 @@ class DocumentCategoryMaster {
     poclItbt: poclItbt,
     poclItrf: poclItrf,
     sot: sot,
-    coapp:coapp,
-    guarantor: guarantor,
+    coappPV: coappPV,
+    coappFES: coappFES,
+    coappPOCL: coappPOCL,
+    coappSOT: coappSOT,
+    guarantorPV: guarantorPV,
+    guarantorFES: guarantorFES,
+    guarantorPOCL: guarantorPOCL,
+    guarantorSOT: guarantorSOT,
   );
 }

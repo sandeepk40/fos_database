@@ -16,6 +16,12 @@ class _DocumentsCategoryMaster {
   String? poclItbt;
   String? poclItrf;
   String? sot;
-  String? coapp;
-  String? guarantor;
+  String? coappPV;
+  String? coappFES;
+  String? coappPOCL;
+  String? coappSOT;
+  String? guarantorPV;
+  String? guarantorFES;
+  String? guarantorPOCL;
+  String? guarantorSOT;
 }
