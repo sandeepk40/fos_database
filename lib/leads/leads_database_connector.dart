@@ -8,13 +8,14 @@ import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
 import "../master/tables/customer_relationship_master.dart";
 import "../master/tables/deferral_reason_master.dart";
-import "../master/tables/document_category_master.dart";
 import "../master/tables/doc_def_dev_mapping_master.dart";
+import "../master/tables/document_category_master.dart";
 import "../master/tables/document_ref_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../upload_document/tables/upload_document_db.dart";
 import "../utils/core_db_util.dart";
+import "../utils/vertical_type_enum.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/bre_charges.dart";
 import "tables/change_request_offer.dart";
@@ -1101,88 +1102,5 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     } catch (e) {
       return [];
     }
-  }
-}
-
-enum VerticalType {
-  baunew,
-  blmnew,
-  bfenew,
-  bfesp,
-  bfeitbt,
-  bfeitrf,
-  bresp,
-  breer,
-  breitbt,
-  breitrf,
-  bso,
-  guarantorbau,
-  guarantorblm,
-  guarantorbfe,
-  guarantorbre,
-  guarantorbso,
-  coapplicantbau,
-  coapplicantblm,
-  coapplicantbfe,
-  coapplicantbre,
-  coapplicantbso,
-}
-
-String getSelectedDocCategoryColumn(String vertical, String contractType, String customerType) {
-  String stringType = "";
-  if (customerType == "GUARANTOR" || customerType == "COAPPLICANT") {
-    stringType = customerType.toLowerCase() + vertical.toLowerCase();
-  } else if (customerType == "PRIMARY") {
-    stringType = vertical.toLowerCase() + contractType.toLowerCase();
-  }
-
-  VerticalType? verticalType = VerticalType.values.firstWhere(
-        (e) => e.name == stringType,
-  );
-  switch (verticalType) {
-    case VerticalType.baunew:
-      return "pv";
-    case VerticalType.blmnew:
-      return "pv";
-    case VerticalType.bfenew:
-      return "fesNew";
-    case VerticalType.bfesp:
-      return "fesEr";
-    case VerticalType.bfeitbt:
-      return "fesItbt";
-    case VerticalType.bfeitrf:
-      return "fesItrf";
-    case VerticalType.bresp:
-      return "poclSp";
-    case VerticalType.breer:
-      return "poclEr";
-    case VerticalType.breitbt:
-      return "poclItbt";
-    case VerticalType.breitrf:
-      return "poclItrf";
-    case VerticalType.bso:
-      return "sot";
-    case VerticalType.guarantorbau:
-      return "guarantorPV";
-    case VerticalType.guarantorblm:
-      return "guarantorPV";
-    case VerticalType.guarantorbfe:
-      return "guarantorFES";
-    case VerticalType.guarantorbre:
-      return "guarantorPOCL";
-    case VerticalType.guarantorbso:
-      return "guarantorSOT";
-    case VerticalType.coapplicantbau:
-      return "coappPV";
-    case VerticalType.coapplicantblm:
-      return "coappPV";
-    case VerticalType.coapplicantbfe:
-      return "coappFES";
-    case VerticalType.coapplicantbre:
-      return "coappPOCL";
-    case VerticalType.coapplicantbso:
-      return "coappSOT";
-    default:
-      return "unknown";
   }
 }
