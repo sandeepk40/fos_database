@@ -15,7 +15,6 @@ import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../upload_document/tables/upload_document_db.dart";
 import "../utils/core_db_util.dart";
-import "../utils/vertical_type_enum.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/bre_charges.dart";
 import "tables/change_request_offer.dart";
