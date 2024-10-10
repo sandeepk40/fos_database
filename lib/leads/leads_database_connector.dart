@@ -99,7 +99,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsRefMaster> getDocumentRefFromMaster();
 
-  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(String catVerticalKey, String contractType,  String customerType);
+  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(String selectedDocCategoryColumn);
 
   List<DocumentsRefMaster> getDocumentRefFromID(String docRefId);
 
@@ -834,8 +834,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(
-      String catVerticalKey, String contractType,  String customerType) {
-    String selectedDocCategoryColumn = getSelectedDocCategoryColumn(catVerticalKey, contractType, customerType).toString();
+      String selectedDocCategoryColumn) {
     try {
       List<DocumentsCategoryMaster> documentCheckList = _realm
           .query<DocumentsCategoryMaster>("$selectedDocCategoryColumn != 'NA'")
