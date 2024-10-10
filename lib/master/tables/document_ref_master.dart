@@ -10,6 +10,7 @@ class _DocumentsRefMaster {
   String? subCategory;
   bool? eligibleForDeferral;
   bool? autoDeferral;
+  String? dmsFolderCategory;
   bool? displayOnDocUploadScreen;
   String? applicationStage;
   String? customerStage;

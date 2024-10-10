@@ -14,6 +14,7 @@ class DocumentsRefMaster extends _DocumentsRefMaster
     String? subCategory,
     bool? eligibleForDeferral,
     bool? autoDeferral,
+    String? dmsFolderCategory,
     bool? displayOnDocUploadScreen,
     String? applicationStage,
     String? customerStage,
@@ -30,6 +31,7 @@ class DocumentsRefMaster extends _DocumentsRefMaster
     RealmObjectBase.set(this, 'subCategory', subCategory);
     RealmObjectBase.set(this, 'eligibleForDeferral', eligibleForDeferral);
     RealmObjectBase.set(this, 'autoDeferral', autoDeferral);
+    RealmObjectBase.set(this, 'dmsFolderCategory', dmsFolderCategory);
     RealmObjectBase.set(
         this, 'displayOnDocUploadScreen', displayOnDocUploadScreen);
     RealmObjectBase.set(this, 'applicationStage', applicationStage);
@@ -78,6 +80,13 @@ class DocumentsRefMaster extends _DocumentsRefMaster
   @override
   set autoDeferral(bool? value) =>
       RealmObjectBase.set(this, 'autoDeferral', value);
+
+  @override
+  String? get dmsFolderCategory =>
+      RealmObjectBase.get<String>(this, 'dmsFolderCategory') as String?;
+  @override
+  set dmsFolderCategory(String? value) =>
+      RealmObjectBase.set(this, 'dmsFolderCategory', value);
 
   @override
   bool? get displayOnDocUploadScreen =>
@@ -165,6 +174,7 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       SchemaProperty('eligibleForDeferral', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('autoDeferral', RealmPropertyType.bool, optional: true),
+      SchemaProperty('dmsFolderCategory', RealmPropertyType.string, optional: true),
       SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('applicationStage', RealmPropertyType.string,

@@ -19,6 +19,8 @@ class DocumentRefMaster {
   @JsonKey(name: "autoDeferral")
   final bool? autoDeferral;
   @JsonKey(name: "displayOnDocUploadScreen")
+  final String? dmsFolderCategory;
+  @JsonKey(name: "dmsFolderCategory")
   final bool? displayOnDocUploadScreen;
   @JsonKey(name: "applicationStage")
   final String? applicationStage;
@@ -46,6 +48,7 @@ class DocumentRefMaster {
     required this.subCategory,
     required this.eligibleForDeferral,
     required this.autoDeferral,
+    required this.dmsFolderCategory,
     required this.displayOnDocUploadScreen,
     required this.applicationStage,
     required this.customerStage,
@@ -69,6 +72,7 @@ class DocumentRefMaster {
     subCategory: subCategory,
     eligibleForDeferral: eligibleForDeferral,
     autoDeferral: autoDeferral,
+    dmsFolderCategory: dmsFolderCategory,
     displayOnDocUploadScreen: displayOnDocUploadScreen,
     applicationStage: applicationStage,
     customerStage: customerStage,
