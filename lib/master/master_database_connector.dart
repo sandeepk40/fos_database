@@ -157,4 +157,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<LanguageMasterDB> queryLanguagesMasterDB();
 
   String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus);
+  AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
+
 }
