@@ -1,5 +1,6 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
+
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -25,6 +26,8 @@ import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
 import "tables/mitigants_master.dart";
 import "tables/poa_type_master.dart";
+import "tables/process_selection_matrix_master.dart";
+import "tables/product_matrix_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
@@ -70,6 +73,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
               BranchMasterDB.schema,
+              ProcessSelectionMatrixMasterDB.schema,
+              ProductMatrixTypeMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -128,6 +133,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
+      _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
+      _realm.deleteAll<ProductMatrixTypeMasterDB>();
     });
   }
 
@@ -691,4 +698,17 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<MitigantsMasterDB> queryMitigantsMasterDB() =>
       _realm.all<MitigantsMasterDB>().toList();
+
+  @override
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source) {
+    final processSelectionMatrixData =  _realm.query<ProcessSelectionMatrixMasterDB>("vertical == \$0 AND contractType == \$1 AND source == \$2", [vertical, contractType, source ]).toList();
+    return processSelectionMatrixData;
+  }
+
+  @override
+  String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus) {
+    RealmResults<ProductMatrixTypeMasterDB> productMatrixMasterData =
+    _realm.query<ProductMatrixTypeMasterDB>("vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 ", [vertical, contractType, processType, assetOwnership, liveLoanOf, hypothecationStatus ]);
+    return productMatrixMasterData.first.decision ?? "";
+  }
 }
