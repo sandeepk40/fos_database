@@ -685,9 +685,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<BranchMasterDB>().toList();
 
   @override
-  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(String mitigantCode) {
-    var mitigants = _realm
-        .query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
+  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(
+      String mitigantCode) {
+    var mitigants =
+        _realm.query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
 
     if (mitigants.isNotEmpty) {
       return mitigants.first.documentType;
@@ -700,15 +701,43 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<MitigantsMasterDB>().toList();
 
   @override
-  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source) {
-    final processSelectionMatrixData =  _realm.query<ProcessSelectionMatrixMasterDB>("vertical == \$0 AND contractType == \$1 AND source == \$2", [vertical, contractType, source ]).toList();
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
+      String vertical, String contractType, String source) {
+    final processSelectionMatrixData = _realm
+        .query<ProcessSelectionMatrixMasterDB>(
+            "vertical == \$0 AND contractType == \$1 AND source == \$2",
+            [vertical, contractType, source]).toList();
     return processSelectionMatrixData;
   }
 
   @override
-  String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus) {
-    RealmResults<ProductMatrixTypeMasterDB> productMatrixMasterData =
-    _realm.query<ProductMatrixTypeMasterDB>("vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 ", [vertical, contractType, processType, assetOwnership, liveLoanOf, hypothecationStatus ]);
+  String fetchProductMatrixDecision(
+      String vertical,
+      String contractType,
+      String processType,
+      String assetOwnership,
+      String liveLoanOf,
+      String hypothecationStatus) {
+    RealmResults<
+        ProductMatrixTypeMasterDB> productMatrixMasterData = _realm.query<
+            ProductMatrixTypeMasterDB>(
+        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 ",
+        [
+          vertical,
+          contractType,
+          processType,
+          assetOwnership,
+          liveLoanOf,
+          hypothecationStatus
+        ]);
     return productMatrixMasterData.first.decision ?? "";
+  }
+
+  AssetMasterDB queryAssetRegistrableInAssetMaster(
+      {required String assetName}) {
+    RealmResults<AssetMasterDB> assetMasterDB =
+        _realm.query<AssetMasterDB>("name == \$0", [assetName]);
+
+    return assetMasterDB.first;
   }
 }
