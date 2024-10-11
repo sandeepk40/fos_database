@@ -308,8 +308,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   LeadInfoDB queryLeadInfoByApplicantId(
       {required String leadId, required String applicantId}) {
-    return _realm.query<LeadInfoDB>(
-        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+    final resultsWithApplicant = _realm.query<LeadInfoDB>(
+        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]);
+    final resultsWithLead = _realm.query<LeadInfoDB>(
+        "leadId == \$0", [leadId]);
+    return resultsWithApplicant.isNotEmpty ? resultsWithApplicant.first : resultsWithLead.first;
   }
 
   @override
