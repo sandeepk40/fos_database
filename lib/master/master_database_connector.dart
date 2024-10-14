@@ -1,3 +1,5 @@
+import "package:database/master/tables/branch_master.dart";
+import "package:database/master/tables/process_selection_matrix_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -17,6 +19,7 @@ import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
+import "tables/mitigants_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
@@ -131,8 +134,13 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<CustomerSegmentMasterDB> queryCustomerSegmentMasterDB();
 
+  List<MitigantsMasterDB> queryMitigantsMasterDB();
+
   List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
       String customerSegmentCode);
+
+  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(
+      String mitigantCode);
 
   List<String> queryWithdrawOptions();
 
@@ -144,5 +152,11 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source);
+
   List<LanguageMasterDB> queryLanguagesMasterDB();
+
+  String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus);
+  AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
+
 }
