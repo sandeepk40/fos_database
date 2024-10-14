@@ -214,15 +214,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryExternalAgencyNameSmartSearch({required String searchString}) {
+  List<String> queryExternalAgencyNameSmartSearch(
+      {required String searchString}) {
     final externalAgencyNamesList = _realm
-        .query<ExternalAgencyNameMasterDB>("externalAgencyName CONTAINS[c] \$0", [searchString])
+        .query<ExternalAgencyNameMasterDB>(
+            "externalAgencyName CONTAINS[c] \$0", [searchString])
         .map((item) => item.externalAgencyName ?? "")
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
 
     return externalAgencyNamesList;
-
   }
 
   @override
@@ -698,8 +699,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<BranchMasterDB> queryBranchMaster() =>
       _realm.all<BranchMasterDB>().toList();
-
-
 
   @override
   List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(
