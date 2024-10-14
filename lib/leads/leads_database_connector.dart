@@ -1,6 +1,5 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
 import "../master/tables/bank_master.dart";
 import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
@@ -325,8 +324,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   LeadInfoDB queryLeadInfoByApplicantId(
       {required String leadId, required String applicantId}) {
-    return _realm.query<LeadInfoDB>(
-        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+    final resultsWithApplicant = _realm.query<LeadInfoDB>(
+        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]);
+    final resultsWithLead = _realm.query<LeadInfoDB>(
+        "leadId == \$0", [leadId]);
+    return resultsWithApplicant.isNotEmpty ? resultsWithApplicant.first : resultsWithLead.first;
   }
 
   @override
