@@ -36,6 +36,8 @@ class LeadInfoDB extends _LeadInfoDB
     String? vertical,
     String? pan,
     String? searchIndex,
+    String? brokerCode,
+    String? sourceType,
     bool isActive = false,
   }) {
     if (!_defaultsSet) {
@@ -68,6 +70,8 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'vertical', vertical);
     RealmObjectBase.set(this, 'pan', pan);
     RealmObjectBase.set(this, 'searchIndex', searchIndex);
+    RealmObjectBase.set(this, 'brokerCode', brokerCode);
+    RealmObjectBase.set(this, 'sourceType', sourceType);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -233,6 +237,20 @@ class LeadInfoDB extends _LeadInfoDB
       RealmObjectBase.set(this, 'searchIndex', value);
 
   @override
+  String? get brokerCode =>
+      RealmObjectBase.get<String>(this, 'brokerCode') as String?;
+  @override
+  set brokerCode(String? value) =>
+      RealmObjectBase.set(this, 'brokerCode', value);
+
+  @override
+  String? get sourceType =>
+      RealmObjectBase.get<String>(this, 'sourceType') as String?;
+  @override
+  set sourceType(String? value) =>
+      RealmObjectBase.set(this, 'sourceType', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -248,7 +266,8 @@ class LeadInfoDB extends _LeadInfoDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LeadInfoDB._);
-    return SchemaObject(ObjectType.realmObject, LeadInfoDB, 'LeadInfoDB', [
+    return const SchemaObject(
+        ObjectType.realmObject, LeadInfoDB, 'LeadInfoDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('leadId', RealmPropertyType.string, optional: true),
@@ -278,6 +297,8 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('pan', RealmPropertyType.string, optional: true),
       SchemaProperty('searchIndex', RealmPropertyType.string, optional: true),
+      SchemaProperty('brokerCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('sourceType', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }
