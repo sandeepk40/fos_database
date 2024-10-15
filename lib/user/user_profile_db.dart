@@ -32,29 +32,6 @@ class _ReporteeModel {
   late String? userName;
 }
 
-enum BusinessVertical {
-  pv,
-  fes,
-  sot,
-  pocl;
-
-  static BusinessVertical? fromVerticalCode(VerticalCode? verticalCode) {
-    switch (verticalCode) {
-      case VerticalCode.blm:
-      case VerticalCode.bau:
-        return BusinessVertical.pv;
-      case VerticalCode.bfe:
-        return BusinessVertical.fes;
-      case VerticalCode.bso:
-        return BusinessVertical.sot;
-      case VerticalCode.bre:
-        return BusinessVertical.pocl;
-      default:
-        return null;
-    }
-  }
-}
-
 enum VerticalCode {
   blm("BLM"),
   bau("BAU"),
@@ -72,9 +49,5 @@ enum VerticalCode {
       }
     }
     return null;
-  }
-
-  static BusinessVertical? fromVerticalName(String name) {
-    return BusinessVertical.fromVerticalCode(fromName(name));
   }
 }
