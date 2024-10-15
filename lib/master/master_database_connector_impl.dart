@@ -1,3 +1,4 @@
+import "tables/deviation_reason_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 import "../utils/core_db_util.dart";
@@ -74,6 +75,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               DocumentsRefMaster.schema,
               DocumentsCategoryMaster.schema,
               DocumentDefferralDeviationMappingMaster.schema,
+              DeviationReasonMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -126,6 +128,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CustomerSubSegmentMasterDB>();
       _realm.deleteAll<CustomerSegmentMasterDB>();
       _realm.deleteAll<MitigantsMasterDB>();
+      _realm.deleteAll<DeviationReasonMasterDB>();
       _realm.deleteAll<DocumentTypeMasterDB>();
       _realm.deleteAll<ConstitutionMasterDB>();
       _realm.deleteAll<CropTypeMasterDB>();
@@ -701,4 +704,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<MitigantsMasterDB> queryMitigantsMasterDB() =>
       _realm.all<MitigantsMasterDB>().toList();
+
+  @override
+  List<DeviationReasonMasterDB> queryDeviationReasonMasterDB() =>
+      _realm.all<DeviationReasonMasterDB>().toList();
 }

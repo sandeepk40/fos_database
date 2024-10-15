@@ -1,3 +1,4 @@
+import "tables/deviation_reason_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -133,6 +134,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<CustomerSegmentMasterDB> queryCustomerSegmentMasterDB();
 
   List<MitigantsMasterDB> queryMitigantsMasterDB();
+
+  List<DeviationReasonMasterDB> queryDeviationReasonMasterDB();
 
   List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
       String customerSegmentCode);
