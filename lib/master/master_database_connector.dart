@@ -1,3 +1,5 @@
+import "package:database/master/tables/branch_master.dart";
+import "package:database/master/tables/process_selection_matrix_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -150,5 +152,11 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source);
+
   List<LanguageMasterDB> queryLanguagesMasterDB();
+
+  String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus);
+  AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
+
 }
