@@ -18,5 +18,6 @@ abstract class UserAccountDatabaseConnector with CoreDBUtil {
       String? userRole,
       String? verticalCode,
       String? userAccessType,
+      bool? isConsentRequired,
       required List<ReporteeModel> reporteesList});
 }

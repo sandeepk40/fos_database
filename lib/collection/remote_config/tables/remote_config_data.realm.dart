@@ -6,6 +6,7 @@ part of 'remote_config_data.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class RemoteConfigData extends _RemoteConfigData
     with RealmEntity, RealmObjectBase, RealmObject {
   RemoteConfigData(
@@ -18,6 +19,8 @@ class RemoteConfigData extends _RemoteConfigData
     bool? forceUpdate,
     bool? fosAppMaintanceMode,
     bool? enableRootDetection,
+    bool? enableDaemonApp,
+    int? demonAppVersion,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'forceUpdateTitle', forceUpdateTitle);
@@ -28,6 +31,8 @@ class RemoteConfigData extends _RemoteConfigData
     RealmObjectBase.set(this, 'forceUpdate', forceUpdate);
     RealmObjectBase.set(this, 'fosAppMaintanceMode', fosAppMaintanceMode);
     RealmObjectBase.set(this, 'enableRootDetection', enableRootDetection);
+    RealmObjectBase.set(this, 'enableDaemonApp', enableDaemonApp);
+    RealmObjectBase.set(this, 'demonAppVersion', demonAppVersion);
   }
 
   RemoteConfigData._();
@@ -94,16 +99,79 @@ class RemoteConfigData extends _RemoteConfigData
       RealmObjectBase.set(this, 'enableRootDetection', value);
 
   @override
+  bool? get enableDaemonApp =>
+      RealmObjectBase.get<bool>(this, 'enableDaemonApp') as bool?;
+  @override
+  set enableDaemonApp(bool? value) =>
+      RealmObjectBase.set(this, 'enableDaemonApp', value);
+
+  @override
+  int? get demonAppVersion =>
+      RealmObjectBase.get<int>(this, 'demonAppVersion') as int?;
+  @override
+  set demonAppVersion(int? value) =>
+      RealmObjectBase.set(this, 'demonAppVersion', value);
+
+  @override
   Stream<RealmObjectChanges<RemoteConfigData>> get changes =>
       RealmObjectBase.getChanges<RemoteConfigData>(this);
+
+  @override
+  Stream<RealmObjectChanges<RemoteConfigData>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<RemoteConfigData>(this, keyPaths);
 
   @override
   RemoteConfigData freeze() =>
       RealmObjectBase.freezeObject<RemoteConfigData>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'id': id.toEJson(),
+      'forceUpdateTitle': forceUpdateTitle.toEJson(),
+      'fosAppVersion': fosAppVersion.toEJson(),
+      'maintanceTitle': maintanceTitle.toEJson(),
+      'refreshCollectionData': refreshCollectionData.toEJson(),
+      'offlineMode': offlineMode.toEJson(),
+      'forceUpdate': forceUpdate.toEJson(),
+      'fosAppMaintanceMode': fosAppMaintanceMode.toEJson(),
+      'enableRootDetection': enableRootDetection.toEJson(),
+      'enableDaemonApp': enableDaemonApp.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(RemoteConfigData value) => value.toEJson();
+  static RemoteConfigData _fromEJson(EJsonValue ejson) {
+    return switch (ejson) {
+      {
+        'id': EJsonValue id,
+        'forceUpdateTitle': EJsonValue forceUpdateTitle,
+        'fosAppVersion': EJsonValue fosAppVersion,
+        'maintanceTitle': EJsonValue maintanceTitle,
+        'refreshCollectionData': EJsonValue refreshCollectionData,
+        'offlineMode': EJsonValue offlineMode,
+        'forceUpdate': EJsonValue forceUpdate,
+        'fosAppMaintanceMode': EJsonValue fosAppMaintanceMode,
+        'enableRootDetection': EJsonValue enableRootDetection,
+        'enableDaemonApp': EJsonValue enableDaemonApp,
+      } =>
+        RemoteConfigData(
+          fromEJson(id),
+          forceUpdateTitle: fromEJson(forceUpdateTitle),
+          fosAppVersion: fromEJson(fosAppVersion),
+          maintanceTitle: fromEJson(maintanceTitle),
+          refreshCollectionData: fromEJson(refreshCollectionData),
+          offlineMode: fromEJson(offlineMode),
+          forceUpdate: fromEJson(forceUpdate),
+          fosAppMaintanceMode: fromEJson(fosAppMaintanceMode),
+          enableRootDetection: fromEJson(enableRootDetection),
+          enableDaemonApp: fromEJson(enableDaemonApp),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(RemoteConfigData._);
     return SchemaObject(
         ObjectType.realmObject, RemoteConfigData, 'RemoteConfigData', [
@@ -121,6 +189,11 @@ class RemoteConfigData extends _RemoteConfigData
           optional: true),
       SchemaProperty('enableRootDetection', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('enableDaemonApp', RealmPropertyType.bool, optional: true),
+      SchemaProperty('demonAppVersion', RealmPropertyType.int, optional: true),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

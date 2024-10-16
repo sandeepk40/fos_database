@@ -52,6 +52,7 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
       String? reportingTo,
       String? userRole,
       String? verticalCode,
+      bool? isConsentRequired,
       String? userAccessType,
       required List<ReporteeModel> reporteesList}) async {
     final userInfo = _realm.find<UserProfileDB>(sub);
@@ -62,6 +63,7 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
         userInfo.mobileNo = mobileNo;
         userInfo.reportingTo = reportingTo;
         userInfo.userRole = userRole;
+        userInfo.isConsentRequired = isConsentRequired;
         userInfo.verticalCode = verticalCode;
         userInfo.userAccessType = userAccessType;
         userInfo.reporteesList.clear();
