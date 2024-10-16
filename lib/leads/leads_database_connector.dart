@@ -1,6 +1,5 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
 import "../master/tables/bank_master.dart";
 import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
@@ -32,6 +31,7 @@ import "tables/secondary_lead_source_master.dart";
 
 abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
+  void storeFieldsToDatabase(List<FieldsDB> leads);
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
@@ -265,6 +265,17 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
+  void storeFieldsToDatabase(List<FieldsDB> field) {
+    //_markAllRecordsAsInActive();
+    _realm.write(() {
+      _realm.addAll(field, update: true);
+    });
+    //_removeAllInActiveRecords();
+    // Query all Fields List
+    // return queryAllFieldsByUniqueId(field.first.uniqueId);
+  }
+
+  @override
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads) {
     _markAllRecordsAsInActive();
     _realm.write(() {
@@ -305,11 +316,19 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     return allLeads.toList();
   }
 
+  List<FieldsDB> queryAllFieldsByUniqueId(String uniqueId) {
+    final allFields = _realm.query<FieldsDB>("uniqueId == \$0)", [uniqueId]);
+    return allFields.toList();
+  }
+
   @override
   LeadInfoDB queryLeadInfoByApplicantId(
       {required String leadId, required String applicantId}) {
-    return _realm.query<LeadInfoDB>(
-        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+    final resultsWithApplicant = _realm.query<LeadInfoDB>(
+        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]);
+    final resultsWithLead = _realm.query<LeadInfoDB>(
+        "leadId == \$0", [leadId]);
+    return resultsWithApplicant.isNotEmpty ? resultsWithApplicant.first : resultsWithLead.first;
   }
 
   @override

@@ -19,13 +19,14 @@ class AssetMaster {
   @JsonKey(name: "assetRegistrable")
   String? assetRegistrable;
 
-  AssetMaster(
-      {required this.name,
-      required this.code,
-      required this.cost,
-      required this.vertical,
-      required this.isActive,
-      required this.assetRegistrable});
+  AssetMaster({
+    required this.name,
+    required this.code,
+    required this.cost,
+    required this.vertical,
+    required this.isActive,
+    required this.assetRegistrable,
+  });
 
   factory AssetMaster.fromJson(Map<String, dynamic> json) =>
       _$AssetMasterFromJson(json);

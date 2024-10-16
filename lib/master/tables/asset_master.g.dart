@@ -14,7 +14,7 @@ class AssetMasterDB extends _AssetMasterDB
     double? cost,
     String? vertical,
     bool? isActive,
-    String? assetRegistrable
+    String? assetRegistrable,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
@@ -55,9 +55,10 @@ class AssetMasterDB extends _AssetMasterDB
   @override
   String? get assetRegistrable =>
       RealmObjectBase.get<String>(this, 'assetRegistrable') as String?;
-  @override
-  set assetRegistrable(String? value) => RealmObjectBase.set(this, 'assetRegistrable', value);
 
+  @override
+  set assetRegistrable(String? value) =>
+      RealmObjectBase.set(this, 'assetRegistrable', value);
 
   @override
   Stream<RealmObjectChanges<AssetMasterDB>> get changes =>

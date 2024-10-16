@@ -20,11 +20,14 @@ import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
+import "tables/external_agency_name_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
 import "tables/mitigants_master.dart";
 import "tables/poa_type_master.dart";
+import "tables/process_selection_matrix_master.dart";
+import "tables/product_matrix_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
@@ -70,6 +73,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
               BranchMasterDB.schema,
+              ExternalAgencyNameMasterDB.schema,
+              ProcessSelectionMatrixMasterDB.schema,
+              ProductMatrixTypeMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -128,6 +134,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
+      _realm.deleteAll<ExternalAgencyNameMasterDB>();
+      _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
+      _realm.deleteAll<ProductMatrixTypeMasterDB>();
     });
   }
 
@@ -201,6 +210,19 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       }
     }
     return assetNamesList;
+  }
+
+  @override
+  List<String> queryExternalAgencyNameSmartSearch(
+      {required String searchString}) {
+    final externalAgencyNamesList = _realm
+        .query<ExternalAgencyNameMasterDB>(
+            "externalAgencyName CONTAINS[c] \$0", [searchString])
+        .map((item) => item.externalAgencyName ?? "")
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return externalAgencyNamesList;
   }
 
   @override
@@ -691,6 +713,47 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<MitigantsMasterDB> queryMitigantsMasterDB() =>
       _realm.all<MitigantsMasterDB>().toList();
+
+  @override
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
+      String vertical, String contractType, String source) {
+    final processSelectionMatrixData = _realm
+        .query<ProcessSelectionMatrixMasterDB>(
+            "vertical == \$0 AND contractType == \$1 AND source == \$2",
+            [vertical, contractType, source]).toList();
+    return processSelectionMatrixData;
+  }
+
+  @override
+  String fetchProductMatrixDecision(
+      String vertical,
+      String contractType,
+      String processType,
+      String assetOwnership,
+      String liveLoanOf,
+      String hypothecationStatus) {
+    RealmResults<
+        ProductMatrixTypeMasterDB> productMatrixMasterData = _realm.query<
+            ProductMatrixTypeMasterDB>(
+        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 ",
+        [
+          vertical,
+          contractType,
+          processType,
+          assetOwnership,
+          liveLoanOf,
+          hypothecationStatus
+        ]);
+    return productMatrixMasterData.first.decision ?? "";
+  }
+
+  AssetMasterDB queryAssetRegistrableInAssetMaster(
+      {required String assetName}) {
+    RealmResults<AssetMasterDB> assetMasterDB =
+        _realm.query<AssetMasterDB>("name == \$0", [assetName]);
+
+    return assetMasterDB.first;
+  }
 
   @override
   String queryAssetRegistrableInAssetMaster({required String assetName}) {
