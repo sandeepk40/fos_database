@@ -754,12 +754,4 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
     return assetMasterDB.first;
   }
-
-  @override
-  String queryAssetRegistrableInAssetMaster({required String assetName}) {
-    RealmResults<AssetMasterDB> assetMasterData =
-    _realm.query<AssetMasterDB>("name == \$0", [assetName]);
-
-    return assetMasterData.first.assetRegistrable ?? "";
-  }
 }
