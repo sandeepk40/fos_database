@@ -7,6 +7,7 @@ class _DeviationReasonMasterDB {
   @PrimaryKey()
   late String? id;
   late String? code;
-  late String? description;
+  late String? deferralDescription;
+  late bool? isActive;
 }
 

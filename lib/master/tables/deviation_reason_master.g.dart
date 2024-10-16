@@ -11,11 +11,13 @@ class DeviationReasonMasterDB extends _DeviationReasonMasterDB
   DeviationReasonMasterDB(
     String? id, {
     String? code,
-    String? description,
+    String? deferralDescription,
+    bool? isActive,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'code', code);
-    RealmObjectBase.set(this, 'description', description);
+    RealmObjectBase.set(this, 'deferralDescription', deferralDescription);
+    RealmObjectBase.set(this, 'isActive', isActive);
   }
 
   DeviationReasonMasterDB._();
@@ -31,11 +33,16 @@ class DeviationReasonMasterDB extends _DeviationReasonMasterDB
   set code(String? value) => RealmObjectBase.set(this, 'code', value);
 
   @override
-  String? get description =>
-      RealmObjectBase.get<String>(this, 'description') as String?;
+  String? get deferralDescription =>
+      RealmObjectBase.get<String>(this, 'deferralDescription') as String?;
   @override
-  set description(String? value) =>
-      RealmObjectBase.set(this, 'description', value);
+  set deferralDescription(String? value) =>
+      RealmObjectBase.set(this, 'deferralDescription', value);
+
+  @override
+  bool? get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool?;
+  @override
+  set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
   Stream<RealmObjectChanges<DeviationReasonMasterDB>> get changes =>
@@ -54,7 +61,9 @@ class DeviationReasonMasterDB extends _DeviationReasonMasterDB
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('code', RealmPropertyType.string, optional: true),
-      SchemaProperty('description', RealmPropertyType.string, optional: true),
+      SchemaProperty('deferralDescription', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
     ]);
   }
 }
