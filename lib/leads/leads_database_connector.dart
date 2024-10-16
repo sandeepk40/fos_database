@@ -1,3 +1,4 @@
+import "package:database/master/tables/document_reference_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -105,7 +106,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<DocumentsRefMaster> getDocumentRefForCategoryFromMaster(
       String category, String subCategory);
 
-  List<DocumentsRefMaster> getDocumentCheckListFromMaster();
+  List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
   List<DocumentsRefMaster> getDocumentCheckListForCategoryFromMaster(
       String category, String subCategory);
@@ -248,6 +249,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           WithdrawReasonMasterDB.schema,
           ChangeOfBusinessUnitMasterDB.schema,
           CustomerRelationshipMasterDB.schema,
+          DocumentsReferenceMaster.schema,
           DocumentsRefMaster.schema,
           DocumentsCategoryMaster.schema,
           DocumentDefferralDeviationMappingMaster.schema,
@@ -862,10 +864,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<DocumentsRefMaster> getDocumentCheckListFromMaster() {
+  List<DocumentsReferenceMaster> getDocumentCheckListFromMaster() {
     try {
-      List<DocumentsRefMaster> documentCheckList = _realm
-          .query<DocumentsRefMaster>("displayOnDocUploadScreen == true")
+      List<DocumentsReferenceMaster> documentCheckList = _realm
+          .query<DocumentsReferenceMaster>("displayOnDocUploadScreen == true")
           .toList();
 
       return documentCheckList;
@@ -909,11 +911,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   String queryDocumentRefIdUsingCategoryAndSubCategory(
       String category, String subCategory) {
-    var docRefId = _realm.all<DocumentsRefMaster>().firstWhere(
+     var docRefId = _realm.all<DocumentsReferenceMaster>().firstWhere(
             (element) =>
                 element.category == category.trim() &&
                 element.subCategory == subCategory.trim(), orElse: () {
-          return DocumentsRefMaster("",
+          return DocumentsReferenceMaster("",
               category: "",
               subCategory: "",
               eligibleForDeferral: false,

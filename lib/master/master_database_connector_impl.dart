@@ -1,5 +1,6 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
+
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -21,6 +22,7 @@ import "tables/deferral_reason_master.dart";
 import "tables/doc_def_dev_mapping_master.dart";
 import "tables/document_category_master.dart";
 import "tables/document_ref_master.dart";
+import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
@@ -71,6 +73,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
               BranchMasterDB.schema,
+              DocumentsReferenceMaster.schema,
               DocumentsRefMaster.schema,
               DocumentsCategoryMaster.schema,
               DocumentDefferralDeviationMappingMaster.schema,
@@ -131,6 +134,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
+      _realm.deleteAll<DocumentsReferenceMaster>();
       _realm.deleteAll<DocumentsRefMaster>();
       _realm.deleteAll<DocumentsCategoryMaster>();
       _realm.deleteAll<DocumentDefferralDeviationMappingMaster>();
