@@ -135,7 +135,9 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<MitigantsMasterDB> queryMitigantsMasterDB();
 
-  List<DeviationReasonMasterDB> queryDeviationReasonMasterDB();
+  List<String> queryDeviationReasonMasterDB();
+
+  List<String> queryDeferralReasonMasterDB();
 
   List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
       String customerSegmentCode);

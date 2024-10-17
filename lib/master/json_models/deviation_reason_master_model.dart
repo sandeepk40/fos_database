@@ -9,15 +9,15 @@ class DeviationReasonsMaster {
   String? id;
   @JsonKey(name: "code")
   String? code;
-  @JsonKey(name: "deferralDescription")
-  String? deferralDescription;
+  @JsonKey(name: "deviationDescription")
+  String? deviationDescription;
   @JsonKey(name: "isActive")
   bool? isActive;
 
   DeviationReasonsMaster({
     required this.id,
     required this.code,
-    required this.deferralDescription,
+    required this.deviationDescription,
     required this.isActive
   });
 
@@ -27,6 +27,6 @@ class DeviationReasonsMaster {
   Map<String, dynamic> toJson() => _$DeviationReasonsMasterToJson(this);
 
   DeviationReasonMasterDB get dbObject => DeviationReasonMasterDB(id,
-      code: code, deferralDescription: deferralDescription,isActive: isActive);
+      code: code, deviationDescription: deviationDescription,isActive: isActive);
 
 }

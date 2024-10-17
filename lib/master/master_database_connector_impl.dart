@@ -706,6 +706,26 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<MitigantsMasterDB>().toList();
 
   @override
-  List<DeviationReasonMasterDB> queryDeviationReasonMasterDB() =>
-      _realm.all<DeviationReasonMasterDB>().toList();
+  List<String> queryDeviationReasonMasterDB() {
+    List<DeviationReasonMasterDB> deviationsReasonDB =
+        _realm.all<DeviationReasonMasterDB>().toList();
+    final List<String> deviationReasons = deviationsReasonDB
+        .where((item) => item.isActive == true)
+        .map((item) => item.deviationDescription ?? "")
+        .where((desc) => desc.isNotEmpty) // Filter out empty strings
+        .toList();
+    return deviationReasons;
+  }
+
+  @override
+  List<String> queryDeferralReasonMasterDB() {
+    List<DeferralReasonMasterDB1> deferralsReasonDB =
+        _realm.all<DeferralReasonMasterDB1>().toList();
+    final List<String> deferralReasons = deferralsReasonDB
+        .where((item) => item.isActive == true)
+        .map((item) => item.deferralDescription ?? "")
+        .where((desc) => desc.isNotEmpty) // Filter out empty strings
+        .toList();
+    return deferralReasons;
+  }
 }

@@ -11,7 +11,7 @@ DeviationReasonsMaster _$DeviationReasonsMasterFromJson(
     DeviationReasonsMaster(
       id: json['id'] as String?,
       code: json['code'] as String?,
-      deferralDescription: json['deferralDescription'] as String?,
+      deviationDescription: json['deviationDescription'] as String?,
       isActive: json['isActive'] as bool?,
     );
 
@@ -20,6 +20,6 @@ Map<String, dynamic> _$DeviationReasonsMasterToJson(
     <String, dynamic>{
       'id': instance.id,
       'code': instance.code,
-      'deferralDescription': instance.deferralDescription,
+      'deviationDescription': instance.deviationDescription,
       'isActive': instance.isActive,
     };
