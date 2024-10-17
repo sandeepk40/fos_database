@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "gender_master.g.dart";
+part "gender_master.realm.dart";
 
 @RealmModel()
 class _GenderMasterDB {

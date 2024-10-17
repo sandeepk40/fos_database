@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "deferral_reason_master.g.dart";
+part "deferral_reason_master.realm.dart";
 
 @RealmModel()
 class _DeferralReasonMasterDB {

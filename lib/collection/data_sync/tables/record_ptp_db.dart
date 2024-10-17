@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "record_ptp_db.g.dart";
+part "record_ptp_db.realm.dart";
 
 @RealmModel()
 class $RecordPtpDB {

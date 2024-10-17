@@ -137,35 +137,29 @@ class RemoteConfigData extends _RemoteConfigData
       'fosAppMaintanceMode': fosAppMaintanceMode.toEJson(),
       'enableRootDetection': enableRootDetection.toEJson(),
       'enableDaemonApp': enableDaemonApp.toEJson(),
+      'demonAppVersion': demonAppVersion.toEJson(),
     };
   }
 
   static EJsonValue _toEJson(RemoteConfigData value) => value.toEJson();
   static RemoteConfigData _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
         'id': EJsonValue id,
-        'forceUpdateTitle': EJsonValue forceUpdateTitle,
-        'fosAppVersion': EJsonValue fosAppVersion,
-        'maintanceTitle': EJsonValue maintanceTitle,
-        'refreshCollectionData': EJsonValue refreshCollectionData,
-        'offlineMode': EJsonValue offlineMode,
-        'forceUpdate': EJsonValue forceUpdate,
-        'fosAppMaintanceMode': EJsonValue fosAppMaintanceMode,
-        'enableRootDetection': EJsonValue enableRootDetection,
-        'enableDaemonApp': EJsonValue enableDaemonApp,
       } =>
         RemoteConfigData(
           fromEJson(id),
-          forceUpdateTitle: fromEJson(forceUpdateTitle),
-          fosAppVersion: fromEJson(fosAppVersion),
-          maintanceTitle: fromEJson(maintanceTitle),
-          refreshCollectionData: fromEJson(refreshCollectionData),
-          offlineMode: fromEJson(offlineMode),
-          forceUpdate: fromEJson(forceUpdate),
-          fosAppMaintanceMode: fromEJson(fosAppMaintanceMode),
-          enableRootDetection: fromEJson(enableRootDetection),
-          enableDaemonApp: fromEJson(enableDaemonApp),
+          forceUpdateTitle: fromEJson(ejson['forceUpdateTitle']),
+          fosAppVersion: fromEJson(ejson['fosAppVersion']),
+          maintanceTitle: fromEJson(ejson['maintanceTitle']),
+          refreshCollectionData: fromEJson(ejson['refreshCollectionData']),
+          offlineMode: fromEJson(ejson['offlineMode']),
+          forceUpdate: fromEJson(ejson['forceUpdate']),
+          fosAppMaintanceMode: fromEJson(ejson['fosAppMaintanceMode']),
+          enableRootDetection: fromEJson(ejson['enableRootDetection']),
+          enableDaemonApp: fromEJson(ejson['enableDaemonApp']),
+          demonAppVersion: fromEJson(ejson['demonAppVersion']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -173,7 +167,8 @@ class RemoteConfigData extends _RemoteConfigData
 
   static final schema = () {
     RealmObjectBase.registerFactory(RemoteConfigData._);
-    return SchemaObject(
+    register(_toEJson, _fromEJson);
+    return const SchemaObject(
         ObjectType.realmObject, RemoteConfigData, 'RemoteConfigData', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('forceUpdateTitle', RealmPropertyType.string,
