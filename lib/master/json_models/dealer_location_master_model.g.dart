@@ -30,7 +30,7 @@ DealerLocationMaster _$DealerLocationMasterFromJson(
     DealerLocationMaster(
       code: json['code'] as String?,
       name: json['name'] as String?,
-      cost: json['salesmanCappingAmt'] as int?,
+      cost: (json['salesmanCappingAmt'] as num?)?.toInt(),
       dealerCappingPercentage: json['dealerCappingPercentage'] as String?,
       modelCode: json['modelCode'] as String?,
     );

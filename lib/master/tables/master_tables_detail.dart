@@ -1,5 +1,5 @@
 import "package:realm/realm.dart";
-part "master_tables_detail.g.dart";
+part "master_tables_detail.realm.dart";
 
 @RealmModel()
 class _MasterTablesDetailDB {

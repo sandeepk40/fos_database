@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "customer_detail.g.dart";
+part "customer_detail.realm.dart";
 
 @RealmModel()
 class _CustomerDetailDB {

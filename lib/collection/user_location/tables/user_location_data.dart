@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "user_location_data.g.dart";
+part "user_location_data.realm.dart";
 
 class UserLocationEventDBConstants {
   static const String login = "LOGIN";
