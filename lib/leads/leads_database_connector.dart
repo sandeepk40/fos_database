@@ -1,6 +1,8 @@
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
+import "../collection/remote_config/tables/remote_config_data.dart";
+import "../collection/user_location/tables/user_location_data.dart";
 import "../master/tables/bank_master.dart";
 import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
