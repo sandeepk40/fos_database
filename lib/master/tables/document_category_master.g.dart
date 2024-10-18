@@ -121,7 +121,8 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
   set sot(String? value) => RealmObjectBase.set(this, 'sot', value);
 
   @override
-  String? get coappPV => RealmObjectBase.get<String>(this, 'coappPV') as String?;
+  String? get coappPV =>
+      RealmObjectBase.get<String>(this, 'coappPV') as String?;
   @override
   set coappPV(String? value) => RealmObjectBase.set(this, 'coappPV', value);
 
@@ -132,7 +133,8 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
   set coappFES(String? value) => RealmObjectBase.set(this, 'coappFES', value);
 
   @override
-  String? get coappPOCL => RealmObjectBase.get<String>(this, 'coappPOCL') as String?;
+  String? get coappPOCL =>
+      RealmObjectBase.get<String>(this, 'coappPOCL') as String?;
   @override
   set coappPOCL(String? value) => RealmObjectBase.set(this, 'coappPOCL', value);
 
@@ -143,26 +145,32 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
   set coappSOT(String? value) => RealmObjectBase.set(this, 'coappSOT', value);
 
   @override
-  String? get guarantorPV => RealmObjectBase.get<String>(this, 'guarantorPV') as String?;
+  String? get guarantorPV =>
+      RealmObjectBase.get<String>(this, 'guarantorPV') as String?;
   @override
-  set guarantorPV(String? value) => RealmObjectBase.set(this, 'guarantorPV', value);
+  set guarantorPV(String? value) =>
+      RealmObjectBase.set(this, 'guarantorPV', value);
 
   @override
   String? get guarantorFES =>
       RealmObjectBase.get<String>(this, 'guarantorFES') as String?;
   @override
-  set guarantorFES(String? value) => RealmObjectBase.set(this, 'guarantorFES', value);
+  set guarantorFES(String? value) =>
+      RealmObjectBase.set(this, 'guarantorFES', value);
 
   @override
-  String? get guarantorPOCL => RealmObjectBase.get<String>(this, 'guarantorPOCL') as String?;
+  String? get guarantorPOCL =>
+      RealmObjectBase.get<String>(this, 'guarantorPOCL') as String?;
   @override
-  set guarantorPOCL(String? value) => RealmObjectBase.set(this, 'guarantorPOCL', value);
+  set guarantorPOCL(String? value) =>
+      RealmObjectBase.set(this, 'guarantorPOCL', value);
 
   @override
   String? get guarantorSOT =>
       RealmObjectBase.get<String>(this, 'guarantorSOT') as String?;
   @override
-  set guarantorSOT(String? value) => RealmObjectBase.set(this, 'guarantorSOT', value);
+  set guarantorSOT(String? value) =>
+      RealmObjectBase.set(this, 'guarantorSOT', value);
 
   @override
   Stream<RealmObjectChanges<DocumentsCategoryMaster>> get changes =>
@@ -199,6 +207,6 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
       SchemaProperty('guarantorFES', RealmPropertyType.string, optional: true),
       SchemaProperty('guarantorPOCL', RealmPropertyType.string, optional: true),
       SchemaProperty('guarantorSOT', RealmPropertyType.string, optional: true),
-        ]);
+    ]);
   }
 }
