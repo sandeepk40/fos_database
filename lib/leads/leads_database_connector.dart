@@ -1,3 +1,4 @@
+import "package:database/master/tables/document_reference_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 import "../master/tables/bank_master.dart";
@@ -7,7 +8,9 @@ import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
 import "../master/tables/customer_relationship_master.dart";
 import "../master/tables/deferral_reason_master.dart";
-import "../master/tables/document_reference_master.dart";
+import "../master/tables/doc_def_dev_mapping_master.dart";
+import "../master/tables/document_category_master.dart";
+import "../master/tables/document_ref_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../upload_document/tables/upload_document_db.dart";
@@ -84,9 +87,28 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   Future<void> addDeferralReasonDataToMasterDB();
 
+  List<DocumentsCategoryMaster> getDocumentCategoryForDocRefIdFromMaster(
+      String docRefId);
+
+  List<DocumentsCategoryMaster> getDocumentCategoryFromMaster();
+
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
+      String docRefId);
+
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster();
+
+  List<DocumentsRefMaster> getDocumentRefFromMaster();
+
+  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(String selectedDocCategoryColumn);
+
+  List<DocumentsRefMaster> getDocumentRefFromID(String docRefId);
+
+  List<DocumentsRefMaster> getDocumentRefForCategoryFromMaster(
+      String category, String subCategory);
+
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
 
-  List<DocumentsReferenceMaster> getDocumentCheckListForCategoryFromMaster(
+  List<DocumentsRefMaster> getDocumentCheckListForCategoryFromMaster(
       String category, String subCategory);
 
   String queryDocumentRefIdUsingCategoryAndSubCategory(
@@ -228,6 +250,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ChangeOfBusinessUnitMasterDB.schema,
           CustomerRelationshipMasterDB.schema,
           DocumentsReferenceMaster.schema,
+          DocumentsRefMaster.schema,
+          DocumentsCategoryMaster.schema,
+          DocumentDefferralDeviationMappingMaster.schema,
           BreStatusDB.schema,
           NoOfferDataDB.schema,
           PersonaDocumentsDB.schema,
@@ -759,6 +784,105 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster() {
+    try {
+      List<DocumentDefferralDeviationMappingMaster> documentCategory = _realm
+          .all<DocumentDefferralDeviationMappingMaster>()
+          .toList();
+
+      return documentCategory;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
+      String docRefId) {
+    try {
+      List<DocumentDefferralDeviationMappingMaster> docDefDev = _realm
+          .all<DocumentDefferralDeviationMappingMaster>()
+          .where((element) =>
+      element.documentReferenceId == docRefId.trim())
+          .toList();
+      return docDefDev;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsCategoryMaster> getDocumentCategoryFromMaster() {
+    try {
+      List<DocumentsCategoryMaster> documentCategory = _realm
+          .all<DocumentsCategoryMaster>()
+          .toList();
+
+      return documentCategory;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsCategoryMaster> getDocumentCategoryForDocRefIdFromMaster(
+      String docRefId) {
+    try {
+      List<DocumentsCategoryMaster> documentCategory = _realm
+          .all<DocumentsCategoryMaster>()
+          .where((element) =>
+      element.documentReferenceId == docRefId.trim())
+          .toList();
+      return documentCategory;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsRefMaster> getDocumentRefFromMaster() {
+    try {
+      List<DocumentsRefMaster> documentCheckList = _realm
+          .query<DocumentsRefMaster>("displayOnDocUploadScreen == true")
+          .toList();
+
+      return documentCheckList;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(
+      String selectedDocCategoryColumn) {
+    try {
+      List<DocumentsCategoryMaster> documentCheckList = _realm
+          .query<DocumentsCategoryMaster>("$selectedDocCategoryColumn != 'NA'")
+          .toList();
+      return documentCheckList;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  List<DocumentsRefMaster> getDocumentRefForCategoryFromMaster(
+      String category, String subCategory) {
+    try {
+      List<DocumentsRefMaster> documentRef = _realm
+          .all<DocumentsRefMaster>()
+          .where((element) =>
+      element.category == category.trim() &&
+          element.subCategory == subCategory.trim() &&
+          element.displayOnDocUploadScreen == true)
+          .toList();
+      return documentRef;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster() {
     try {
       List<DocumentsReferenceMaster> documentCheckList = _realm
@@ -772,11 +896,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<DocumentsReferenceMaster> getDocumentCheckListForCategoryFromMaster(
+  List<DocumentsRefMaster> getDocumentCheckListForCategoryFromMaster(
       String category, String subCategory) {
     try {
-      List<DocumentsReferenceMaster> documentCheckList = _realm
-          .all<DocumentsReferenceMaster>()
+      List<DocumentsRefMaster> documentCheckList = _realm
+          .all<DocumentsRefMaster>()
           .where((element) =>
               element.category == category.trim() &&
               element.subCategory == subCategory.trim() &&
@@ -791,8 +915,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   String getOthersDocumentReferenceIdFromDocumentsReferenceMaster() {
     try {
-      List<DocumentsReferenceMaster> documentReferenceList = _realm
-          .query<DocumentsReferenceMaster>("category == 'Others'")
+      List<DocumentsRefMaster> documentReferenceList = _realm
+          .query<DocumentsRefMaster>("category == 'Others'")
           .toList();
       if (documentReferenceList.isNotEmpty) {
         return documentReferenceList.first.referenceId ?? "";
@@ -806,7 +930,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   String queryDocumentRefIdUsingCategoryAndSubCategory(
       String category, String subCategory) {
-    var docRefId = _realm.all<DocumentsReferenceMaster>().firstWhere(
+     var docRefId = _realm.all<DocumentsReferenceMaster>().firstWhere(
             (element) =>
                 element.category == category.trim() &&
                 element.subCategory == subCategory.trim(), orElse: () {
@@ -984,5 +1108,18 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       }
     });
     return chargeId;
+  }
+
+  @override
+  List<DocumentsRefMaster> getDocumentRefFromID(String docRefId) {
+    try {
+      List<DocumentsRefMaster> documentCheckList = _realm
+          .query<DocumentsRefMaster>("referenceId == \$0", [docRefId])
+          .toList();
+
+      return documentCheckList;
+    } catch (e) {
+      return [];
+    }
   }
 }
