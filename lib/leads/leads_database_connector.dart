@@ -226,7 +226,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CpvPersonaDB.schema,
           /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
           UserProfileDB.schema,
-          ReporteeModel.schema
+          ReporteeModel.schema,
+          UserLocationData.schema,
+          RemoteConfigData.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
