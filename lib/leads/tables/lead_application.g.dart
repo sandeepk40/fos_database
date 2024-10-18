@@ -30,6 +30,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     bool isNewOfferRequired = false,
     bool isActive = false,
     String customerType = "",
+    bool isCoAppAndGuarEditable = true,
+    bool isEditApplicationEnable = true,
     Iterable<PrimaryStagesDB> stages = const [],
     Iterable<SecondaryApplicantsDB> coApplicants = const [],
     Iterable<SecondaryApplicantsDB> guarantors = const [],
@@ -52,6 +54,8 @@ class LeadApplicationDB extends _LeadApplicationDB
         'isNewOfferRequired': false,
         'isActive': false,
         'customerType': "",
+        'isCoAppAndGuarEditable': true,
+        'isEditApplicationEnable': true,
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -74,6 +78,9 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
+    RealmObjectBase.set(
+        this, 'isEditApplicationEnable', isEditApplicationEnable);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
         this, 'stages', RealmList<PrimaryStagesDB>(stages));
     RealmObjectBase.set<RealmList<SecondaryApplicantsDB>>(
@@ -238,6 +245,20 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
+  bool get isCoAppAndGuarEditable =>
+      RealmObjectBase.get<bool>(this, 'isCoAppAndGuarEditable') as bool;
+  @override
+  set isCoAppAndGuarEditable(bool value) =>
+      RealmObjectBase.set(this, 'isCoAppAndGuarEditable', value);
+
+  @override
+  bool get isEditApplicationEnable =>
+      RealmObjectBase.get<bool>(this, 'isEditApplicationEnable') as bool;
+  @override
+  set isEditApplicationEnable(bool value) =>
+      RealmObjectBase.set(this, 'isEditApplicationEnable', value);
+
+  @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
       RealmObjectBase.getChanges<LeadApplicationDB>(this);
 
@@ -285,6 +306,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
+      SchemaProperty('isCoAppAndGuarEditable', RealmPropertyType.bool),
+      SchemaProperty('isEditApplicationEnable', RealmPropertyType.bool),
     ]);
   }
 }
@@ -1113,7 +1136,7 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
   RealmResults<NoOfferDataDB> get noOfferData =>
       RealmObjectBase.get<NoOfferDataDB>(this, 'noOfferData')
           as RealmResults<NoOfferDataDB>;
-          
+
   RealmResults<PersonaDocumentsDB> get personaDocList =>
       RealmObjectBase.get<PersonaDocumentsDB>(this, 'personaDocList')
           as RealmResults<PersonaDocumentsDB>;
