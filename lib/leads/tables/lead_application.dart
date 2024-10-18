@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "lead_application.g.dart";
+part "lead_application.realm.dart";
 
 @RealmModel()
 class _LeadApplicationDB {

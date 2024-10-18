@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "allocated_account_db.g.dart";
+part "allocated_account_db.realm.dart";
 
 @RealmModel()
 class _AllocatedAccountDB {

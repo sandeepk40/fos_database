@@ -2,7 +2,7 @@ import "package:realm/realm.dart";
 
 import "record_ptp_db.dart";
 
-part "collect_payment_db.g.dart";
+part "collect_payment_db.realm.dart";
 
 @RealmModel()
 class _CollectPaymentDB {
