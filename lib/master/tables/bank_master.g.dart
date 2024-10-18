@@ -74,7 +74,8 @@ class BankMasterDB extends _BankMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(BankMasterDB._);
-    return SchemaObject(ObjectType.realmObject, BankMasterDB, 'BankMasterDB', [
+    return const SchemaObject(
+        ObjectType.realmObject, BankMasterDB, 'BankMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('neftCode', RealmPropertyType.string, optional: true),

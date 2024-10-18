@@ -138,7 +138,7 @@ class ChargeMasterDB extends _ChargeMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ChargeMasterDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, ChargeMasterDB, 'ChargeMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),

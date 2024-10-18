@@ -40,7 +40,7 @@ class EducationalQualificationMasterDB extends _EducationalQualificationMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(EducationalQualificationMasterDB._);
-    return SchemaObject(ObjectType.realmObject,
+    return const SchemaObject(ObjectType.realmObject,
         EducationalQualificationMasterDB, 'EducationalQualificationMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

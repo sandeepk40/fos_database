@@ -73,7 +73,7 @@ class UserLocationData extends _UserLocationData
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(UserLocationData._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, UserLocationData, 'UserLocationData', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),

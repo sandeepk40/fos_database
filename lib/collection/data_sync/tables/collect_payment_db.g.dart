@@ -266,7 +266,7 @@ class CollectPaymentDB extends _CollectPaymentDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CollectPaymentDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, CollectPaymentDB, 'CollectPaymentDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('recordPtpDB', RealmPropertyType.object,
@@ -376,8 +376,8 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CollectPaymentTransactionDB._);
-    return SchemaObject(ObjectType.realmObject, CollectPaymentTransactionDB,
-        'CollectPaymentTransactionDB', [
+    return const SchemaObject(ObjectType.realmObject,
+        CollectPaymentTransactionDB, 'CollectPaymentTransactionDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('transactionTypeDesc', RealmPropertyType.string),
       SchemaProperty('transactionTypeCode', RealmPropertyType.int),
@@ -437,8 +437,8 @@ class CollectPaymentDenominationDB extends _CollectPaymentDenominationDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CollectPaymentDenominationDB._);
-    return SchemaObject(ObjectType.realmObject, CollectPaymentDenominationDB,
-        'CollectPaymentDenominationDB', [
+    return const SchemaObject(ObjectType.realmObject,
+        CollectPaymentDenominationDB, 'CollectPaymentDenominationDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('denominationValue', RealmPropertyType.string),
       SchemaProperty('quantity', RealmPropertyType.int),

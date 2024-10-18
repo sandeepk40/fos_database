@@ -40,7 +40,7 @@ class WithdrawReasonMasterDB extends _WithdrawReasonMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(WithdrawReasonMasterDB._);
-    return SchemaObject(ObjectType.realmObject, WithdrawReasonMasterDB,
+    return const SchemaObject(ObjectType.realmObject, WithdrawReasonMasterDB,
         'WithdrawReasonMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

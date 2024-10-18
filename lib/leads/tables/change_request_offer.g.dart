@@ -142,7 +142,7 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ChangeRequestOfferDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, ChangeRequestOfferDB, 'ChangeRequestOfferDB', [
       SchemaProperty('offerId', RealmPropertyType.string,
           optional: true, primaryKey: true),

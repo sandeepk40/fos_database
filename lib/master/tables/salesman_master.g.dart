@@ -56,7 +56,7 @@ class SalesmanMasterDB extends _SalesmanMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SalesmanMasterDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, SalesmanMasterDB, 'SalesmanMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),

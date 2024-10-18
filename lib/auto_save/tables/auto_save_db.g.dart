@@ -74,7 +74,8 @@ class AutoSaveDB extends _AutoSaveDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AutoSaveDB._);
-    return SchemaObject(ObjectType.realmObject, AutoSaveDB, 'AutoSaveDB', [
+    return const SchemaObject(
+        ObjectType.realmObject, AutoSaveDB, 'AutoSaveDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('stage', RealmPropertyType.string),

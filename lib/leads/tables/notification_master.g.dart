@@ -162,7 +162,7 @@ class NotificationMasterDB extends _NotificationMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(NotificationMasterDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, NotificationMasterDB, 'NotificationMasterDB', [
       SchemaProperty('notificationId', RealmPropertyType.string,
           optional: true, primaryKey: true),

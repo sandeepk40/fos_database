@@ -40,7 +40,7 @@ class AddressProofTypeMasterDB extends _AddressProofTypeMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AddressProofTypeMasterDB._);
-    return SchemaObject(ObjectType.realmObject, AddressProofTypeMasterDB,
+    return const SchemaObject(ObjectType.realmObject, AddressProofTypeMasterDB,
         'AddressProofTypeMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

@@ -245,8 +245,8 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CollectionsNotificationsDB._);
-    return SchemaObject(ObjectType.realmObject, CollectionsNotificationsDB,
-        'CollectionsNotificationsDB', [
+    return const SchemaObject(ObjectType.realmObject,
+        CollectionsNotificationsDB, 'CollectionsNotificationsDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('notificationType', RealmPropertyType.string,
           optional: true),

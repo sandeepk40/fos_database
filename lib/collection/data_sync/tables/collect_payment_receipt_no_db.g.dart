@@ -50,7 +50,7 @@ class CollectPaymentReceiptNoDB extends _CollectPaymentReceiptNoDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(CollectPaymentReceiptNoDB._);
-    return SchemaObject(ObjectType.realmObject, CollectPaymentReceiptNoDB,
+    return const SchemaObject(ObjectType.realmObject, CollectPaymentReceiptNoDB,
         'CollectPaymentReceiptNoDB', [
       SchemaProperty('receiptNo', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('accountType', RealmPropertyType.string),

@@ -52,7 +52,7 @@ class UnDepositedPaymentsDB extends _UnDepositedPaymentsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(UnDepositedPaymentsDB._);
-    return SchemaObject(ObjectType.realmObject, UnDepositedPaymentsDB,
+    return const SchemaObject(ObjectType.realmObject, UnDepositedPaymentsDB,
         'UnDepositedPaymentsDB', [
       SchemaProperty('receiptNo', RealmPropertyType.string,
           optional: true, primaryKey: true),

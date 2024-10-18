@@ -40,8 +40,8 @@ class SecondaryLeadSourceMasterDB extends _SecondaryLeadSourceMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SecondaryLeadSourceMasterDB._);
-    return SchemaObject(ObjectType.realmObject, SecondaryLeadSourceMasterDB,
-        'SecondaryLeadSourceMasterDB', [
+    return const SchemaObject(ObjectType.realmObject,
+        SecondaryLeadSourceMasterDB, 'SecondaryLeadSourceMasterDB', [
       SchemaProperty('name', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);

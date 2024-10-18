@@ -107,7 +107,7 @@ class DocumentsReferenceMaster extends _DocumentsReferenceMaster
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DocumentsReferenceMaster._);
-    return SchemaObject(ObjectType.realmObject, DocumentsReferenceMaster,
+    return const SchemaObject(ObjectType.realmObject, DocumentsReferenceMaster,
         'DocumentsReferenceMaster', [
       SchemaProperty('referenceId', RealmPropertyType.string,
           optional: true, primaryKey: true),

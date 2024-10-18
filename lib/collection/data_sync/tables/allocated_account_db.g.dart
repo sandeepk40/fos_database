@@ -672,7 +672,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AllocatedAccountDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, AllocatedAccountDB, 'AllocatedAccountDB', [
       SchemaProperty('customerEmail', RealmPropertyType.string, optional: true),
       SchemaProperty('firstName', RealmPropertyType.string, optional: true),
@@ -856,7 +856,7 @@ class ContactNumberListDB extends _ContactNumberListDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ContactNumberListDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, ContactNumberListDB, 'ContactNumberListDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('primaryBorrowerContactNumberId', RealmPropertyType.int,
@@ -971,7 +971,7 @@ class ContactAddressListDB extends _ContactAddressListDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ContactAddressListDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, ContactAddressListDB, 'ContactAddressListDB', [
       SchemaProperty('primaryBorrowerAddressId', RealmPropertyType.int,
           optional: true, primaryKey: true),
@@ -1079,7 +1079,7 @@ class PaymentHistoryDataDB extends _PaymentHistoryDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PaymentHistoryDataDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, PaymentHistoryDataDB, 'PaymentHistoryDataDB', [
       SchemaProperty('hpaNo', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -1265,7 +1265,7 @@ class PaymentHistoryDB extends _PaymentHistoryDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PaymentHistoryDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, PaymentHistoryDB, 'PaymentHistoryDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('receiptNo', RealmPropertyType.string, optional: true),
@@ -1345,7 +1345,7 @@ class PaymentDenominationDB extends _PaymentDenominationDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PaymentDenominationDB._);
-    return SchemaObject(ObjectType.realmObject, PaymentDenominationDB,
+    return const SchemaObject(ObjectType.realmObject, PaymentDenominationDB,
         'PaymentDenominationDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('denominationValue', RealmPropertyType.string,
@@ -1409,8 +1409,8 @@ class PaymentTransactionDetailDB extends _PaymentTransactionDetailDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PaymentTransactionDetailDB._);
-    return SchemaObject(ObjectType.realmObject, PaymentTransactionDetailDB,
-        'PaymentTransactionDetailDB', [
+    return const SchemaObject(ObjectType.realmObject,
+        PaymentTransactionDetailDB, 'PaymentTransactionDetailDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('transactionType', RealmPropertyType.string,
           optional: true),
@@ -1465,7 +1465,7 @@ class LoanDetailsDB extends _LoanDetailsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LoanDetailsDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, LoanDetailsDB, 'LoanDetailsDB', [
       SchemaProperty('hpaNo', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -1531,7 +1531,7 @@ class VehicleDetailsDB extends _VehicleDetailsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(VehicleDetailsDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, VehicleDetailsDB, 'VehicleDetailsDB', [
       SchemaProperty('hpaNo', RealmPropertyType.string,
           optional: true, primaryKey: true),

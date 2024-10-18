@@ -48,7 +48,7 @@ class SecondaryLeadSourceDetailsMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(SecondaryLeadSourceDetailsMasterDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject,
         SecondaryLeadSourceDetailsMasterDB,
         'SecondaryLeadSourceDetailsMasterDB', [

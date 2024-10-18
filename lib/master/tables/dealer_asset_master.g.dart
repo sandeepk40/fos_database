@@ -45,7 +45,7 @@ class DealerAssetMasterDB extends _DealerAssetMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DealerAssetMasterDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, DealerAssetMasterDB, 'DealerAssetMasterDB', [
       SchemaProperty('dealerCode', RealmPropertyType.string,
           optional: true, primaryKey: true),

@@ -49,7 +49,7 @@ class PostApiDB extends _PostApiDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PostApiDB._);
-    return SchemaObject(ObjectType.realmObject, PostApiDB, 'PostApiDB', [
+    return const SchemaObject(ObjectType.realmObject, PostApiDB, 'PostApiDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('apiName', RealmPropertyType.string, optional: true),

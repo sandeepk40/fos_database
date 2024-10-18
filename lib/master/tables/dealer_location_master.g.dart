@@ -64,7 +64,7 @@ class DealerMasterDB extends _DealerMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DealerMasterDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, DealerMasterDB, 'DealerMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -139,7 +139,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DealerLocationMasterDB._);
-    return SchemaObject(ObjectType.realmObject, DealerLocationMasterDB,
+    return const SchemaObject(ObjectType.realmObject, DealerLocationMasterDB,
         'DealerLocationMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

@@ -40,7 +40,7 @@ class ResidencyTypeMasterDB extends _ResidencyTypeMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(ResidencyTypeMasterDB._);
-    return SchemaObject(ObjectType.realmObject, ResidencyTypeMasterDB,
+    return const SchemaObject(ObjectType.realmObject, ResidencyTypeMasterDB,
         'ResidencyTypeMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

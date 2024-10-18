@@ -40,7 +40,7 @@ class MaritalStatusMasterDB extends _MaritalStatusMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(MaritalStatusMasterDB._);
-    return SchemaObject(ObjectType.realmObject, MaritalStatusMasterDB,
+    return const SchemaObject(ObjectType.realmObject, MaritalStatusMasterDB,
         'MaritalStatusMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

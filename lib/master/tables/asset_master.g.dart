@@ -61,7 +61,7 @@ class AssetMasterDB extends _AssetMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AssetMasterDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, AssetMasterDB, 'AssetMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),

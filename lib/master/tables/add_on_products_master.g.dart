@@ -49,7 +49,7 @@ class AddOnProductsMasterDB extends _AddOnProductsMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AddOnProductsMasterDB._);
-    return SchemaObject(ObjectType.realmObject, AddOnProductsMasterDB,
+    return const SchemaObject(ObjectType.realmObject, AddOnProductsMasterDB,
         'AddOnProductsMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),

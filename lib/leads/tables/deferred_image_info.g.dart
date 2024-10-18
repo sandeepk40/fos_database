@@ -102,7 +102,7 @@ class DeferredImageInfoDB extends _DeferredImageInfoDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DeferredImageInfoDB._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, DeferredImageInfoDB, 'DeferredImageInfoDB', [
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('leadId', RealmPropertyType.string),

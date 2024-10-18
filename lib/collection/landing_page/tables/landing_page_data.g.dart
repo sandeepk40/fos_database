@@ -109,7 +109,7 @@ class LandingPageData extends _LandingPageData
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LandingPageData._);
-    return SchemaObject(
+    return const SchemaObject(
         ObjectType.realmObject, LandingPageData, 'LandingPageData', [
       SchemaProperty('empId', RealmPropertyType.string,
           optional: true, primaryKey: true),
@@ -196,8 +196,8 @@ class LandingPageCollectionSummaryDB extends _LandingPageCollectionSummaryDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LandingPageCollectionSummaryDB._);
-    return SchemaObject(ObjectType.realmObject, LandingPageCollectionSummaryDB,
-        'LandingPageCollectionSummaryDB', [
+    return const SchemaObject(ObjectType.realmObject,
+        LandingPageCollectionSummaryDB, 'LandingPageCollectionSummaryDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('type', RealmPropertyType.string, optional: true),
       SchemaProperty('collectionSummaryMetricsDBList', RealmPropertyType.object,
@@ -267,7 +267,7 @@ class LandingPageCommonMetricDB extends _LandingPageCommonMetricDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LandingPageCommonMetricDB._);
-    return SchemaObject(ObjectType.realmObject, LandingPageCommonMetricDB,
+    return const SchemaObject(ObjectType.realmObject, LandingPageCommonMetricDB,
         'LandingPageCommonMetricDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('formatType', RealmPropertyType.string, optional: true),
@@ -326,8 +326,8 @@ class LandingPageActivityDetailsDB extends _LandingPageActivityDetailsDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(LandingPageActivityDetailsDB._);
-    return SchemaObject(ObjectType.realmObject, LandingPageActivityDetailsDB,
-        'LandingPageActivityDetailsDB', [
+    return const SchemaObject(ObjectType.realmObject,
+        LandingPageActivityDetailsDB, 'LandingPageActivityDetailsDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
       SchemaProperty('unit', RealmPropertyType.string, optional: true),
       SchemaProperty('value', RealmPropertyType.string, optional: true),

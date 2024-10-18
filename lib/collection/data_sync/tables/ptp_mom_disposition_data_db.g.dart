@@ -63,7 +63,7 @@ class PTPMOMDispositionDataDB extends _PTPMOMDispositionDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PTPMOMDispositionDataDB._);
-    return SchemaObject(ObjectType.realmObject, PTPMOMDispositionDataDB,
+    return const SchemaObject(ObjectType.realmObject, PTPMOMDispositionDataDB,
         'PTPMOMDispositionDataDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string),
@@ -163,8 +163,8 @@ class PTPMOMSubDispositionDataDB extends _PTPMOMSubDispositionDataDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(PTPMOMSubDispositionDataDB._);
-    return SchemaObject(ObjectType.realmObject, PTPMOMSubDispositionDataDB,
-        'PTPMOMSubDispositionDataDB', [
+    return const SchemaObject(ObjectType.realmObject,
+        PTPMOMSubDispositionDataDB, 'PTPMOMSubDispositionDataDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('actionCode', RealmPropertyType.string),
