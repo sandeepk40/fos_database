@@ -122,6 +122,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     String? modelCode,
     int? salesmanCappingAmt,
     String? dealerCappingPercentage,
+    String? salesmanPayoutType,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
@@ -129,6 +130,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     RealmObjectBase.set(this, 'salesmanCappingAmt', salesmanCappingAmt);
     RealmObjectBase.set(
         this, 'dealerCappingPercentage', dealerCappingPercentage);
+    RealmObjectBase.set(this, 'salesmanPayoutType', salesmanPayoutType);
   }
 
   DealerLocationMasterDB._();
@@ -164,6 +166,13 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       RealmObjectBase.set(this, 'dealerCappingPercentage', value);
 
   @override
+  String? get salesmanPayoutType =>
+      RealmObjectBase.get<String>(this, 'salesmanPayoutType') as String?;
+  @override
+  set salesmanPayoutType(String? value) =>
+      RealmObjectBase.set(this, 'salesmanPayoutType', value);
+
+  @override
   Stream<RealmObjectChanges<DealerLocationMasterDB>> get changes =>
       RealmObjectBase.getChanges<DealerLocationMasterDB>(this);
 
@@ -183,6 +192,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       'modelCode': modelCode.toEJson(),
       'salesmanCappingAmt': salesmanCappingAmt.toEJson(),
       'dealerCappingPercentage': dealerCappingPercentage.toEJson(),
+      'salesmanPayoutType': salesmanPayoutType.toEJson(),
     };
   }
 
@@ -199,6 +209,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
           modelCode: fromEJson(ejson['modelCode']),
           salesmanCappingAmt: fromEJson(ejson['salesmanCappingAmt']),
           dealerCappingPercentage: fromEJson(ejson['dealerCappingPercentage']),
+          salesmanPayoutType: fromEJson(ejson['salesmanPayoutType']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -216,6 +227,8 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       SchemaProperty('salesmanCappingAmt', RealmPropertyType.int,
           optional: true),
       SchemaProperty('dealerCappingPercentage', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('salesmanPayoutType', RealmPropertyType.string,
           optional: true),
     ]);
   }();
