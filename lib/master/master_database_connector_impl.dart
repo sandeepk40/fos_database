@@ -19,8 +19,12 @@ import "tables/customer_segment_master.dart";
 import "tables/dealer_asset_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
+import "tables/doc_def_dev_mapping_master.dart";
+import "tables/document_category_master.dart";
+import "tables/document_ref_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
+import "tables/external_agency_name_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
@@ -47,7 +51,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               BankMasterDB.schema,
               ChargeMasterDB.schema,
               DeferralReasonMasterDB1.schema,
-              DocumentsReferenceMaster.schema,
               AssetMasterDB.schema,
               DealerMasterDB.schema,
               DealerAssetMasterDB.schema,
@@ -73,6 +76,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
               BranchMasterDB.schema,
+              DocumentsReferenceMaster.schema,
+              DocumentsRefMaster.schema,
+              DocumentsCategoryMaster.schema,
+              DocumentDefferralDeviationMappingMaster.schema,
+              ExternalAgencyNameMasterDB.schema,
               ProcessSelectionMatrixMasterDB.schema,
               ProductMatrixTypeMasterDB.schema,
             ], schemaVersion: buildNumber)) {
@@ -108,7 +116,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<BankMasterDB>();
       _realm.deleteAll<ChargeMasterDB>();
       _realm.deleteAll<DeferralReasonMasterDB1>();
-      _realm.deleteAll<DocumentsReferenceMaster>();
       _realm.deleteAll<AssetMasterDB>();
       _realm.deleteAll<DealerMasterDB>();
       _realm.deleteAll<DealerAssetMasterDB>();
@@ -133,6 +140,11 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
+      _realm.deleteAll<DocumentsReferenceMaster>();
+      _realm.deleteAll<DocumentsRefMaster>();
+      _realm.deleteAll<DocumentsCategoryMaster>();
+      _realm.deleteAll<DocumentDefferralDeviationMappingMaster>();
+      _realm.deleteAll<ExternalAgencyNameMasterDB>();
       _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
       _realm.deleteAll<ProductMatrixTypeMasterDB>();
     });
@@ -165,6 +177,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       if (documentMaster == false) return documentMaster;
       final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
       if (addonMaster == false) return addonMaster;
+      final documentRef = _realm.all<DocumentsRefMaster>().isNotEmpty;
+      if (documentRef == false) return documentRef;
+      final documentCatMaster = _realm.all<DocumentsCategoryMaster>().isNotEmpty;
+      if (documentCatMaster == false) return documentCatMaster;
+      final docDefMappMaster = _realm.all<DocumentDefferralDeviationMappingMaster>().isNotEmpty;
+      if (docDefMappMaster == false) return docDefMappMaster;
     }
     final cityDistrictStateMaster =
         _realm.all<CityDistrictStateMasterDB>().isNotEmpty;
@@ -208,6 +226,19 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       }
     }
     return assetNamesList;
+  }
+
+  @override
+  List<String> queryExternalAgencyNameSmartSearch(
+      {required String searchString}) {
+    final externalAgencyNamesList = _realm
+        .query<ExternalAgencyNameMasterDB>(
+            "externalAgencyName CONTAINS[c] \$0", [searchString])
+        .map((item) => item.externalAgencyName ?? "")
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return externalAgencyNamesList;
   }
 
   @override
