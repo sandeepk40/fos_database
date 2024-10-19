@@ -13,15 +13,15 @@ class AssetMasterDB extends _AssetMasterDB
     String? name,
     double? cost,
     String? vertical,
-    String? assetRegistrable,
     bool? isActive,
+    String? assetRegistrable,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'cost', cost);
     RealmObjectBase.set(this, 'vertical', vertical);
-    RealmObjectBase.set(this, 'assetRegistrable', assetRegistrable);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'assetRegistrable', assetRegistrable);
   }
 
   AssetMasterDB._();
@@ -48,16 +48,17 @@ class AssetMasterDB extends _AssetMasterDB
   set vertical(String? value) => RealmObjectBase.set(this, 'vertical', value);
 
   @override
-  String? get assetRegistrable =>
-      RealmObjectBase.get<String>(this, 'assetRegistrable') as String?;
-  @override
-  set assetRegistrable(String? value) =>
-      RealmObjectBase.set(this, 'assetRegistrable', value);
-
-  @override
   bool? get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool?;
   @override
   set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  String? get assetRegistrable =>
+      RealmObjectBase.get<String>(this, 'assetRegistrable') as String?;
+
+  @override
+  set assetRegistrable(String? value) =>
+      RealmObjectBase.set(this, 'assetRegistrable', value);
 
   @override
   Stream<RealmObjectChanges<AssetMasterDB>> get changes =>
@@ -70,16 +71,16 @@ class AssetMasterDB extends _AssetMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(AssetMasterDB._);
-    return const SchemaObject(
+    return SchemaObject(
         ObjectType.realmObject, AssetMasterDB, 'AssetMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('cost', RealmPropertyType.double, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
-      SchemaProperty('assetRegistrable', RealmPropertyType.string,
-          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
+      SchemaProperty('assetRegistrable', RealmPropertyType.string, optional: true),
+
     ]);
   }
 }
