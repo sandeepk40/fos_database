@@ -2377,6 +2377,9 @@ class OfferDataDB extends _OfferDataDB
     int tenure,
     double ltv,
     double instalment,
+    String? dealerSubvention,
+    int? creditDays,
+    String? repaymentFrequency,
     String assetCode,
     double processingFee,
     double serviceCharges,
@@ -2412,6 +2415,9 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'tenure', tenure);
     RealmObjectBase.set(this, 'ltv', ltv);
     RealmObjectBase.set(this, 'instalment', instalment);
+    RealmObjectBase.set(this, 'dealerSubvention', dealerSubvention);
+    RealmObjectBase.set(this, 'creditDays', creditDays);
+    RealmObjectBase.set(this, 'repaymentFrequency', repaymentFrequency);
     RealmObjectBase.set(this, 'emiAmount', emiAmount);
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'processingFee', processingFee);
@@ -2530,6 +2536,27 @@ class OfferDataDB extends _OfferDataDB
   @override
   set emiDueDate(String value) =>
       RealmObjectBase.set(this, 'emiDueDate', value);
+
+  @override
+  String? get dealerSubvention =>
+      RealmObjectBase.get<String>(this, 'dealerSubvention') as String?;
+  @override
+  set dealerSubvention(String? value) =>
+      RealmObjectBase.set(this, 'dealerSubvention', value);
+
+  @override
+  int? get creditDays =>
+      RealmObjectBase.get<int>(this, 'creditDays') as int?;
+  @override
+  set creditDays(int? value) =>
+      RealmObjectBase.set(this, 'creditDays', value);
+
+  @override
+  String? get repaymentFrequency =>
+      RealmObjectBase.get<String>(this, 'repaymentFrequency') as String?;
+  @override
+  set repaymentFrequency(String? value) =>
+      RealmObjectBase.set(this, 'repaymentFrequency', value);
 
   @override
   bool get cpvWaiver => RealmObjectBase.get<bool>(this, 'cpvWaiver') as bool;
@@ -2700,6 +2727,9 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('tenure', RealmPropertyType.int),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
+      SchemaProperty('dealerSubvention', RealmPropertyType.string),
+      SchemaProperty('creditDays', RealmPropertyType.int),
+      SchemaProperty('repaymentFrequency', RealmPropertyType.string),
       SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('assetCode', RealmPropertyType.string),
       SchemaProperty('processingFee', RealmPropertyType.double),
