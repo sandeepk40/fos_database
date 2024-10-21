@@ -12,11 +12,14 @@ class DeferralReasonsMaster {
   String? code;
   @JsonKey(name: "deferralDescription")
   String? deferralDescription;
+  @JsonKey(name: "isActive")
+  bool? isActive;
 
   DeferralReasonsMaster({
     required this.id,
     required this.code,
     required this.deferralDescription,
+    required this.isActive
   });
 
   factory DeferralReasonsMaster.fromJson(Map<String, dynamic> json) =>
@@ -25,5 +28,5 @@ class DeferralReasonsMaster {
   Map<String, dynamic> toJson() => _$DeferralReasonsMasterToJson(this);
 
   DeferralReasonMasterDB1 get dbObject => DeferralReasonMasterDB1(id,
-      code: code, deferralDescription: deferralDescription);
+      code: code, deferralDescription: deferralDescription,isActive: isActive);
 }
