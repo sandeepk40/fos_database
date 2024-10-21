@@ -1,3 +1,4 @@
+import "tables/deviation_reason_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 import "../utils/core_db_util.dart";
@@ -82,6 +83,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               ExternalAgencyNameMasterDB.schema,
               ProcessSelectionMatrixMasterDB.schema,
               ProductMatrixTypeMasterDB.schema,
+              DeviationReasonMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -134,6 +136,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CustomerSubSegmentMasterDB>();
       _realm.deleteAll<CustomerSegmentMasterDB>();
       _realm.deleteAll<MitigantsMasterDB>();
+      _realm.deleteAll<DeviationReasonMasterDB>();
       _realm.deleteAll<DocumentTypeMasterDB>();
       _realm.deleteAll<ConstitutionMasterDB>();
       _realm.deleteAll<CropTypeMasterDB>();
@@ -728,6 +731,31 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<MitigantsMasterDB> queryMitigantsMasterDB() =>
       _realm.all<MitigantsMasterDB>().toList();
+
+
+  @override
+  List<String> queryDeviationReasonMasterDB() {
+    List<DeviationReasonMasterDB> deviationsReasonDB =
+    _realm.all<DeviationReasonMasterDB>().toList();
+    final List<String> deviationReasons = deviationsReasonDB
+        .where((item) => item.isActive == true)
+        .map((item) => item.deviationDescription ?? "")
+        .where((desc) => desc.isNotEmpty) // Filter out empty strings
+        .toList();
+    return deviationReasons;
+  }
+
+  @override
+  List<String> queryDeferralReasonMasterDB() {
+    List<DeferralReasonMasterDB1> deferralsReasonDB =
+    _realm.all<DeferralReasonMasterDB1>().toList();
+    final List<String> deferralReasons = deferralsReasonDB
+        .where((item) => item.isActive == true)
+        .map((item) => item.deferralDescription ?? "")
+        .where((desc) => desc.isNotEmpty) // Filter out empty strings
+        .toList();
+    return deferralReasons;
+  }
 
   @override
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(

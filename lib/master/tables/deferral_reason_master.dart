@@ -18,4 +18,5 @@ class _DeferralReasonMasterDB1 {
   String? id;
   String? code;
   String? deferralDescription;
+  bool? isActive;
 }

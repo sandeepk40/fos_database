@@ -49,7 +49,7 @@ class DeferralReasonMasterDB extends _DeferralReasonMasterDB
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DeferralReasonMasterDB._);
-    return SchemaObject(ObjectType.realmObject, DeferralReasonMasterDB,
+    return const SchemaObject(ObjectType.realmObject, DeferralReasonMasterDB,
         'DeferralReasonMasterDB', [
       SchemaProperty('code', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('description', RealmPropertyType.string),
@@ -64,10 +64,12 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
     String? id, {
     String? code,
     String? deferralDescription,
+    bool? isActive,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'deferralDescription', deferralDescription);
+    RealmObjectBase.set(this, 'isActive', isActive);
   }
 
   DeferralReasonMasterDB1._();
@@ -90,6 +92,11 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
       RealmObjectBase.set(this, 'deferralDescription', value);
 
   @override
+  bool? get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool?;
+  @override
+  set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
   Stream<RealmObjectChanges<DeferralReasonMasterDB1>> get changes =>
       RealmObjectBase.getChanges<DeferralReasonMasterDB1>(this);
 
@@ -101,13 +108,14 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
     RealmObjectBase.registerFactory(DeferralReasonMasterDB1._);
-    return SchemaObject(ObjectType.realmObject, DeferralReasonMasterDB1,
+    return const SchemaObject(ObjectType.realmObject, DeferralReasonMasterDB1,
         'DeferralReasonMasterDB1', [
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('code', RealmPropertyType.string, optional: true),
       SchemaProperty('deferralDescription', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
     ]);
   }
 }
