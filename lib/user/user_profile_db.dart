@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "user_profile_db.g.dart";
+part "user_profile_db.realm.dart";
 
 @RealmModel()
 class _UserProfileDB {
@@ -17,6 +17,7 @@ class _UserProfileDB {
   late String? userRole;
   late String? verticalCode;
   late String? userAccessType;
+  late bool? isConsentRequired = true;
 
   VerticalCode? get vertical {
     return verticalCode != null ? VerticalCode.fromName(verticalCode!) : null;

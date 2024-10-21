@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "auto_save_status_db.g.dart";
+part "auto_save_status_db.realm.dart";
 
 @RealmModel()
 class _AutoSaveAccordionStatusDB {

@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "lead_application.g.dart";
+part "lead_application.realm.dart";
 
 @RealmModel()
 class _LeadApplicationDB {
@@ -194,6 +194,8 @@ class _FieldsListDB {
   late bool isEnabled;
   late List<String> optionsList;
   late String comment;
+  late String errorCode;
+  late String errorMessage;
 
   @Backlink(#fieldsList)
   late Iterable<_DoIssuanceDB> linkedDoIssuance;
