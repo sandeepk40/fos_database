@@ -124,8 +124,7 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       RealmObjectBase.set(this, 'personaType', value);
 
   @override
-  bool? get autoPdd =>
-      RealmObjectBase.get<bool>(this, 'autoPdd') as bool?;
+  bool? get autoPdd => RealmObjectBase.get<bool>(this, 'autoPdd') as bool?;
   @override
   set autoPdd(bool? value) => RealmObjectBase.set(this, 'autoPdd', value);
 
@@ -174,7 +173,8 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       SchemaProperty('eligibleForDeferral', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('autoDeferral', RealmPropertyType.bool, optional: true),
-      SchemaProperty('dmsFolderCategory', RealmPropertyType.string, optional: true),
+      SchemaProperty('dmsFolderCategory', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('applicationStage', RealmPropertyType.string,
