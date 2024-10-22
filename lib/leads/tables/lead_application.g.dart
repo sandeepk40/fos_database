@@ -2379,8 +2379,8 @@ class OfferDataDB extends _OfferDataDB
     double instalment,
     String assetCode,
     double processingFee,
+    double serviceCharges,
     ObjectId id,
-    double documentCharges,
     String emiDueDate,
     bool cpvWaiver,
     bool uwApprovalStatus,
@@ -2389,8 +2389,8 @@ class OfferDataDB extends _OfferDataDB
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
-    bool enableValuationInsuranceNudge,
-    double serviceCharges, {
+    double documentCharges,
+    bool enableValuationInsuranceNudge, {
     double? emiAmount,
     double? stampDutyCharges,
     double? sanctionAmountMaxCap,
