@@ -180,7 +180,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         .map((item) => item.name)
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-
+//
     return districtNamesList;
   }*/
 
