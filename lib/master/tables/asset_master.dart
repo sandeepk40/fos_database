@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "asset_master.g.dart";
+part "asset_master.realm.dart";
 
 @RealmModel()
 class _AssetMasterDB {

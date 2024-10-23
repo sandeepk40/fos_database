@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "crop_type_master.g.dart";
+part "crop_type_master.realm.dart";
 
 @RealmModel()
 class _CropTypeMasterDB {

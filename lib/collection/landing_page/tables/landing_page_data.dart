@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "landing_page_data.g.dart";
+part "landing_page_data.realm.dart";
 
 @RealmModel()
 class _LandingPageData {

@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "collections_notifications_db.g.dart";
+part "collections_notifications_db.realm.dart";
 
 @RealmModel()
 class _CollectionsNotificationsDB {

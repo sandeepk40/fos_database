@@ -26,21 +26,23 @@ Map<String, dynamic> _$DealerMasterToJson(DealerMaster instance) =>
     };
 
 DealerLocationMaster _$DealerLocationMasterFromJson(
-        Map<String, dynamic> json) =>
+    Map<String, dynamic> json) =>
     DealerLocationMaster(
-      code: json['code'] as String?,
-      name: json['name'] as String?,
-      cost: (json['salesmanCappingAmt'] as num?)?.toDouble(),
-      dealerCappingPercentage: json['dealerCappingPercentage'] as String?,
-      modelCode: json['modelCode'] as String?,
+          code: json['code'] as String?,
+          name: json['name'] as String?,
+          cost: (json['salesmanCappingAmt'] as num?)?.toInt(),
+          dealerCappingPercentage: json['dealerCappingPercentage'] as String?,
+          modelCode: json['modelCode'] as String?,
+          salesmanPayoutType: json['salesmanPayoutType'] as String?,
     );
 
 Map<String, dynamic> _$DealerLocationMasterToJson(
-        DealerLocationMaster instance) =>
+    DealerLocationMaster instance) =>
     <String, dynamic>{
-      'code': instance.code,
-      'name': instance.name,
-      'salesmanCappingAmt': instance.cost,
-      'dealerCappingPercentage': instance.dealerCappingPercentage,
-      'modelCode': instance.modelCode,
+          'code': instance.code,
+          'name': instance.name,
+          'salesmanCappingAmt': instance.cost,
+          'dealerCappingPercentage': instance.dealerCappingPercentage,
+          'modelCode': instance.modelCode,
+          'salesmanPayoutType': instance.salesmanPayoutType
     };

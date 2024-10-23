@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "charge_master.g.dart";
+part "charge_master.realm.dart";
 
 @RealmModel()
 class _ChargeMasterDB {
