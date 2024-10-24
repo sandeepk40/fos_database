@@ -2375,6 +2375,8 @@ class OfferDataDB extends _OfferDataDB
     double availUpto,
     double rate,
     int tenure,
+    double maximumTenure,
+    int noOfCoApplicants,
     double ltv,
     double instalment,
     String assetCode,
@@ -2410,6 +2412,8 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'availUpto', availUpto);
     RealmObjectBase.set(this, 'rate', rate);
     RealmObjectBase.set(this, 'tenure', tenure);
+    RealmObjectBase.set(this, 'maximumTenure', maximumTenure);
+    RealmObjectBase.set(this, 'noOfCoApplicants', noOfCoApplicants);
     RealmObjectBase.set(this, 'ltv', ltv);
     RealmObjectBase.set(this, 'instalment', instalment);
     RealmObjectBase.set(this, 'emiAmount', emiAmount);
@@ -2480,6 +2484,16 @@ class OfferDataDB extends _OfferDataDB
   int get tenure => RealmObjectBase.get<int>(this, 'tenure') as int;
   @override
   set tenure(int value) => RealmObjectBase.set(this, 'tenure', value);
+
+  @override
+  double get maximumTenure => RealmObjectBase.get<double>(this, 'maximumTenure') as double;
+  @override
+  set maximumTenure(double value) => RealmObjectBase.set(this, 'maximumTenure', value);
+
+  @override
+  int get noOfCoApplicants => RealmObjectBase.get<int>(this, 'noOfCoApplicants') as int;
+  @override
+  set noOfCoApplicants(int value) => RealmObjectBase.set(this, 'noOfCoApplicants', value);
 
   @override
   double get ltv => RealmObjectBase.get<double>(this, 'ltv') as double;
@@ -2698,6 +2712,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
       SchemaProperty('tenure', RealmPropertyType.int),
+      SchemaProperty('maximumTenure', RealmPropertyType.double),
+      SchemaProperty('noOfCoApplicants', RealmPropertyType.int),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
       SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),

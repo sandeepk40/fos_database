@@ -354,6 +354,8 @@ class _OfferDataDB {
   late double availUpto;
   late double rate;
   late int tenure;
+  late double maximumTenure;
+  late int noOfCoApplicants;
   late double ltv;
   late double instalment;
   late double? emiAmount;
