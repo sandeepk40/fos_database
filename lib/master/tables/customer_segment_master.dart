@@ -16,6 +16,7 @@ class _CustomerSegmentMasterDB {
 @RealmModel()
 class _CustomerSubSegmentMasterDB {
   @PrimaryKey()
+  String? subSegUniqueCode;
   String? code;
   String? name;
   bool? isPV;

@@ -1,7 +1,6 @@
 import "tables/deviation_reason_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -719,10 +718,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<BranchMasterDB>().toList();
 
   @override
-  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(
-      String mitigantCode) {
-    var mitigants =
-        _realm.query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
+  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(String mitigantCode) {
+    var mitigants = _realm
+        .query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
 
     if (mitigants.isNotEmpty) {
       return mitigants.first.documentType;
