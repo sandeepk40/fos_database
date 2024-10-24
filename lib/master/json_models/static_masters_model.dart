@@ -209,7 +209,10 @@ class CustomerSegmentModel {
       isFES: isFES,
       isPOCL: isPOCL,
       isSOT: isSOT,
-      subSegments: subSegments?.map((e) => e.dbObject).toList() ?? []);
+      subSegments: subSegments?.map((e) {
+        e.segmentCode = code;
+        return e.dbObject;
+      }).toList() ?? []);
 }
 
 @JsonSerializable()
@@ -228,6 +231,7 @@ class CustomerSubSegmentModel {
   bool? isPOCL;
   @JsonKey(name: "isSOT")
   bool? isSOT;
+  String? segmentCode;
   CustomerSubSegmentModel(
       {this.code,
         this.name,
@@ -235,6 +239,7 @@ class CustomerSubSegmentModel {
         this.isFES,
         this.isPOCL,
         this.isSOT,
+        this.segmentCode
       });
 
   factory CustomerSubSegmentModel.fromJson(Map<String, dynamic> json) =>
@@ -242,13 +247,29 @@ class CustomerSubSegmentModel {
 
   Map<String, dynamic> toJson() => _$CustomerSubSegmentModelToJson(this);
 
-  CustomerSubSegmentMasterDB get dbObject =>
-      CustomerSubSegmentMasterDB(code, name: name,
-        isPV: isPV,
-        isFES: isFES,
-        isPOCL: isPOCL,
-        isSOT: isSOT,);
+  CustomerSubSegmentMasterDB get dbObject => CustomerSubSegmentMasterDB(
+    getSubSegmentUniqueCode(segmentCode, code,
+        isPV: isPV, isFES: isFES, isPOCL: isPOCL, isSOT: isSOT),
+    code: code,
+    name: name,
+    isPV: isPV,
+    isFES: isFES,
+    isPOCL: isPOCL,
+    isSOT: isSOT,);
+}
 
+String? getSubSegmentUniqueCode(String? segmentCode, String? subSegmentCode,
+    {bool? isPV, bool? isFES, bool? isPOCL, bool? isSOT}) {
+  String baseCode =
+      '${segmentCode ?? 'SALARIED'}-${subSegmentCode ?? 'GOVT_EMPLOYEE'}';
+  List<String> flags = [];
+  if (isPV == true) flags.add("PV");
+  if (isFES == true) flags.add("FES");
+  if (isPOCL == true) flags.add("POCL");
+  if (isSOT == true) flags.add("SOT");
+  return (flags.isNotEmpty)
+      ? (baseCode += '-${flags.join('-')}')
+      : baseCode += "-PV";
 }
 
 @JsonSerializable()
