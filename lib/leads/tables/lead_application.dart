@@ -362,6 +362,8 @@ class _OfferDataDB {
   late String assetCode;
   late double processingFee;
   late double serviceCharges;
+  late double cashHandlingCharges;
+  late double rcDepositCharges;
   late double documentCharges;
   late String emiDueDate;
   late bool cpvWaiver;

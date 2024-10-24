@@ -2382,6 +2382,8 @@ class OfferDataDB extends _OfferDataDB
     String assetCode,
     double processingFee,
     double serviceCharges,
+    double cashHandlingCharges,
+    double rcDepositCharges,
     ObjectId id,
     String emiDueDate,
     bool cpvWaiver,
@@ -2420,6 +2422,8 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'processingFee', processingFee);
     RealmObjectBase.set(this, 'serviceCharges', serviceCharges);
+    RealmObjectBase.set(this, 'cashHandlingCharges', cashHandlingCharges);
+    RealmObjectBase.set(this, 'rcDepositCharges', rcDepositCharges);
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
@@ -2532,6 +2536,20 @@ class OfferDataDB extends _OfferDataDB
   @override
   set serviceCharges(double value) =>
       RealmObjectBase.set(this, 'serviceCharges', value);
+
+  @override
+  double get cashHandlingCharges =>
+      RealmObjectBase.get<double>(this, 'cashHandlingCharges') as double;
+  @override
+  set cashHandlingCharges(double value) =>
+      RealmObjectBase.set(this, 'cashHandlingCharges', value);
+
+  @override
+  double get rcDepositCharges =>
+      RealmObjectBase.get<double>(this, 'rcDepositCharges') as double;
+  @override
+  set rcDepositCharges(double value) =>
+      RealmObjectBase.set(this, 'rcDepositCharges', value);
 
   @override
   ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
@@ -2720,6 +2738,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('assetCode', RealmPropertyType.string),
       SchemaProperty('processingFee', RealmPropertyType.double),
       SchemaProperty('serviceCharges', RealmPropertyType.double),
+      SchemaProperty('cashHandlingCharges', RealmPropertyType.double),
+      SchemaProperty('rcDepositCharges', RealmPropertyType.double),
       SchemaProperty('id', RealmPropertyType.objectid),
       SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('cpvWaiver', RealmPropertyType.bool),
