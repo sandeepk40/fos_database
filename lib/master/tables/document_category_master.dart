@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "document_category_master.g.dart";
+part "document_category_master.realm.dart";
 
 @RealmModel()
 class _DocumentsCategoryMaster {

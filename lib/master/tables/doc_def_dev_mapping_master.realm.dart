@@ -6,6 +6,7 @@ part of 'doc_def_dev_mapping_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class DocumentDefferralDeviationMappingMaster
     extends _DocumentDefferralDeviationMappingMaster
     with RealmEntity, RealmObjectBase, RealmObject {
@@ -91,14 +92,53 @@ class DocumentDefferralDeviationMappingMaster
               this);
 
   @override
+  Stream<RealmObjectChanges<DocumentDefferralDeviationMappingMaster>>
+      changesFor([List<String>? keyPaths]) => RealmObjectBase.getChangesFor<
+          DocumentDefferralDeviationMappingMaster>(this, keyPaths);
+
+  @override
   DocumentDefferralDeviationMappingMaster freeze() =>
       RealmObjectBase.freezeObject<DocumentDefferralDeviationMappingMaster>(
           this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'documentReferenceId': documentReferenceId.toEJson(),
+      'lob': lob.toEJson(),
+      'vertical': vertical.toEJson(),
+      'eligibleForDeviation': eligibleForDeviation.toEJson(),
+      'deviationApprovalLevel': deviationApprovalLevel.toEJson(),
+      'eligibleForDeferel': eligibleForDeferel.toEJson(),
+      'deferralApprovalLevel': deferralApprovalLevel.toEJson(),
+      'autoDeferral': autoDeferral.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(DocumentDefferralDeviationMappingMaster value) =>
+      value.toEJson();
+  static DocumentDefferralDeviationMappingMaster _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'documentReferenceId': EJsonValue documentReferenceId,
+      } =>
+        DocumentDefferralDeviationMappingMaster(
+          fromEJson(ejson['documentReferenceId']),
+          lob: fromEJson(ejson['lob']),
+          vertical: fromEJson(ejson['vertical']),
+          eligibleForDeviation: fromEJson(ejson['eligibleForDeviation']),
+          deviationApprovalLevel: fromEJson(ejson['deviationApprovalLevel']),
+          eligibleForDeferel: fromEJson(ejson['eligibleForDeferel']),
+          deferralApprovalLevel: fromEJson(ejson['deferralApprovalLevel']),
+          autoDeferral: fromEJson(ejson['autoDeferral']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(DocumentDefferralDeviationMappingMaster._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject,
         DocumentDefferralDeviationMappingMaster,
@@ -117,5 +157,8 @@ class DocumentDefferralDeviationMappingMaster
           optional: true),
       SchemaProperty('autoDeferral', RealmPropertyType.bool, optional: true),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

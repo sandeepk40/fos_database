@@ -6,6 +6,7 @@ part of 'product_matrix_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ProductMatrixTypeMasterDB(
@@ -87,13 +88,52 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
       RealmObjectBase.getChanges<ProductMatrixTypeMasterDB>(this);
 
   @override
+  Stream<RealmObjectChanges<ProductMatrixTypeMasterDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<ProductMatrixTypeMasterDB>(this, keyPaths);
+
+  @override
   ProductMatrixTypeMasterDB freeze() =>
       RealmObjectBase.freezeObject<ProductMatrixTypeMasterDB>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'id': id.toEJson(),
+      'vertical': vertical.toEJson(),
+      'contractType': contractType.toEJson(),
+      'processType': processType.toEJson(),
+      'assetOwnership': assetOwnership.toEJson(),
+      'liveLoanOf': liveLoanOf.toEJson(),
+      'hypothecationStatus': hypothecationStatus.toEJson(),
+      'decision': decision.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(ProductMatrixTypeMasterDB value) =>
+      value.toEJson();
+  static ProductMatrixTypeMasterDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'id': EJsonValue id,
+      } =>
+        ProductMatrixTypeMasterDB(
+          fromEJson(ejson['id']),
+          vertical: fromEJson(ejson['vertical']),
+          contractType: fromEJson(ejson['contractType']),
+          processType: fromEJson(ejson['processType']),
+          assetOwnership: fromEJson(ejson['assetOwnership']),
+          liveLoanOf: fromEJson(ejson['liveLoanOf']),
+          hypothecationStatus: fromEJson(ejson['hypothecationStatus']),
+          decision: fromEJson(ejson['decision']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(ProductMatrixTypeMasterDB._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, ProductMatrixTypeMasterDB,
         'ProductMatrixTypeMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
@@ -108,5 +148,8 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
           optional: true),
       SchemaProperty('decision', RealmPropertyType.string, optional: true),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

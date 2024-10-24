@@ -6,6 +6,7 @@ part of 'external_agency_name_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class ExternalAgencyNameMasterDB extends _ExternalAgencyNameMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ExternalAgencyNameMasterDB(
@@ -35,13 +36,40 @@ class ExternalAgencyNameMasterDB extends _ExternalAgencyNameMasterDB
       RealmObjectBase.getChanges<ExternalAgencyNameMasterDB>(this);
 
   @override
+  Stream<RealmObjectChanges<ExternalAgencyNameMasterDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<ExternalAgencyNameMasterDB>(this, keyPaths);
+
+  @override
   ExternalAgencyNameMasterDB freeze() =>
       RealmObjectBase.freezeObject<ExternalAgencyNameMasterDB>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'id': id.toEJson(),
+      'externalAgencyName': externalAgencyName.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(ExternalAgencyNameMasterDB value) =>
+      value.toEJson();
+  static ExternalAgencyNameMasterDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'id': EJsonValue id,
+      } =>
+        ExternalAgencyNameMasterDB(
+          fromEJson(ejson['id']),
+          externalAgencyName: fromEJson(ejson['externalAgencyName']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(ExternalAgencyNameMasterDB._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject,
         ExternalAgencyNameMasterDB, 'ExternalAgencyNameMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
@@ -49,5 +77,8 @@ class ExternalAgencyNameMasterDB extends _ExternalAgencyNameMasterDB
       SchemaProperty('externalAgencyName', RealmPropertyType.string,
           optional: true),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

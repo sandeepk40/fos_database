@@ -117,21 +117,20 @@ class DealerMasterDB extends _DealerMasterDB
 class DealerLocationMasterDB extends _DealerLocationMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DealerLocationMasterDB(
-      String? code, {
-        String? name,
-        String? modelCode,
-        int? salesmanCappingAmt,
-        String? dealerCappingPercentage,
-        String? salesmanPayoutType,
-      }) {
+    String? code, {
+    String? name,
+    String? modelCode,
+    double? salesmanCappingAmt,
+    String? dealerCappingPercentage,
+    String? salesmanPayoutType,
+  }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'modelCode', modelCode);
     RealmObjectBase.set(this, 'salesmanCappingAmt', salesmanCappingAmt);
     RealmObjectBase.set(
         this, 'dealerCappingPercentage', dealerCappingPercentage);
-    RealmObjectBase.set(
-        this, 'salesmanPayoutType', salesmanPayoutType);
+    RealmObjectBase.set(this, 'salesmanPayoutType', salesmanPayoutType);
   }
 
   DealerLocationMasterDB._();
@@ -153,10 +152,10 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   set modelCode(String? value) => RealmObjectBase.set(this, 'modelCode', value);
 
   @override
-  int? get salesmanCappingAmt =>
-      RealmObjectBase.get<int>(this, 'salesmanCappingAmt') as int?;
+  double? get salesmanCappingAmt =>
+      RealmObjectBase.get<double>(this, 'salesmanCappingAmt') as double?;
   @override
-  set salesmanCappingAmt(int? value) =>
+  set salesmanCappingAmt(double? value) =>
       RealmObjectBase.set(this, 'salesmanCappingAmt', value);
 
   @override
@@ -193,6 +192,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       'modelCode': modelCode.toEJson(),
       'salesmanCappingAmt': salesmanCappingAmt.toEJson(),
       'dealerCappingPercentage': dealerCappingPercentage.toEJson(),
+      'salesmanPayoutType': salesmanPayoutType.toEJson(),
     };
   }
 
@@ -209,6 +209,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
           modelCode: fromEJson(ejson['modelCode']),
           salesmanCappingAmt: fromEJson(ejson['salesmanCappingAmt']),
           dealerCappingPercentage: fromEJson(ejson['dealerCappingPercentage']),
+          salesmanPayoutType: fromEJson(ejson['salesmanPayoutType']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -219,18 +220,17 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, DealerLocationMasterDB,
         'DealerLocationMasterDB', [
-          SchemaProperty('code', RealmPropertyType.string,
-              optional: true, primaryKey: true),
-          SchemaProperty('name', RealmPropertyType.string, optional: true),
-          SchemaProperty('modelCode', RealmPropertyType.string, optional: true),
-          SchemaProperty('salesmanCappingAmt', RealmPropertyType.int,
-              optional: true),
-          SchemaProperty('dealerCappingPercentage', RealmPropertyType.string,
-              optional: true),
-          SchemaProperty('salesmanPayoutType', RealmPropertyType.string,
-              optional: true),
-
-        ]);
+      SchemaProperty('code', RealmPropertyType.string,
+          optional: true, primaryKey: true),
+      SchemaProperty('name', RealmPropertyType.string, optional: true),
+      SchemaProperty('modelCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('salesmanCappingAmt', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('dealerCappingPercentage', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('salesmanPayoutType', RealmPropertyType.string,
+          optional: true),
+    ]);
   }();
 
   @override

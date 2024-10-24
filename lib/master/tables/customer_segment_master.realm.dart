@@ -12,10 +12,18 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
   CustomerSegmentMasterDB(
     String? code, {
     String? name,
+    bool? isPV,
+    bool? isFES,
+    bool? isPOCL,
+    bool? isSOT,
     Iterable<CustomerSubSegmentMasterDB> subSegments = const [],
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'isPV', isPV);
+    RealmObjectBase.set(this, 'isFES', isFES);
+    RealmObjectBase.set(this, 'isPOCL', isPOCL);
+    RealmObjectBase.set(this, 'isSOT', isSOT);
     RealmObjectBase.set<RealmList<CustomerSubSegmentMasterDB>>(this,
         'subSegments', RealmList<CustomerSubSegmentMasterDB>(subSegments));
   }
@@ -31,6 +39,26 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
   String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
   @override
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  bool? get isPV => RealmObjectBase.get<bool>(this, 'isPV') as bool?;
+  @override
+  set isPV(bool? value) => RealmObjectBase.set(this, 'isPV', value);
+
+  @override
+  bool? get isFES => RealmObjectBase.get<bool>(this, 'isFES') as bool?;
+  @override
+  set isFES(bool? value) => RealmObjectBase.set(this, 'isFES', value);
+
+  @override
+  bool? get isPOCL => RealmObjectBase.get<bool>(this, 'isPOCL') as bool?;
+  @override
+  set isPOCL(bool? value) => RealmObjectBase.set(this, 'isPOCL', value);
+
+  @override
+  bool? get isSOT => RealmObjectBase.get<bool>(this, 'isSOT') as bool?;
+  @override
+  set isSOT(bool? value) => RealmObjectBase.set(this, 'isSOT', value);
 
   @override
   RealmList<CustomerSubSegmentMasterDB> get subSegments =>
@@ -57,6 +85,10 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
     return <String, dynamic>{
       'code': code.toEJson(),
       'name': name.toEJson(),
+      'isPV': isPV.toEJson(),
+      'isFES': isFES.toEJson(),
+      'isPOCL': isPOCL.toEJson(),
+      'isSOT': isSOT.toEJson(),
       'subSegments': subSegments.toEJson(),
     };
   }
@@ -71,6 +103,10 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
         CustomerSegmentMasterDB(
           fromEJson(ejson['code']),
           name: fromEJson(ejson['name']),
+          isPV: fromEJson(ejson['isPV']),
+          isFES: fromEJson(ejson['isFES']),
+          isPOCL: fromEJson(ejson['isPOCL']),
+          isSOT: fromEJson(ejson['isSOT']),
           subSegments: fromEJson(ejson['subSegments']),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -85,6 +121,10 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
+      SchemaProperty('isPV', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isFES', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isPOCL', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isSOT', RealmPropertyType.bool, optional: true),
       SchemaProperty('subSegments', RealmPropertyType.object,
           linkTarget: 'CustomerSubSegmentMasterDB',
           collectionType: RealmCollectionType.list),
@@ -100,9 +140,17 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
   CustomerSubSegmentMasterDB(
     String? code, {
     String? name,
+    bool? isPV,
+    bool? isFES,
+    bool? isPOCL,
+    bool? isSOT,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'isPV', isPV);
+    RealmObjectBase.set(this, 'isFES', isFES);
+    RealmObjectBase.set(this, 'isPOCL', isPOCL);
+    RealmObjectBase.set(this, 'isSOT', isSOT);
   }
 
   CustomerSubSegmentMasterDB._();
@@ -116,6 +164,26 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
   String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
   @override
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  bool? get isPV => RealmObjectBase.get<bool>(this, 'isPV') as bool?;
+  @override
+  set isPV(bool? value) => RealmObjectBase.set(this, 'isPV', value);
+
+  @override
+  bool? get isFES => RealmObjectBase.get<bool>(this, 'isFES') as bool?;
+  @override
+  set isFES(bool? value) => RealmObjectBase.set(this, 'isFES', value);
+
+  @override
+  bool? get isPOCL => RealmObjectBase.get<bool>(this, 'isPOCL') as bool?;
+  @override
+  set isPOCL(bool? value) => RealmObjectBase.set(this, 'isPOCL', value);
+
+  @override
+  bool? get isSOT => RealmObjectBase.get<bool>(this, 'isSOT') as bool?;
+  @override
+  set isSOT(bool? value) => RealmObjectBase.set(this, 'isSOT', value);
 
   @override
   RealmResults<CustomerSegmentMasterDB> get linkedCustomerSegment {
@@ -148,6 +216,10 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
     return <String, dynamic>{
       'code': code.toEJson(),
       'name': name.toEJson(),
+      'isPV': isPV.toEJson(),
+      'isFES': isFES.toEJson(),
+      'isPOCL': isPOCL.toEJson(),
+      'isSOT': isSOT.toEJson(),
     };
   }
 
@@ -162,6 +234,10 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
         CustomerSubSegmentMasterDB(
           fromEJson(ejson['code']),
           name: fromEJson(ejson['name']),
+          isPV: fromEJson(ejson['isPV']),
+          isFES: fromEJson(ejson['isFES']),
+          isPOCL: fromEJson(ejson['isPOCL']),
+          isSOT: fromEJson(ejson['isSOT']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -175,6 +251,10 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
       SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
+      SchemaProperty('isPV', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isFES', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isPOCL', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isSOT', RealmPropertyType.bool, optional: true),
       SchemaProperty('linkedCustomerSegment', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'subSegments',
           collectionType: RealmCollectionType.list,

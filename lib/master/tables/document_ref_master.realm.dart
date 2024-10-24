@@ -6,6 +6,7 @@ part of 'document_ref_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class DocumentsRefMaster extends _DocumentsRefMaster
     with RealmEntity, RealmObjectBase, RealmObject {
   DocumentsRefMaster(
@@ -124,8 +125,7 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       RealmObjectBase.set(this, 'personaType', value);
 
   @override
-  bool? get autoPdd =>
-      RealmObjectBase.get<bool>(this, 'autoPdd') as bool?;
+  bool? get autoPdd => RealmObjectBase.get<bool>(this, 'autoPdd') as bool?;
   @override
   set autoPdd(bool? value) => RealmObjectBase.set(this, 'autoPdd', value);
 
@@ -158,13 +158,68 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       RealmObjectBase.getChanges<DocumentsRefMaster>(this);
 
   @override
+  Stream<RealmObjectChanges<DocumentsRefMaster>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<DocumentsRefMaster>(this, keyPaths);
+
+  @override
   DocumentsRefMaster freeze() =>
       RealmObjectBase.freezeObject<DocumentsRefMaster>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'referenceId': referenceId.toEJson(),
+      'category': category.toEJson(),
+      'subCategory': subCategory.toEJson(),
+      'eligibleForDeferral': eligibleForDeferral.toEJson(),
+      'autoDeferral': autoDeferral.toEJson(),
+      'dmsFolderCategory': dmsFolderCategory.toEJson(),
+      'displayOnDocUploadScreen': displayOnDocUploadScreen.toEJson(),
+      'applicationStage': applicationStage.toEJson(),
+      'customerStage': customerStage.toEJson(),
+      'systemGenerated': systemGenerated.toEJson(),
+      'personaType': personaType.toEJson(),
+      'autoPdd': autoPdd.toEJson(),
+      'source': source.toEJson(),
+      'osv': osv.toEJson(),
+      'osvFinalStage': osvFinalStage.toEJson(),
+      'verticalContractType': verticalContractType.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(DocumentsRefMaster value) => value.toEJson();
+  static DocumentsRefMaster _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'referenceId': EJsonValue referenceId,
+      } =>
+        DocumentsRefMaster(
+          fromEJson(ejson['referenceId']),
+          category: fromEJson(ejson['category']),
+          subCategory: fromEJson(ejson['subCategory']),
+          eligibleForDeferral: fromEJson(ejson['eligibleForDeferral']),
+          autoDeferral: fromEJson(ejson['autoDeferral']),
+          dmsFolderCategory: fromEJson(ejson['dmsFolderCategory']),
+          displayOnDocUploadScreen:
+              fromEJson(ejson['displayOnDocUploadScreen']),
+          applicationStage: fromEJson(ejson['applicationStage']),
+          customerStage: fromEJson(ejson['customerStage']),
+          systemGenerated: fromEJson(ejson['systemGenerated']),
+          personaType: fromEJson(ejson['personaType']),
+          autoPdd: fromEJson(ejson['autoPdd']),
+          source: fromEJson(ejson['source']),
+          osv: fromEJson(ejson['osv']),
+          osvFinalStage: fromEJson(ejson['osvFinalStage']),
+          verticalContractType: fromEJson(ejson['verticalContractType']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(DocumentsRefMaster._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, DocumentsRefMaster, 'DocumentsRefMaster', [
       SchemaProperty('referenceId', RealmPropertyType.string,
@@ -174,7 +229,8 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       SchemaProperty('eligibleForDeferral', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('autoDeferral', RealmPropertyType.bool, optional: true),
-      SchemaProperty('dmsFolderCategory', RealmPropertyType.string, optional: true),
+      SchemaProperty('dmsFolderCategory', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('applicationStage', RealmPropertyType.string,
@@ -189,5 +245,8 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       SchemaProperty('verticalContractType', RealmPropertyType.string,
           optional: true),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

@@ -14,12 +14,14 @@ class AssetMasterDB extends _AssetMasterDB
     String? name,
     double? cost,
     String? vertical,
+    String? assetRegistrable,
     bool? isActive,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'cost', cost);
     RealmObjectBase.set(this, 'vertical', vertical);
+    RealmObjectBase.set(this, 'assetRegistrable', assetRegistrable);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -47,6 +49,13 @@ class AssetMasterDB extends _AssetMasterDB
   set vertical(String? value) => RealmObjectBase.set(this, 'vertical', value);
 
   @override
+  String? get assetRegistrable =>
+      RealmObjectBase.get<String>(this, 'assetRegistrable') as String?;
+  @override
+  set assetRegistrable(String? value) =>
+      RealmObjectBase.set(this, 'assetRegistrable', value);
+
+  @override
   bool? get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool?;
   @override
   set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
@@ -69,6 +78,7 @@ class AssetMasterDB extends _AssetMasterDB
       'name': name.toEJson(),
       'cost': cost.toEJson(),
       'vertical': vertical.toEJson(),
+      'assetRegistrable': assetRegistrable.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -85,6 +95,7 @@ class AssetMasterDB extends _AssetMasterDB
           name: fromEJson(ejson['name']),
           cost: fromEJson(ejson['cost']),
           vertical: fromEJson(ejson['vertical']),
+          assetRegistrable: fromEJson(ejson['assetRegistrable']),
           isActive: fromEJson(ejson['isActive']),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -101,6 +112,8 @@ class AssetMasterDB extends _AssetMasterDB
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('cost', RealmPropertyType.double, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
+      SchemaProperty('assetRegistrable', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
     ]);
   }();

@@ -6,6 +6,7 @@ part of 'deviation_reason_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class DeviationReasonMasterDB extends _DeviationReasonMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DeviationReasonMasterDB(
@@ -49,13 +50,43 @@ class DeviationReasonMasterDB extends _DeviationReasonMasterDB
       RealmObjectBase.getChanges<DeviationReasonMasterDB>(this);
 
   @override
+  Stream<RealmObjectChanges<DeviationReasonMasterDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<DeviationReasonMasterDB>(this, keyPaths);
+
+  @override
   DeviationReasonMasterDB freeze() =>
       RealmObjectBase.freezeObject<DeviationReasonMasterDB>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'id': id.toEJson(),
+      'code': code.toEJson(),
+      'deviationDescription': deviationDescription.toEJson(),
+      'isActive': isActive.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(DeviationReasonMasterDB value) => value.toEJson();
+  static DeviationReasonMasterDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'id': EJsonValue id,
+      } =>
+        DeviationReasonMasterDB(
+          fromEJson(ejson['id']),
+          code: fromEJson(ejson['code']),
+          deviationDescription: fromEJson(ejson['deviationDescription']),
+          isActive: fromEJson(ejson['isActive']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(DeviationReasonMasterDB._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, DeviationReasonMasterDB,
         'DeviationReasonMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
@@ -65,5 +96,8 @@ class DeviationReasonMasterDB extends _DeviationReasonMasterDB
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

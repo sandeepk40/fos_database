@@ -723,6 +723,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String customerId,
     bool isActive,
     String customerType,
+    bool isRepayer,
+    int age,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -733,6 +735,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(this, 'isRepayer', isRepayer);
+    RealmObjectBase.set(this, 'age', age);
   }
 
   SecondaryApplicantsDB._();
@@ -796,6 +800,16 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
+  bool get isRepayer => RealmObjectBase.get<bool>(this, 'isRepayer') as bool;
+  @override
+  set isRepayer(bool value) => RealmObjectBase.set(this, 'isRepayer', value);
+
+  @override
+  int get age => RealmObjectBase.get<int>(this, 'age') as int;
+  @override
+  set age(int value) => RealmObjectBase.set(this, 'age', value);
+
+  @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
       RealmObjectBase.getChanges<SecondaryApplicantsDB>(this);
 
@@ -819,6 +833,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       'customerId': customerId.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
+      'isRepayer': isRepayer.toEJson(),
+      'age': age.toEJson(),
     };
   }
 
@@ -836,6 +852,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
         'customerId': EJsonValue customerId,
         'isActive': EJsonValue isActive,
         'customerType': EJsonValue customerType,
+        'isRepayer': EJsonValue isRepayer,
+        'age': EJsonValue age,
       } =>
         SecondaryApplicantsDB(
           fromEJson(uniqueId),
@@ -847,6 +865,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
           fromEJson(customerId),
           fromEJson(isActive),
           fromEJson(customerType),
+          fromEJson(isRepayer),
+          fromEJson(age),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -866,6 +886,8 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('customerId', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
+      SchemaProperty('isRepayer', RealmPropertyType.bool),
+      SchemaProperty('age', RealmPropertyType.int),
     ]);
   }();
 
@@ -1364,11 +1386,13 @@ class InsurerDataDB extends _InsurerDataDB
     String? name,
     String? gender,
     String? dob,
+    int? age,
     String? relationship,
   }) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'gender', gender);
     RealmObjectBase.set(this, 'dob', dob);
+    RealmObjectBase.set(this, 'age', age);
     RealmObjectBase.set(this, 'relationship', relationship);
   }
 
@@ -1388,6 +1412,11 @@ class InsurerDataDB extends _InsurerDataDB
   String? get dob => RealmObjectBase.get<String>(this, 'dob') as String?;
   @override
   set dob(String? value) => RealmObjectBase.set(this, 'dob', value);
+
+  @override
+  int? get age => RealmObjectBase.get<int>(this, 'age') as int?;
+  @override
+  set age(int? value) => RealmObjectBase.set(this, 'age', value);
 
   @override
   String? get relationship =>
@@ -1426,6 +1455,7 @@ class InsurerDataDB extends _InsurerDataDB
       'name': name.toEJson(),
       'gender': gender.toEJson(),
       'dob': dob.toEJson(),
+      'age': age.toEJson(),
       'relationship': relationship.toEJson(),
     };
   }
@@ -1437,6 +1467,7 @@ class InsurerDataDB extends _InsurerDataDB
       name: fromEJson(ejson['name']),
       gender: fromEJson(ejson['gender']),
       dob: fromEJson(ejson['dob']),
+      age: fromEJson(ejson['age']),
       relationship: fromEJson(ejson['relationship']),
     );
   }
@@ -1449,6 +1480,7 @@ class InsurerDataDB extends _InsurerDataDB
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('gender', RealmPropertyType.string, optional: true),
       SchemaProperty('dob', RealmPropertyType.string, optional: true),
+      SchemaProperty('age', RealmPropertyType.int, optional: true),
       SchemaProperty('relationship', RealmPropertyType.string, optional: true),
       SchemaProperty('linkedOfferDataDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'primaryInsurer',
@@ -3384,6 +3416,7 @@ class OfferDataDB extends _OfferDataDB
     InsurerDataDB? primaryInsurer,
     CpvDB? cpv,
     double? agreementValue,
+    bool? enableInsuranceAddOn,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'offerId', offerId);
@@ -3424,6 +3457,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'cpv', cpv);
     RealmObjectBase.set(this, 'agreementValue', agreementValue);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
   }
 
   OfferDataDB._();
@@ -3645,6 +3679,13 @@ class OfferDataDB extends _OfferDataDB
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  bool? get enableInsuranceAddOn =>
+      RealmObjectBase.get<bool>(this, 'enableInsuranceAddOn') as bool?;
+  @override
+  set enableInsuranceAddOn(bool? value) =>
+      RealmObjectBase.set(this, 'enableInsuranceAddOn', value);
+
+  @override
   RealmResults<LeadOfferCardsDB> get linkedOfferCardsDB {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -3706,6 +3747,7 @@ class OfferDataDB extends _OfferDataDB
       'cpv': cpv.toEJson(),
       'agreementValue': agreementValue.toEJson(),
       'isActive': isActive.toEJson(),
+      'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
     };
   }
 
@@ -3772,6 +3814,7 @@ class OfferDataDB extends _OfferDataDB
           primaryInsurer: fromEJson(ejson['primaryInsurer']),
           cpv: fromEJson(ejson['cpv']),
           agreementValue: fromEJson(ejson['agreementValue']),
+          enableInsuranceAddOn: fromEJson(ejson['enableInsuranceAddOn']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -3827,6 +3870,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('agreementValue', RealmPropertyType.double,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
           collectionType: RealmCollectionType.list,
@@ -4160,13 +4205,15 @@ class BreStatusDB extends _BreStatusDB
     String title,
     String subTitle,
     String status,
-    int breNumber,
-  ) {
+    int breNumber, {
+    String? breStage,
+  }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'breNumber', breNumber);
+    RealmObjectBase.set(this, 'breStage', breStage);
   }
 
   BreStatusDB._();
@@ -4196,6 +4243,12 @@ class BreStatusDB extends _BreStatusDB
   int get breNumber => RealmObjectBase.get<int>(this, 'breNumber') as int;
   @override
   set breNumber(int value) => RealmObjectBase.set(this, 'breNumber', value);
+
+  @override
+  String? get breStage =>
+      RealmObjectBase.get<String>(this, 'breStage') as String?;
+  @override
+  set breStage(String? value) => RealmObjectBase.set(this, 'breStage', value);
 
   @override
   RealmResults<PrimaryStagesDB> get linkedStages {
@@ -4229,6 +4282,7 @@ class BreStatusDB extends _BreStatusDB
       'subTitle': subTitle.toEJson(),
       'status': status.toEJson(),
       'breNumber': breNumber.toEJson(),
+      'breStage': breStage.toEJson(),
     };
   }
 
@@ -4249,6 +4303,7 @@ class BreStatusDB extends _BreStatusDB
           fromEJson(subTitle),
           fromEJson(status),
           fromEJson(breNumber),
+          breStage: fromEJson(ejson['breStage']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -4264,6 +4319,7 @@ class BreStatusDB extends _BreStatusDB
       SchemaProperty('subTitle', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('breNumber', RealmPropertyType.int),
+      SchemaProperty('breStage', RealmPropertyType.string, optional: true),
       SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'breStatus',
           collectionType: RealmCollectionType.list,

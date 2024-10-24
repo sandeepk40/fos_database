@@ -6,6 +6,7 @@ part of 'process_selection_matrix_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   ProcessSelectionMatrixMasterDB(
@@ -66,13 +67,49 @@ class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
       RealmObjectBase.getChanges<ProcessSelectionMatrixMasterDB>(this);
 
   @override
+  Stream<RealmObjectChanges<ProcessSelectionMatrixMasterDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<ProcessSelectionMatrixMasterDB>(
+          this, keyPaths);
+
+  @override
   ProcessSelectionMatrixMasterDB freeze() =>
       RealmObjectBase.freezeObject<ProcessSelectionMatrixMasterDB>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'id': id.toEJson(),
+      'vertical': vertical.toEJson(),
+      'contractType': contractType.toEJson(),
+      'source': source.toEJson(),
+      'processType': processType.toEJson(),
+      'status': status.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(ProcessSelectionMatrixMasterDB value) =>
+      value.toEJson();
+  static ProcessSelectionMatrixMasterDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'id': EJsonValue id,
+      } =>
+        ProcessSelectionMatrixMasterDB(
+          fromEJson(ejson['id']),
+          vertical: fromEJson(ejson['vertical']),
+          contractType: fromEJson(ejson['contractType']),
+          source: fromEJson(ejson['source']),
+          processType: fromEJson(ejson['processType']),
+          status: fromEJson(ejson['status']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(ProcessSelectionMatrixMasterDB._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject,
         ProcessSelectionMatrixMasterDB, 'ProcessSelectionMatrixMasterDB', [
       SchemaProperty('id', RealmPropertyType.string,
@@ -83,5 +120,8 @@ class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
       SchemaProperty('processType', RealmPropertyType.string, optional: true),
       SchemaProperty('status', RealmPropertyType.string, optional: true),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

@@ -6,6 +6,7 @@ part of 'mitigants_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class MitigantsMasterDB extends _MitigantsMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   MitigantsMasterDB(
@@ -44,13 +45,41 @@ class MitigantsMasterDB extends _MitigantsMasterDB
       RealmObjectBase.getChanges<MitigantsMasterDB>(this);
 
   @override
+  Stream<RealmObjectChanges<MitigantsMasterDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<MitigantsMasterDB>(this, keyPaths);
+
+  @override
   MitigantsMasterDB freeze() =>
       RealmObjectBase.freezeObject<MitigantsMasterDB>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'code': code.toEJson(),
+      'name': name.toEJson(),
+      'documentType': documentType.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(MitigantsMasterDB value) => value.toEJson();
+  static MitigantsMasterDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'code': EJsonValue code,
+      } =>
+        MitigantsMasterDB(
+          fromEJson(ejson['code']),
+          name: fromEJson(ejson['name']),
+          documentType: fromEJson(ejson['documentType']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(MitigantsMasterDB._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, MitigantsMasterDB, 'MitigantsMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
@@ -60,7 +89,10 @@ class MitigantsMasterDB extends _MitigantsMasterDB
           linkTarget: 'DocumentTypeMasterDB',
           collectionType: RealmCollectionType.list),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }
 
 class DocumentTypeMasterDB extends _DocumentTypeMasterDB
@@ -86,9 +118,14 @@ class DocumentTypeMasterDB extends _DocumentTypeMasterDB
   set name(String? value) => RealmObjectBase.set(this, 'name', value);
 
   @override
-  RealmResults<MitigantsMasterDB> get linkedMitigants =>
-      RealmObjectBase.get<MitigantsMasterDB>(this, 'linkedMitigants')
-          as RealmResults<MitigantsMasterDB>;
+  RealmResults<MitigantsMasterDB> get linkedMitigants {
+    if (!isManaged) {
+      throw RealmError('Using backlinks is only possible for managed objects.');
+    }
+    return RealmObjectBase.get<MitigantsMasterDB>(this, 'linkedMitigants')
+        as RealmResults<MitigantsMasterDB>;
+  }
+
   @override
   set linkedMitigants(covariant RealmResults<MitigantsMasterDB> value) =>
       throw RealmUnsupportedSetError();
@@ -98,13 +135,39 @@ class DocumentTypeMasterDB extends _DocumentTypeMasterDB
       RealmObjectBase.getChanges<DocumentTypeMasterDB>(this);
 
   @override
+  Stream<RealmObjectChanges<DocumentTypeMasterDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<DocumentTypeMasterDB>(this, keyPaths);
+
+  @override
   DocumentTypeMasterDB freeze() =>
       RealmObjectBase.freezeObject<DocumentTypeMasterDB>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'code': code.toEJson(),
+      'name': name.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(DocumentTypeMasterDB value) => value.toEJson();
+  static DocumentTypeMasterDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'code': EJsonValue code,
+      } =>
+        DocumentTypeMasterDB(
+          fromEJson(ejson['code']),
+          name: fromEJson(ejson['name']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(DocumentTypeMasterDB._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, DocumentTypeMasterDB, 'DocumentTypeMasterDB', [
       SchemaProperty('code', RealmPropertyType.string,
@@ -115,5 +178,8 @@ class DocumentTypeMasterDB extends _DocumentTypeMasterDB
           collectionType: RealmCollectionType.list,
           linkTarget: 'MitigantsMasterDB'),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

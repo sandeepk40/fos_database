@@ -6,6 +6,7 @@ part of 'document_category_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class DocumentsCategoryMaster extends _DocumentsCategoryMaster
     with RealmEntity, RealmObjectBase, RealmObject {
   DocumentsCategoryMaster({
@@ -121,7 +122,8 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
   set sot(String? value) => RealmObjectBase.set(this, 'sot', value);
 
   @override
-  String? get coappPV => RealmObjectBase.get<String>(this, 'coappPV') as String?;
+  String? get coappPV =>
+      RealmObjectBase.get<String>(this, 'coappPV') as String?;
   @override
   set coappPV(String? value) => RealmObjectBase.set(this, 'coappPV', value);
 
@@ -132,7 +134,8 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
   set coappFES(String? value) => RealmObjectBase.set(this, 'coappFES', value);
 
   @override
-  String? get coappPOCL => RealmObjectBase.get<String>(this, 'coappPOCL') as String?;
+  String? get coappPOCL =>
+      RealmObjectBase.get<String>(this, 'coappPOCL') as String?;
   @override
   set coappPOCL(String? value) => RealmObjectBase.set(this, 'coappPOCL', value);
 
@@ -143,39 +146,101 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
   set coappSOT(String? value) => RealmObjectBase.set(this, 'coappSOT', value);
 
   @override
-  String? get guarantorPV => RealmObjectBase.get<String>(this, 'guarantorPV') as String?;
+  String? get guarantorPV =>
+      RealmObjectBase.get<String>(this, 'guarantorPV') as String?;
   @override
-  set guarantorPV(String? value) => RealmObjectBase.set(this, 'guarantorPV', value);
+  set guarantorPV(String? value) =>
+      RealmObjectBase.set(this, 'guarantorPV', value);
 
   @override
   String? get guarantorFES =>
       RealmObjectBase.get<String>(this, 'guarantorFES') as String?;
   @override
-  set guarantorFES(String? value) => RealmObjectBase.set(this, 'guarantorFES', value);
+  set guarantorFES(String? value) =>
+      RealmObjectBase.set(this, 'guarantorFES', value);
 
   @override
-  String? get guarantorPOCL => RealmObjectBase.get<String>(this, 'guarantorPOCL') as String?;
+  String? get guarantorPOCL =>
+      RealmObjectBase.get<String>(this, 'guarantorPOCL') as String?;
   @override
-  set guarantorPOCL(String? value) => RealmObjectBase.set(this, 'guarantorPOCL', value);
+  set guarantorPOCL(String? value) =>
+      RealmObjectBase.set(this, 'guarantorPOCL', value);
 
   @override
   String? get guarantorSOT =>
       RealmObjectBase.get<String>(this, 'guarantorSOT') as String?;
   @override
-  set guarantorSOT(String? value) => RealmObjectBase.set(this, 'guarantorSOT', value);
+  set guarantorSOT(String? value) =>
+      RealmObjectBase.set(this, 'guarantorSOT', value);
 
   @override
   Stream<RealmObjectChanges<DocumentsCategoryMaster>> get changes =>
       RealmObjectBase.getChanges<DocumentsCategoryMaster>(this);
 
   @override
+  Stream<RealmObjectChanges<DocumentsCategoryMaster>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<DocumentsCategoryMaster>(this, keyPaths);
+
+  @override
   DocumentsCategoryMaster freeze() =>
       RealmObjectBase.freezeObject<DocumentsCategoryMaster>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'documentReferenceId': documentReferenceId.toEJson(),
+      'pv': pv.toEJson(),
+      'fesNew': fesNew.toEJson(),
+      'fesSP': fesSP.toEJson(),
+      'fesEr': fesEr.toEJson(),
+      'fesItbt': fesItbt.toEJson(),
+      'fesItrf': fesItrf.toEJson(),
+      'poclSp': poclSp.toEJson(),
+      'poclEr': poclEr.toEJson(),
+      'poclItbt': poclItbt.toEJson(),
+      'poclItrf': poclItrf.toEJson(),
+      'sot': sot.toEJson(),
+      'coappPV': coappPV.toEJson(),
+      'coappFES': coappFES.toEJson(),
+      'coappPOCL': coappPOCL.toEJson(),
+      'coappSOT': coappSOT.toEJson(),
+      'guarantorPV': guarantorPV.toEJson(),
+      'guarantorFES': guarantorFES.toEJson(),
+      'guarantorPOCL': guarantorPOCL.toEJson(),
+      'guarantorSOT': guarantorSOT.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(DocumentsCategoryMaster value) => value.toEJson();
+  static DocumentsCategoryMaster _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return DocumentsCategoryMaster(
+      documentReferenceId: fromEJson(ejson['documentReferenceId']),
+      pv: fromEJson(ejson['pv']),
+      fesNew: fromEJson(ejson['fesNew']),
+      fesSP: fromEJson(ejson['fesSP']),
+      fesEr: fromEJson(ejson['fesEr']),
+      fesItbt: fromEJson(ejson['fesItbt']),
+      fesItrf: fromEJson(ejson['fesItrf']),
+      poclSp: fromEJson(ejson['poclSp']),
+      poclEr: fromEJson(ejson['poclEr']),
+      poclItbt: fromEJson(ejson['poclItbt']),
+      poclItrf: fromEJson(ejson['poclItrf']),
+      sot: fromEJson(ejson['sot']),
+      coappPV: fromEJson(ejson['coappPV']),
+      coappFES: fromEJson(ejson['coappFES']),
+      coappPOCL: fromEJson(ejson['coappPOCL']),
+      coappSOT: fromEJson(ejson['coappSOT']),
+      guarantorPV: fromEJson(ejson['guarantorPV']),
+      guarantorFES: fromEJson(ejson['guarantorFES']),
+      guarantorPOCL: fromEJson(ejson['guarantorPOCL']),
+      guarantorSOT: fromEJson(ejson['guarantorSOT']),
+    );
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(DocumentsCategoryMaster._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, DocumentsCategoryMaster,
         'DocumentsCategoryMaster', [
       SchemaProperty('documentReferenceId', RealmPropertyType.string,
@@ -199,6 +264,9 @@ class DocumentsCategoryMaster extends _DocumentsCategoryMaster
       SchemaProperty('guarantorFES', RealmPropertyType.string, optional: true),
       SchemaProperty('guarantorPOCL', RealmPropertyType.string, optional: true),
       SchemaProperty('guarantorSOT', RealmPropertyType.string, optional: true),
-        ]);
-  }
+    ]);
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

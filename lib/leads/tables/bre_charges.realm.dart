@@ -6,6 +6,7 @@ part of 'bre_charges.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class BREChargesDB extends _BREChargesDB
     with RealmEntity, RealmObjectBase, RealmObject {
   BREChargesDB(
@@ -36,16 +37,46 @@ class BREChargesDB extends _BREChargesDB
       RealmObjectBase.getChanges<BREChargesDB>(this);
 
   @override
+  Stream<RealmObjectChanges<BREChargesDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<BREChargesDB>(this, keyPaths);
+
+  @override
   BREChargesDB freeze() => RealmObjectBase.freezeObject<BREChargesDB>(this);
 
-  static SchemaObject get schema => _schema ??= _initSchema();
-  static SchemaObject? _schema;
-  static SchemaObject _initSchema() {
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'chargeName': chargeName.toEJson(),
+      'chargeId': chargeId.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(BREChargesDB value) => value.toEJson();
+  static BREChargesDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'chargeName': EJsonValue chargeName,
+        'chargeId': EJsonValue chargeId,
+      } =>
+        BREChargesDB(
+          fromEJson(chargeName),
+          fromEJson(chargeId),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
     RealmObjectBase.registerFactory(BREChargesDB._);
+    register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, BREChargesDB, 'BREChargesDB', [
       SchemaProperty('chargeName', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('chargeId', RealmPropertyType.string),
     ]);
-  }
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }

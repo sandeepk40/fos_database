@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "deviation_reason_master.g.dart";
+part "deviation_reason_master.realm.dart";
 
 @RealmModel()
 class _DeviationReasonMasterDB {
@@ -10,4 +10,3 @@ class _DeviationReasonMasterDB {
   late String? deviationDescription;
   late bool? isActive;
 }
-

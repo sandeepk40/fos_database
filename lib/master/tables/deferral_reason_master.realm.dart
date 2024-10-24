@@ -98,10 +98,12 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
     String? id, {
     String? code,
     String? deferralDescription,
+    bool? isActive,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'deferralDescription', deferralDescription);
+    RealmObjectBase.set(this, 'isActive', isActive);
   }
 
   DeferralReasonMasterDB1._();
@@ -124,6 +126,11 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
       RealmObjectBase.set(this, 'deferralDescription', value);
 
   @override
+  bool? get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool?;
+  @override
+  set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
   Stream<RealmObjectChanges<DeferralReasonMasterDB1>> get changes =>
       RealmObjectBase.getChanges<DeferralReasonMasterDB1>(this);
 
@@ -141,6 +148,7 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
       'id': id.toEJson(),
       'code': code.toEJson(),
       'deferralDescription': deferralDescription.toEJson(),
+      'isActive': isActive.toEJson(),
     };
   }
 
@@ -155,6 +163,7 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
           fromEJson(ejson['id']),
           code: fromEJson(ejson['code']),
           deferralDescription: fromEJson(ejson['deferralDescription']),
+          isActive: fromEJson(ejson['isActive']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -170,6 +179,7 @@ class DeferralReasonMasterDB1 extends _DeferralReasonMasterDB1
       SchemaProperty('code', RealmPropertyType.string, optional: true),
       SchemaProperty('deferralDescription', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
     ]);
   }();
 
