@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "change_request_offer.g.dart";
+part "change_request_offer.realm.dart";
 
 @RealmModel()
 class _ChangeRequestOfferDB {

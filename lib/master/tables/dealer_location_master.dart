@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "dealer_location_master.g.dart";
+part "dealer_location_master.realm.dart";
 
 @RealmModel()
 class _DealerMasterDB {
@@ -20,4 +20,5 @@ class _DealerLocationMasterDB {
   String? modelCode;
   int? salesmanCappingAmt;
   String? dealerCappingPercentage;
+  String? salesmanPayoutType;
 }

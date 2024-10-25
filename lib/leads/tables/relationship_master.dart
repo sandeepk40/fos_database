@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "relationship_master.g.dart";
+part "relationship_master.realm.dart";
 
 @RealmModel()
 class _RelationshipMasterDB {

@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "user_profile_db.g.dart";
+part "user_profile_db.realm.dart";
 
 @RealmModel()
 class _UserProfileDB {

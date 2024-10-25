@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "city_district_state_master.g.dart";
+part "city_district_state_master.realm.dart";
 
 @RealmModel()
 class _CityDistrictStateMasterDB {

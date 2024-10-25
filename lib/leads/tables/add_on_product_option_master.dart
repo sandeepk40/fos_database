@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "add_on_product_option_master.g.dart";
+part "add_on_product_option_master.realm.dart";
 
 @RealmModel()
 class _AddOnProductOptionMasterDB {
