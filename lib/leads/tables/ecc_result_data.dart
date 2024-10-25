@@ -43,7 +43,8 @@ class _ECCCustomerDetailDB {
 
 @RealmModel()
 class _ECCCustomerAddressesDB {
-  String? pincode;
+  late bool isActive;
+  String? pinCode;
   String? addressType;
   String? townOrCityOrVillage;
   String? taluka;

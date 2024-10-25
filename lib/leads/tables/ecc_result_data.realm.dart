@@ -464,15 +464,17 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
 
 class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  ECCCustomerAddressesDB({
-    String? pincode,
+  ECCCustomerAddressesDB(
+    bool isActive, {
+    String? pinCode,
     String? addressType,
     String? townOrCityOrVillage,
     String? taluka,
     String? district,
     String? state,
   }) {
-    RealmObjectBase.set(this, 'pincode', pincode);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'pinCode', pinCode);
     RealmObjectBase.set(this, 'addressType', addressType);
     RealmObjectBase.set(this, 'townOrCityOrVillage', townOrCityOrVillage);
     RealmObjectBase.set(this, 'taluka', taluka);
@@ -483,10 +485,15 @@ class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
   ECCCustomerAddressesDB._();
 
   @override
-  String? get pincode =>
-      RealmObjectBase.get<String>(this, 'pincode') as String?;
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
-  set pincode(String? value) => RealmObjectBase.set(this, 'pincode', value);
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  String? get pinCode =>
+      RealmObjectBase.get<String>(this, 'pinCode') as String?;
+  @override
+  set pinCode(String? value) => RealmObjectBase.set(this, 'pinCode', value);
 
   @override
   String? get addressType =>
@@ -533,7 +540,8 @@ class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'pincode': pincode.toEJson(),
+      'isActive': isActive.toEJson(),
+      'pinCode': pinCode.toEJson(),
       'addressType': addressType.toEJson(),
       'townOrCityOrVillage': townOrCityOrVillage.toEJson(),
       'taluka': taluka.toEJson(),
@@ -545,14 +553,21 @@ class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
   static EJsonValue _toEJson(ECCCustomerAddressesDB value) => value.toEJson();
   static ECCCustomerAddressesDB _fromEJson(EJsonValue ejson) {
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return ECCCustomerAddressesDB(
-      pincode: fromEJson(ejson['pincode']),
-      addressType: fromEJson(ejson['addressType']),
-      townOrCityOrVillage: fromEJson(ejson['townOrCityOrVillage']),
-      taluka: fromEJson(ejson['taluka']),
-      district: fromEJson(ejson['district']),
-      state: fromEJson(ejson['state']),
-    );
+    return switch (ejson) {
+      {
+        'isActive': EJsonValue isActive,
+      } =>
+        ECCCustomerAddressesDB(
+          fromEJson(isActive),
+          pinCode: fromEJson(ejson['pinCode']),
+          addressType: fromEJson(ejson['addressType']),
+          townOrCityOrVillage: fromEJson(ejson['townOrCityOrVillage']),
+          taluka: fromEJson(ejson['taluka']),
+          district: fromEJson(ejson['district']),
+          state: fromEJson(ejson['state']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
   }
 
   static final schema = () {
@@ -560,7 +575,8 @@ class ECCCustomerAddressesDB extends _ECCCustomerAddressesDB
     register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, ECCCustomerAddressesDB,
         'ECCCustomerAddressesDB', [
-      SchemaProperty('pincode', RealmPropertyType.string, optional: true),
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('pinCode', RealmPropertyType.string, optional: true),
       SchemaProperty('addressType', RealmPropertyType.string, optional: true),
       SchemaProperty('townOrCityOrVillage', RealmPropertyType.string,
           optional: true),

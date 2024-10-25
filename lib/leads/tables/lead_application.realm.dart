@@ -3383,7 +3383,7 @@ class LeadOfferCardsDB extends _LeadOfferCardsDB
 class OfferDataDB extends _OfferDataDB
     with RealmEntity, RealmObjectBase, RealmObject {
   OfferDataDB(
-    ObjectId id,
+    bool isActive,
     String offerId,
     double amountSanctioned,
     double availUpto,
@@ -3394,7 +3394,7 @@ class OfferDataDB extends _OfferDataDB
     String assetCode,
     double processingFee,
     double serviceCharges,
-    double documentCharges,
+    ObjectId id,
     String emiDueDate,
     bool cpvWaiver,
     bool uwApprovalStatus,
@@ -3403,7 +3403,7 @@ class OfferDataDB extends _OfferDataDB
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
-    bool isActive, {
+    double documentCharges, {
     double? emiAmount,
     double? stampDutyCharges,
     double? sanctionAmountMaxCap,
