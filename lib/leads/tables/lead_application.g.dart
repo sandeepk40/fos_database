@@ -2375,8 +2375,9 @@ class OfferDataDB extends _OfferDataDB
     double availUpto,
     double rate,
     int tenure,
-    double maximumTenure,
+    int maximumTenure,
     int noOfCoApplicants,
+    int maxNoOfCoApplicants,
     double ltv,
     double instalment,
     String assetCode,
@@ -2414,6 +2415,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'tenure', tenure);
     RealmObjectBase.set(this, 'maximumTenure', maximumTenure);
     RealmObjectBase.set(this, 'noOfCoApplicants', noOfCoApplicants);
+    RealmObjectBase.set(this, 'maxNoOfCoApplicants', maxNoOfCoApplicants);
     RealmObjectBase.set(this, 'ltv', ltv);
     RealmObjectBase.set(this, 'instalment', instalment);
     RealmObjectBase.set(this, 'emiAmount', emiAmount);
@@ -2486,14 +2488,19 @@ class OfferDataDB extends _OfferDataDB
   set tenure(int value) => RealmObjectBase.set(this, 'tenure', value);
 
   @override
-  double get maximumTenure => RealmObjectBase.get<double>(this, 'maximumTenure') as double;
+  int get maximumTenure => RealmObjectBase.get<int>(this, 'maximumTenure') as int;
   @override
-  set maximumTenure(double value) => RealmObjectBase.set(this, 'maximumTenure', value);
+  set maximumTenure(int value) => RealmObjectBase.set(this, 'maximumTenure', value);
 
   @override
   int get noOfCoApplicants => RealmObjectBase.get<int>(this, 'noOfCoApplicants') as int;
   @override
   set noOfCoApplicants(int value) => RealmObjectBase.set(this, 'noOfCoApplicants', value);
+
+  @override
+  int get maxNoOfCoApplicants => RealmObjectBase.get<int>(this, 'maxNoOfCoApplicants') as int;
+  @override
+  set maxNoOfCoApplicants(int value) => RealmObjectBase.set(this, 'maxNoOfCoApplicants', value);
 
   @override
   double get ltv => RealmObjectBase.get<double>(this, 'ltv') as double;
@@ -2714,6 +2721,7 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('tenure', RealmPropertyType.int),
       SchemaProperty('maximumTenure', RealmPropertyType.double),
       SchemaProperty('noOfCoApplicants', RealmPropertyType.int),
+      SchemaProperty('maxNoOfCoApplicants', RealmPropertyType.int),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
       SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),
