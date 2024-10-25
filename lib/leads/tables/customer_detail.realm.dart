@@ -329,6 +329,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     String geoLocation = "",
     int locationFailureRetryCount = 0,
     int locateOnMapRetryCount = 0,
+    bool isAddressSameAsPrimary = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<CustomerAddressesDB>({
@@ -350,6 +351,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
         'geoLocation': "",
         'locationFailureRetryCount': 0,
         'locateOnMapRetryCount': 0,
+        'isAddressSameAsPrimary': false,
       });
     }
     RealmObjectBase.set(this, 'addressType', addressType);
@@ -374,6 +376,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     RealmObjectBase.set(
         this, 'locationFailureRetryCount', locationFailureRetryCount);
     RealmObjectBase.set(this, 'locateOnMapRetryCount', locateOnMapRetryCount);
+    RealmObjectBase.set(this, 'isAddressSameAsPrimary', isAddressSameAsPrimary);
   }
 
   CustomerAddressesDB._();
@@ -500,6 +503,13 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       RealmObjectBase.set(this, 'locateOnMapRetryCount', value);
 
   @override
+  bool get isAddressSameAsPrimary =>
+      RealmObjectBase.get<bool>(this, 'isAddressSameAsPrimary') as bool;
+  @override
+  set isAddressSameAsPrimary(bool value) =>
+      RealmObjectBase.set(this, 'isAddressSameAsPrimary', value);
+
+  @override
   Stream<RealmObjectChanges<CustomerAddressesDB>> get changes =>
       RealmObjectBase.getChanges<CustomerAddressesDB>(this);
 
@@ -533,6 +543,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       'isActive': isActive.toEJson(),
       'locationFailureRetryCount': locationFailureRetryCount.toEJson(),
       'locateOnMapRetryCount': locateOnMapRetryCount.toEJson(),
+      'isAddressSameAsPrimary': isAddressSameAsPrimary.toEJson(),
     };
   }
 
@@ -570,6 +581,8 @@ class CustomerAddressesDB extends _CustomerAddressesDB
               fromEJson(ejson['locationFailureRetryCount'], defaultValue: 0),
           locateOnMapRetryCount:
               fromEJson(ejson['locateOnMapRetryCount'], defaultValue: 0),
+          isAddressSameAsPrimary:
+              fromEJson(ejson['isAddressSameAsPrimary'], defaultValue: false),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -599,6 +612,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('locationFailureRetryCount', RealmPropertyType.int),
       SchemaProperty('locateOnMapRetryCount', RealmPropertyType.int),
+      SchemaProperty('isAddressSameAsPrimary', RealmPropertyType.bool),
     ]);
   }();
 
