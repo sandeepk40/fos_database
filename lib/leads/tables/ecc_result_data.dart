@@ -1,4 +1,3 @@
-
 import "package:realm/realm.dart";
 
 part "ecc_result_data.g.dart";
@@ -9,7 +8,7 @@ class _ECCResultDataDB {
   String? leadId;
   String? contractType;
   String? searchParameterType;
-  List<_ECCCustomerDetailDB>? eccCustomerDetails;
+  late List<_ECCCustomerDetailDB> eccCustomerDetails;
   String? searchParameterValue;
   String? persona;
 }
@@ -39,12 +38,13 @@ class _ECCCustomerDetailDB {
   String? beneficiaryName;
   String? bankAccount;
   String? eccSelectedAs;
-  List<_ECCCustomerAddressesDB>? customerAddresses;
+  late List<_ECCCustomerAddressesDB> customerAddresses;
 }
 
 @RealmModel()
 class _ECCCustomerAddressesDB {
-  String? pincode;
+  late bool isActive;
+  String? pinCode;
   String? addressType;
   String? townOrCityOrVillage;
   String? taluka;
