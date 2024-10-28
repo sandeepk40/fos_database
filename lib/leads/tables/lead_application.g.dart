@@ -2394,7 +2394,7 @@ class OfferDataDB extends _OfferDataDB
     bool needsUnderwriterApproval,
     double documentCharges,
     String customerAir,
-
+    bool enableValuationInsuranceNudge,
       {
     CpvDB? cpv,
     double? emiAmount,
@@ -2454,6 +2454,8 @@ class OfferDataDB extends _OfferDataDB
         RealmList<PersonaDeviationsDB>(offerDeviations));
     RealmObjectBase.set<RealmList<ConditionsDB>>(
         this, 'offerConditions', RealmList<ConditionsDB>(offerConditions));
+    RealmObjectBase.set(
+        this, 'enableValuationInsuranceNudge', enableValuationInsuranceNudge);
   }
 
   OfferDataDB._();
@@ -2710,6 +2712,13 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'stampDutyCharges', value);
 
   @override
+  bool get enableValuationInsuranceNudge =>
+      RealmObjectBase.get<bool>(this, 'enableValuationInsuranceNudge') as bool;
+  @override
+  set enableValuationInsuranceNudge(bool value) =>
+      RealmObjectBase.set(this, 'enableValuationInsuranceNudge', value);
+
+  @override
   RealmResults<LeadOfferCardsDB> get linkedOfferCardsDB =>
       RealmObjectBase.get<LeadOfferCardsDB>(this, 'linkedOfferCardsDB')
           as RealmResults<LeadOfferCardsDB>;
@@ -2764,6 +2773,7 @@ class OfferDataDB extends _OfferDataDB
           optional: true),
       SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,
           optional: true),
+      SchemaProperty('enableValuationInsuranceNudge', RealmPropertyType.bool),
       SchemaProperty('isInvalidOffer', RealmPropertyType.bool, optional: true),
       SchemaProperty('isSelected', RealmPropertyType.bool, optional: true),
       SchemaProperty('cpvStatusOutcomes', RealmPropertyType.object,
