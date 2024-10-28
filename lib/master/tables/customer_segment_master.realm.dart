@@ -138,13 +138,15 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
 class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CustomerSubSegmentMasterDB(
-    String? code, {
+    String? subSegUniqueCode, {
+    String? code,
     String? name,
     bool? isPV,
     bool? isFES,
     bool? isPOCL,
     bool? isSOT,
   }) {
+    RealmObjectBase.set(this, 'subSegUniqueCode', subSegUniqueCode);
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'isPV', isPV);
@@ -154,6 +156,13 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
   }
 
   CustomerSubSegmentMasterDB._();
+
+  @override
+  String? get subSegUniqueCode =>
+      RealmObjectBase.get<String>(this, 'subSegUniqueCode') as String?;
+  @override
+  set subSegUniqueCode(String? value) =>
+      RealmObjectBase.set(this, 'subSegUniqueCode', value);
 
   @override
   String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
@@ -214,6 +223,7 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
 
   EJsonValue toEJson() {
     return <String, dynamic>{
+      'subSegUniqueCode': subSegUniqueCode.toEJson(),
       'code': code.toEJson(),
       'name': name.toEJson(),
       'isPV': isPV.toEJson(),
@@ -229,10 +239,11 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'code': EJsonValue code,
+        'subSegUniqueCode': EJsonValue subSegUniqueCode,
       } =>
         CustomerSubSegmentMasterDB(
-          fromEJson(ejson['code']),
+          fromEJson(ejson['subSegUniqueCode']),
+          code: fromEJson(ejson['code']),
           name: fromEJson(ejson['name']),
           isPV: fromEJson(ejson['isPV']),
           isFES: fromEJson(ejson['isFES']),
@@ -248,8 +259,9 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
     register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject,
         CustomerSubSegmentMasterDB, 'CustomerSubSegmentMasterDB', [
-      SchemaProperty('code', RealmPropertyType.string,
+      SchemaProperty('subSegUniqueCode', RealmPropertyType.string,
           optional: true, primaryKey: true),
+      SchemaProperty('code', RealmPropertyType.string, optional: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('isPV', RealmPropertyType.bool, optional: true),
       SchemaProperty('isFES', RealmPropertyType.bool, optional: true),

@@ -3408,6 +3408,7 @@ class OfferDataDB extends _OfferDataDB
     double? stampDutyCharges,
     double? sanctionAmountMaxCap,
     double? sanctionAmountMinCap,
+    double? totalExposureValue,
     bool? isInvalidOffer,
     bool? isSelected,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
@@ -3445,6 +3446,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
     RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
     RealmObjectBase.set(this, 'sanctionAmountMinCap', sanctionAmountMinCap);
+    RealmObjectBase.set(this, 'totalExposureValue', totalExposureValue);
     RealmObjectBase.set(this, 'isInvalidOffer', isInvalidOffer);
     RealmObjectBase.set(this, 'isSelected', isSelected);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
@@ -3617,6 +3619,13 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'sanctionAmountMinCap', value);
 
   @override
+  double? get totalExposureValue =>
+      RealmObjectBase.get<double>(this, 'totalExposureValue') as double?;
+  @override
+  set totalExposureValue(double? value) =>
+      RealmObjectBase.set(this, 'totalExposureValue', value);
+
+  @override
   bool? get isInvalidOffer =>
       RealmObjectBase.get<bool>(this, 'isInvalidOffer') as bool?;
   @override
@@ -3738,6 +3747,7 @@ class OfferDataDB extends _OfferDataDB
       'stampDutyCharges': stampDutyCharges.toEJson(),
       'sanctionAmountMaxCap': sanctionAmountMaxCap.toEJson(),
       'sanctionAmountMinCap': sanctionAmountMinCap.toEJson(),
+      'totalExposureValue': totalExposureValue.toEJson(),
       'isInvalidOffer': isInvalidOffer.toEJson(),
       'isSelected': isSelected.toEJson(),
       'cpvStatusOutcomes': cpvStatusOutcomes.toEJson(),
@@ -3806,6 +3816,7 @@ class OfferDataDB extends _OfferDataDB
           stampDutyCharges: fromEJson(ejson['stampDutyCharges']),
           sanctionAmountMaxCap: fromEJson(ejson['sanctionAmountMaxCap']),
           sanctionAmountMinCap: fromEJson(ejson['sanctionAmountMinCap']),
+          totalExposureValue: fromEJson(ejson['totalExposureValue']),
           isInvalidOffer: fromEJson(ejson['isInvalidOffer']),
           isSelected: fromEJson(ejson['isSelected']),
           cpvStatusOutcomes: fromEJson(ejson['cpvStatusOutcomes']),
@@ -3852,6 +3863,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
           optional: true),
       SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('totalExposureValue', RealmPropertyType.double,
           optional: true),
       SchemaProperty('isInvalidOffer', RealmPropertyType.bool, optional: true),
       SchemaProperty('isSelected', RealmPropertyType.bool, optional: true),

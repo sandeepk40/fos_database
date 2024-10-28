@@ -93,8 +93,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsCategoryMaster> getDocumentCategoryFromMaster();
 
-  List<DocumentDefferralDeviationMappingMaster>
-      getDocDefDevMappingForDocRefIdFromMaster(String docRefId);
+  List<DocumentDefferralDeviationMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
+      String docRefId, String vertical);
 
   List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster();
 
@@ -804,11 +804,14 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<DocumentDefferralDeviationMappingMaster>
-      getDocDefDevMappingForDocRefIdFromMaster(String docRefId) {
+      getDocDefDevMappingForDocRefIdFromMaster(
+          String docRefId, String vertical) {
     try {
       List<DocumentDefferralDeviationMappingMaster> docDefDev = _realm
           .all<DocumentDefferralDeviationMappingMaster>()
-          .where((element) => element.documentReferenceId == docRefId.trim())
+          .where((element) =>
+              element.documentReferenceId == docRefId.trim() &&
+              element.vertical == vertical)
           .toList();
       return docDefDev;
     } catch (e) {

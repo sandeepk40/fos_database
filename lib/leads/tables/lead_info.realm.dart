@@ -34,6 +34,7 @@ class LeadInfoDB extends _LeadInfoDB
     int? createdAt,
     int? updatedAt,
     String? contractType,
+    String? contractCode,
     String? vertical,
     String? pan,
     String? searchIndex,
@@ -66,6 +67,7 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'updatedAt', updatedAt);
     RealmObjectBase.set(this, 'contractType', contractType);
+    RealmObjectBase.set(this, 'contractCode', contractCode);
     RealmObjectBase.set(this, 'vertical', vertical);
     RealmObjectBase.set(this, 'pan', pan);
     RealmObjectBase.set(this, 'searchIndex', searchIndex);
@@ -216,6 +218,13 @@ class LeadInfoDB extends _LeadInfoDB
       RealmObjectBase.set(this, 'contractType', value);
 
   @override
+  String? get contractCode =>
+      RealmObjectBase.get<String>(this, 'contractCode') as String?;
+  @override
+  set contractCode(String? value) =>
+      RealmObjectBase.set(this, 'contractCode', value);
+
+  @override
   String? get vertical =>
       RealmObjectBase.get<String>(this, 'vertical') as String?;
   @override
@@ -273,6 +282,7 @@ class LeadInfoDB extends _LeadInfoDB
       'createdAt': createdAt.toEJson(),
       'updatedAt': updatedAt.toEJson(),
       'contractType': contractType.toEJson(),
+      'contractCode': contractCode.toEJson(),
       'vertical': vertical.toEJson(),
       'pan': pan.toEJson(),
       'searchIndex': searchIndex.toEJson(),
@@ -310,6 +320,7 @@ class LeadInfoDB extends _LeadInfoDB
           createdAt: fromEJson(ejson['createdAt']),
           updatedAt: fromEJson(ejson['updatedAt']),
           contractType: fromEJson(ejson['contractType']),
+          contractCode: fromEJson(ejson['contractCode']),
           vertical: fromEJson(ejson['vertical']),
           pan: fromEJson(ejson['pan']),
           searchIndex: fromEJson(ejson['searchIndex']),
@@ -350,6 +361,7 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('createdAt', RealmPropertyType.int, optional: true),
       SchemaProperty('updatedAt', RealmPropertyType.int, optional: true),
       SchemaProperty('contractType', RealmPropertyType.string, optional: true),
+      SchemaProperty('contractCode', RealmPropertyType.string, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('pan', RealmPropertyType.string, optional: true),
       SchemaProperty('searchIndex', RealmPropertyType.string, optional: true),

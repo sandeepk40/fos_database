@@ -374,6 +374,7 @@ class _OfferDataDB {
   late double? stampDutyCharges;
   late double? sanctionAmountMaxCap;
   late double? sanctionAmountMinCap;
+  late double? totalExposureValue;
   late bool? isInvalidOffer;
   late bool? isSelected;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;

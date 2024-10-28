@@ -36,6 +36,7 @@ class _LeadInfoDB {
   int? createdAt;
   int? updatedAt;
   String? contractType;
+  String? contractCode;
   String? vertical;
   String? pan;
   String? searchIndex;
