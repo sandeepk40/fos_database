@@ -34,9 +34,5 @@ class AssetMaster {
   Map<String, dynamic> toJson() => _$AssetMasterToJson(this);
 
   AssetMasterDB get dbObject => AssetMasterDB(code,
-      name: name,
-      cost: cost,
-      isActive: isActive,
-      vertical: vertical,
-      assetRegistrable: assetRegistrable);
+      name: name, cost: cost, isActive: isActive, vertical: vertical, assetRegistrable: assetRegistrable);
 }
