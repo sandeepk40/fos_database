@@ -92,14 +92,15 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsCategoryMaster> getDocumentCategoryFromMaster();
 
-  List<DocumentDefferralDeviationMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
-      String docRefId);
+  List<DocumentDefferralDeviationMappingMaster>
+      getDocDefDevMappingForDocRefIdFromMaster(String docRefId);
 
   List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster();
 
   List<DocumentsRefMaster> getDocumentRefFromMaster();
 
-  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(String selectedDocCategoryColumn);
+  List<DocumentsCategoryMaster> getFilterCategoryListFromMaster(
+      String selectedDocCategoryColumn);
 
   List<DocumentsRefMaster> getDocumentRefFromID(String docRefId);
 
@@ -277,6 +278,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ECCCustomerDetailDB.schema,
           ECCCustomerAddressesDB.schema,
           BREChargesDB.schema,
+          DeductionChargesDB.schema,
+          ChargesDataDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -351,9 +354,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       {required String leadId, required String applicantId}) {
     final resultsWithApplicant = _realm.query<LeadInfoDB>(
         "leadId == \$0 && applicantId == \$1", [leadId, applicantId]);
-    final resultsWithLead = _realm.query<LeadInfoDB>(
-        "leadId == \$0", [leadId]);
-    return resultsWithApplicant.isNotEmpty ? resultsWithApplicant.first : resultsWithLead.first;
+    final resultsWithLead = _realm.query<LeadInfoDB>("leadId == \$0", [leadId]);
+    return resultsWithApplicant.isNotEmpty
+        ? resultsWithApplicant.first
+        : resultsWithLead.first;
   }
 
   @override
@@ -786,9 +790,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster() {
     try {
-      List<DocumentDefferralDeviationMappingMaster> documentCategory = _realm
-          .all<DocumentDefferralDeviationMappingMaster>()
-          .toList();
+      List<DocumentDefferralDeviationMappingMaster> documentCategory =
+          _realm.all<DocumentDefferralDeviationMappingMaster>().toList();
 
       return documentCategory;
     } catch (e) {
@@ -797,13 +800,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<DocumentDefferralDeviationMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
-      String docRefId) {
+  List<DocumentDefferralDeviationMappingMaster>
+      getDocDefDevMappingForDocRefIdFromMaster(String docRefId) {
     try {
       List<DocumentDefferralDeviationMappingMaster> docDefDev = _realm
           .all<DocumentDefferralDeviationMappingMaster>()
-          .where((element) =>
-      element.documentReferenceId == docRefId.trim())
+          .where((element) => element.documentReferenceId == docRefId.trim())
           .toList();
       return docDefDev;
     } catch (e) {
@@ -814,9 +816,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   List<DocumentsCategoryMaster> getDocumentCategoryFromMaster() {
     try {
-      List<DocumentsCategoryMaster> documentCategory = _realm
-          .all<DocumentsCategoryMaster>()
-          .toList();
+      List<DocumentsCategoryMaster> documentCategory =
+          _realm.all<DocumentsCategoryMaster>().toList();
 
       return documentCategory;
     } catch (e) {
@@ -830,8 +831,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     try {
       List<DocumentsCategoryMaster> documentCategory = _realm
           .all<DocumentsCategoryMaster>()
-          .where((element) =>
-      element.documentReferenceId == docRefId.trim())
+          .where((element) => element.documentReferenceId == docRefId.trim())
           .toList();
       return documentCategory;
     } catch (e) {
@@ -872,9 +872,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       List<DocumentsRefMaster> documentRef = _realm
           .all<DocumentsRefMaster>()
           .where((element) =>
-      element.category == category.trim() &&
-          element.subCategory == subCategory.trim() &&
-          element.displayOnDocUploadScreen == true)
+              element.category == category.trim() &&
+              element.subCategory == subCategory.trim() &&
+              element.displayOnDocUploadScreen == true)
           .toList();
       return documentRef;
     } catch (e) {
@@ -915,9 +915,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   String getOthersDocumentReferenceIdFromDocumentsReferenceMaster() {
     try {
-      List<DocumentsRefMaster> documentReferenceList = _realm
-          .query<DocumentsRefMaster>("category == 'Others'")
-          .toList();
+      List<DocumentsRefMaster> documentReferenceList =
+          _realm.query<DocumentsRefMaster>("category == 'Others'").toList();
       if (documentReferenceList.isNotEmpty) {
         return documentReferenceList.first.referenceId ?? "";
       }
@@ -930,7 +929,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   String queryDocumentRefIdUsingCategoryAndSubCategory(
       String category, String subCategory) {
-     var docRefId = _realm.all<DocumentsReferenceMaster>().firstWhere(
+    var docRefId = _realm.all<DocumentsReferenceMaster>().firstWhere(
             (element) =>
                 element.category == category.trim() &&
                 element.subCategory == subCategory.trim(), orElse: () {
@@ -1114,8 +1113,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   List<DocumentsRefMaster> getDocumentRefFromID(String docRefId) {
     try {
       List<DocumentsRefMaster> documentCheckList = _realm
-          .query<DocumentsRefMaster>("referenceId == \$0", [docRefId])
-          .toList();
+          .query<DocumentsRefMaster>("referenceId == \$0", [docRefId]).toList();
 
       return documentCheckList;
     } catch (e) {

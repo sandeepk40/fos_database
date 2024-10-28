@@ -387,9 +387,7 @@ class _OfferDataDB {
   // Maintainable field
   late bool isActive;
   late bool? enableInsuranceAddOn;
-
-  @Backlink(#deductionCharges)
-  late Iterable<_DeductionChargesDB> deductionCharges;
+  late List<_DeductionChargesDB> deductionCharges;
 }
 
 @RealmModel()
@@ -657,9 +655,7 @@ class _ConditionsDB {
 class _DeductionChargesDB {
   late String accountType;
   late String closureAmount;
-
-  @Backlink(#chargesTypes)
-  late Iterable<_ChargesDataDB> charges;
+  late List<_ChargesDataDB> charges;
 }
 
 @RealmModel()
