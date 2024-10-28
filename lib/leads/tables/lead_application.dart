@@ -354,6 +354,10 @@ class _OfferDataDB {
   late double availUpto;
   late double rate;
   late int tenure;
+  late String repaymentFrequency;
+  late String creditDays;
+  late String dealerSubvention;
+  late String customerAir;
   late double ltv;
   late double instalment;
   late double? emiAmount;
@@ -372,6 +376,7 @@ class _OfferDataDB {
   late double? stampDutyCharges;
   late double? sanctionAmountMaxCap;
   late double? sanctionAmountMinCap;
+  late double? totalExposureValue;
   late bool? isInvalidOffer;
   late bool? isSelected;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
