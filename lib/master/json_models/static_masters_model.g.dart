@@ -185,6 +185,7 @@ CustomerSubSegmentModel _$CustomerSubSegmentModelFromJson(
       isFES: json['isFES'] as bool?,
       isPOCL: json['isPOCL'] as bool?,
       isSOT: json['isSOT'] as bool?,
+      segmentCode: json['segmentCode'] as String?,
     );
 
 Map<String, dynamic> _$CustomerSubSegmentModelToJson(
@@ -196,6 +197,7 @@ Map<String, dynamic> _$CustomerSubSegmentModelToJson(
       'isFES': instance.isFES,
       'isPOCL': instance.isPOCL,
       'isSOT': instance.isSOT,
+      'segmentCode': instance.segmentCode,
     };
 
 MitigantModel _$MitigantModelFromJson(Map<String, dynamic> json) =>

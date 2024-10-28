@@ -354,9 +354,13 @@ class _OfferDataDB {
   late double availUpto;
   late double rate;
   late int tenure;
-  late double maximumTenure;
+  late int maximumTenure;
   late int noOfCoApplicants;
   late int maxNoOfCoApplicants;
+  late String repaymentFrequency;
+  late String creditDays;
+  late String dealerSubvention;
+  late String customerAir;
   late double ltv;
   late double instalment;
   late double? emiAmount;
