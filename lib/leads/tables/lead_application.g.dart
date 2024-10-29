@@ -2400,6 +2400,9 @@ class OfferDataDB extends _OfferDataDB
     int tenure,
     double ltv,
     double instalment,
+    String dealerSubvention,
+    String creditDays,
+    String repaymentFrequency,
     String assetCode,
     double processingFee,
     double serviceCharges,
@@ -2412,69 +2415,79 @@ class OfferDataDB extends _OfferDataDB
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
-    double documentCharges, {
-    double? emiAmount,
-    double? stampDutyCharges,
+    double documentCharges,
+    String customerAir, {
+    CpvDB? cpv,
+    InsurerDataDB? primaryInsurer,
+    double? agreementValue,
     bool? enableInsuranceAddOn,
+    double? sanctionAmountMaxCap,
     double? sanctionAmountMinCap,
+    double? totalExposureValue,
     bool? isInvalidOffer,
     bool? isSelected,
-    InsurerDataDB? primaryInsurer,
-    CpvDB? cpv,
-    double? agreementValue,
-    double? sanctionAmountMaxCap,
+    double? emiAmount,
+    double? stampDutyCharges,
+    Iterable<ConditionsDB> offerConditions = const [],
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
     Iterable<PersonaDeviationsDB> offerDeviations = const [],
-    Iterable<ConditionsDB> offerConditions = const [],
   }) {
-    RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'offerId', offerId);
     RealmObjectBase.set(this, 'amountSanctioned', amountSanctioned);
     RealmObjectBase.set(this, 'availUpto', availUpto);
     RealmObjectBase.set(this, 'rate', rate);
     RealmObjectBase.set(this, 'tenure', tenure);
+    RealmObjectBase.set(this, 'repaymentFrequency', repaymentFrequency);
+    RealmObjectBase.set(this, 'creditDays', creditDays);
+    RealmObjectBase.set(this, 'dealerSubvention', dealerSubvention);
+    RealmObjectBase.set(this, 'customerAir', customerAir);
     RealmObjectBase.set(this, 'ltv', ltv);
     RealmObjectBase.set(this, 'instalment', instalment);
-    RealmObjectBase.set(this, 'emiAmount', emiAmount);
-    RealmObjectBase.set(this, 'assetCode', assetCode);
+    RealmObjectBase.set(this, 'cpv', cpv);
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'processingFee', processingFee);
     RealmObjectBase.set(this, 'serviceCharges', serviceCharges);
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'documentCharges', documentCharges);
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
     RealmObjectBase.set(this, 'uwApprovalStatus', uwApprovalStatus);
     RealmObjectBase.set(this, 'enableCpvNudge', enableCpvNudge);
     RealmObjectBase.set(this, 'canProceedWithCpv', canProceedWithCpv);
-    RealmObjectBase.set(this, 'repaymentScheduleGeneratedStatus',
-        repaymentScheduleGeneratedStatus);
+    RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
     RealmObjectBase.set(
         this, 'isDeviationConditionsSubmitted', isDeviationConditionsSubmitted);
-    RealmObjectBase.set(
-        this, 'needsUnderwriterApproval', needsUnderwriterApproval);
-    RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
+    RealmObjectBase.set(this, 'agreementValue', agreementValue);
     RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
+    RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
     RealmObjectBase.set(this, 'sanctionAmountMinCap', sanctionAmountMinCap);
+    RealmObjectBase.set(this, 'totalExposureValue', totalExposureValue);
     RealmObjectBase.set(this, 'isInvalidOffer', isInvalidOffer);
     RealmObjectBase.set(this, 'isSelected', isSelected);
-    RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
-    RealmObjectBase.set(this, 'cpv', cpv);
-    RealmObjectBase.set(this, 'agreementValue', agreementValue);
-    RealmObjectBase.set(this, 'documentCharges', documentCharges);
-    RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
+    RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'repaymentScheduleGeneratedStatus',
+        repaymentScheduleGeneratedStatus);
+    RealmObjectBase.set(this, 'emiAmount', emiAmount);
+    RealmObjectBase.set(
+        this, 'needsUnderwriterApproval', needsUnderwriterApproval);
+    RealmObjectBase.set(this, 'assetCode', assetCode);
+    RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
+    RealmObjectBase.set<RealmList<ConditionsDB>>(
+        this, 'offerConditions', RealmList<ConditionsDB>(offerConditions));
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
         'cpvStatusOutcomes', RealmList<CpvStatusOutcomeDB>(cpvStatusOutcomes));
     RealmObjectBase.set<RealmList<PersonaDeviationsDB>>(this, 'offerDeviations',
         RealmList<PersonaDeviationsDB>(offerDeviations));
-    RealmObjectBase.set<RealmList<ConditionsDB>>(
-        this, 'offerConditions', RealmList<ConditionsDB>(offerConditions));
   }
 
   OfferDataDB._();
 
   @override
-  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
+  RealmList<ConditionsDB> get offerConditions =>
+      RealmObjectBase.get<ConditionsDB>(this, 'offerConditions')
+          as RealmList<ConditionsDB>;
   @override
-  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+  set offerConditions(covariant RealmList<ConditionsDB> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   String get offerId => RealmObjectBase.get<String>(this, 'offerId') as String;
@@ -2505,6 +2518,34 @@ class OfferDataDB extends _OfferDataDB
   set tenure(int value) => RealmObjectBase.set(this, 'tenure', value);
 
   @override
+  String get repaymentFrequency =>
+      RealmObjectBase.get<String>(this, 'repaymentFrequency') as String;
+  @override
+  set repaymentFrequency(String value) =>
+      RealmObjectBase.set(this, 'repaymentFrequency', value);
+
+  @override
+  String get creditDays =>
+      RealmObjectBase.get<String>(this, 'creditDays') as String;
+  @override
+  set creditDays(String value) =>
+      RealmObjectBase.set(this, 'creditDays', value);
+
+  @override
+  String get dealerSubvention =>
+      RealmObjectBase.get<String>(this, 'dealerSubvention') as String;
+  @override
+  set dealerSubvention(String value) =>
+      RealmObjectBase.set(this, 'dealerSubvention', value);
+
+  @override
+  String get customerAir =>
+      RealmObjectBase.get<String>(this, 'customerAir') as String;
+  @override
+  set customerAir(String value) =>
+      RealmObjectBase.set(this, 'customerAir', value);
+
+  @override
   double get ltv => RealmObjectBase.get<double>(this, 'ltv') as double;
   @override
   set ltv(double value) => RealmObjectBase.set(this, 'ltv', value);
@@ -2517,16 +2558,14 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'instalment', value);
 
   @override
-  double? get emiAmount =>
-      RealmObjectBase.get<double>(this, 'emiAmount') as double?;
+  CpvDB? get cpv => RealmObjectBase.get<CpvDB>(this, 'cpv') as CpvDB?;
   @override
-  set emiAmount(double? value) => RealmObjectBase.set(this, 'emiAmount', value);
+  set cpv(covariant CpvDB? value) => RealmObjectBase.set(this, 'cpv', value);
 
   @override
-  String get assetCode =>
-      RealmObjectBase.get<String>(this, 'assetCode') as String;
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
   @override
-  set assetCode(String value) => RealmObjectBase.set(this, 'assetCode', value);
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   double get processingFee =>
@@ -2543,9 +2582,11 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'serviceCharges', value);
 
   @override
-  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  double get documentCharges =>
+      RealmObjectBase.get<double>(this, 'documentCharges') as double;
   @override
-  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+  set documentCharges(double value) =>
+      RealmObjectBase.set(this, 'documentCharges', value);
 
   @override
   String get emiDueDate =>
@@ -2581,12 +2622,12 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'canProceedWithCpv', value);
 
   @override
-  bool get repaymentScheduleGeneratedStatus =>
-      RealmObjectBase.get<bool>(this, 'repaymentScheduleGeneratedStatus')
-          as bool;
+  InsurerDataDB? get primaryInsurer =>
+      RealmObjectBase.get<InsurerDataDB>(this, 'primaryInsurer')
+          as InsurerDataDB?;
   @override
-  set repaymentScheduleGeneratedStatus(bool value) =>
-      RealmObjectBase.set(this, 'repaymentScheduleGeneratedStatus', value);
+  set primaryInsurer(covariant InsurerDataDB? value) =>
+      RealmObjectBase.set(this, 'primaryInsurer', value);
 
   @override
   bool get isDeviationConditionsSubmitted =>
@@ -2596,18 +2637,11 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'isDeviationConditionsSubmitted', value);
 
   @override
-  bool get needsUnderwriterApproval =>
-      RealmObjectBase.get<bool>(this, 'needsUnderwriterApproval') as bool;
+  double? get agreementValue =>
+      RealmObjectBase.get<double>(this, 'agreementValue') as double?;
   @override
-  set needsUnderwriterApproval(bool value) =>
-      RealmObjectBase.set(this, 'needsUnderwriterApproval', value);
-
-  @override
-  double? get stampDutyCharges =>
-      RealmObjectBase.get<double>(this, 'stampDutyCharges') as double?;
-  @override
-  set stampDutyCharges(double? value) =>
-      RealmObjectBase.set(this, 'stampDutyCharges', value);
+  set agreementValue(double? value) =>
+      RealmObjectBase.set(this, 'agreementValue', value);
 
   @override
   bool? get enableInsuranceAddOn =>
@@ -2617,11 +2651,25 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'enableInsuranceAddOn', value);
 
   @override
+  double? get sanctionAmountMaxCap =>
+      RealmObjectBase.get<double>(this, 'sanctionAmountMaxCap') as double?;
+  @override
+  set sanctionAmountMaxCap(double? value) =>
+      RealmObjectBase.set(this, 'sanctionAmountMaxCap', value);
+
+  @override
   double? get sanctionAmountMinCap =>
       RealmObjectBase.get<double>(this, 'sanctionAmountMinCap') as double?;
   @override
   set sanctionAmountMinCap(double? value) =>
       RealmObjectBase.set(this, 'sanctionAmountMinCap', value);
+
+  @override
+  double? get totalExposureValue =>
+      RealmObjectBase.get<double>(this, 'totalExposureValue') as double?;
+  @override
+  set totalExposureValue(double? value) =>
+      RealmObjectBase.set(this, 'totalExposureValue', value);
 
   @override
   bool? get isInvalidOffer =>
@@ -2653,46 +2701,43 @@ class OfferDataDB extends _OfferDataDB
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<ConditionsDB> get offerConditions =>
-      RealmObjectBase.get<ConditionsDB>(this, 'offerConditions')
-          as RealmList<ConditionsDB>;
+  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
-  set offerConditions(covariant RealmList<ConditionsDB> value) =>
-      throw RealmUnsupportedSetError();
+  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
-  InsurerDataDB? get primaryInsurer =>
-      RealmObjectBase.get<InsurerDataDB>(this, 'primaryInsurer')
-          as InsurerDataDB?;
+  bool get repaymentScheduleGeneratedStatus =>
+      RealmObjectBase.get<bool>(this, 'repaymentScheduleGeneratedStatus')
+          as bool;
   @override
-  set primaryInsurer(covariant InsurerDataDB? value) =>
-      RealmObjectBase.set(this, 'primaryInsurer', value);
+  set repaymentScheduleGeneratedStatus(bool value) =>
+      RealmObjectBase.set(this, 'repaymentScheduleGeneratedStatus', value);
 
   @override
-  CpvDB? get cpv => RealmObjectBase.get<CpvDB>(this, 'cpv') as CpvDB?;
+  double? get emiAmount =>
+      RealmObjectBase.get<double>(this, 'emiAmount') as double?;
   @override
-  set cpv(covariant CpvDB? value) => RealmObjectBase.set(this, 'cpv', value);
+  set emiAmount(double? value) => RealmObjectBase.set(this, 'emiAmount', value);
 
   @override
-  double? get agreementValue =>
-      RealmObjectBase.get<double>(this, 'agreementValue') as double?;
+  bool get needsUnderwriterApproval =>
+      RealmObjectBase.get<bool>(this, 'needsUnderwriterApproval') as bool;
   @override
-  set agreementValue(double? value) =>
-      RealmObjectBase.set(this, 'agreementValue', value);
+  set needsUnderwriterApproval(bool value) =>
+      RealmObjectBase.set(this, 'needsUnderwriterApproval', value);
 
   @override
-  double get documentCharges =>
-      RealmObjectBase.get<double>(this, 'documentCharges') as double;
+  String get assetCode =>
+      RealmObjectBase.get<String>(this, 'assetCode') as String;
   @override
-  set documentCharges(double value) =>
-      RealmObjectBase.set(this, 'documentCharges', value);
+  set assetCode(String value) => RealmObjectBase.set(this, 'assetCode', value);
 
   @override
-  double? get sanctionAmountMaxCap =>
-      RealmObjectBase.get<double>(this, 'sanctionAmountMaxCap') as double?;
+  double? get stampDutyCharges =>
+      RealmObjectBase.get<double>(this, 'stampDutyCharges') as double?;
   @override
-  set sanctionAmountMaxCap(double? value) =>
-      RealmObjectBase.set(this, 'sanctionAmountMaxCap', value);
+  set stampDutyCharges(double? value) =>
+      RealmObjectBase.set(this, 'stampDutyCharges', value);
 
   @override
   RealmResults<LeadOfferCardsDB> get linkedOfferCardsDB =>
@@ -2715,33 +2760,42 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.registerFactory(OfferDataDB._);
     return const SchemaObject(
         ObjectType.realmObject, OfferDataDB, 'OfferDataDB', [
-      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('offerConditions', RealmPropertyType.object,
+          linkTarget: 'ConditionsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('offerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('amountSanctioned', RealmPropertyType.double),
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
       SchemaProperty('tenure', RealmPropertyType.int),
+      SchemaProperty('repaymentFrequency', RealmPropertyType.string),
+      SchemaProperty('creditDays', RealmPropertyType.string),
+      SchemaProperty('dealerSubvention', RealmPropertyType.string),
+      SchemaProperty('customerAir', RealmPropertyType.string),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
-      SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),
-      SchemaProperty('assetCode', RealmPropertyType.string),
+      SchemaProperty('cpv', RealmPropertyType.object,
+          optional: true, linkTarget: 'CpvDB'),
+      SchemaProperty('id', RealmPropertyType.objectid),
       SchemaProperty('processingFee', RealmPropertyType.double),
       SchemaProperty('serviceCharges', RealmPropertyType.double),
-      SchemaProperty('id', RealmPropertyType.objectid),
+      SchemaProperty('documentCharges', RealmPropertyType.double),
       SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('cpvWaiver', RealmPropertyType.bool),
       SchemaProperty('uwApprovalStatus', RealmPropertyType.bool),
       SchemaProperty('enableCpvNudge', RealmPropertyType.bool),
       SchemaProperty('canProceedWithCpv', RealmPropertyType.bool),
-      SchemaProperty(
-          'repaymentScheduleGeneratedStatus', RealmPropertyType.bool),
+      SchemaProperty('primaryInsurer', RealmPropertyType.object,
+          optional: true, linkTarget: 'InsurerDataDB'),
       SchemaProperty('isDeviationConditionsSubmitted', RealmPropertyType.bool),
-      SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
-      SchemaProperty('stampDutyCharges', RealmPropertyType.double,
+      SchemaProperty('agreementValue', RealmPropertyType.double,
           optional: true),
       SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
+          optional: true),
       SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('totalExposureValue', RealmPropertyType.double,
           optional: true),
       SchemaProperty('isInvalidOffer', RealmPropertyType.bool, optional: true),
       SchemaProperty('isSelected', RealmPropertyType.bool, optional: true),
@@ -2751,16 +2805,13 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('offerDeviations', RealmPropertyType.object,
           linkTarget: 'PersonaDeviationsDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('offerConditions', RealmPropertyType.object,
-          linkTarget: 'ConditionsDB', collectionType: RealmCollectionType.list),
-      SchemaProperty('primaryInsurer', RealmPropertyType.object,
-          optional: true, linkTarget: 'InsurerDataDB'),
-      SchemaProperty('cpv', RealmPropertyType.object,
-          optional: true, linkTarget: 'CpvDB'),
-      SchemaProperty('agreementValue', RealmPropertyType.double,
-          optional: true),
-      SchemaProperty('documentCharges', RealmPropertyType.double),
-      SchemaProperty('sanctionAmountMaxCap', RealmPropertyType.double,
+      SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty(
+          'repaymentScheduleGeneratedStatus', RealmPropertyType.bool),
+      SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),
+      SchemaProperty('needsUnderwriterApproval', RealmPropertyType.bool),
+      SchemaProperty('assetCode', RealmPropertyType.string),
+      SchemaProperty('stampDutyCharges', RealmPropertyType.double,
           optional: true),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
@@ -2980,13 +3031,15 @@ class BreStatusDB extends _BreStatusDB
     String title,
     String subTitle,
     String status,
-    int breNumber,
-  ) {
+    int breNumber, {
+    String? breStage,
+  }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'breNumber', breNumber);
+    RealmObjectBase.set(this, 'breStage', breStage);
   }
 
   BreStatusDB._();
@@ -3018,6 +3071,12 @@ class BreStatusDB extends _BreStatusDB
   set breNumber(int value) => RealmObjectBase.set(this, 'breNumber', value);
 
   @override
+  String? get breStage =>
+      RealmObjectBase.get<String>(this, 'breStage') as String?;
+  @override
+  set breStage(String? value) => RealmObjectBase.set(this, 'breStage', value);
+
+  @override
   RealmResults<PrimaryStagesDB> get linkedStages =>
       RealmObjectBase.get<PrimaryStagesDB>(this, 'linkedStages')
           as RealmResults<PrimaryStagesDB>;
@@ -3043,6 +3102,7 @@ class BreStatusDB extends _BreStatusDB
       SchemaProperty('subTitle', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('breNumber', RealmPropertyType.int),
+      SchemaProperty('breStage', RealmPropertyType.string, optional: true),
       SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'breStatus',
           collectionType: RealmCollectionType.list,
