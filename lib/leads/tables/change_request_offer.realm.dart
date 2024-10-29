@@ -14,6 +14,10 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     double? amountSanctioned,
     double? rate,
     String? tenure,
+    String? creditDays,
+    String? dealerSubvention,
+    String? repaymentFrequency,
+    String? customerAir,
     double? processingFee,
     double? availAmount,
     double? availUpto,
@@ -29,6 +33,10 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     RealmObjectBase.set(this, 'amountSanctioned', amountSanctioned);
     RealmObjectBase.set(this, 'rate', rate);
     RealmObjectBase.set(this, 'tenure', tenure);
+    RealmObjectBase.set(this, 'creditDays', creditDays);
+    RealmObjectBase.set(this, 'dealerSubvention', dealerSubvention);
+    RealmObjectBase.set(this, 'repaymentFrequency', repaymentFrequency);
+    RealmObjectBase.set(this, 'customerAir', customerAir);
     RealmObjectBase.set(this, 'processingFee', processingFee);
     RealmObjectBase.set(this, 'availAmount', availAmount);
     RealmObjectBase.set(this, 'availUpto', availUpto);
@@ -65,6 +73,34 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
   String? get tenure => RealmObjectBase.get<String>(this, 'tenure') as String?;
   @override
   set tenure(String? value) => RealmObjectBase.set(this, 'tenure', value);
+
+  @override
+  String? get creditDays =>
+      RealmObjectBase.get<String>(this, 'creditDays') as String?;
+  @override
+  set creditDays(String? value) =>
+      RealmObjectBase.set(this, 'creditDays', value);
+
+  @override
+  String? get dealerSubvention =>
+      RealmObjectBase.get<String>(this, 'dealerSubvention') as String?;
+  @override
+  set dealerSubvention(String? value) =>
+      RealmObjectBase.set(this, 'dealerSubvention', value);
+
+  @override
+  String? get repaymentFrequency =>
+      RealmObjectBase.get<String>(this, 'repaymentFrequency') as String?;
+  @override
+  set repaymentFrequency(String? value) =>
+      RealmObjectBase.set(this, 'repaymentFrequency', value);
+
+  @override
+  String? get customerAir =>
+      RealmObjectBase.get<String>(this, 'customerAir') as String?;
+  @override
+  set customerAir(String? value) =>
+      RealmObjectBase.set(this, 'customerAir', value);
 
   @override
   double? get processingFee =>
@@ -150,6 +186,10 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
       'amountSanctioned': amountSanctioned.toEJson(),
       'rate': rate.toEJson(),
       'tenure': tenure.toEJson(),
+      'creditDays': creditDays.toEJson(),
+      'dealerSubvention': dealerSubvention.toEJson(),
+      'repaymentFrequency': repaymentFrequency.toEJson(),
+      'customerAir': customerAir.toEJson(),
       'processingFee': processingFee.toEJson(),
       'availAmount': availAmount.toEJson(),
       'availUpto': availUpto.toEJson(),
@@ -175,6 +215,10 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
           amountSanctioned: fromEJson(ejson['amountSanctioned']),
           rate: fromEJson(ejson['rate']),
           tenure: fromEJson(ejson['tenure']),
+          creditDays: fromEJson(ejson['creditDays']),
+          dealerSubvention: fromEJson(ejson['dealerSubvention']),
+          repaymentFrequency: fromEJson(ejson['repaymentFrequency']),
+          customerAir: fromEJson(ejson['customerAir']),
           processingFee: fromEJson(ejson['processingFee']),
           availAmount: fromEJson(ejson['availAmount']),
           availUpto: fromEJson(ejson['availUpto']),
@@ -201,6 +245,12 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
           optional: true),
       SchemaProperty('rate', RealmPropertyType.double, optional: true),
       SchemaProperty('tenure', RealmPropertyType.string, optional: true),
+      SchemaProperty('creditDays', RealmPropertyType.string, optional: true),
+      SchemaProperty('dealerSubvention', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('repaymentFrequency', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('customerAir', RealmPropertyType.string, optional: true),
       SchemaProperty('processingFee', RealmPropertyType.double, optional: true),
       SchemaProperty('availAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('availUpto', RealmPropertyType.double, optional: true),

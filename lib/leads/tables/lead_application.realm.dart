@@ -3383,18 +3383,22 @@ class LeadOfferCardsDB extends _LeadOfferCardsDB
 class OfferDataDB extends _OfferDataDB
     with RealmEntity, RealmObjectBase, RealmObject {
   OfferDataDB(
-    bool isActive,
+    ObjectId id,
     String offerId,
     double amountSanctioned,
     double availUpto,
     double rate,
     int tenure,
+    String repaymentFrequency,
+    String creditDays,
+    String dealerSubvention,
+    String customerAir,
     double ltv,
     double instalment,
     String assetCode,
     double processingFee,
     double serviceCharges,
-    ObjectId id,
+    double documentCharges,
     String emiDueDate,
     bool cpvWaiver,
     bool uwApprovalStatus,
@@ -3403,7 +3407,7 @@ class OfferDataDB extends _OfferDataDB
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
-    double documentCharges, {
+    bool isActive, {
     double? emiAmount,
     double? stampDutyCharges,
     double? sanctionAmountMaxCap,
@@ -3425,6 +3429,10 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'availUpto', availUpto);
     RealmObjectBase.set(this, 'rate', rate);
     RealmObjectBase.set(this, 'tenure', tenure);
+    RealmObjectBase.set(this, 'repaymentFrequency', repaymentFrequency);
+    RealmObjectBase.set(this, 'creditDays', creditDays);
+    RealmObjectBase.set(this, 'dealerSubvention', dealerSubvention);
+    RealmObjectBase.set(this, 'customerAir', customerAir);
     RealmObjectBase.set(this, 'ltv', ltv);
     RealmObjectBase.set(this, 'instalment', instalment);
     RealmObjectBase.set(this, 'emiAmount', emiAmount);
@@ -3496,6 +3504,34 @@ class OfferDataDB extends _OfferDataDB
   int get tenure => RealmObjectBase.get<int>(this, 'tenure') as int;
   @override
   set tenure(int value) => RealmObjectBase.set(this, 'tenure', value);
+
+  @override
+  String get repaymentFrequency =>
+      RealmObjectBase.get<String>(this, 'repaymentFrequency') as String;
+  @override
+  set repaymentFrequency(String value) =>
+      RealmObjectBase.set(this, 'repaymentFrequency', value);
+
+  @override
+  String get creditDays =>
+      RealmObjectBase.get<String>(this, 'creditDays') as String;
+  @override
+  set creditDays(String value) =>
+      RealmObjectBase.set(this, 'creditDays', value);
+
+  @override
+  String get dealerSubvention =>
+      RealmObjectBase.get<String>(this, 'dealerSubvention') as String;
+  @override
+  set dealerSubvention(String value) =>
+      RealmObjectBase.set(this, 'dealerSubvention', value);
+
+  @override
+  String get customerAir =>
+      RealmObjectBase.get<String>(this, 'customerAir') as String;
+  @override
+  set customerAir(String value) =>
+      RealmObjectBase.set(this, 'customerAir', value);
 
   @override
   double get ltv => RealmObjectBase.get<double>(this, 'ltv') as double;
@@ -3727,6 +3763,10 @@ class OfferDataDB extends _OfferDataDB
       'availUpto': availUpto.toEJson(),
       'rate': rate.toEJson(),
       'tenure': tenure.toEJson(),
+      'repaymentFrequency': repaymentFrequency.toEJson(),
+      'creditDays': creditDays.toEJson(),
+      'dealerSubvention': dealerSubvention.toEJson(),
+      'customerAir': customerAir.toEJson(),
       'ltv': ltv.toEJson(),
       'instalment': instalment.toEJson(),
       'emiAmount': emiAmount.toEJson(),
@@ -3772,6 +3812,10 @@ class OfferDataDB extends _OfferDataDB
         'availUpto': EJsonValue availUpto,
         'rate': EJsonValue rate,
         'tenure': EJsonValue tenure,
+        'repaymentFrequency': EJsonValue repaymentFrequency,
+        'creditDays': EJsonValue creditDays,
+        'dealerSubvention': EJsonValue dealerSubvention,
+        'customerAir': EJsonValue customerAir,
         'ltv': EJsonValue ltv,
         'instalment': EJsonValue instalment,
         'assetCode': EJsonValue assetCode,
@@ -3797,6 +3841,10 @@ class OfferDataDB extends _OfferDataDB
           fromEJson(availUpto),
           fromEJson(rate),
           fromEJson(tenure),
+          fromEJson(repaymentFrequency),
+          fromEJson(creditDays),
+          fromEJson(dealerSubvention),
+          fromEJson(customerAir),
           fromEJson(ltv),
           fromEJson(instalment),
           fromEJson(assetCode),
@@ -3842,6 +3890,10 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
       SchemaProperty('tenure', RealmPropertyType.int),
+      SchemaProperty('repaymentFrequency', RealmPropertyType.string),
+      SchemaProperty('creditDays', RealmPropertyType.string),
+      SchemaProperty('dealerSubvention', RealmPropertyType.string),
+      SchemaProperty('customerAir', RealmPropertyType.string),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
       SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),

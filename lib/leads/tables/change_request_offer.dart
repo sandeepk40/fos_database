@@ -9,6 +9,10 @@ class _ChangeRequestOfferDB {
   late double? amountSanctioned;
   late double? rate;
   late String? tenure;
+  late String? creditDays;
+  late String? dealerSubvention;
+  late String? repaymentFrequency;
+  late String? customerAir;
   late double? processingFee;
   late double? availAmount;
   late double? availUpto;
