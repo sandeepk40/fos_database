@@ -93,8 +93,9 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   List<DocumentsCategoryMaster> getDocumentCategoryFromMaster();
 
-  List<DocumentDefferralDeviationMappingMaster> getDocDefDevMappingForDocRefIdFromMaster(
-      String docRefId, String vertical);
+  List<DocumentDefferralDeviationMappingMaster>
+      getDocDefDevMappingForDocRefIdFromMaster(
+          String docRefId, String vertical, String lob);
 
   List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster();
 
@@ -805,15 +806,26 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   @override
   List<DocumentDefferralDeviationMappingMaster>
       getDocDefDevMappingForDocRefIdFromMaster(
-          String docRefId, String vertical) {
+          String docRefId, String vertical, String lob) {
     try {
       List<DocumentDefferralDeviationMappingMaster> docDefDev = _realm
           .all<DocumentDefferralDeviationMappingMaster>()
           .where((element) =>
               element.documentReferenceId == docRefId.trim() &&
-              element.vertical == vertical)
+              element.vertical?.toLowerCase() == vertical.toLowerCase() &&
+              element.lob?.toLowerCase() == lob.toLowerCase())
           .toList();
-      return docDefDev;
+      if (docDefDev != null && docDefDev.isNotEmpty) {
+        return docDefDev;
+      } else {
+        List<DocumentDefferralDeviationMappingMaster> docDefDev = _realm
+            .all<DocumentDefferralDeviationMappingMaster>()
+            .where((element) =>
+                element.documentReferenceId == docRefId.trim() &&
+                element.vertical?.toLowerCase() == vertical.toLowerCase())
+            .toList();
+        return docDefDev;
+      }
     } catch (e) {
       return [];
     }
