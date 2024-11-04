@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "language_master.g.dart";
+part "language_master.realm.dart";
 
 @RealmModel()
 class _LanguageMasterDB {

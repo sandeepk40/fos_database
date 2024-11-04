@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "zipcode_taluk_master.g.dart";
+part "zipcode_taluk_master.realm.dart";
 
 @RealmModel()
 class _ZipCodeTalukMasterDB {

@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "outbound_sync_event_db.g.dart";
+part "outbound_sync_event_db.realm.dart";
 
 @RealmModel()
 class _OutboundSyncEventDB {

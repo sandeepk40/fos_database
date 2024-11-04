@@ -2,6 +2,7 @@ import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
 import "tables/auto_save_db.dart";
+import "tables/auto_save_status_db.dart";
 
 abstract class AutoSaveDatabaseConnector with CoreDBUtil {
   bool autoSaveValue(AutoSaveDB autoSaveDB);
@@ -15,13 +16,22 @@ abstract class AutoSaveDatabaseConnector with CoreDBUtil {
       {required String applicantId, required String stage});
 
   bool deleteAutoSavedValuesByUniqueId({required String uniqueId});
+
+  bool storeAutoSaveAccordionStatus(
+      AutoSaveAccordionStatusDB autoSaveAccordionStatusDB);
+
+  List<AutoSaveAccordionStatusDB> getAutoSaveAccordionsStatus(
+      {required String applicationId});
+
+  bool deleteAutoSavedStatusApplicationId({required String applicationId});
 }
 
 class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
   final Realm _realm;
 
   AutoSaveDatabaseConnectorImpl({required int buildNumber})
-      : _realm = Realm(Configuration.local([AutoSaveDB.schema],
+      : _realm = Realm(Configuration.local(
+            [AutoSaveDB.schema, AutoSaveAccordionStatusDB.schema],
             schemaVersion: buildNumber)) {
     openRealms.add(_realm);
   }
@@ -87,6 +97,46 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
       AutoSaveDB? autoSavedValue = getAutoSaveValue(uniqueId: uniqueId);
       _realm.write(() => {
             if (autoSavedValue != null) {_realm.delete(autoSavedValue)}
+          });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  @override
+  bool storeAutoSaveAccordionStatus(
+      AutoSaveAccordionStatusDB autoSaveAccordionStatusDB) {
+    try {
+      _realm.write<AutoSaveAccordionStatusDB>(() {
+        return _realm.add(
+          autoSaveAccordionStatusDB,
+          update: true,
+        );
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  @override
+  List<AutoSaveAccordionStatusDB> getAutoSaveAccordionsStatus(
+      {required String applicationId}) {
+    return _realm
+        .all<AutoSaveAccordionStatusDB>()
+        .query("applicationId == \$0", [applicationId]).toList();
+  }
+
+
+  @override
+  bool deleteAutoSavedStatusApplicationId({required String applicationId}) {
+    try {
+      final List<AutoSaveAccordionStatusDB> autoSavedAccordionsStatus =
+          getAutoSaveAccordionsStatus(applicationId: applicationId);
+      _realm.write(() => {
+            if (autoSavedAccordionsStatus.isNotEmpty)
+              _realm.deleteMany(autoSavedAccordionsStatus),
           });
       return true;
     } catch (e) {
