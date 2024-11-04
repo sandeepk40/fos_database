@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "document_ref_master.g.dart";
+part "document_ref_master.realm.dart";
 
 @RealmModel()
 class _DocumentsRefMaster {

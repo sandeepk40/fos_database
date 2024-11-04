@@ -51,6 +51,8 @@ class DealerLocationMaster {
   String? dealerCappingPercentage;
   @JsonKey(name: "modelCode")
   String? modelCode;
+  @JsonKey(name: "salesmanPayoutType")
+  String? salesmanPayoutType;
 
   DealerLocationMaster({
     required this.code,
@@ -58,6 +60,7 @@ class DealerLocationMaster {
     required this.cost,
     required this.dealerCappingPercentage,
     required this.modelCode,
+    this.salesmanPayoutType
   });
 
   factory DealerLocationMaster.fromJson(Map<String, dynamic> json) =>
@@ -69,5 +72,5 @@ class DealerLocationMaster {
       name: name,
       salesmanCappingAmt: cost,
       dealerCappingPercentage: dealerCappingPercentage,
-      modelCode: modelCode);
+      modelCode: modelCode,salesmanPayoutType: salesmanPayoutType);
 }

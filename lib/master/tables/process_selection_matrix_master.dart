@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part 'process_selection_matrix_master.g.dart';
+part 'process_selection_matrix_master.realm.dart';
 
 @RealmModel()
 class _ProcessSelectionMatrixMasterDB {
@@ -12,5 +12,3 @@ class _ProcessSelectionMatrixMasterDB {
   String? processType;
   String? status;
 }
-
-

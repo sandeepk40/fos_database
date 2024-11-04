@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "customer_detail.g.dart";
+part "customer_detail.realm.dart";
 
 @RealmModel()
 class _CustomerDetailDB {
@@ -12,6 +12,8 @@ class _CustomerDetailDB {
   late String salutation = "";
   late String middleName = "";
   late String lastName = "";
+  late String fatherName = "";
+  late String spouseName = "";
   late String dob = "";
   late String gender = "";
   late String nationality = "";

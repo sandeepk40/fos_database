@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "poa_type_master.g.dart";
+part "poa_type_master.realm.dart";
 
 @RealmModel()
 class _PoaTypeMasterDB {

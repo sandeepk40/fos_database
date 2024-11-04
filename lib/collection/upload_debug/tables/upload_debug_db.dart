@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "upload_debug_db.g.dart";
+part "upload_debug_db.realm.dart";
 
 @RealmModel()
 class _UploadDebugDB {

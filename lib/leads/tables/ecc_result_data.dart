@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "ecc_result_data.g.dart";
+part "ecc_result_data.realm.dart";
 
 @RealmModel()
 class _ECCResultDataDB {
