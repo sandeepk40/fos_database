@@ -25,6 +25,7 @@ class LeadInfoDB extends _LeadInfoDB
     String? emailId,
     String? leadStatus,
     String? dealerCode,
+    String? existingContractNo,
     String? assetCode,
     int? requestedLoanAmount,
     String? applicationStatus,
@@ -66,6 +67,7 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'updatedAt', updatedAt);
     RealmObjectBase.set(this, 'contractType', contractType);
+    RealmObjectBase.set(this, 'existingContractNo', existingContractNo);
     RealmObjectBase.set(this, 'contractCode', contractCode);
     RealmObjectBase.set(this, 'vertical', vertical);
     RealmObjectBase.set(this, 'pan', pan);
@@ -217,6 +219,13 @@ class LeadInfoDB extends _LeadInfoDB
       RealmObjectBase.set(this, 'contractType', value);
 
   @override
+  String? get existingContractNo =>
+      RealmObjectBase.get<String>(this, 'existingContractNo') as String?;
+  @override
+  set existingContractNo(String? value) =>
+      RealmObjectBase.set(this, 'existingContractNo', value);
+
+  @override
   String? get contractCode =>
       RealmObjectBase.get<String>(this, 'contractCode') as String?;
   @override
@@ -284,6 +293,7 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('createdAt', RealmPropertyType.int, optional: true),
       SchemaProperty('updatedAt', RealmPropertyType.int, optional: true),
       SchemaProperty('contractType', RealmPropertyType.string, optional: true),
+      SchemaProperty('existingContractNo', RealmPropertyType.string, optional: true),
       SchemaProperty('contractCode', RealmPropertyType.string, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('pan', RealmPropertyType.string, optional: true),
