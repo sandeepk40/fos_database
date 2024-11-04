@@ -3843,6 +3843,7 @@ class OfferDataDB extends _OfferDataDB
             isDeviationConditionsSubmitted,
         'needsUnderwriterApproval': EJsonValue needsUnderwriterApproval,
         'isActive': EJsonValue isActive,
+        'enableValuationInsuranceNudge': EJsonValue enableValuationInsuranceNudge,
       } =>
         OfferDataDB(
           fromEJson(id),
@@ -3870,6 +3871,7 @@ class OfferDataDB extends _OfferDataDB
           fromEJson(isDeviationConditionsSubmitted),
           fromEJson(needsUnderwriterApproval),
           fromEJson(isActive),
+          fromEJson(enableValuationInsuranceNudge),
           emiAmount: fromEJson(ejson['emiAmount']),
           stampDutyCharges: fromEJson(ejson['stampDutyCharges']),
           sanctionAmountMaxCap: fromEJson(ejson['sanctionAmountMaxCap']),
