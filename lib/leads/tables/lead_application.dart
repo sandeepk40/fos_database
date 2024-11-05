@@ -356,9 +356,6 @@ class _OfferDataDB {
   late double availUpto;
   late double rate;
   late int tenure;
-  late int maximumTenure;
-  late int noOfCoApplicants;
-  late int maxNoOfCoApplicants;
   late String repaymentFrequency;
   late String creditDays;
   late String dealerSubvention;
@@ -392,6 +389,9 @@ class _OfferDataDB {
   late _InsurerDataDB? primaryInsurer;
   late _CpvDB? cpv;
   late double? agreementValue;
+  late int? maximumTenure;
+  late int? noOfCoApplicants;
+  late int? maxNoOfCoApplicants;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;

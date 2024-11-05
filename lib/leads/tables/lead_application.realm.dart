@@ -3389,9 +3389,6 @@ class OfferDataDB extends _OfferDataDB
     double availUpto,
     double rate,
     int tenure,
-    int maximumTenure,
-    int noOfCoApplicants,
-    int maxNoOfCoApplicants,
     String repaymentFrequency,
     String creditDays,
     String dealerSubvention,
@@ -3426,6 +3423,9 @@ class OfferDataDB extends _OfferDataDB
     InsurerDataDB? primaryInsurer,
     CpvDB? cpv,
     double? agreementValue,
+    int? maximumTenure,
+    int? noOfCoApplicants,
+    int? maxNoOfCoApplicants,
     bool? enableInsuranceAddOn,
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -3434,9 +3434,6 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'availUpto', availUpto);
     RealmObjectBase.set(this, 'rate', rate);
     RealmObjectBase.set(this, 'tenure', tenure);
-    RealmObjectBase.set(this, 'maximumTenure', maximumTenure);
-    RealmObjectBase.set(this, 'noOfCoApplicants', noOfCoApplicants);
-    RealmObjectBase.set(this, 'maxNoOfCoApplicants', maxNoOfCoApplicants);
     RealmObjectBase.set(this, 'repaymentFrequency', repaymentFrequency);
     RealmObjectBase.set(this, 'creditDays', creditDays);
     RealmObjectBase.set(this, 'dealerSubvention', dealerSubvention);
@@ -3476,6 +3473,9 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
     RealmObjectBase.set(this, 'cpv', cpv);
     RealmObjectBase.set(this, 'agreementValue', agreementValue);
+    RealmObjectBase.set(this, 'maximumTenure', maximumTenure);
+    RealmObjectBase.set(this, 'noOfCoApplicants', noOfCoApplicants);
+    RealmObjectBase.set(this, 'maxNoOfCoApplicants', maxNoOfCoApplicants);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
   }
@@ -3514,27 +3514,6 @@ class OfferDataDB extends _OfferDataDB
   int get tenure => RealmObjectBase.get<int>(this, 'tenure') as int;
   @override
   set tenure(int value) => RealmObjectBase.set(this, 'tenure', value);
-
-  @override
-  int get maximumTenure =>
-      RealmObjectBase.get<int>(this, 'maximumTenure') as int;
-  @override
-  set maximumTenure(int value) =>
-      RealmObjectBase.set(this, 'maximumTenure', value);
-
-  @override
-  int get noOfCoApplicants =>
-      RealmObjectBase.get<int>(this, 'noOfCoApplicants') as int;
-  @override
-  set noOfCoApplicants(int value) =>
-      RealmObjectBase.set(this, 'noOfCoApplicants', value);
-
-  @override
-  int get maxNoOfCoApplicants =>
-      RealmObjectBase.get<int>(this, 'maxNoOfCoApplicants') as int;
-  @override
-  set maxNoOfCoApplicants(int value) =>
-      RealmObjectBase.set(this, 'maxNoOfCoApplicants', value);
 
   @override
   String get repaymentFrequency =>
@@ -3764,6 +3743,27 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'agreementValue', value);
 
   @override
+  int? get maximumTenure =>
+      RealmObjectBase.get<int>(this, 'maximumTenure') as int?;
+  @override
+  set maximumTenure(int? value) =>
+      RealmObjectBase.set(this, 'maximumTenure', value);
+
+  @override
+  int? get noOfCoApplicants =>
+      RealmObjectBase.get<int>(this, 'noOfCoApplicants') as int?;
+  @override
+  set noOfCoApplicants(int? value) =>
+      RealmObjectBase.set(this, 'noOfCoApplicants', value);
+
+  @override
+  int? get maxNoOfCoApplicants =>
+      RealmObjectBase.get<int>(this, 'maxNoOfCoApplicants') as int?;
+  @override
+  set maxNoOfCoApplicants(int? value) =>
+      RealmObjectBase.set(this, 'maxNoOfCoApplicants', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -3808,9 +3808,6 @@ class OfferDataDB extends _OfferDataDB
       'availUpto': availUpto.toEJson(),
       'rate': rate.toEJson(),
       'tenure': tenure.toEJson(),
-      'maximumTenure': maximumTenure.toEJson(),
-      'noOfCoApplicants': noOfCoApplicants.toEJson(),
-      'maxNoOfCoApplicants': maxNoOfCoApplicants.toEJson(),
       'repaymentFrequency': repaymentFrequency.toEJson(),
       'creditDays': creditDays.toEJson(),
       'dealerSubvention': dealerSubvention.toEJson(),
@@ -3846,6 +3843,9 @@ class OfferDataDB extends _OfferDataDB
       'primaryInsurer': primaryInsurer.toEJson(),
       'cpv': cpv.toEJson(),
       'agreementValue': agreementValue.toEJson(),
+      'maximumTenure': maximumTenure.toEJson(),
+      'noOfCoApplicants': noOfCoApplicants.toEJson(),
+      'maxNoOfCoApplicants': maxNoOfCoApplicants.toEJson(),
       'isActive': isActive.toEJson(),
       'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
     };
@@ -3862,9 +3862,6 @@ class OfferDataDB extends _OfferDataDB
         'availUpto': EJsonValue availUpto,
         'rate': EJsonValue rate,
         'tenure': EJsonValue tenure,
-        'maximumTenure': EJsonValue maximumTenure,
-        'noOfCoApplicants': EJsonValue noOfCoApplicants,
-        'maxNoOfCoApplicants': EJsonValue maxNoOfCoApplicants,
         'repaymentFrequency': EJsonValue repaymentFrequency,
         'creditDays': EJsonValue creditDays,
         'dealerSubvention': EJsonValue dealerSubvention,
@@ -3896,9 +3893,6 @@ class OfferDataDB extends _OfferDataDB
           fromEJson(availUpto),
           fromEJson(rate),
           fromEJson(tenure),
-          fromEJson(maximumTenure),
-          fromEJson(noOfCoApplicants),
-          fromEJson(maxNoOfCoApplicants),
           fromEJson(repaymentFrequency),
           fromEJson(creditDays),
           fromEJson(dealerSubvention),
@@ -3933,6 +3927,9 @@ class OfferDataDB extends _OfferDataDB
           primaryInsurer: fromEJson(ejson['primaryInsurer']),
           cpv: fromEJson(ejson['cpv']),
           agreementValue: fromEJson(ejson['agreementValue']),
+          maximumTenure: fromEJson(ejson['maximumTenure']),
+          noOfCoApplicants: fromEJson(ejson['noOfCoApplicants']),
+          maxNoOfCoApplicants: fromEJson(ejson['maxNoOfCoApplicants']),
           enableInsuranceAddOn: fromEJson(ejson['enableInsuranceAddOn']),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -3950,9 +3947,6 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
       SchemaProperty('tenure', RealmPropertyType.int),
-      SchemaProperty('maximumTenure', RealmPropertyType.int),
-      SchemaProperty('noOfCoApplicants', RealmPropertyType.int),
-      SchemaProperty('maxNoOfCoApplicants', RealmPropertyType.int),
       SchemaProperty('repaymentFrequency', RealmPropertyType.string),
       SchemaProperty('creditDays', RealmPropertyType.string),
       SchemaProperty('dealerSubvention', RealmPropertyType.string),
@@ -3998,6 +3992,10 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('cpv', RealmPropertyType.object,
           optional: true, linkTarget: 'CpvDB'),
       SchemaProperty('agreementValue', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('maximumTenure', RealmPropertyType.int, optional: true),
+      SchemaProperty('noOfCoApplicants', RealmPropertyType.int, optional: true),
+      SchemaProperty('maxNoOfCoApplicants', RealmPropertyType.int,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
