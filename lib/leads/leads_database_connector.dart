@@ -14,6 +14,7 @@ import "../master/tables/document_ref_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../upload_document/tables/upload_document_db.dart";
+import "../user/user_profile_db.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
 import "tables/bre_charges.dart";
@@ -93,7 +94,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<DocumentsCategoryMaster> getDocumentCategoryFromMaster();
 
   List<DocumentDefferralDeviationMappingMaster>
-      getDocDefDevMappingForDocRefIdFromMaster(String docRefId, String vertical);
+      getDocDefDevMappingForDocRefIdFromMaster(
+          String docRefId, String vertical, String lob);
 
   List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster();
 
@@ -278,6 +280,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ECCCustomerDetailDB.schema,
           ECCCustomerAddressesDB.schema,
           BREChargesDB.schema,
+
+          /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
+          UserProfileDB.schema,
+          ReporteeModel.schema,
+
           DeductionChargesDB.schema,
           ChargesDataDB.schema
         ], schemaVersion: buildNumber)) {
@@ -801,14 +808,27 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<DocumentDefferralDeviationMappingMaster>
-          getDocDefDevMappingForDocRefIdFromMaster(String docRefId, String vertical) {
+      getDocDefDevMappingForDocRefIdFromMaster(
+          String docRefId, String vertical, String lob) {
     try {
       List<DocumentDefferralDeviationMappingMaster> docDefDev = _realm
           .all<DocumentDefferralDeviationMappingMaster>()
-          .where((element) => element.documentReferenceId == docRefId.trim()&&
-              element.vertical == vertical)
+          .where((element) =>
+              element.documentReferenceId == docRefId.trim() &&
+              element.vertical?.toLowerCase() == vertical.toLowerCase() &&
+              element.lob?.toLowerCase() == lob.toLowerCase())
           .toList();
-      return docDefDev;
+      if (docDefDev != null && docDefDev.isNotEmpty) {
+        return docDefDev;
+      } else {
+        List<DocumentDefferralDeviationMappingMaster> docDefDev = _realm
+            .all<DocumentDefferralDeviationMappingMaster>()
+            .where((element) =>
+                element.documentReferenceId == docRefId.trim() &&
+                element.vertical?.toLowerCase() == vertical.toLowerCase())
+            .toList();
+        return docDefDev;
+      }
     } catch (e) {
       return [];
     }
