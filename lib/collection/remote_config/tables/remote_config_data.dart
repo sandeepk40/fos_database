@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "remote_config_data.g.dart";
+part "remote_config_data.realm.dart";
 
 @RealmModel()
 class _RemoteConfigData {
@@ -14,4 +14,6 @@ class _RemoteConfigData {
   late bool? forceUpdate;
   late bool? fosAppMaintanceMode;
   late bool? enableRootDetection;
+  late bool? enableDaemonApp;
+  late int? demonAppVersion;
 }

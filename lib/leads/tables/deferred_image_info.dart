@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "deferred_image_info.g.dart";
+part "deferred_image_info.realm.dart";
 
 @RealmModel()
 class _DeferredImageInfoDB {

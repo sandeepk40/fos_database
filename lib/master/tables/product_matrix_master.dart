@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part 'product_matrix_master.g.dart';
+part 'product_matrix_master.realm.dart';
 
 @RealmModel()
 class _ProductMatrixTypeMasterDB {
@@ -14,5 +14,3 @@ class _ProductMatrixTypeMasterDB {
   String? hypothecationStatus;
   String? decision;
 }
-
-

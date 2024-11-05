@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "insurance_combo_option_master.g.dart";
+part "insurance_combo_option_master.realm.dart";
 
 @RealmModel()
 class _InsuranceComboOptionMasterDB {

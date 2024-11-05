@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part 'upload_document_db.g.dart';
+part 'upload_document_db.realm.dart';
 
 typedef DocReferenceId = String;
 

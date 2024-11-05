@@ -18,9 +18,9 @@ class DocumentRefMaster {
   final bool? eligibleForDeferral;
   @JsonKey(name: "autoDeferral")
   final bool? autoDeferral;
-  @JsonKey(name: "displayOnDocUploadScreen")
-  final String? dmsFolderCategory;
   @JsonKey(name: "dmsFolderCategory")
+  final String? dmsFolderCategory;
+  @JsonKey(name: "displayOnDocUploadScreen")
   final bool? displayOnDocUploadScreen;
   @JsonKey(name: "applicationStage")
   final String? applicationStage;
@@ -67,21 +67,21 @@ class DocumentRefMaster {
   Map<String, dynamic> toJson() => _$DocumentRefMasterToJson(this);
 
   DocumentsRefMaster get dbObject => DocumentsRefMaster(
-    referenceId,
-    category: category,
-    subCategory: subCategory,
-    eligibleForDeferral: eligibleForDeferral,
-    autoDeferral: autoDeferral,
-    dmsFolderCategory: dmsFolderCategory,
-    displayOnDocUploadScreen: displayOnDocUploadScreen,
-    applicationStage: applicationStage,
-    customerStage: customerStage,
-    systemGenerated: systemGenerated,
-    personaType: personaType?.name,
-    autoPdd: autoPdd,
-    source: source,
-    osv: osv,
-    osvFinalStage:osvFinalStage,
-    verticalContractType: verticalContractType,
-  );
+        referenceId,
+        category: category,
+        subCategory: subCategory,
+        eligibleForDeferral: eligibleForDeferral,
+        autoDeferral: autoDeferral,
+        dmsFolderCategory: dmsFolderCategory,
+        displayOnDocUploadScreen: displayOnDocUploadScreen,
+        applicationStage: applicationStage,
+        customerStage: customerStage,
+        systemGenerated: systemGenerated,
+        personaType: personaType?.name,
+        autoPdd: autoPdd,
+        source: source,
+        osv: osv,
+        osvFinalStage: osvFinalStage,
+        verticalContractType: verticalContractType,
+      );
 }
