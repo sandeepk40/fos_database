@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "pincode_master.g.dart";
+part "pincode_master.realm.dart";
 
 @RealmModel()
 class _PinCodeMasterDB {

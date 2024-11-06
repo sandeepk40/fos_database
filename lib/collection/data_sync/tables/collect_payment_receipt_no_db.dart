@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "collect_payment_receipt_no_db.g.dart";
+part "collect_payment_receipt_no_db.realm.dart";
 
 @RealmModel()
 class _CollectPaymentReceiptNoDB {

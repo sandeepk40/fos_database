@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "salesman_master.g.dart";
+part "salesman_master.realm.dart";
 
 @RealmModel()
 class _SalesmanMasterDB {

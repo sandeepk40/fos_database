@@ -1,5 +1,5 @@
 import "package:realm/realm.dart";
-part "post_api_db.g.dart";
+part "post_api_db.realm.dart";
 
 @RealmModel()
 class _PostApiDB {

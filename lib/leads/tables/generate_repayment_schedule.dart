@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "generate_repayment_schedule.g.dart";
+part "generate_repayment_schedule.realm.dart";
 
 @RealmModel()
 class _GenerateRepaymentScheduleDB {

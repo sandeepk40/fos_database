@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "doc_def_dev_mapping_master.g.dart";
+part "doc_def_dev_mapping_master.realm.dart";
 
 @RealmModel()
 class _DocumentDefferralDeviationMappingMaster {

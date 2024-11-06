@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "lead_info.g.dart";
+part "lead_info.realm.dart";
 
 @RealmModel()
 class _LeadInfoDB {
