@@ -96,10 +96,10 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
       RealmObjectBase.set(this, 'repaymentFrequency', value);
 
   @override
-  String? get customerAir =>
-      RealmObjectBase.get<String>(this, 'customerAir') as String?;
+  double? get customerAir =>
+      RealmObjectBase.get<double>(this, 'customerAir') as double?;
   @override
-  set customerAir(String? value) =>
+  set customerAir(double? value) =>
       RealmObjectBase.set(this, 'customerAir', value);
 
   @override

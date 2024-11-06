@@ -3392,7 +3392,7 @@ class OfferDataDB extends _OfferDataDB
     String repaymentFrequency,
     String creditDays,
     String dealerSubvention,
-    String customerAir,
+    double customerAir,
     double ltv,
     double instalment,
     String assetCode,
@@ -3527,10 +3527,10 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'dealerSubvention', value);
 
   @override
-  String get customerAir =>
-      RealmObjectBase.get<String>(this, 'customerAir') as String;
+  double? get customerAir =>
+      RealmObjectBase.get<double>(this, 'customerAir') as double?;
   @override
-  set customerAir(String value) =>
+  set customerAir(double? value) =>
       RealmObjectBase.set(this, 'customerAir', value);
 
   @override
