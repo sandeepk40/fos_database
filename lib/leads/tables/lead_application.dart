@@ -102,6 +102,7 @@ class _PrimaryStagesDB {
 
   late _DisbursementDB? disbursement;
   late _DoIssuanceDB? doIssuance;
+  late String? assetCategory;
 
   @Backlink(#stages)
   late Iterable<_PrimaryApplicantDB> linkedApplicant;
@@ -157,6 +158,8 @@ class _NoOfferDocumentDB {
   late String period;
   late String status;
   late bool isMandatory;
+  late bool? isChoice = false;
+  late bool? isConditionalMandatory = false;
 
   @Backlink(#noOfferDocList)
   late Iterable<_PersonaDocumentsDB> personaDocList;

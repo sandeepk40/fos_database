@@ -912,6 +912,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     LeadOfferCardsDB? offerPageStages,
     DisbursementDB? disbursement,
     DoIssuanceDB? doIssuance,
+    String? assetCategory,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -928,6 +929,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'offerPageStages', offerPageStages);
     RealmObjectBase.set(this, 'disbursement', disbursement);
     RealmObjectBase.set(this, 'doIssuance', doIssuance);
+    RealmObjectBase.set(this, 'assetCategory', assetCategory);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -1022,6 +1024,13 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.set(this, 'doIssuance', value);
 
   @override
+  String? get assetCategory =>
+      RealmObjectBase.get<String>(this, 'assetCategory') as String?;
+  @override
+  set assetCategory(String? value) =>
+      RealmObjectBase.set(this, 'assetCategory', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -1067,6 +1076,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'offerPageStages': offerPageStages.toEJson(),
       'disbursement': disbursement.toEJson(),
       'doIssuance': doIssuance.toEJson(),
+      'assetCategory': assetCategory.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -1100,6 +1110,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           offerPageStages: fromEJson(ejson['offerPageStages']),
           disbursement: fromEJson(ejson['disbursement']),
           doIssuance: fromEJson(ejson['doIssuance']),
+          assetCategory: fromEJson(ejson['assetCategory']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1129,6 +1140,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           optional: true, linkTarget: 'DisbursementDB'),
       SchemaProperty('doIssuance', RealmPropertyType.object,
           optional: true, linkTarget: 'DoIssuanceDB'),
+      SchemaProperty('assetCategory', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
@@ -1495,20 +1507,32 @@ class InsurerDataDB extends _InsurerDataDB
 
 class NoOfferDocumentDB extends _NoOfferDocumentDB
     with RealmEntity, RealmObjectBase, RealmObject {
+  static var _defaultsSet = false;
+
   NoOfferDocumentDB(
     String uniqueId,
     String refId,
     String docName,
     String period,
     String status,
-    bool isMandatory,
-  ) {
+    bool isMandatory, {
+    bool? isChoice = false,
+    bool? isConditionalMandatory = false,
+  }) {
+    if (!_defaultsSet) {
+      _defaultsSet = RealmObjectBase.setDefaults<NoOfferDocumentDB>({
+        'isChoice': false,
+        'isConditionalMandatory': false,
+      });
+    }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'refId', refId);
     RealmObjectBase.set(this, 'docName', docName);
     RealmObjectBase.set(this, 'period', period);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
+    RealmObjectBase.set(this, 'isChoice', isChoice);
+    RealmObjectBase.set(this, 'isConditionalMandatory', isConditionalMandatory);
   }
 
   NoOfferDocumentDB._();
@@ -1547,6 +1571,18 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       RealmObjectBase.set(this, 'isMandatory', value);
 
   @override
+  bool? get isChoice => RealmObjectBase.get<bool>(this, 'isChoice') as bool?;
+  @override
+  set isChoice(bool? value) => RealmObjectBase.set(this, 'isChoice', value);
+
+  @override
+  bool? get isConditionalMandatory =>
+      RealmObjectBase.get<bool>(this, 'isConditionalMandatory') as bool?;
+  @override
+  set isConditionalMandatory(bool? value) =>
+      RealmObjectBase.set(this, 'isConditionalMandatory', value);
+
+  @override
   RealmResults<PersonaDocumentsDB> get personaDocList {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1580,6 +1616,8 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       'period': period.toEJson(),
       'status': status.toEJson(),
       'isMandatory': isMandatory.toEJson(),
+      'isChoice': isChoice.toEJson(),
+      'isConditionalMandatory': isConditionalMandatory.toEJson(),
     };
   }
 
@@ -1602,6 +1640,9 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
           fromEJson(period),
           fromEJson(status),
           fromEJson(isMandatory),
+          isChoice: fromEJson(ejson['isChoice'], defaultValue: false),
+          isConditionalMandatory:
+              fromEJson(ejson['isConditionalMandatory'], defaultValue: false),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1618,6 +1659,9 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       SchemaProperty('period', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
+      SchemaProperty('isChoice', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isConditionalMandatory', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('personaDocList', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'noOfferDocList',
           collectionType: RealmCollectionType.list,
