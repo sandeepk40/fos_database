@@ -3389,17 +3389,11 @@ class OfferDataDB extends _OfferDataDB
     double availUpto,
     double rate,
     int tenure,
-    String repaymentFrequency,
-    String creditDays,
-    String dealerSubvention,
-    String customerAir,
     double ltv,
     double instalment,
     String assetCode,
     double processingFee,
     double serviceCharges,
-    double cashHandlingCharges,
-    double rcDepositCharges,
     double documentCharges,
     String emiDueDate,
     bool cpvWaiver,
@@ -3426,6 +3420,12 @@ class OfferDataDB extends _OfferDataDB
     int? maximumTenure,
     int? noOfCoApplicants,
     int? maxNoOfCoApplicants,
+    String? repaymentFrequency,
+    String? creditDays,
+    String? dealerSubvention,
+    String? customerAir,
+    double? cashHandlingCharges,
+    double? rcDepositCharges,
     bool? enableInsuranceAddOn,
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -3434,18 +3434,12 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'availUpto', availUpto);
     RealmObjectBase.set(this, 'rate', rate);
     RealmObjectBase.set(this, 'tenure', tenure);
-    RealmObjectBase.set(this, 'repaymentFrequency', repaymentFrequency);
-    RealmObjectBase.set(this, 'creditDays', creditDays);
-    RealmObjectBase.set(this, 'dealerSubvention', dealerSubvention);
-    RealmObjectBase.set(this, 'customerAir', customerAir);
     RealmObjectBase.set(this, 'ltv', ltv);
     RealmObjectBase.set(this, 'instalment', instalment);
     RealmObjectBase.set(this, 'emiAmount', emiAmount);
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'processingFee', processingFee);
     RealmObjectBase.set(this, 'serviceCharges', serviceCharges);
-    RealmObjectBase.set(this, 'cashHandlingCharges', cashHandlingCharges);
-    RealmObjectBase.set(this, 'rcDepositCharges', rcDepositCharges);
     RealmObjectBase.set(this, 'documentCharges', documentCharges);
     RealmObjectBase.set(this, 'emiDueDate', emiDueDate);
     RealmObjectBase.set(this, 'cpvWaiver', cpvWaiver);
@@ -3476,6 +3470,12 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'maximumTenure', maximumTenure);
     RealmObjectBase.set(this, 'noOfCoApplicants', noOfCoApplicants);
     RealmObjectBase.set(this, 'maxNoOfCoApplicants', maxNoOfCoApplicants);
+    RealmObjectBase.set(this, 'repaymentFrequency', repaymentFrequency);
+    RealmObjectBase.set(this, 'creditDays', creditDays);
+    RealmObjectBase.set(this, 'dealerSubvention', dealerSubvention);
+    RealmObjectBase.set(this, 'customerAir', customerAir);
+    RealmObjectBase.set(this, 'cashHandlingCharges', cashHandlingCharges);
+    RealmObjectBase.set(this, 'rcDepositCharges', rcDepositCharges);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
   }
@@ -3516,34 +3516,6 @@ class OfferDataDB extends _OfferDataDB
   set tenure(int value) => RealmObjectBase.set(this, 'tenure', value);
 
   @override
-  String get repaymentFrequency =>
-      RealmObjectBase.get<String>(this, 'repaymentFrequency') as String;
-  @override
-  set repaymentFrequency(String value) =>
-      RealmObjectBase.set(this, 'repaymentFrequency', value);
-
-  @override
-  String get creditDays =>
-      RealmObjectBase.get<String>(this, 'creditDays') as String;
-  @override
-  set creditDays(String value) =>
-      RealmObjectBase.set(this, 'creditDays', value);
-
-  @override
-  String get dealerSubvention =>
-      RealmObjectBase.get<String>(this, 'dealerSubvention') as String;
-  @override
-  set dealerSubvention(String value) =>
-      RealmObjectBase.set(this, 'dealerSubvention', value);
-
-  @override
-  String get customerAir =>
-      RealmObjectBase.get<String>(this, 'customerAir') as String;
-  @override
-  set customerAir(String value) =>
-      RealmObjectBase.set(this, 'customerAir', value);
-
-  @override
   double get ltv => RealmObjectBase.get<double>(this, 'ltv') as double;
   @override
   set ltv(double value) => RealmObjectBase.set(this, 'ltv', value);
@@ -3580,20 +3552,6 @@ class OfferDataDB extends _OfferDataDB
   @override
   set serviceCharges(double value) =>
       RealmObjectBase.set(this, 'serviceCharges', value);
-
-  @override
-  double get cashHandlingCharges =>
-      RealmObjectBase.get<double>(this, 'cashHandlingCharges') as double;
-  @override
-  set cashHandlingCharges(double value) =>
-      RealmObjectBase.set(this, 'cashHandlingCharges', value);
-
-  @override
-  double get rcDepositCharges =>
-      RealmObjectBase.get<double>(this, 'rcDepositCharges') as double;
-  @override
-  set rcDepositCharges(double value) =>
-      RealmObjectBase.set(this, 'rcDepositCharges', value);
 
   @override
   double get documentCharges =>
@@ -3764,6 +3722,48 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'maxNoOfCoApplicants', value);
 
   @override
+  String? get repaymentFrequency =>
+      RealmObjectBase.get<String>(this, 'repaymentFrequency') as String?;
+  @override
+  set repaymentFrequency(String? value) =>
+      RealmObjectBase.set(this, 'repaymentFrequency', value);
+
+  @override
+  String? get creditDays =>
+      RealmObjectBase.get<String>(this, 'creditDays') as String?;
+  @override
+  set creditDays(String? value) =>
+      RealmObjectBase.set(this, 'creditDays', value);
+
+  @override
+  String? get dealerSubvention =>
+      RealmObjectBase.get<String>(this, 'dealerSubvention') as String?;
+  @override
+  set dealerSubvention(String? value) =>
+      RealmObjectBase.set(this, 'dealerSubvention', value);
+
+  @override
+  String? get customerAir =>
+      RealmObjectBase.get<String>(this, 'customerAir') as String?;
+  @override
+  set customerAir(String? value) =>
+      RealmObjectBase.set(this, 'customerAir', value);
+
+  @override
+  double? get cashHandlingCharges =>
+      RealmObjectBase.get<double>(this, 'cashHandlingCharges') as double?;
+  @override
+  set cashHandlingCharges(double? value) =>
+      RealmObjectBase.set(this, 'cashHandlingCharges', value);
+
+  @override
+  double? get rcDepositCharges =>
+      RealmObjectBase.get<double>(this, 'rcDepositCharges') as double?;
+  @override
+  set rcDepositCharges(double? value) =>
+      RealmObjectBase.set(this, 'rcDepositCharges', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -3808,18 +3808,12 @@ class OfferDataDB extends _OfferDataDB
       'availUpto': availUpto.toEJson(),
       'rate': rate.toEJson(),
       'tenure': tenure.toEJson(),
-      'repaymentFrequency': repaymentFrequency.toEJson(),
-      'creditDays': creditDays.toEJson(),
-      'dealerSubvention': dealerSubvention.toEJson(),
-      'customerAir': customerAir.toEJson(),
       'ltv': ltv.toEJson(),
       'instalment': instalment.toEJson(),
       'emiAmount': emiAmount.toEJson(),
       'assetCode': assetCode.toEJson(),
       'processingFee': processingFee.toEJson(),
       'serviceCharges': serviceCharges.toEJson(),
-      'cashHandlingCharges': cashHandlingCharges.toEJson(),
-      'rcDepositCharges': rcDepositCharges.toEJson(),
       'documentCharges': documentCharges.toEJson(),
       'emiDueDate': emiDueDate.toEJson(),
       'cpvWaiver': cpvWaiver.toEJson(),
@@ -3846,6 +3840,12 @@ class OfferDataDB extends _OfferDataDB
       'maximumTenure': maximumTenure.toEJson(),
       'noOfCoApplicants': noOfCoApplicants.toEJson(),
       'maxNoOfCoApplicants': maxNoOfCoApplicants.toEJson(),
+      'repaymentFrequency': repaymentFrequency.toEJson(),
+      'creditDays': creditDays.toEJson(),
+      'dealerSubvention': dealerSubvention.toEJson(),
+      'customerAir': customerAir.toEJson(),
+      'cashHandlingCharges': cashHandlingCharges.toEJson(),
+      'rcDepositCharges': rcDepositCharges.toEJson(),
       'isActive': isActive.toEJson(),
       'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
     };
@@ -3862,17 +3862,11 @@ class OfferDataDB extends _OfferDataDB
         'availUpto': EJsonValue availUpto,
         'rate': EJsonValue rate,
         'tenure': EJsonValue tenure,
-        'repaymentFrequency': EJsonValue repaymentFrequency,
-        'creditDays': EJsonValue creditDays,
-        'dealerSubvention': EJsonValue dealerSubvention,
-        'customerAir': EJsonValue customerAir,
         'ltv': EJsonValue ltv,
         'instalment': EJsonValue instalment,
         'assetCode': EJsonValue assetCode,
         'processingFee': EJsonValue processingFee,
         'serviceCharges': EJsonValue serviceCharges,
-        'cashHandlingCharges': EJsonValue cashHandlingCharges,
-        'rcDepositCharges': EJsonValue rcDepositCharges,
         'documentCharges': EJsonValue documentCharges,
         'emiDueDate': EJsonValue emiDueDate,
         'cpvWaiver': EJsonValue cpvWaiver,
@@ -3893,17 +3887,11 @@ class OfferDataDB extends _OfferDataDB
           fromEJson(availUpto),
           fromEJson(rate),
           fromEJson(tenure),
-          fromEJson(repaymentFrequency),
-          fromEJson(creditDays),
-          fromEJson(dealerSubvention),
-          fromEJson(customerAir),
           fromEJson(ltv),
           fromEJson(instalment),
           fromEJson(assetCode),
           fromEJson(processingFee),
           fromEJson(serviceCharges),
-          fromEJson(cashHandlingCharges),
-          fromEJson(rcDepositCharges),
           fromEJson(documentCharges),
           fromEJson(emiDueDate),
           fromEJson(cpvWaiver),
@@ -3930,6 +3918,12 @@ class OfferDataDB extends _OfferDataDB
           maximumTenure: fromEJson(ejson['maximumTenure']),
           noOfCoApplicants: fromEJson(ejson['noOfCoApplicants']),
           maxNoOfCoApplicants: fromEJson(ejson['maxNoOfCoApplicants']),
+          repaymentFrequency: fromEJson(ejson['repaymentFrequency']),
+          creditDays: fromEJson(ejson['creditDays']),
+          dealerSubvention: fromEJson(ejson['dealerSubvention']),
+          customerAir: fromEJson(ejson['customerAir']),
+          cashHandlingCharges: fromEJson(ejson['cashHandlingCharges']),
+          rcDepositCharges: fromEJson(ejson['rcDepositCharges']),
           enableInsuranceAddOn: fromEJson(ejson['enableInsuranceAddOn']),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -3947,18 +3941,12 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
       SchemaProperty('tenure', RealmPropertyType.int),
-      SchemaProperty('repaymentFrequency', RealmPropertyType.string),
-      SchemaProperty('creditDays', RealmPropertyType.string),
-      SchemaProperty('dealerSubvention', RealmPropertyType.string),
-      SchemaProperty('customerAir', RealmPropertyType.string),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
       SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('assetCode', RealmPropertyType.string),
       SchemaProperty('processingFee', RealmPropertyType.double),
       SchemaProperty('serviceCharges', RealmPropertyType.double),
-      SchemaProperty('cashHandlingCharges', RealmPropertyType.double),
-      SchemaProperty('rcDepositCharges', RealmPropertyType.double),
       SchemaProperty('documentCharges', RealmPropertyType.double),
       SchemaProperty('emiDueDate', RealmPropertyType.string),
       SchemaProperty('cpvWaiver', RealmPropertyType.bool),
@@ -3996,6 +3984,16 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('maximumTenure', RealmPropertyType.int, optional: true),
       SchemaProperty('noOfCoApplicants', RealmPropertyType.int, optional: true),
       SchemaProperty('maxNoOfCoApplicants', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('repaymentFrequency', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('creditDays', RealmPropertyType.string, optional: true),
+      SchemaProperty('dealerSubvention', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('customerAir', RealmPropertyType.string, optional: true),
+      SchemaProperty('cashHandlingCharges', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('rcDepositCharges', RealmPropertyType.double,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
