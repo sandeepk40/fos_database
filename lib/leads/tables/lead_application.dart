@@ -389,7 +389,7 @@ class _OfferDataDB {
   late String? repaymentFrequency;
   late String? creditDays;
   late String? dealerSubvention;
-  late String? customerAir;
+  late double? customerAir;
   late double? cashHandlingCharges;
   late double? rcDepositCharges;
 
