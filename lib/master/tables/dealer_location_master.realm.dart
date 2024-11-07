@@ -201,6 +201,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       'salesmanCappingAmt': salesmanCappingAmt.toEJson(),
       'dealerCappingPercentage': dealerCappingPercentage.toEJson(),
       'salesmanPayoutType': salesmanPayoutType.toEJson(),
+      'dealerPayoutType': dealerPayoutType.toEJson(),
     };
   }
 
@@ -218,6 +219,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
           salesmanCappingAmt: fromEJson(ejson['salesmanCappingAmt']),
           dealerCappingPercentage: fromEJson(ejson['dealerCappingPercentage']),
           salesmanPayoutType: fromEJson(ejson['salesmanPayoutType']),
+          dealerPayoutType: fromEJson(ejson['dealerPayoutType']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
