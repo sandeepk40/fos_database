@@ -250,7 +250,7 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
           optional: true),
       SchemaProperty('repaymentFrequency', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('customerAir', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerAir', RealmPropertyType.double, optional: true),
       SchemaProperty('processingFee', RealmPropertyType.double, optional: true),
       SchemaProperty('availAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('availUpto', RealmPropertyType.double, optional: true),
