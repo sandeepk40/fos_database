@@ -3389,6 +3389,10 @@ class OfferDataDB extends _OfferDataDB
     double availUpto,
     double rate,
     int tenure,
+    String repaymentFrequency,
+    String creditDays,
+    String dealerSubvention,
+    double? customerAir,
     double ltv,
     double instalment,
     String assetCode,
@@ -3514,6 +3518,34 @@ class OfferDataDB extends _OfferDataDB
   int get tenure => RealmObjectBase.get<int>(this, 'tenure') as int;
   @override
   set tenure(int value) => RealmObjectBase.set(this, 'tenure', value);
+
+  @override
+  String get repaymentFrequency =>
+      RealmObjectBase.get<String>(this, 'repaymentFrequency') as String;
+  @override
+  set repaymentFrequency(String value) =>
+      RealmObjectBase.set(this, 'repaymentFrequency', value);
+
+  @override
+  String get creditDays =>
+      RealmObjectBase.get<String>(this, 'creditDays') as String;
+  @override
+  set creditDays(String value) =>
+      RealmObjectBase.set(this, 'creditDays', value);
+
+  @override
+  String get dealerSubvention =>
+      RealmObjectBase.get<String>(this, 'dealerSubvention') as String;
+  @override
+  set dealerSubvention(String value) =>
+      RealmObjectBase.set(this, 'dealerSubvention', value);
+
+  @override
+  double? get customerAir =>
+      RealmObjectBase.get<double>(this, 'customerAir') as double?;
+  @override
+  set customerAir(double? value) =>
+      RealmObjectBase.set(this, 'customerAir', value);
 
   @override
   double get ltv => RealmObjectBase.get<double>(this, 'ltv') as double;
@@ -3941,6 +3973,10 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
       SchemaProperty('tenure', RealmPropertyType.int),
+      SchemaProperty('repaymentFrequency', RealmPropertyType.string),
+      SchemaProperty('creditDays', RealmPropertyType.string),
+      SchemaProperty('dealerSubvention', RealmPropertyType.string),
+      SchemaProperty('customerAir', RealmPropertyType.double, optional: true),
       SchemaProperty('ltv', RealmPropertyType.double),
       SchemaProperty('instalment', RealmPropertyType.double),
       SchemaProperty('emiAmount', RealmPropertyType.double, optional: true),
