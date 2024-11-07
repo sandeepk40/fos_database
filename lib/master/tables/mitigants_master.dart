@@ -1,5 +1,5 @@
 import "package:realm/realm.dart";
-part "mitigants_master.g.dart";
+part "mitigants_master.realm.dart";
 
 @RealmModel()
 class _MitigantsMasterDB {
@@ -18,5 +18,3 @@ class _DocumentTypeMasterDB {
   @Backlink(#documentType)
   late Iterable<_MitigantsMasterDB> linkedMitigants;
 }
-
-

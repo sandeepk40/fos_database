@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "lead_application.g.dart";
+part "lead_application.realm.dart";
 
 @RealmModel()
 class _LeadApplicationDB {
@@ -197,6 +197,8 @@ class _FieldsListDB {
   late bool isEnabled;
   late List<String> optionsList;
   late String comment;
+  late String errorCode;
+  late String errorMessage;
 
   @Backlink(#fieldsList)
   late Iterable<_DoIssuanceDB> linkedDoIssuance;
@@ -354,6 +356,10 @@ class _OfferDataDB {
   late double availUpto;
   late double rate;
   late int tenure;
+  late String repaymentFrequency;
+  late String creditDays;
+  late String dealerSubvention;
+  late String customerAir;
   late double ltv;
   late double instalment;
   late double? emiAmount;
@@ -372,6 +378,7 @@ class _OfferDataDB {
   late double? stampDutyCharges;
   late double? sanctionAmountMaxCap;
   late double? sanctionAmountMinCap;
+  late double? totalExposureValue;
   late bool? isInvalidOffer;
   late bool? isSelected;
   late List<_CpvStatusOutcomeDB> cpvStatusOutcomes;
@@ -426,6 +433,7 @@ class _BreStatusDB {
   late String subTitle;
   late String status;
   late int breNumber;
+  late String? breStage;
 
   @Backlink(#breStatus)
   late Iterable<_PrimaryStagesDB> linkedStages;

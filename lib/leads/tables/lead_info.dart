@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "lead_info.g.dart";
+part "lead_info.realm.dart";
 
 @RealmModel()
 class _LeadInfoDB {
@@ -36,6 +36,7 @@ class _LeadInfoDB {
   int? createdAt;
   int? updatedAt;
   String? contractType;
+  String? contractCode;
   String? vertical;
   String? pan;
   String? searchIndex;

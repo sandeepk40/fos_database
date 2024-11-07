@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "withdraw_reason_master.g.dart";
+part "withdraw_reason_master.realm.dart";
 
 @RealmModel()
 class _WithdrawReasonMasterDB {

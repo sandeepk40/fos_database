@@ -8,7 +8,7 @@ part of 'zipcode_taluk_model.dart';
 
 ZipCodeTalukModel _$ZipCodeTalukModelFromJson(Map<String, dynamic> json) =>
     ZipCodeTalukModel(
-      id: json['id'] as int?,
+      id: (json['id'] as num?)?.toInt(),
       zipcode: json['zipcode'] as String?,
       talukCode: json['talukCode'] as String?,
       talukName: json['talukName'] as String?,

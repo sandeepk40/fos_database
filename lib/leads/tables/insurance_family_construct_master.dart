@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part "insurance_family_construct_master.g.dart";
+part "insurance_family_construct_master.realm.dart";
 
 @RealmModel()
 class _InsuranceFamilyConstructMasterDB {

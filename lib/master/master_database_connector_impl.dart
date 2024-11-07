@@ -1,6 +1,6 @@
+import "tables/deviation_reason_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -19,8 +19,12 @@ import "tables/customer_segment_master.dart";
 import "tables/dealer_asset_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
+import "tables/doc_def_dev_mapping_master.dart";
+import "tables/document_category_master.dart";
+import "tables/document_ref_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
+import "tables/external_agency_name_master.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
@@ -47,7 +51,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               BankMasterDB.schema,
               ChargeMasterDB.schema,
               DeferralReasonMasterDB1.schema,
-              DocumentsReferenceMaster.schema,
               AssetMasterDB.schema,
               DealerMasterDB.schema,
               DealerAssetMasterDB.schema,
@@ -73,8 +76,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
               BranchMasterDB.schema,
+              DocumentsReferenceMaster.schema,
+              DocumentsRefMaster.schema,
+              DocumentsCategoryMaster.schema,
+              DocumentDefferralDeviationMappingMaster.schema,
+              ExternalAgencyNameMasterDB.schema,
               ProcessSelectionMatrixMasterDB.schema,
               ProductMatrixTypeMasterDB.schema,
+              DeviationReasonMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -108,7 +117,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<BankMasterDB>();
       _realm.deleteAll<ChargeMasterDB>();
       _realm.deleteAll<DeferralReasonMasterDB1>();
-      _realm.deleteAll<DocumentsReferenceMaster>();
       _realm.deleteAll<AssetMasterDB>();
       _realm.deleteAll<DealerMasterDB>();
       _realm.deleteAll<DealerAssetMasterDB>();
@@ -128,11 +136,17 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<CustomerSubSegmentMasterDB>();
       _realm.deleteAll<CustomerSegmentMasterDB>();
       _realm.deleteAll<MitigantsMasterDB>();
+      _realm.deleteAll<DeviationReasonMasterDB>();
       _realm.deleteAll<DocumentTypeMasterDB>();
       _realm.deleteAll<ConstitutionMasterDB>();
       _realm.deleteAll<CropTypeMasterDB>();
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
+      _realm.deleteAll<DocumentsReferenceMaster>();
+      _realm.deleteAll<DocumentsRefMaster>();
+      _realm.deleteAll<DocumentsCategoryMaster>();
+      _realm.deleteAll<DocumentDefferralDeviationMappingMaster>();
+      _realm.deleteAll<ExternalAgencyNameMasterDB>();
       _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
       _realm.deleteAll<ProductMatrixTypeMasterDB>();
     });
@@ -165,6 +179,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       if (documentMaster == false) return documentMaster;
       final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
       if (addonMaster == false) return addonMaster;
+      final documentRef = _realm.all<DocumentsRefMaster>().isNotEmpty;
+      if (documentRef == false) return documentRef;
+      final documentCatMaster = _realm.all<DocumentsCategoryMaster>().isNotEmpty;
+      if (documentCatMaster == false) return documentCatMaster;
+      final docDefMappMaster = _realm.all<DocumentDefferralDeviationMappingMaster>().isNotEmpty;
+      if (docDefMappMaster == false) return docDefMappMaster;
     }
     final cityDistrictStateMaster =
         _realm.all<CityDistrictStateMasterDB>().isNotEmpty;
@@ -208,6 +228,19 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       }
     }
     return assetNamesList;
+  }
+
+  @override
+  List<String> queryExternalAgencyNameSmartSearch(
+      {required String searchString}) {
+    final externalAgencyNamesList = _realm
+        .query<ExternalAgencyNameMasterDB>(
+            "externalAgencyName CONTAINS[c] \$0", [searchString])
+        .map((item) => item.externalAgencyName ?? "")
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return externalAgencyNamesList;
   }
 
   @override
@@ -685,10 +718,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<BranchMasterDB>().toList();
 
   @override
-  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(
-      String mitigantCode) {
-    var mitigants =
-        _realm.query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
+  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(String mitigantCode) {
+    var mitigants = _realm
+        .query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
 
     if (mitigants.isNotEmpty) {
       return mitigants.first.documentType;
@@ -699,6 +731,31 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<MitigantsMasterDB> queryMitigantsMasterDB() =>
       _realm.all<MitigantsMasterDB>().toList();
+
+
+  @override
+  List<String> queryDeviationReasonMasterDB() {
+    List<DeviationReasonMasterDB> deviationsReasonDB =
+    _realm.all<DeviationReasonMasterDB>().toList();
+    final List<String> deviationReasons = deviationsReasonDB
+        .where((item) => item.isActive == true)
+        .map((item) => item.deviationDescription ?? "")
+        .where((desc) => desc.isNotEmpty) // Filter out empty strings
+        .toList();
+    return deviationReasons;
+  }
+
+  @override
+  List<String> queryDeferralReasonMasterDB() {
+    List<DeferralReasonMasterDB1> deferralsReasonDB =
+    _realm.all<DeferralReasonMasterDB1>().toList();
+    final List<String> deferralReasons = deferralsReasonDB
+        .where((item) => item.isActive == true)
+        .map((item) => item.deferralDescription ?? "")
+        .where((desc) => desc.isNotEmpty) // Filter out empty strings
+        .toList();
+    return deferralReasons;
+  }
 
   @override
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(

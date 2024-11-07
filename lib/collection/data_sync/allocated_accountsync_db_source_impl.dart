@@ -5,9 +5,14 @@ import "tables/allocated_account_db.dart";
 import "tables/post_api_db.dart";
 
 abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
+  void setLogs({required Function(String)? logs});
+
   AllocatedAccountDB? findAllocatedAccount(String hpaNumber);
 
   Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
+
+  Future<Map<String, dynamic>> storeAllocatedAccountsNew(
+      List<AllocatedAccountDB> accounts);
 
   Future<bool> clearAllocatedAccountsOldThan(DateTime date);
 
@@ -56,8 +61,8 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
 class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   final Realm _realm;
-
-  AllocatedAccountSyncDBSourceImpl({required int buildNumber})
+  Function(String)? logs;
+  AllocatedAccountSyncDBSourceImpl({required int buildNumber, this.logs})
       : _realm = Realm(Configuration.local(
           [
             AllocatedAccountDB.schema,
@@ -74,6 +79,11 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
           schemaVersion: buildNumber,
         )) {
     openRealms.add(_realm);
+  }
+
+  @override
+  void setLogs({required Function(String)? logs}) {
+    this.logs = logs;
   }
 
   @override
@@ -100,6 +110,79 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     } catch (err) {
       return false;
     }
+  }
+
+  @override
+  Future<Map<String, dynamic>> storeAllocatedAccountsNew(
+      List<AllocatedAccountDB> accounts) async {
+    Map<String, dynamic> map = {};
+    if (accounts.isEmpty) {
+      logs?.call("storeAllocatedAccountsNew, accounts is empty");
+      map["hasData"] = false;
+      return map;
+    }
+    try {
+      await _clearAllocatedAccountsNestedDB(
+          accounts.map((e) => e.hpaNumber).toList());
+      await _realm.writeAsync(() {
+        _realm.addAll(accounts, update: true);
+      });
+      map["hasData"] = true;
+      return map;
+    } catch (err) {
+      logs?.call("storeAllocatedAccountsNew, Error => ${err.toString()}");
+      map["hasData"] = false;
+      map["error"] = err;
+      return map;
+    }
+  }
+
+  //TODO:- Removed clearAllocatedAccountsNestedDB and replace it with clearAllocatedAccountsNestedDBNew
+  Future<bool> _clearAllocatedAccountsNestedDBNew(
+      List<String> hpaNumbers) async {
+    for (var hpaNumber in hpaNumbers) {
+      final allocatedAccount = _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (allocatedAccount == null) {
+        continue;
+      }
+      var contactNumberDBList = allocatedAccount.contactNumberDBList;
+      var contactAddressDBList = allocatedAccount.contactAddressDBList;
+      if (contactNumberDBList.isNotEmpty || contactAddressDBList.isNotEmpty) {
+        await _realm.writeAsync(() {
+          _realm.deleteMany(contactNumberDBList);
+          _realm.deleteMany(contactAddressDBList);
+        });
+      }
+      var paymentHistoryDataDB = allocatedAccount.paymentHistoryDataDB;
+      if (paymentHistoryDataDB != null) {
+        for (var paymentHistoryDB
+            in paymentHistoryDataDB.paymentHistory.toList()) {
+          await _realm.writeAsync(() {
+            _realm.deleteMany(paymentHistoryDB.denominationList);
+            _realm.deleteMany(paymentHistoryDB.transactionDetails);
+            _realm.delete(paymentHistoryDB);
+          });
+        }
+        await _realm.writeAsync(() {
+          _realm.delete(paymentHistoryDataDB);
+        });
+      } else {
+        // new records or no paymentHistoryData
+      }
+      var loanDetailsDataDb = allocatedAccount.loanDetails;
+      if (loanDetailsDataDb != null) {
+        await _realm.writeAsync(() {
+          _realm.delete(loanDetailsDataDb);
+        });
+      }
+      var vehicleDetailsDataDb = allocatedAccount.vehicleDetails;
+      if (vehicleDetailsDataDb != null) {
+        await _realm.writeAsync(() {
+          _realm.delete(vehicleDetailsDataDb);
+        });
+      }
+    }
+    return true;
   }
 
   Future<bool> _clearAllocatedAccountsNestedDB(List<String> hpaNumbers) async {
@@ -148,6 +231,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
       }
       return true;
     } catch (err) {
+      logs?.call("_clearAllocatedAccountsNestedDB Error => ${err.toString()}");
       return false;
     }
   }

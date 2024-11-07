@@ -1,5 +1,6 @@
 import "package:database/master/tables/branch_master.dart";
 import "package:database/master/tables/process_selection_matrix_master.dart";
+import "tables/deviation_reason_master.dart";
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
@@ -7,7 +8,6 @@ import "tables/add_on_products_master.dart";
 import "tables/address_proof_type_master.dart";
 import "tables/asset_master.dart";
 import "tables/bank_master.dart";
-import "tables/branch_master.dart";
 import "tables/city_district_state_master.dart";
 import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
@@ -136,6 +136,10 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<MitigantsMasterDB> queryMitigantsMasterDB();
 
+  List<String> queryDeviationReasonMasterDB();
+
+  List<String> queryDeferralReasonMasterDB();
+
   List<CustomerSubSegmentMasterDB> querySubSegmentBasedOnCustomerSegmentCode(
       String customerSegmentCode);
 
@@ -152,11 +156,20 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
-  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(String vertical, String contractType, String source);
+  List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
+      String vertical, String contractType, String source);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
 
-  String fetchProductMatrixDecision(String vertical, String contractType, String processType, String assetOwnership, String liveLoanOf, String hypothecationStatus);
-  AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
+  List<String> queryExternalAgencyNameSmartSearch(
+      {required String searchString});
 
+  String fetchProductMatrixDecision(
+      String vertical,
+      String contractType,
+      String processType,
+      String assetOwnership,
+      String liveLoanOf,
+      String hypothecationStatus);
+  AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
 }

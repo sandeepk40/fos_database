@@ -1,5 +1,5 @@
 import "package:realm/realm.dart";
-part "customer_segment_master.g.dart";
+part "customer_segment_master.realm.dart";
 
 @RealmModel()
 class _CustomerSegmentMasterDB {
@@ -16,6 +16,7 @@ class _CustomerSegmentMasterDB {
 @RealmModel()
 class _CustomerSubSegmentMasterDB {
   @PrimaryKey()
+  String? subSegUniqueCode;
   String? code;
   String? name;
   bool? isPV;
