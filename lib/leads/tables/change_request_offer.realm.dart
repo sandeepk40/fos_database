@@ -17,7 +17,7 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     String? creditDays,
     String? dealerSubvention,
     String? repaymentFrequency,
-    String? customerAir,
+    double? customerAir,
     double? processingFee,
     double? availAmount,
     double? availUpto,
