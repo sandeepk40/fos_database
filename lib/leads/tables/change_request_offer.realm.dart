@@ -17,7 +17,7 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     String? creditDays,
     String? dealerSubvention,
     String? repaymentFrequency,
-    String? customerAir,
+    double? customerAir,
     double? processingFee,
     double? availAmount,
     double? availUpto,
@@ -96,10 +96,10 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
       RealmObjectBase.set(this, 'repaymentFrequency', value);
 
   @override
-  String? get customerAir =>
-      RealmObjectBase.get<String>(this, 'customerAir') as String?;
+  double? get customerAir =>
+      RealmObjectBase.get<double>(this, 'customerAir') as double?;
   @override
-  set customerAir(String? value) =>
+  set customerAir(double? value) =>
       RealmObjectBase.set(this, 'customerAir', value);
 
   @override
@@ -250,7 +250,7 @@ class ChangeRequestOfferDB extends _ChangeRequestOfferDB
           optional: true),
       SchemaProperty('repaymentFrequency', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('customerAir', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerAir', RealmPropertyType.double, optional: true),
       SchemaProperty('processingFee', RealmPropertyType.double, optional: true),
       SchemaProperty('availAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('availUpto', RealmPropertyType.double, optional: true),
