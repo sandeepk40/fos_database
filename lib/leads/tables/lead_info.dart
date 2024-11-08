@@ -41,6 +41,8 @@ class _LeadInfoDB {
   String? vertical;
   String? pan;
   String? searchIndex;
+  String? brokerCode;
+  String? sourceType;
 
   // Maintainable field
   late bool isActive = false;

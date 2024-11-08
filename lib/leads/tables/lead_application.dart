@@ -30,6 +30,8 @@ class _LeadApplicationDB {
   // Maintainable field
   late bool isActive = false;
   late String customerType = "";
+  late bool enableRepaymentSchedule = false;
+  late bool enablePayoutDetail = false;
 }
 
 @RealmModel()
