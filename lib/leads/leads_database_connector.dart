@@ -158,6 +158,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String leadId,
       required String addressType,
       required String customerId});
+
+  List<LeadApplicationDB> queryAllPersonaByLeadId({required String leadId});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -228,6 +230,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CpvDB.schema,
           CpvPersonaDB.schema,
           UploadDocumentsDataModelDB.schema,
+
           /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
           UserProfileDB.schema,
           ReporteeModel.schema,
@@ -864,5 +867,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         }
       });
     }
+  }
+
+  @override
+  List<LeadApplicationDB> queryAllPersonaByLeadId({required String leadId}) {
+    return _realm
+        .all<LeadApplicationDB>()
+        .query("leadId == \$0", [leadId]).toList();
   }
 }
