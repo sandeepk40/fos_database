@@ -6,7 +6,6 @@ part of 'dealer_location_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
-// ignore_for_file: type=lint
 class DealerMasterDB extends _DealerMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DealerMasterDB(
@@ -123,6 +122,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     double? salesmanCappingAmt,
     String? dealerCappingPercentage,
     String? salesmanPayoutType,
+    String? dealerPayoutType,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
@@ -131,6 +131,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     RealmObjectBase.set(
         this, 'dealerCappingPercentage', dealerCappingPercentage);
     RealmObjectBase.set(this, 'salesmanPayoutType', salesmanPayoutType);
+    RealmObjectBase.set(this, 'dealerPayoutType', dealerPayoutType);
   }
 
   DealerLocationMasterDB._();
@@ -173,6 +174,13 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       RealmObjectBase.set(this, 'salesmanPayoutType', value);
 
   @override
+  String? get dealerPayoutType =>
+      RealmObjectBase.get<String>(this, 'dealerPayoutType') as String?;
+  @override
+  set dealerPayoutType(String? value) =>
+      RealmObjectBase.set(this, 'dealerPayoutType', value);
+
+  @override
   Stream<RealmObjectChanges<DealerLocationMasterDB>> get changes =>
       RealmObjectBase.getChanges<DealerLocationMasterDB>(this);
 
@@ -193,6 +201,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       'salesmanCappingAmt': salesmanCappingAmt.toEJson(),
       'dealerCappingPercentage': dealerCappingPercentage.toEJson(),
       'salesmanPayoutType': salesmanPayoutType.toEJson(),
+      'dealerPayoutType': dealerPayoutType.toEJson(),
     };
   }
 
@@ -210,6 +219,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
           salesmanCappingAmt: fromEJson(ejson['salesmanCappingAmt']),
           dealerCappingPercentage: fromEJson(ejson['dealerCappingPercentage']),
           salesmanPayoutType: fromEJson(ejson['salesmanPayoutType']),
+          dealerPayoutType: fromEJson(ejson['dealerPayoutType']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -229,6 +239,8 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
       SchemaProperty('dealerCappingPercentage', RealmPropertyType.string,
           optional: true),
       SchemaProperty('salesmanPayoutType', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('dealerPayoutType', RealmPropertyType.string,
           optional: true),
     ]);
   }();
