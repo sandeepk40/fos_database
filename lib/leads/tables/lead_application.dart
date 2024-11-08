@@ -392,6 +392,11 @@ class _OfferDataDB {
   late double? customerAir;
   late double? cashHandlingCharges;
   late double? rcDepositCharges;
+  late String? validUpto;
+  late bool? verify;
+  late double? valuationCharges;
+  late double? payoutDetails;
+  late String? schemeType;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
