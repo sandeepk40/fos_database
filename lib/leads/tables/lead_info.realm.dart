@@ -34,10 +34,13 @@ class LeadInfoDB extends _LeadInfoDB
     int? createdAt,
     int? updatedAt,
     String? contractType,
+    String? existingContractNo,
     String? contractCode,
     String? vertical,
     String? pan,
     String? searchIndex,
+    String? brokerCode,
+    String? sourceType,
     bool isActive = false,
   }) {
     if (!_defaultsSet) {
@@ -67,10 +70,13 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'updatedAt', updatedAt);
     RealmObjectBase.set(this, 'contractType', contractType);
+    RealmObjectBase.set(this, 'existingContractNo', existingContractNo);
     RealmObjectBase.set(this, 'contractCode', contractCode);
     RealmObjectBase.set(this, 'vertical', vertical);
     RealmObjectBase.set(this, 'pan', pan);
     RealmObjectBase.set(this, 'searchIndex', searchIndex);
+    RealmObjectBase.set(this, 'brokerCode', brokerCode);
+    RealmObjectBase.set(this, 'sourceType', sourceType);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -218,6 +224,13 @@ class LeadInfoDB extends _LeadInfoDB
       RealmObjectBase.set(this, 'contractType', value);
 
   @override
+  String? get existingContractNo =>
+      RealmObjectBase.get<String>(this, 'existingContractNo') as String?;
+  @override
+  set existingContractNo(String? value) =>
+      RealmObjectBase.set(this, 'existingContractNo', value);
+
+  @override
   String? get contractCode =>
       RealmObjectBase.get<String>(this, 'contractCode') as String?;
   @override
@@ -241,6 +254,20 @@ class LeadInfoDB extends _LeadInfoDB
   @override
   set searchIndex(String? value) =>
       RealmObjectBase.set(this, 'searchIndex', value);
+
+  @override
+  String? get brokerCode =>
+      RealmObjectBase.get<String>(this, 'brokerCode') as String?;
+  @override
+  set brokerCode(String? value) =>
+      RealmObjectBase.set(this, 'brokerCode', value);
+
+  @override
+  String? get sourceType =>
+      RealmObjectBase.get<String>(this, 'sourceType') as String?;
+  @override
+  set sourceType(String? value) =>
+      RealmObjectBase.set(this, 'sourceType', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -282,10 +309,13 @@ class LeadInfoDB extends _LeadInfoDB
       'createdAt': createdAt.toEJson(),
       'updatedAt': updatedAt.toEJson(),
       'contractType': contractType.toEJson(),
+      'existingContractNo': existingContractNo.toEJson(),
       'contractCode': contractCode.toEJson(),
       'vertical': vertical.toEJson(),
       'pan': pan.toEJson(),
       'searchIndex': searchIndex.toEJson(),
+      'brokerCode': brokerCode.toEJson(),
+      'sourceType': sourceType.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -320,10 +350,13 @@ class LeadInfoDB extends _LeadInfoDB
           createdAt: fromEJson(ejson['createdAt']),
           updatedAt: fromEJson(ejson['updatedAt']),
           contractType: fromEJson(ejson['contractType']),
+          existingContractNo: fromEJson(ejson['existingContractNo']),
           contractCode: fromEJson(ejson['contractCode']),
           vertical: fromEJson(ejson['vertical']),
           pan: fromEJson(ejson['pan']),
           searchIndex: fromEJson(ejson['searchIndex']),
+          brokerCode: fromEJson(ejson['brokerCode']),
+          sourceType: fromEJson(ejson['sourceType']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -361,10 +394,14 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('createdAt', RealmPropertyType.int, optional: true),
       SchemaProperty('updatedAt', RealmPropertyType.int, optional: true),
       SchemaProperty('contractType', RealmPropertyType.string, optional: true),
+      SchemaProperty('existingContractNo', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('contractCode', RealmPropertyType.string, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('pan', RealmPropertyType.string, optional: true),
       SchemaProperty('searchIndex', RealmPropertyType.string, optional: true),
+      SchemaProperty('brokerCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('sourceType', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();

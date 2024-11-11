@@ -36,10 +36,13 @@ class _LeadInfoDB {
   int? createdAt;
   int? updatedAt;
   String? contractType;
+  String? existingContractNo;
   String? contractCode;
   String? vertical;
   String? pan;
   String? searchIndex;
+  String? brokerCode;
+  String? sourceType;
 
   // Maintainable field
   late bool isActive = false;
