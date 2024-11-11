@@ -6,6 +6,7 @@ part of 'dealer_location_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 class DealerMasterDB extends _DealerMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DealerMasterDB(

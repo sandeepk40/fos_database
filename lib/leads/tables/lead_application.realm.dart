@@ -35,8 +35,6 @@ class LeadApplicationDB extends _LeadApplicationDB
     bool isNewOfferRequired = false,
     bool isActive = false,
     String customerType = "",
-    bool enableRepaymentSchedule = false,
-    bool enablePayoutDetail = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadApplicationDB>({
@@ -55,8 +53,6 @@ class LeadApplicationDB extends _LeadApplicationDB
         'isNewOfferRequired': false,
         'isActive': false,
         'customerType': "",
-        'enableRepaymentSchedule': false,
-        'enablePayoutDetail': false,
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -87,9 +83,6 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
-    RealmObjectBase.set(
-        this, 'enableRepaymentSchedule', enableRepaymentSchedule);
-    RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
   }
 
   LeadApplicationDB._();
@@ -246,20 +239,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
-  bool get enableRepaymentSchedule =>
-      RealmObjectBase.get<bool>(this, 'enableRepaymentSchedule') as bool;
-  @override
-  set enableRepaymentSchedule(bool value) =>
-      RealmObjectBase.set(this, 'enableRepaymentSchedule', value);
-
-  @override
-  bool get enablePayoutDetail =>
-      RealmObjectBase.get<bool>(this, 'enablePayoutDetail') as bool;
-  @override
-  set enablePayoutDetail(bool value) =>
-      RealmObjectBase.set(this, 'enablePayoutDetail', value);
-
-  @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
       RealmObjectBase.getChanges<LeadApplicationDB>(this);
 
@@ -297,8 +276,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       'isNewOfferRequired': isNewOfferRequired.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
-      'enableRepaymentSchedule': enableRepaymentSchedule.toEJson(),
-      'enablePayoutDetail': enablePayoutDetail.toEJson(),
     };
   }
 
@@ -335,10 +312,6 @@ class LeadApplicationDB extends _LeadApplicationDB
               fromEJson(ejson['isNewOfferRequired'], defaultValue: false),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
-          enableRepaymentSchedule:
-              fromEJson(ejson['enableRepaymentSchedule'], defaultValue: false),
-          enablePayoutDetail:
-              fromEJson(ejson['enablePayoutDetail'], defaultValue: false),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -383,8 +356,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
-      SchemaProperty('enableRepaymentSchedule', RealmPropertyType.bool),
-      SchemaProperty('enablePayoutDetail', RealmPropertyType.bool),
     ]);
   }();
 
@@ -941,6 +912,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     LeadOfferCardsDB? offerPageStages,
     DisbursementDB? disbursement,
     DoIssuanceDB? doIssuance,
+    bool? enableRepaymentSchedule,
+    bool? enablePayoutDetail,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -958,6 +931,9 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'disbursement', disbursement);
     RealmObjectBase.set(this, 'doIssuance', doIssuance);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(
+        this, 'enableRepaymentSchedule', enableRepaymentSchedule);
+    RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
   }
 
   PrimaryStagesDB._();
@@ -1056,6 +1032,20 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  bool? get enableRepaymentSchedule =>
+      RealmObjectBase.get<bool>(this, 'enableRepaymentSchedule') as bool?;
+  @override
+  set enableRepaymentSchedule(bool? value) =>
+      RealmObjectBase.set(this, 'enableRepaymentSchedule', value);
+
+  @override
+  bool? get enablePayoutDetail =>
+      RealmObjectBase.get<bool>(this, 'enablePayoutDetail') as bool?;
+  @override
+  set enablePayoutDetail(bool? value) =>
+      RealmObjectBase.set(this, 'enablePayoutDetail', value);
+
+  @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1097,6 +1087,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'disbursement': disbursement.toEJson(),
       'doIssuance': doIssuance.toEJson(),
       'isActive': isActive.toEJson(),
+      'enableRepaymentSchedule': enableRepaymentSchedule.toEJson(),
+      'enablePayoutDetail': enablePayoutDetail.toEJson(),
     };
   }
 
@@ -1129,6 +1121,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           offerPageStages: fromEJson(ejson['offerPageStages']),
           disbursement: fromEJson(ejson['disbursement']),
           doIssuance: fromEJson(ejson['doIssuance']),
+          enableRepaymentSchedule: fromEJson(ejson['enableRepaymentSchedule']),
+          enablePayoutDetail: fromEJson(ejson['enablePayoutDetail']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1159,6 +1153,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('doIssuance', RealmPropertyType.object,
           optional: true, linkTarget: 'DoIssuanceDB'),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('enableRepaymentSchedule', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enablePayoutDetail', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
           collectionType: RealmCollectionType.list,
