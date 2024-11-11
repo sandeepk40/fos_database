@@ -35,8 +35,6 @@ class LeadApplicationDB extends _LeadApplicationDB
     bool isNewOfferRequired = false,
     bool isActive = false,
     String customerType = "",
-    bool enableRepaymentSchedule = false,
-    bool enablePayoutDetail = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadApplicationDB>({
@@ -55,8 +53,6 @@ class LeadApplicationDB extends _LeadApplicationDB
         'isNewOfferRequired': false,
         'isActive': false,
         'customerType': "",
-        'enableRepaymentSchedule': false,
-        'enablePayoutDetail': false,
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -87,9 +83,6 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
-    RealmObjectBase.set(
-        this, 'enableRepaymentSchedule', enableRepaymentSchedule);
-    RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
   }
 
   LeadApplicationDB._();
@@ -246,20 +239,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
-  bool get enableRepaymentSchedule =>
-      RealmObjectBase.get<bool>(this, 'enableRepaymentSchedule') as bool;
-  @override
-  set enableRepaymentSchedule(bool value) =>
-      RealmObjectBase.set(this, 'enableRepaymentSchedule', value);
-
-  @override
-  bool get enablePayoutDetail =>
-      RealmObjectBase.get<bool>(this, 'enablePayoutDetail') as bool;
-  @override
-  set enablePayoutDetail(bool value) =>
-      RealmObjectBase.set(this, 'enablePayoutDetail', value);
-
-  @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
       RealmObjectBase.getChanges<LeadApplicationDB>(this);
 
@@ -297,8 +276,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       'isNewOfferRequired': isNewOfferRequired.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
-      'enableRepaymentSchedule': enableRepaymentSchedule.toEJson(),
-      'enablePayoutDetail': enablePayoutDetail.toEJson(),
     };
   }
 
@@ -335,10 +312,6 @@ class LeadApplicationDB extends _LeadApplicationDB
               fromEJson(ejson['isNewOfferRequired'], defaultValue: false),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
-          enableRepaymentSchedule:
-              fromEJson(ejson['enableRepaymentSchedule'], defaultValue: false),
-          enablePayoutDetail:
-              fromEJson(ejson['enablePayoutDetail'], defaultValue: false),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -383,8 +356,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
-      SchemaProperty('enableRepaymentSchedule', RealmPropertyType.bool),
-      SchemaProperty('enablePayoutDetail', RealmPropertyType.bool),
     ]);
   }();
 
@@ -941,6 +912,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     LeadOfferCardsDB? offerPageStages,
     DisbursementDB? disbursement,
     DoIssuanceDB? doIssuance,
+    bool? enableRepaymentSchedule,
+    bool? enablePayoutDetail,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -958,6 +931,9 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'disbursement', disbursement);
     RealmObjectBase.set(this, 'doIssuance', doIssuance);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(
+        this, 'enableRepaymentSchedule', enableRepaymentSchedule);
+    RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
   }
 
   PrimaryStagesDB._();
@@ -1056,6 +1032,20 @@ class PrimaryStagesDB extends _PrimaryStagesDB
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  bool? get enableRepaymentSchedule =>
+      RealmObjectBase.get<bool>(this, 'enableRepaymentSchedule') as bool?;
+  @override
+  set enableRepaymentSchedule(bool? value) =>
+      RealmObjectBase.set(this, 'enableRepaymentSchedule', value);
+
+  @override
+  bool? get enablePayoutDetail =>
+      RealmObjectBase.get<bool>(this, 'enablePayoutDetail') as bool?;
+  @override
+  set enablePayoutDetail(bool? value) =>
+      RealmObjectBase.set(this, 'enablePayoutDetail', value);
+
+  @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1097,6 +1087,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'disbursement': disbursement.toEJson(),
       'doIssuance': doIssuance.toEJson(),
       'isActive': isActive.toEJson(),
+      'enableRepaymentSchedule': enableRepaymentSchedule.toEJson(),
+      'enablePayoutDetail': enablePayoutDetail.toEJson(),
     };
   }
 
@@ -1129,6 +1121,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           offerPageStages: fromEJson(ejson['offerPageStages']),
           disbursement: fromEJson(ejson['disbursement']),
           doIssuance: fromEJson(ejson['doIssuance']),
+          enableRepaymentSchedule: fromEJson(ejson['enableRepaymentSchedule']),
+          enablePayoutDetail: fromEJson(ejson['enablePayoutDetail']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1159,6 +1153,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('doIssuance', RealmPropertyType.object,
           optional: true, linkTarget: 'DoIssuanceDB'),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('enableRepaymentSchedule', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enablePayoutDetail', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
           collectionType: RealmCollectionType.list,
@@ -3432,7 +3430,8 @@ class OfferDataDB extends _OfferDataDB
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
-    bool isActive, {
+    bool isActive,
+    bool enableValuationInsuranceNudge, {
     double? emiAmount,
     double? stampDutyCharges,
     double? sanctionAmountMaxCap,
@@ -3456,7 +3455,6 @@ class OfferDataDB extends _OfferDataDB
     double? cashHandlingCharges,
     double? rcDepositCharges,
     bool? enableInsuranceAddOn,
-    Iterable<DeductionChargesDB> deductionCharges = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'offerId', offerId);
@@ -3508,8 +3506,8 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'rcDepositCharges', rcDepositCharges);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
-    RealmObjectBase.set<RealmList<DeductionChargesDB>>(this, 'deductionCharges',
-        RealmList<DeductionChargesDB>(deductionCharges));
+    RealmObjectBase.set(
+        this, 'enableValuationInsuranceNudge', enableValuationInsuranceNudge);
   }
 
   OfferDataDB._();
@@ -3808,12 +3806,11 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'enableInsuranceAddOn', value);
 
   @override
-  RealmList<DeductionChargesDB> get deductionCharges =>
-      RealmObjectBase.get<DeductionChargesDB>(this, 'deductionCharges')
-          as RealmList<DeductionChargesDB>;
+  bool get enableValuationInsuranceNudge =>
+      RealmObjectBase.get<bool>(this, 'enableValuationInsuranceNudge') as bool;
   @override
-  set deductionCharges(covariant RealmList<DeductionChargesDB> value) =>
-      throw RealmUnsupportedSetError();
+  set enableValuationInsuranceNudge(bool value) =>
+      RealmObjectBase.set(this, 'enableValuationInsuranceNudge', value);
 
   @override
   RealmResults<LeadOfferCardsDB> get linkedOfferCardsDB {
@@ -3888,7 +3885,6 @@ class OfferDataDB extends _OfferDataDB
       'rcDepositCharges': rcDepositCharges.toEJson(),
       'isActive': isActive.toEJson(),
       'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
-      'deductionCharges': deductionCharges.toEJson(),
     };
   }
 
@@ -3920,6 +3916,7 @@ class OfferDataDB extends _OfferDataDB
             isDeviationConditionsSubmitted,
         'needsUnderwriterApproval': EJsonValue needsUnderwriterApproval,
         'isActive': EJsonValue isActive,
+        'enableValuationInsuranceNudge': EJsonValue enableValuationInsuranceNudge,
       } =>
         OfferDataDB(
           fromEJson(id),
@@ -3943,6 +3940,7 @@ class OfferDataDB extends _OfferDataDB
           fromEJson(isDeviationConditionsSubmitted),
           fromEJson(needsUnderwriterApproval),
           fromEJson(isActive),
+          fromEJson(enableValuationInsuranceNudge),
           emiAmount: fromEJson(ejson['emiAmount']),
           stampDutyCharges: fromEJson(ejson['stampDutyCharges']),
           sanctionAmountMaxCap: fromEJson(ejson['sanctionAmountMaxCap']),
@@ -3966,7 +3964,6 @@ class OfferDataDB extends _OfferDataDB
           cashHandlingCharges: fromEJson(ejson['cashHandlingCharges']),
           rcDepositCharges: fromEJson(ejson['rcDepositCharges']),
           enableInsuranceAddOn: fromEJson(ejson['enableInsuranceAddOn']),
-          deductionCharges: fromEJson(ejson['deductionCharges']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -4007,6 +4004,7 @@ class OfferDataDB extends _OfferDataDB
           optional: true),
       SchemaProperty('totalExposureValue', RealmPropertyType.double,
           optional: true),
+      SchemaProperty('enableValuationInsuranceNudge', RealmPropertyType.bool),
       SchemaProperty('isInvalidOffer', RealmPropertyType.bool, optional: true),
       SchemaProperty('isSelected', RealmPropertyType.bool, optional: true),
       SchemaProperty('cpvStatusOutcomes', RealmPropertyType.object,
@@ -4040,9 +4038,6 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
           optional: true),
-      SchemaProperty('deductionCharges', RealmPropertyType.object,
-          linkTarget: 'DeductionChargesDB',
-          collectionType: RealmCollectionType.list),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
           collectionType: RealmCollectionType.list,
@@ -6607,173 +6602,6 @@ class ConditionsDB extends _ConditionsDB
           linkOriginProperty: 'offerConditions',
           collectionType: RealmCollectionType.list,
           linkTarget: 'OfferDataDB'),
-    ]);
-  }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
-}
-
-class DeductionChargesDB extends _DeductionChargesDB
-    with RealmEntity, RealmObjectBase, RealmObject {
-  DeductionChargesDB(
-    String accountType,
-    String closureAmount, {
-    Iterable<ChargesDataDB> charges = const [],
-  }) {
-    RealmObjectBase.set(this, 'accountType', accountType);
-    RealmObjectBase.set(this, 'closureAmount', closureAmount);
-    RealmObjectBase.set<RealmList<ChargesDataDB>>(
-        this, 'charges', RealmList<ChargesDataDB>(charges));
-  }
-
-  DeductionChargesDB._();
-
-  @override
-  String get accountType =>
-      RealmObjectBase.get<String>(this, 'accountType') as String;
-  @override
-  set accountType(String value) =>
-      RealmObjectBase.set(this, 'accountType', value);
-
-  @override
-  String get closureAmount =>
-      RealmObjectBase.get<String>(this, 'closureAmount') as String;
-  @override
-  set closureAmount(String value) =>
-      RealmObjectBase.set(this, 'closureAmount', value);
-
-  @override
-  RealmList<ChargesDataDB> get charges =>
-      RealmObjectBase.get<ChargesDataDB>(this, 'charges')
-          as RealmList<ChargesDataDB>;
-  @override
-  set charges(covariant RealmList<ChargesDataDB> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  Stream<RealmObjectChanges<DeductionChargesDB>> get changes =>
-      RealmObjectBase.getChanges<DeductionChargesDB>(this);
-
-  @override
-  Stream<RealmObjectChanges<DeductionChargesDB>> changesFor(
-          [List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<DeductionChargesDB>(this, keyPaths);
-
-  @override
-  DeductionChargesDB freeze() =>
-      RealmObjectBase.freezeObject<DeductionChargesDB>(this);
-
-  EJsonValue toEJson() {
-    return <String, dynamic>{
-      'accountType': accountType.toEJson(),
-      'closureAmount': closureAmount.toEJson(),
-      'charges': charges.toEJson(),
-    };
-  }
-
-  static EJsonValue _toEJson(DeductionChargesDB value) => value.toEJson();
-  static DeductionChargesDB _fromEJson(EJsonValue ejson) {
-    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return switch (ejson) {
-      {
-        'accountType': EJsonValue accountType,
-        'closureAmount': EJsonValue closureAmount,
-      } =>
-        DeductionChargesDB(
-          fromEJson(accountType),
-          fromEJson(closureAmount),
-          charges: fromEJson(ejson['charges']),
-        ),
-      _ => raiseInvalidEJson(ejson),
-    };
-  }
-
-  static final schema = () {
-    RealmObjectBase.registerFactory(DeductionChargesDB._);
-    register(_toEJson, _fromEJson);
-    return const SchemaObject(
-        ObjectType.realmObject, DeductionChargesDB, 'DeductionChargesDB', [
-      SchemaProperty('accountType', RealmPropertyType.string),
-      SchemaProperty('closureAmount', RealmPropertyType.string),
-      SchemaProperty('charges', RealmPropertyType.object,
-          linkTarget: 'ChargesDataDB',
-          collectionType: RealmCollectionType.list),
-    ]);
-  }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
-}
-
-class ChargesDataDB extends _ChargesDataDB
-    with RealmEntity, RealmObjectBase, RealmObject {
-  ChargesDataDB(
-    String chargeDescription,
-    String chargeAmount,
-  ) {
-    RealmObjectBase.set(this, 'chargeDescription', chargeDescription);
-    RealmObjectBase.set(this, 'chargeAmount', chargeAmount);
-  }
-
-  ChargesDataDB._();
-
-  @override
-  String get chargeDescription =>
-      RealmObjectBase.get<String>(this, 'chargeDescription') as String;
-  @override
-  set chargeDescription(String value) =>
-      RealmObjectBase.set(this, 'chargeDescription', value);
-
-  @override
-  String get chargeAmount =>
-      RealmObjectBase.get<String>(this, 'chargeAmount') as String;
-  @override
-  set chargeAmount(String value) =>
-      RealmObjectBase.set(this, 'chargeAmount', value);
-
-  @override
-  Stream<RealmObjectChanges<ChargesDataDB>> get changes =>
-      RealmObjectBase.getChanges<ChargesDataDB>(this);
-
-  @override
-  Stream<RealmObjectChanges<ChargesDataDB>> changesFor(
-          [List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<ChargesDataDB>(this, keyPaths);
-
-  @override
-  ChargesDataDB freeze() => RealmObjectBase.freezeObject<ChargesDataDB>(this);
-
-  EJsonValue toEJson() {
-    return <String, dynamic>{
-      'chargeDescription': chargeDescription.toEJson(),
-      'chargeAmount': chargeAmount.toEJson(),
-    };
-  }
-
-  static EJsonValue _toEJson(ChargesDataDB value) => value.toEJson();
-  static ChargesDataDB _fromEJson(EJsonValue ejson) {
-    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return switch (ejson) {
-      {
-        'chargeDescription': EJsonValue chargeDescription,
-        'chargeAmount': EJsonValue chargeAmount,
-      } =>
-        ChargesDataDB(
-          fromEJson(chargeDescription),
-          fromEJson(chargeAmount),
-        ),
-      _ => raiseInvalidEJson(ejson),
-    };
-  }
-
-  static final schema = () {
-    RealmObjectBase.registerFactory(ChargesDataDB._);
-    register(_toEJson, _fromEJson);
-    return const SchemaObject(
-        ObjectType.realmObject, ChargesDataDB, 'ChargesDataDB', [
-      SchemaProperty('chargeDescription', RealmPropertyType.string),
-      SchemaProperty('chargeAmount', RealmPropertyType.string),
     ]);
   }();
 

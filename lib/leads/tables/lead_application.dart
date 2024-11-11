@@ -30,8 +30,6 @@ class _LeadApplicationDB {
   // Maintainable field
   late bool isActive = false;
   late String customerType = "";
-  late bool enableRepaymentSchedule = false;
-  late bool enablePayoutDetail = false;
 }
 
 @RealmModel()
@@ -110,6 +108,8 @@ class _PrimaryStagesDB {
 
   // Maintainable field
   late bool isActive;
+  late bool? enableRepaymentSchedule;
+  late bool? enablePayoutDetail;
 }
 
 @RealmModel()
@@ -401,6 +401,7 @@ class _OfferDataDB {
   // Maintainable field
   late bool isActive;
   late bool? enableInsuranceAddOn;
+  late bool enableValuationInsuranceNudge;
   late List<_DeductionChargesDB> deductionCharges;
 }
 
