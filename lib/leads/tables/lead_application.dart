@@ -160,8 +160,8 @@ class _NoOfferDocumentDB {
   late String period;
   late String status;
   late bool isMandatory;
-  late bool? isChoice = false;
-  late bool? isConditionalMandatory = false;
+  late bool? isChoice;
+  late bool? isConditionalMandatory;
 
   @Backlink(#noOfferDocList)
   late Iterable<_PersonaDocumentsDB> personaDocList;

@@ -912,9 +912,9 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     LeadOfferCardsDB? offerPageStages,
     DisbursementDB? disbursement,
     DoIssuanceDB? doIssuance,
+    String? assetCategory,
     bool? enableRepaymentSchedule,
     bool? enablePayoutDetail,
-    String? assetCategory,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -1131,9 +1131,9 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           offerPageStages: fromEJson(ejson['offerPageStages']),
           disbursement: fromEJson(ejson['disbursement']),
           doIssuance: fromEJson(ejson['doIssuance']),
+          assetCategory: fromEJson(ejson['assetCategory']),
           enableRepaymentSchedule: fromEJson(ejson['enableRepaymentSchedule']),
           enablePayoutDetail: fromEJson(ejson['enablePayoutDetail']),
-          assetCategory: fromEJson(ejson['assetCategory']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1534,8 +1534,6 @@ class InsurerDataDB extends _InsurerDataDB
 
 class NoOfferDocumentDB extends _NoOfferDocumentDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  static var _defaultsSet = false;
-
   NoOfferDocumentDB(
     String uniqueId,
     String refId,
@@ -1543,15 +1541,9 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
     String period,
     String status,
     bool isMandatory, {
-    bool? isChoice = false,
-    bool? isConditionalMandatory = false,
+    bool? isChoice,
+    bool? isConditionalMandatory,
   }) {
-    if (!_defaultsSet) {
-      _defaultsSet = RealmObjectBase.setDefaults<NoOfferDocumentDB>({
-        'isChoice': false,
-        'isConditionalMandatory': false,
-      });
-    }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'refId', refId);
     RealmObjectBase.set(this, 'docName', docName);
@@ -1667,9 +1659,8 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
           fromEJson(period),
           fromEJson(status),
           fromEJson(isMandatory),
-          isChoice: fromEJson(ejson['isChoice'], defaultValue: false),
-          isConditionalMandatory:
-              fromEJson(ejson['isConditionalMandatory'], defaultValue: false),
+          isChoice: fromEJson(ejson['isChoice']),
+          isConditionalMandatory: fromEJson(ejson['isConditionalMandatory']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
