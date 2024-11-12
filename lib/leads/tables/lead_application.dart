@@ -102,6 +102,7 @@ class _PrimaryStagesDB {
 
   late _DisbursementDB? disbursement;
   late _DoIssuanceDB? doIssuance;
+  late String? assetCategory;
 
   @Backlink(#stages)
   late Iterable<_PrimaryApplicantDB> linkedApplicant;
@@ -159,6 +160,8 @@ class _NoOfferDocumentDB {
   late String period;
   late String status;
   late bool isMandatory;
+  late bool? isChoice;
+  late bool? isConditionalMandatory;
 
   @Backlink(#noOfferDocList)
   late Iterable<_PersonaDocumentsDB> personaDocList;
@@ -402,6 +405,7 @@ class _OfferDataDB {
   late bool isActive;
   late bool? enableInsuranceAddOn;
   late bool enableValuationInsuranceNudge;
+  late List<_DeductionChargesDB> deductionCharges;
 }
 
 @RealmModel()
@@ -664,6 +668,19 @@ class _ConditionsDB {
 
   // Maintainable field
   late bool isActive;
+}
+
+@RealmModel()
+class _DeductionChargesDB {
+  late String accountType;
+  late String closureAmount;
+  late List<_ChargesDataDB> charges;
+}
+
+@RealmModel()
+class _ChargesDataDB {
+  late String chargeDescription;
+  late String chargeAmount;
 }
 
 // @RealmModel()
