@@ -24,13 +24,21 @@ class BankMasterModel {
   @JsonKey(name: "bankBranchCode")
   String? bankBranchCode;
 
+  @JsonKey(name: "accountaggregatorEnabled")
+  bool? accountaggregatorEnabled;
+
+  @JsonKey(name: "epdfEnabled")
+  bool? epdfEnabled;
+
   BankMasterModel(
       {required this.id,
       required this.neftCode,
       required this.bankGroup,
       required this.bankName,
       required this.bankBranch,
-      required this.bankBranchCode});
+      required this.bankBranchCode,
+      required this.accountaggregatorEnabled,
+      required this.epdfEnabled});
 
   factory BankMasterModel.fromJson(Map<String, dynamic> json) =>
       _$BankMasterModelFromJson(json);
@@ -42,5 +50,7 @@ class BankMasterModel {
       bankGroup: bankGroup,
       bankName: bankName,
       bankBranch: bankBranch,
-      bankBranchCode: bankBranchCode);
+      bankBranchCode: bankBranchCode,
+      accountaggregatorEnabled: accountaggregatorEnabled,
+      epdfEnabled: epdfEnabled);
 }
