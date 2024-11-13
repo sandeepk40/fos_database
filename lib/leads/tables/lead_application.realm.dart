@@ -3494,6 +3494,7 @@ class OfferDataDB extends _OfferDataDB
     double? valuationCharges,
     double? payoutDetails,
     String? schemeType,
+    bool? isRepaymentModeCash,
     bool? enableInsuranceAddOn,
     Iterable<DeductionChargesDB> deductionCharges = const [],
   }) {
@@ -3550,6 +3551,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'valuationCharges', valuationCharges);
     RealmObjectBase.set(this, 'payoutDetails', payoutDetails);
     RealmObjectBase.set(this, 'schemeType', schemeType);
+    RealmObjectBase.set(this, 'isRepaymentModeCash', isRepaymentModeCash);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
     RealmObjectBase.set(
@@ -3874,6 +3876,13 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'schemeType', value);
 
   @override
+  bool? get isRepaymentModeCash =>
+      RealmObjectBase.get<bool>(this, 'isRepaymentModeCash') as bool?;
+  @override
+  set isRepaymentModeCash(bool? value) =>
+      RealmObjectBase.set(this, 'isRepaymentModeCash', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -3976,6 +3985,7 @@ class OfferDataDB extends _OfferDataDB
       'valuationCharges': valuationCharges.toEJson(),
       'payoutDetails': payoutDetails.toEJson(),
       'schemeType': schemeType.toEJson(),
+      'isRepaymentModeCash': isRepaymentModeCash.toEJson(),
       'isActive': isActive.toEJson(),
       'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
       'enableValuationInsuranceNudge': enableValuationInsuranceNudge.toEJson(),
@@ -4064,6 +4074,7 @@ class OfferDataDB extends _OfferDataDB
           valuationCharges: fromEJson(ejson['valuationCharges']),
           payoutDetails: fromEJson(ejson['payoutDetails']),
           schemeType: fromEJson(ejson['schemeType']),
+          isRepaymentModeCash: fromEJson(ejson['isRepaymentModeCash']),
           enableInsuranceAddOn: fromEJson(ejson['enableInsuranceAddOn']),
           deductionCharges: fromEJson(ejson['deductionCharges']),
         ),
@@ -4142,6 +4153,8 @@ class OfferDataDB extends _OfferDataDB
           optional: true),
       SchemaProperty('payoutDetails', RealmPropertyType.double, optional: true),
       SchemaProperty('schemeType', RealmPropertyType.string, optional: true),
+      SchemaProperty('isRepaymentModeCash', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
           optional: true),
