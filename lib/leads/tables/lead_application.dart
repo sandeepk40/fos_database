@@ -638,6 +638,16 @@ class _DeviationsDB {
   // Maintainable field
   late bool isActive;
 }
+@RealmModel()
+class _DeferralsDB {
+  late String referStatus;
+  late String deviationCode;
+  late String deviationDescription;
+  late String deviationAuthority;
+
+  // Maintainable field
+  late bool isActive;
+}
 
 @RealmModel()
 class _PersonaDeviationsDB {
@@ -646,6 +656,7 @@ class _PersonaDeviationsDB {
   late String customerId;
   late String deviationPersona;
   late List<_DeviationsDB> deviations;
+  late List<_DeferralsDB> deferrals;
   late String remarks;
   late List<String> docId;
 
