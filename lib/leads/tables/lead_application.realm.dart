@@ -4561,6 +4561,8 @@ class SubStagesDB extends _SubStagesDB
     bool isActive, {
     int? retries,
     Iterable<FieldsDB> fields = const [],
+    String? customerState,
+    String? applicationState,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -4570,6 +4572,8 @@ class SubStagesDB extends _SubStagesDB
     RealmObjectBase.set(this, 'retries', retries);
     RealmObjectBase.set<RealmList<FieldsDB>>(
         this, 'fields', RealmList<FieldsDB>(fields));
+    RealmObjectBase.set(this, 'customerState', customerState);
+    RealmObjectBase.set(this, 'applicationState', applicationState);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -4614,6 +4618,20 @@ class SubStagesDB extends _SubStagesDB
       throw RealmUnsupportedSetError();
 
   @override
+  String? get customerState =>
+      RealmObjectBase.get<String>(this, 'customerState') as String?;
+  @override
+  set customerState(String? value) =>
+      RealmObjectBase.set(this, 'customerState', value);
+
+  @override
+  String? get applicationState =>
+      RealmObjectBase.get<String>(this, 'applicationState') as String?;
+  @override
+  set applicationState(String? value) =>
+      RealmObjectBase.set(this, 'applicationState', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -4652,6 +4670,8 @@ class SubStagesDB extends _SubStagesDB
       'path': path.toEJson(),
       'retries': retries.toEJson(),
       'fields': fields.toEJson(),
+      'customerState': customerState.toEJson(),
+      'applicationState': applicationState.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -4677,6 +4697,8 @@ class SubStagesDB extends _SubStagesDB
           fromEJson(isActive),
           retries: fromEJson(ejson['retries']),
           fields: fromEJson(ejson['fields']),
+          customerState: fromEJson(ejson['customerState']),
+          applicationState: fromEJson(ejson['applicationState']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -4695,6 +4717,9 @@ class SubStagesDB extends _SubStagesDB
       SchemaProperty('retries', RealmPropertyType.int, optional: true),
       SchemaProperty('fields', RealmPropertyType.object,
           linkTarget: 'FieldsDB', collectionType: RealmCollectionType.list),
+      SchemaProperty('customerState', RealmPropertyType.string, optional: true),
+      SchemaProperty('applicationState', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'subStages',
