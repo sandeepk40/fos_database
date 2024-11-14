@@ -204,6 +204,11 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   void addBreChargesToDB(List<BREChargesDB> breCharges);
 
   String getChargeIdForSelectedChargeName(String chargeName);
+
+  Future<void> updateCustomerAddressesStatusToDB(
+      {required String? cpvStatus,
+      required String addressType,
+      required String customerId});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -271,6 +276,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           RelationshipMasterDB.schema,
           PersonaDeviationsDB.schema,
           DeviationsDB.schema,
+          DeferralsDB.schema,
           ConditionsDB.schema,
           InsurerDataDB.schema,
           NotificationMasterDB.schema,
@@ -285,6 +291,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
           UserProfileDB.schema,
           ReporteeModel.schema,
+
+          DeductionChargesDB.schema,
+          ChargesDataDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -1144,6 +1153,23 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       return documentCheckList;
     } catch (e) {
       return [];
+    }
+  }
+
+  @override
+  Future<void> updateCustomerAddressesStatusToDB(
+      {required String? cpvStatus,
+      required String addressType,
+      required String customerId}) async {
+    final info = _realm.find<CustomerDetailDB>(customerId);
+    if (info != null) {
+      await _realm.writeAsync(() {
+        CustomerAddressesDB? address = info.customerAddresses
+            .firstWhere((element) => addressType.contains(element.addressType));
+        if (cpvStatus != null) {
+          address.cpvStatus = cpvStatus;
+        }
+      });
     }
   }
 }

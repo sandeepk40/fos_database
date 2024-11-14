@@ -103,12 +103,15 @@ class _PrimaryStagesDB {
 
   late _DisbursementDB? disbursement;
   late _DoIssuanceDB? doIssuance;
+  late String? assetCategory;
 
   @Backlink(#stages)
   late Iterable<_PrimaryApplicantDB> linkedApplicant;
 
   // Maintainable field
   late bool isActive;
+  late bool? enableRepaymentSchedule;
+  late bool? enablePayoutDetail;
 }
 
 @RealmModel()
@@ -158,6 +161,8 @@ class _NoOfferDocumentDB {
   late String period;
   late String status;
   late bool isMandatory;
+  late bool? isChoice;
+  late bool? isConditionalMandatory;
 
   @Backlink(#noOfferDocList)
   late Iterable<_PersonaDocumentsDB> personaDocList;
@@ -393,6 +398,12 @@ class _OfferDataDB {
   late double? customerAir;
   late double? cashHandlingCharges;
   late double? rcDepositCharges;
+  late String? validUpto;
+  late bool? verify;
+  late double? valuationCharges;
+  late double? payoutDetails;
+  late String? schemeType;
+  late bool? isRepaymentModeCash;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
@@ -400,6 +411,8 @@ class _OfferDataDB {
   // Maintainable field
   late bool isActive;
   late bool? enableInsuranceAddOn;
+  late bool enableValuationInsuranceNudge;
+  late List<_DeductionChargesDB> deductionCharges;
 }
 
 @RealmModel()
@@ -455,6 +468,8 @@ class _SubStagesDB {
   late String path;
   late int? retries;
   late List<_FieldsDB> fields;
+  late String? customerState;
+  late String? applicationState;
 
   @Backlink(#subStages)
   late Iterable<_PrimaryStagesDB> linkedStages;
@@ -472,6 +487,7 @@ class _FieldsDB {
   late String title;
   late String subTitle;
   late String value;
+  late String minValue;
   late bool isMandatory;
   late bool isEditable;
   late String jsonKey;
@@ -631,6 +647,16 @@ class _DeviationsDB {
   // Maintainable field
   late bool isActive;
 }
+@RealmModel()
+class _DeferralsDB {
+  late String referStatus;
+  late String deviationCode;
+  late String deviationDescription;
+  late String deviationAuthority;
+
+  // Maintainable field
+  late bool isActive;
+}
 
 @RealmModel()
 class _PersonaDeviationsDB {
@@ -639,6 +665,7 @@ class _PersonaDeviationsDB {
   late String customerId;
   late String deviationPersona;
   late List<_DeviationsDB> deviations;
+  late List<_DeferralsDB> deferrals;
   late String remarks;
   late List<String> docId;
 
@@ -661,6 +688,19 @@ class _ConditionsDB {
 
   // Maintainable field
   late bool isActive;
+}
+
+@RealmModel()
+class _DeductionChargesDB {
+  late String accountType;
+  late String closureAmount;
+  late List<_ChargesDataDB> charges;
+}
+
+@RealmModel()
+class _ChargesDataDB {
+  late String chargeDescription;
+  late String chargeAmount;
 }
 
 // @RealmModel()
