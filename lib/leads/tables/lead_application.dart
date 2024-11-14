@@ -397,6 +397,12 @@ class _OfferDataDB {
   late double? customerAir;
   late double? cashHandlingCharges;
   late double? rcDepositCharges;
+  late String? validUpto;
+  late bool? verify;
+  late double? valuationCharges;
+  late double? payoutDetails;
+  late String? schemeType;
+  late bool? isRepaymentModeCash;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
@@ -461,6 +467,8 @@ class _SubStagesDB {
   late String path;
   late int? retries;
   late List<_FieldsDB> fields;
+  late String? customerState;
+  late String? applicationState;
 
   @Backlink(#subStages)
   late Iterable<_PrimaryStagesDB> linkedStages;
@@ -638,6 +646,16 @@ class _DeviationsDB {
   // Maintainable field
   late bool isActive;
 }
+@RealmModel()
+class _DeferralsDB {
+  late String referStatus;
+  late String deviationCode;
+  late String deviationDescription;
+  late String deviationAuthority;
+
+  // Maintainable field
+  late bool isActive;
+}
 
 @RealmModel()
 class _PersonaDeviationsDB {
@@ -646,6 +664,7 @@ class _PersonaDeviationsDB {
   late String customerId;
   late String deviationPersona;
   late List<_DeviationsDB> deviations;
+  late List<_DeferralsDB> deferrals;
   late String remarks;
   late List<String> docId;
 
