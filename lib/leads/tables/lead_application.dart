@@ -467,6 +467,8 @@ class _SubStagesDB {
   late String path;
   late int? retries;
   late List<_FieldsDB> fields;
+  late String? customerState;
+  late String? applicationState;
 
   @Backlink(#subStages)
   late Iterable<_PrimaryStagesDB> linkedStages;
