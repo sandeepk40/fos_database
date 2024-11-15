@@ -11,4 +11,8 @@ class _BankMasterDB {
   late String? bankName;
   late String? bankBranch;
   late String? bankBranchCode;
+  @MapTo("accountaggregatorEnabled")
+  late bool? accountAggregatorEnabled;
+  @MapTo("epdfEnabled")
+  late bool? ePdfEnabled;
 }
