@@ -152,6 +152,10 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   String? get branch => RealmObjectBase.get<String>(this, 'branch') as String?;
   @override
+  bool? get isCaseOnHold => RealmObjectBase.get<bool>(this, 'isCaseOnHold') as bool?;
+  @override
+  bool? get isCustomerNotEligible => RealmObjectBase.get<bool>(this, 'isCustomerNotEligible') as bool?;
+  @override
   set branch(String? value) => RealmObjectBase.set(this, 'branch', value);
 
   @override
@@ -3511,6 +3515,7 @@ class OfferDataDB extends _OfferDataDB
     String? schemeType,
     bool? isRepaymentModeCash,
     bool? enableInsuranceAddOn,
+    bool? hardValuation,
     Iterable<DeductionChargesDB> deductionCharges = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -3569,6 +3574,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'isRepaymentModeCash', isRepaymentModeCash);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
+    RealmObjectBase.set(this, 'hardValuation', hardValuation);
     RealmObjectBase.set(
         this, 'enableValuationInsuranceNudge', enableValuationInsuranceNudge);
     RealmObjectBase.set<RealmList<DeductionChargesDB>>(this, 'deductionCharges',
@@ -3886,6 +3892,15 @@ class OfferDataDB extends _OfferDataDB
   @override
   String? get schemeType =>
       RealmObjectBase.get<String>(this, 'schemeType') as String?;
+  @override
+  bool? get hardValuation =>
+      RealmObjectBase.get<bool>(this, 'hardValuation') as bool?;
+  @override
+  bool? get isCaseOnHold =>
+      RealmObjectBase.get<bool>(this, 'isCaseOnHold') as bool?;
+  @override
+  bool? get isCustomerNotEligible =>
+      RealmObjectBase.get<bool>(this, 'isCustomerNotEligible') as bool?;
   @override
   set schemeType(String? value) =>
       RealmObjectBase.set(this, 'schemeType', value);
