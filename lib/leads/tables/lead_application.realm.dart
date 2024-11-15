@@ -4293,14 +4293,17 @@ class CpvPersonaDB extends _CpvPersonaDB
     String customerId,
     bool verified,
     bool verifiedAtleastOneAddress,
-    bool isActive,
-  ) {
+    bool isActive, {
+    Iterable<AddressDB> addresses = const [],
+  }) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'verified', verified);
     RealmObjectBase.set(
         this, 'verifiedAtleastOneAddress', verifiedAtleastOneAddress);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set<RealmList<AddressDB>>(
+        this, 'addresses', RealmList<AddressDB>(addresses));
   }
 
   CpvPersonaDB._();
@@ -4333,6 +4336,13 @@ class CpvPersonaDB extends _CpvPersonaDB
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+
+  @override
+  RealmList<AddressDB> get addresses =>
+      RealmObjectBase.get<AddressDB>(this, 'addresses') as RealmList<AddressDB>;
+  @override
+  set addresses(covariant RealmList<AddressDB> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   Stream<RealmObjectChanges<CpvPersonaDB>> get changes =>
@@ -4388,6 +4398,8 @@ class CpvPersonaDB extends _CpvPersonaDB
       SchemaProperty('verified', RealmPropertyType.bool),
       SchemaProperty('verifiedAtleastOneAddress', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('addresses', RealmPropertyType.object,
+          linkTarget: 'AddressDB', collectionType: RealmCollectionType.list),
     ]);
   }();
 
@@ -7077,4 +7089,318 @@ class ChargesDataDB extends _ChargesDataDB
 
   @override
   SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
+}
+
+class AddressDB extends _AddressDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  AddressDB(
+    String addressType,
+    String addressLine1,
+    String addressLine2,
+    String addressLine3,
+    String pincode,
+    String cityCode,
+    String talukCode,
+    String districtCode,
+    String stateCode,
+    String city,
+    String addressId,
+    String district,
+    String state,
+    String residenceOwnership,
+    String addressProofType,
+    String addressProofNumber,
+    String geoLocation,
+    String cpvStatus,
+    bool reassigned,
+    bool enableReassign,
+    String reassignedTo,
+    bool nudgeHeader,
+    String assignerName,
+    String assignerRemarks,
+    String assignerContact,
+    String taluka, {
+    String? dobOnProof,
+    String? addressProofReferenceId,
+    int? noOfYearsInCurrentResidence,
+    String? residenceType,
+    bool? isVirtualId,
+    String? validTill,
+    String? fileNumber,
+    String? residenceStability,
+  }) {
+    RealmObjectBase.set(this, 'dobOnProof', dobOnProof);
+    RealmObjectBase.set(this, 'addressType', addressType);
+    RealmObjectBase.set(this, 'addressLine1', addressLine1);
+    RealmObjectBase.set(this, 'addressLine2', addressLine2);
+    RealmObjectBase.set(this, 'addressLine3', addressLine3);
+    RealmObjectBase.set(this, 'pincode', pincode);
+    RealmObjectBase.set(this, 'cityCode', cityCode);
+    RealmObjectBase.set(this, 'talukCode', talukCode);
+    RealmObjectBase.set(this, 'districtCode', districtCode);
+    RealmObjectBase.set(this, 'stateCode', stateCode);
+    RealmObjectBase.set(this, 'city', city);
+    RealmObjectBase.set(this, 'addressId', addressId);
+    RealmObjectBase.set(this, 'district', district);
+    RealmObjectBase.set(this, 'state', state);
+    RealmObjectBase.set(this, 'residenceOwnership', residenceOwnership);
+    RealmObjectBase.set(this, 'addressProofType', addressProofType);
+    RealmObjectBase.set(this, 'addressProofNumber', addressProofNumber);
+    RealmObjectBase.set(
+        this, 'addressProofReferenceId', addressProofReferenceId);
+    RealmObjectBase.set(
+        this, 'noOfYearsInCurrentResidence', noOfYearsInCurrentResidence);
+    RealmObjectBase.set(this, 'geoLocation', geoLocation);
+    RealmObjectBase.set(this, 'residenceType', residenceType);
+    RealmObjectBase.set(this, 'isVirtualId', isVirtualId);
+    RealmObjectBase.set(this, 'cpvStatus', cpvStatus);
+    RealmObjectBase.set(this, 'reassigned', reassigned);
+    RealmObjectBase.set(this, 'enableReassign', enableReassign);
+    RealmObjectBase.set(this, 'reassignedTo', reassignedTo);
+    RealmObjectBase.set(this, 'nudgeHeader', nudgeHeader);
+    RealmObjectBase.set(this, 'assignerName', assignerName);
+    RealmObjectBase.set(this, 'assignerRemarks', assignerRemarks);
+    RealmObjectBase.set(this, 'assignerContact', assignerContact);
+    RealmObjectBase.set(this, 'validTill', validTill);
+    RealmObjectBase.set(this, 'fileNumber', fileNumber);
+    RealmObjectBase.set(this, 'taluka', taluka);
+    RealmObjectBase.set(this, 'residenceStability', residenceStability);
+  }
+  AddressDB._();
+  @override
+  String? get dobOnProof =>
+      RealmObjectBase.get<String>(this, 'dobOnProof') as String?;
+  @override
+  set dobOnProof(String? value) =>
+      RealmObjectBase.set(this, 'dobOnProof', value);
+  @override
+  String get addressType =>
+      RealmObjectBase.get<String>(this, 'addressType') as String;
+  @override
+  set addressType(String value) =>
+      RealmObjectBase.set(this, 'addressType', value);
+  @override
+  String get addressLine1 =>
+      RealmObjectBase.get<String>(this, 'addressLine1') as String;
+  @override
+  set addressLine1(String value) =>
+      RealmObjectBase.set(this, 'addressLine1', value);
+  @override
+  String get addressLine2 =>
+      RealmObjectBase.get<String>(this, 'addressLine2') as String;
+  @override
+  set addressLine2(String value) =>
+      RealmObjectBase.set(this, 'addressLine2', value);
+  @override
+  String get addressLine3 =>
+      RealmObjectBase.get<String>(this, 'addressLine3') as String;
+  @override
+  set addressLine3(String value) =>
+      RealmObjectBase.set(this, 'addressLine3', value);
+  @override
+  String get pincode => RealmObjectBase.get<String>(this, 'pincode') as String;
+  @override
+  set pincode(String value) => RealmObjectBase.set(this, 'pincode', value);
+  @override
+  String get cityCode =>
+      RealmObjectBase.get<String>(this, 'cityCode') as String;
+  @override
+  set cityCode(String value) => RealmObjectBase.set(this, 'cityCode', value);
+  @override
+  String get talukCode =>
+      RealmObjectBase.get<String>(this, 'talukCode') as String;
+  @override
+  set talukCode(String value) => RealmObjectBase.set(this, 'talukCode', value);
+  @override
+  String get districtCode =>
+      RealmObjectBase.get<String>(this, 'districtCode') as String;
+  @override
+  set districtCode(String value) =>
+      RealmObjectBase.set(this, 'districtCode', value);
+  @override
+  String get stateCode =>
+      RealmObjectBase.get<String>(this, 'stateCode') as String;
+  @override
+  set stateCode(String value) => RealmObjectBase.set(this, 'stateCode', value);
+  @override
+  String get city => RealmObjectBase.get<String>(this, 'city') as String;
+  @override
+  set city(String value) => RealmObjectBase.set(this, 'city', value);
+  @override
+  String get addressId =>
+      RealmObjectBase.get<String>(this, 'addressId') as String;
+  @override
+  set addressId(String value) => RealmObjectBase.set(this, 'addressId', value);
+  @override
+  String get district =>
+      RealmObjectBase.get<String>(this, 'district') as String;
+  @override
+  set district(String value) => RealmObjectBase.set(this, 'district', value);
+  @override
+  String get state => RealmObjectBase.get<String>(this, 'state') as String;
+  @override
+  set state(String value) => RealmObjectBase.set(this, 'state', value);
+  @override
+  String get residenceOwnership =>
+      RealmObjectBase.get<String>(this, 'residenceOwnership') as String;
+  @override
+  set residenceOwnership(String value) =>
+      RealmObjectBase.set(this, 'residenceOwnership', value);
+  @override
+  String get addressProofType =>
+      RealmObjectBase.get<String>(this, 'addressProofType') as String;
+  @override
+  set addressProofType(String value) =>
+      RealmObjectBase.set(this, 'addressProofType', value);
+  @override
+  String get addressProofNumber =>
+      RealmObjectBase.get<String>(this, 'addressProofNumber') as String;
+  @override
+  set addressProofNumber(String value) =>
+      RealmObjectBase.set(this, 'addressProofNumber', value);
+  @override
+  String? get addressProofReferenceId =>
+      RealmObjectBase.get<String>(this, 'addressProofReferenceId') as String?;
+  @override
+  set addressProofReferenceId(String? value) =>
+      RealmObjectBase.set(this, 'addressProofReferenceId', value);
+  @override
+  int? get noOfYearsInCurrentResidence =>
+      RealmObjectBase.get<int>(this, 'noOfYearsInCurrentResidence') as int?;
+  @override
+  set noOfYearsInCurrentResidence(int? value) =>
+      RealmObjectBase.set(this, 'noOfYearsInCurrentResidence', value);
+  @override
+  String get geoLocation =>
+      RealmObjectBase.get<String>(this, 'geoLocation') as String;
+  @override
+  set geoLocation(String value) =>
+      RealmObjectBase.set(this, 'geoLocation', value);
+  @override
+  String? get residenceType =>
+      RealmObjectBase.get<String>(this, 'residenceType') as String?;
+  @override
+  set residenceType(String? value) =>
+      RealmObjectBase.set(this, 'residenceType', value);
+  @override
+  bool? get isVirtualId =>
+      RealmObjectBase.get<bool>(this, 'isVirtualId') as bool?;
+  @override
+  set isVirtualId(bool? value) =>
+      RealmObjectBase.set(this, 'isVirtualId', value);
+  @override
+  String get cpvStatus =>
+      RealmObjectBase.get<String>(this, 'cpvStatus') as String;
+  @override
+  set cpvStatus(String value) => RealmObjectBase.set(this, 'cpvStatus', value);
+  @override
+  bool get reassigned => RealmObjectBase.get<bool>(this, 'reassigned') as bool;
+  @override
+  set reassigned(bool value) => RealmObjectBase.set(this, 'reassigned', value);
+  @override
+  bool get enableReassign =>
+      RealmObjectBase.get<bool>(this, 'enableReassign') as bool;
+  @override
+  set enableReassign(bool value) =>
+      RealmObjectBase.set(this, 'enableReassign', value);
+  @override
+  String get reassignedTo =>
+      RealmObjectBase.get<String>(this, 'reassignedTo') as String;
+  @override
+  set reassignedTo(String value) =>
+      RealmObjectBase.set(this, 'reassignedTo', value);
+  @override
+  bool get nudgeHeader =>
+      RealmObjectBase.get<bool>(this, 'nudgeHeader') as bool;
+  @override
+  set nudgeHeader(bool value) =>
+      RealmObjectBase.set(this, 'nudgeHeader', value);
+  @override
+  String get assignerName =>
+      RealmObjectBase.get<String>(this, 'assignerName') as String;
+  @override
+  set assignerName(String value) =>
+      RealmObjectBase.set(this, 'assignerName', value);
+  @override
+  String get assignerRemarks =>
+      RealmObjectBase.get<String>(this, 'assignerRemarks') as String;
+  @override
+  set assignerRemarks(String value) =>
+      RealmObjectBase.set(this, 'assignerRemarks', value);
+  @override
+  String get assignerContact =>
+      RealmObjectBase.get<String>(this, 'assignerContact') as String;
+  @override
+  set assignerContact(String value) =>
+      RealmObjectBase.set(this, 'assignerContact', value);
+  @override
+  String? get validTill =>
+      RealmObjectBase.get<String>(this, 'validTill') as String?;
+  @override
+  set validTill(String? value) => RealmObjectBase.set(this, 'validTill', value);
+  @override
+  String? get fileNumber =>
+      RealmObjectBase.get<String>(this, 'fileNumber') as String?;
+  @override
+  set fileNumber(String? value) =>
+      RealmObjectBase.set(this, 'fileNumber', value);
+  @override
+  String get taluka => RealmObjectBase.get<String>(this, 'taluka') as String;
+  @override
+  set taluka(String value) => RealmObjectBase.set(this, 'taluka', value);
+  @override
+  String? get residenceStability =>
+      RealmObjectBase.get<String>(this, 'residenceStability') as String?;
+  @override
+  set residenceStability(String? value) =>
+      RealmObjectBase.set(this, 'residenceStability', value);
+  @override
+  Stream<RealmObjectChanges<AddressDB>> get changes =>
+      RealmObjectBase.getChanges<AddressDB>(this);
+  @override
+  AddressDB freeze() => RealmObjectBase.freezeObject<AddressDB>(this);
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(AddressDB._);
+    return const SchemaObject(ObjectType.realmObject, AddressDB, 'AddressDB', [
+      SchemaProperty('dobOnProof', RealmPropertyType.string, optional: true),
+      SchemaProperty('addressType', RealmPropertyType.string),
+      SchemaProperty('addressLine1', RealmPropertyType.string),
+      SchemaProperty('addressLine2', RealmPropertyType.string),
+      SchemaProperty('addressLine3', RealmPropertyType.string),
+      SchemaProperty('pincode', RealmPropertyType.string),
+      SchemaProperty('cityCode', RealmPropertyType.string),
+      SchemaProperty('talukCode', RealmPropertyType.string),
+      SchemaProperty('districtCode', RealmPropertyType.string),
+      SchemaProperty('stateCode', RealmPropertyType.string),
+      SchemaProperty('city', RealmPropertyType.string),
+      SchemaProperty('addressId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('district', RealmPropertyType.string),
+      SchemaProperty('state', RealmPropertyType.string),
+      SchemaProperty('residenceOwnership', RealmPropertyType.string),
+      SchemaProperty('addressProofType', RealmPropertyType.string),
+      SchemaProperty('addressProofNumber', RealmPropertyType.string),
+      SchemaProperty('addressProofReferenceId', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('noOfYearsInCurrentResidence', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('geoLocation', RealmPropertyType.string),
+      SchemaProperty('residenceType', RealmPropertyType.string, optional: true),
+      SchemaProperty('isVirtualId', RealmPropertyType.bool, optional: true),
+      SchemaProperty('cpvStatus', RealmPropertyType.string),
+      SchemaProperty('reassigned', RealmPropertyType.bool),
+      SchemaProperty('enableReassign', RealmPropertyType.bool),
+      SchemaProperty('reassignedTo', RealmPropertyType.string),
+      SchemaProperty('nudgeHeader', RealmPropertyType.bool),
+      SchemaProperty('assignerName', RealmPropertyType.string),
+      SchemaProperty('assignerRemarks', RealmPropertyType.string),
+      SchemaProperty('assignerContact', RealmPropertyType.string),
+      SchemaProperty('validTill', RealmPropertyType.string, optional: true),
+      SchemaProperty('fileNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('taluka', RealmPropertyType.string),
+      SchemaProperty('residenceStability', RealmPropertyType.string,
+          optional: true),
+    ]);
+  }
 }

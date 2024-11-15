@@ -1,6 +1,7 @@
 import "package:database/master/tables/document_reference_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
+
 import "../master/tables/bank_master.dart";
 import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
@@ -287,6 +288,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ECCCustomerDetailDB.schema,
           ECCCustomerAddressesDB.schema,
           BREChargesDB.schema,
+          AddressDB.schema,
 
           /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
           UserProfileDB.schema,

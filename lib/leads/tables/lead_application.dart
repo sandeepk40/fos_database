@@ -431,6 +431,7 @@ class _CpvPersonaDB {
   late bool verified;
   late bool verifiedAtleastOneAddress;
   late bool isActive;
+  late List<_AddressDB> addresses;
 }
 
 @RealmModel()
@@ -647,6 +648,7 @@ class _DeviationsDB {
   // Maintainable field
   late bool isActive;
 }
+
 @RealmModel()
 class _DeferralsDB {
   late String referStatus;
@@ -719,3 +721,41 @@ class _ChargesDataDB {
 //   // Maintainable field
 //   late bool isActive;
 // }
+@RealmModel()
+class _AddressDB {
+  @PrimaryKey()
+  late String addressId;
+  late String addressType;
+  late String addressLine1;
+  late String addressLine2;
+  late String addressLine3;
+  late String pincode;
+  late String cityCode;
+  late String talukCode;
+  late String districtCode;
+  late String stateCode;
+  late String city;
+  late String taluka;
+  late String district;
+  late String state;
+  late String residenceOwnership;
+  late String addressProofType;
+  late String addressProofNumber;
+  late String? addressProofReferenceId;
+  late int? noOfYearsInCurrentResidence;
+  late String geoLocation;
+  late String? residenceType;
+  late String? residenceStability;
+  late String cpvStatus;
+  late bool reassigned;
+  late bool enableReassign;
+  late String reassignedTo;
+  late bool nudgeHeader;
+  late String assignerName;
+  late String assignerRemarks;
+  late String assignerContact;
+  late String? validTill;
+  late String? fileNumber;
+  late String? dobOnProof;
+  late bool? isVirtualId;
+}
