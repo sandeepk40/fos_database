@@ -12,5 +12,5 @@ class _BankMasterDB {
   late String? bankBranch;
   late String? bankBranchCode;
   bool? accountAggregatorEnabled;
-  bool? epdfEnabled;
+  bool? ePdfEnabled;
 }

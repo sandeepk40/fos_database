@@ -28,7 +28,7 @@ class BankMasterModel {
   bool? accountAggregatorEnabled;
 
   @JsonKey(name: "epdfEnabled")
-  bool? epdfEnabled;
+  bool? ePdfEnabled;
 
   BankMasterModel(
       {required this.id,
@@ -38,7 +38,7 @@ class BankMasterModel {
       required this.bankBranch,
       required this.bankBranchCode,
       required this.accountAggregatorEnabled,
-      required this.epdfEnabled});
+      required this.ePdfEnabled});
 
   factory BankMasterModel.fromJson(Map<String, dynamic> json) =>
       _$BankMasterModelFromJson(json);
@@ -52,5 +52,5 @@ class BankMasterModel {
       bankBranch: bankBranch,
       bankBranchCode: bankBranchCode,
       accountAggregatorEnabled: accountAggregatorEnabled,
-      epdfEnabled: epdfEnabled);
+      ePdfEnabled: ePdfEnabled);
 }

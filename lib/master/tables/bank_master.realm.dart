@@ -17,7 +17,7 @@ class BankMasterDB extends _BankMasterDB
     String? bankBranch,
     String? bankBranchCode,
     bool? accountAggregatorEnabled,
-    bool? epdfEnabled,
+    bool? ePdfEnabled,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'neftCode', neftCode);
@@ -27,7 +27,7 @@ class BankMasterDB extends _BankMasterDB
     RealmObjectBase.set(this, 'bankBranchCode', bankBranchCode);
     RealmObjectBase.set(
         this, 'accountAggregatorEnabled', accountAggregatorEnabled);
-    RealmObjectBase.set(this, 'epdfEnabled', epdfEnabled);
+    RealmObjectBase.set(this, 'ePdfEnabled', ePdfEnabled);
   }
 
   BankMasterDB._();
@@ -77,11 +77,11 @@ class BankMasterDB extends _BankMasterDB
       RealmObjectBase.set(this, 'accountAggregatorEnabled', value);
 
   @override
-  bool? get epdfEnabled =>
-      RealmObjectBase.get<bool>(this, 'epdfEnabled') as bool?;
+  bool? get ePdfEnabled =>
+      RealmObjectBase.get<bool>(this, 'ePdfEnabled') as bool?;
   @override
-  set epdfEnabled(bool? value) =>
-      RealmObjectBase.set(this, 'epdfEnabled', value);
+  set ePdfEnabled(bool? value) =>
+      RealmObjectBase.set(this, 'ePdfEnabled', value);
 
   @override
   Stream<RealmObjectChanges<BankMasterDB>> get changes =>
@@ -104,7 +104,7 @@ class BankMasterDB extends _BankMasterDB
       'bankBranch': bankBranch.toEJson(),
       'bankBranchCode': bankBranchCode.toEJson(),
       'accountAggregatorEnabled': accountAggregatorEnabled.toEJson(),
-      'epdfEnabled': epdfEnabled.toEJson(),
+      'ePdfEnabled': ePdfEnabled.toEJson(),
     };
   }
 
@@ -124,7 +124,7 @@ class BankMasterDB extends _BankMasterDB
           bankBranchCode: fromEJson(ejson['bankBranchCode']),
           accountAggregatorEnabled:
               fromEJson(ejson['accountAggregatorEnabled']),
-          epdfEnabled: fromEJson(ejson['epdfEnabled']),
+          ePdfEnabled: fromEJson(ejson['ePdfEnabled']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -145,7 +145,7 @@ class BankMasterDB extends _BankMasterDB
           optional: true),
       SchemaProperty('accountAggregatorEnabled', RealmPropertyType.bool,
           optional: true),
-      SchemaProperty('epdfEnabled', RealmPropertyType.bool, optional: true),
+      SchemaProperty('ePdfEnabled', RealmPropertyType.bool, optional: true),
     ]);
   }();
 
