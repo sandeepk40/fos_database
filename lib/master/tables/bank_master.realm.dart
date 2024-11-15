@@ -16,7 +16,7 @@ class BankMasterDB extends _BankMasterDB
     String? bankName,
     String? bankBranch,
     String? bankBranchCode,
-    bool? accountaggregatorEnabled,
+    bool? accountAggregatorEnabled,
     bool? epdfEnabled,
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -26,7 +26,7 @@ class BankMasterDB extends _BankMasterDB
     RealmObjectBase.set(this, 'bankBranch', bankBranch);
     RealmObjectBase.set(this, 'bankBranchCode', bankBranchCode);
     RealmObjectBase.set(
-        this, 'accountaggregatorEnabled', accountaggregatorEnabled);
+        this, 'accountAggregatorEnabled', accountAggregatorEnabled);
     RealmObjectBase.set(this, 'epdfEnabled', epdfEnabled);
   }
 
@@ -34,35 +34,30 @@ class BankMasterDB extends _BankMasterDB
 
   @override
   String? get id => RealmObjectBase.get<String>(this, 'id') as String?;
-
   @override
   set id(String? value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String? get neftCode =>
       RealmObjectBase.get<String>(this, 'neftCode') as String?;
-
   @override
   set neftCode(String? value) => RealmObjectBase.set(this, 'neftCode', value);
 
   @override
   String? get bankGroup =>
       RealmObjectBase.get<String>(this, 'bankGroup') as String?;
-
   @override
   set bankGroup(String? value) => RealmObjectBase.set(this, 'bankGroup', value);
 
   @override
   String? get bankName =>
       RealmObjectBase.get<String>(this, 'bankName') as String?;
-
   @override
   set bankName(String? value) => RealmObjectBase.set(this, 'bankName', value);
 
   @override
   String? get bankBranch =>
       RealmObjectBase.get<String>(this, 'bankBranch') as String?;
-
   @override
   set bankBranch(String? value) =>
       RealmObjectBase.set(this, 'bankBranch', value);
@@ -70,23 +65,20 @@ class BankMasterDB extends _BankMasterDB
   @override
   String? get bankBranchCode =>
       RealmObjectBase.get<String>(this, 'bankBranchCode') as String?;
-
   @override
   set bankBranchCode(String? value) =>
       RealmObjectBase.set(this, 'bankBranchCode', value);
 
   @override
-  bool? get accountaggregatorEnabled =>
-      RealmObjectBase.get<bool>(this, 'accountaggregatorEnabled') as bool?;
-
+  bool? get accountAggregatorEnabled =>
+      RealmObjectBase.get<bool>(this, 'accountAggregatorEnabled') as bool?;
   @override
-  set accountaggregatorEnabled(bool? value) =>
-      RealmObjectBase.set(this, 'accountaggregatorEnabled', value);
+  set accountAggregatorEnabled(bool? value) =>
+      RealmObjectBase.set(this, 'accountAggregatorEnabled', value);
 
   @override
   bool? get epdfEnabled =>
       RealmObjectBase.get<bool>(this, 'epdfEnabled') as bool?;
-
   @override
   set epdfEnabled(bool? value) =>
       RealmObjectBase.set(this, 'epdfEnabled', value);
@@ -111,28 +103,29 @@ class BankMasterDB extends _BankMasterDB
       'bankName': bankName.toEJson(),
       'bankBranch': bankBranch.toEJson(),
       'bankBranchCode': bankBranchCode.toEJson(),
-      'accountaggregatorEnabled': accountaggregatorEnabled.toEJson(),
-      'epdfEnabled': epdfEnabled.toEJson()
+      'accountAggregatorEnabled': accountAggregatorEnabled.toEJson(),
+      'epdfEnabled': epdfEnabled.toEJson(),
     };
   }
 
   static EJsonValue _toEJson(BankMasterDB value) => value.toEJson();
-
   static BankMasterDB _fromEJson(EJsonValue ejson) {
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
         'id': EJsonValue id,
       } =>
-        BankMasterDB(fromEJson(ejson['id']),
-            neftCode: fromEJson(ejson['neftCode']),
-            bankGroup: fromEJson(ejson['bankGroup']),
-            bankName: fromEJson(ejson['bankName']),
-            bankBranch: fromEJson(ejson['bankBranch']),
-            bankBranchCode: fromEJson(ejson['bankBranchCode']),
-            accountaggregatorEnabled:
-                fromEJson(ejson['accountaggregatorEnabled']),
-            epdfEnabled: fromEJson(ejson['epdfEnabled'])),
+        BankMasterDB(
+          fromEJson(ejson['id']),
+          neftCode: fromEJson(ejson['neftCode']),
+          bankGroup: fromEJson(ejson['bankGroup']),
+          bankName: fromEJson(ejson['bankName']),
+          bankBranch: fromEJson(ejson['bankBranch']),
+          bankBranchCode: fromEJson(ejson['bankBranchCode']),
+          accountAggregatorEnabled:
+              fromEJson(ejson['accountAggregatorEnabled']),
+          epdfEnabled: fromEJson(ejson['epdfEnabled']),
+        ),
       _ => raiseInvalidEJson(ejson),
     };
   }
@@ -150,7 +143,7 @@ class BankMasterDB extends _BankMasterDB
       SchemaProperty('bankBranch', RealmPropertyType.string, optional: true),
       SchemaProperty('bankBranchCode', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('accountaggregatorEnabled', RealmPropertyType.bool,
+      SchemaProperty('accountAggregatorEnabled', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('epdfEnabled', RealmPropertyType.bool, optional: true),
     ]);

@@ -8,14 +8,15 @@ part of 'bank_master_model.dart';
 
 BankMasterModel _$BankMasterModelFromJson(Map<String, dynamic> json) =>
     BankMasterModel(
-        id: json['id'] as String?,
-        neftCode: json['neftCode'] as String?,
-        bankGroup: json['bankGroup'] as String?,
-        bankName: json['bankName'] as String?,
-        bankBranch: json['bankBranch'] as String?,
-        bankBranchCode: json['bankBranchCode'] as String?,
-        accountaggregatorEnabled: json['accountaggregatorEnabled'] as bool?,
-        epdfEnabled: json['epdfEnabled'] as bool?);
+      id: json['id'] as String?,
+      neftCode: json['neftCode'] as String?,
+      bankGroup: json['bankGroup'] as String?,
+      bankName: json['bankName'] as String?,
+      bankBranch: json['bankBranch'] as String?,
+      bankBranchCode: json['bankBranchCode'] as String?,
+      accountAggregatorEnabled: json['accountaggregatorEnabled'] as bool?,
+      epdfEnabled: json['epdfEnabled'] as bool?,
+    );
 
 Map<String, dynamic> _$BankMasterModelToJson(BankMasterModel instance) =>
     <String, dynamic>{
@@ -25,6 +26,6 @@ Map<String, dynamic> _$BankMasterModelToJson(BankMasterModel instance) =>
       'bankName': instance.bankName,
       'bankBranch': instance.bankBranch,
       'bankBranchCode': instance.bankBranchCode,
-      'accountaggregatorEnabled': instance.accountaggregatorEnabled,
-      'epdfEnabled': instance.epdfEnabled
+      'accountaggregatorEnabled': instance.accountAggregatorEnabled,
+      'epdfEnabled': instance.epdfEnabled,
     };
