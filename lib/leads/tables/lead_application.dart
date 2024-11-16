@@ -404,6 +404,9 @@ class _OfferDataDB {
   late double? payoutDetails;
   late String? schemeType;
   late bool? isRepaymentModeCash;
+  late bool? hardValuation;
+  late bool? enableSubValInsNudge;
+  late bool? isSubjectToValuationVerified;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
