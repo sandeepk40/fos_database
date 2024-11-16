@@ -934,6 +934,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     String? assetCategory,
     bool? enableRepaymentSchedule,
     bool? enablePayoutDetail,
+    bool? enableAddIncomeDetails,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -955,6 +956,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(
         this, 'enableRepaymentSchedule', enableRepaymentSchedule);
     RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
+    RealmObjectBase.set(this, 'enableAddIncomeDetails', enableAddIncomeDetails);
   }
 
   PrimaryStagesDB._();
@@ -1074,6 +1076,13 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.set(this, 'enablePayoutDetail', value);
 
   @override
+  bool? get enableAddIncomeDetails =>
+      RealmObjectBase.get<bool>(this, 'enableAddIncomeDetails') as bool?;
+  @override
+  set enableAddIncomeDetails(bool? value) =>
+      RealmObjectBase.set(this, 'enableAddIncomeDetails', value);
+
+  @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1118,6 +1127,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'isActive': isActive.toEJson(),
       'enableRepaymentSchedule': enableRepaymentSchedule.toEJson(),
       'enablePayoutDetail': enablePayoutDetail.toEJson(),
+      'enableAddIncomeDetails': enableAddIncomeDetails.toEJson(),
     };
   }
 
@@ -1153,6 +1163,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           assetCategory: fromEJson(ejson['assetCategory']),
           enableRepaymentSchedule: fromEJson(ejson['enableRepaymentSchedule']),
           enablePayoutDetail: fromEJson(ejson['enablePayoutDetail']),
+          enableAddIncomeDetails: fromEJson(ejson['enableAddIncomeDetails']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1187,6 +1198,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('enableRepaymentSchedule', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('enablePayoutDetail', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableAddIncomeDetails', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',

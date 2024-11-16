@@ -112,6 +112,7 @@ class _PrimaryStagesDB {
   late bool isActive;
   late bool? enableRepaymentSchedule;
   late bool? enablePayoutDetail;
+  late bool? enableAddIncomeDetails;
 }
 
 @RealmModel()
