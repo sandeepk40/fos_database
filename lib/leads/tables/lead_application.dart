@@ -27,6 +27,10 @@ class _LeadApplicationDB {
   late List<_SecondaryApplicantsDB> guarantors;
   late List<_NudgeHeaderDB> nudgeHeader;
   late bool isNewOfferRequired = false;
+  late bool? hardValuation;
+  late bool? caseOnHold;
+  late bool? isCustomerNotEligible;
+
 
   // Maintainable field
   late bool isActive = false;
@@ -405,6 +409,9 @@ class _OfferDataDB {
   late double? payoutDetails;
   late String? schemeType;
   late bool? isRepaymentModeCash;
+  late bool? hardValuation;
+  late bool? caseOnHold;
+  late bool? isCustomerNotEligible;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
