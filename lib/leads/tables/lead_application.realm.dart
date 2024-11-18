@@ -3513,6 +3513,8 @@ class OfferDataDB extends _OfferDataDB
     bool? hardValuation,
     bool? enableSubValInsNudge,
     bool? isSubjectToValuationVerified,
+    double? financeAmountRequested,
+    double? tentativeLoanAmount,
     bool? enableInsuranceAddOn,
     Iterable<DeductionChargesDB> deductionCharges = const [],
   }) {
@@ -3574,6 +3576,8 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'enableSubValInsNudge', enableSubValInsNudge);
     RealmObjectBase.set(
         this, 'isSubjectToValuationVerified', isSubjectToValuationVerified);
+    RealmObjectBase.set(this, 'financeAmountRequested', financeAmountRequested);
+    RealmObjectBase.set(this, 'tentativeLoanAmount', tentativeLoanAmount);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
     RealmObjectBase.set(
@@ -3926,6 +3930,20 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'isSubjectToValuationVerified', value);
 
   @override
+  double? get financeAmountRequested =>
+      RealmObjectBase.get<double>(this, 'financeAmountRequested') as double?;
+  @override
+  set financeAmountRequested(double? value) =>
+      RealmObjectBase.set(this, 'financeAmountRequested', value);
+
+  @override
+  double? get tentativeLoanAmount =>
+      RealmObjectBase.get<double>(this, 'tentativeLoanAmount') as double?;
+  @override
+  set tentativeLoanAmount(double? value) =>
+      RealmObjectBase.set(this, 'tentativeLoanAmount', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -4032,6 +4050,8 @@ class OfferDataDB extends _OfferDataDB
       'hardValuation': hardValuation.toEJson(),
       'enableSubValInsNudge': enableSubValInsNudge.toEJson(),
       'isSubjectToValuationVerified': isSubjectToValuationVerified.toEJson(),
+      'financeAmountRequested': financeAmountRequested.toEJson(),
+      'tentativeLoanAmount': tentativeLoanAmount.toEJson(),
       'isActive': isActive.toEJson(),
       'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
       'enableValuationInsuranceNudge': enableValuationInsuranceNudge.toEJson(),
@@ -4125,6 +4145,8 @@ class OfferDataDB extends _OfferDataDB
           enableSubValInsNudge: fromEJson(ejson['enableSubValInsNudge']),
           isSubjectToValuationVerified:
               fromEJson(ejson['isSubjectToValuationVerified']),
+          financeAmountRequested: fromEJson(ejson['financeAmountRequested']),
+          tentativeLoanAmount: fromEJson(ejson['tentativeLoanAmount']),
           enableInsuranceAddOn: fromEJson(ejson['enableInsuranceAddOn']),
           deductionCharges: fromEJson(ejson['deductionCharges']),
         ),
@@ -4209,6 +4231,10 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('enableSubValInsNudge', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('isSubjectToValuationVerified', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('financeAmountRequested', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('tentativeLoanAmount', RealmPropertyType.double,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
