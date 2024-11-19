@@ -172,4 +172,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
       String liveLoanOf,
       String hypothecationStatus);
   AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
+
+  BankMasterDB queryBankDetailsInBankMasterForBankName({required String bankName});
 }
