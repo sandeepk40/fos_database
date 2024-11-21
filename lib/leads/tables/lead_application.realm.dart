@@ -26,7 +26,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String applicationId = "",
     String applicantId = "",
     String? currentApplicationStatus = "",
-    String? applicationStage = "",
+    String? applicationState = "",
     String? caseHistoryPath,
     LeadHeaderCardDB? header,
     Iterable<PrimaryStagesDB> stages = const [],
@@ -54,7 +54,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'applicationId': "",
         'applicantId': "",
         'currentApplicationStatus': "",
-        'applicationStage': "",
+        'applicationState': "",
         'isNewOfferRequired': false,
         'isActive': false,
         'customerType': "",
@@ -75,7 +75,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set(
         this, 'currentApplicationStatus', currentApplicationStatus);
-    RealmObjectBase.set(this, 'applicationStage', applicationStage);
+    RealmObjectBase.set(this, 'applicationState', applicationState);
     RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
@@ -182,11 +182,11 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'currentApplicationStatus', value);
 
   @override
-  String? get applicationStage =>
-      RealmObjectBase.get<String>(this, 'applicationStage') as String?;
+  String? get applicationState =>
+      RealmObjectBase.get<String>(this, 'applicationState') as String?;
   @override
-  set applicationStage(String? value) =>
-      RealmObjectBase.set(this, 'applicationStage', value);
+  set applicationState(String? value) =>
+      RealmObjectBase.set(this, 'applicationState', value);
 
   @override
   String? get caseHistoryPath =>
@@ -303,7 +303,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       'applicationId': applicationId.toEJson(),
       'applicantId': applicantId.toEJson(),
       'currentApplicationStatus': currentApplicationStatus.toEJson(),
-      'applicationStage': applicationStage.toEJson(),
+      'applicationState': applicationState.toEJson(),
       'caseHistoryPath': caseHistoryPath.toEJson(),
       'header': header.toEJson(),
       'stages': stages.toEJson(),
@@ -342,8 +342,8 @@ class LeadApplicationDB extends _LeadApplicationDB
           applicantId: fromEJson(ejson['applicantId'], defaultValue: ""),
           currentApplicationStatus:
               fromEJson(ejson['currentApplicationStatus'], defaultValue: ""),
-          applicationStage:
-              fromEJson(ejson['applicationStage'], defaultValue: ""),
+          applicationState:
+              fromEJson(ejson['applicationState'], defaultValue: ""),
           caseHistoryPath: fromEJson(ejson['caseHistoryPath']),
           header: fromEJson(ejson['header']),
           stages: fromEJson(ejson['stages']),
@@ -382,7 +382,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('currentApplicationStatus', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('applicationStage', RealmPropertyType.string,
+      SchemaProperty('applicationState', RealmPropertyType.string,
           optional: true),
       SchemaProperty('caseHistoryPath', RealmPropertyType.string,
           optional: true),
