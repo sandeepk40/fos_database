@@ -365,6 +365,8 @@ class _OfferDataDB {
   @PrimaryKey()
   late String offerId;
   late double amountSanctioned;
+  late double financeAmountRequested;
+  late double tentativeLoanAmount;
   late double availUpto;
   late double rate;
   late int tenure;
