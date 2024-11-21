@@ -415,6 +415,10 @@ class _OfferDataDB {
   late bool? hardValuation;
   late bool? caseOnHold;
   late bool? isCustomerNotEligible;
+  late bool? enableSubValInsNudge;
+  late bool? isSubjectToValuationVerified;
+  late double? financeAmountRequested;
+  late double? tentativeLoanAmount;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
