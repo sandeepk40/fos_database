@@ -967,6 +967,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     bool? enableRepaymentSchedule,
     bool? enablePayoutDetail,
     bool? enableAddIncomeDetails,
+    bool? enableAddCoApplicant,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -989,6 +990,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
         this, 'enableRepaymentSchedule', enableRepaymentSchedule);
     RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
     RealmObjectBase.set(this, 'enableAddIncomeDetails', enableAddIncomeDetails);
+    RealmObjectBase.set(this, 'enableAddCoApplicant', enableAddCoApplicant);
   }
 
   PrimaryStagesDB._();
@@ -1115,6 +1117,13 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.set(this, 'enableAddIncomeDetails', value);
 
   @override
+  bool? get enableAddCoApplicant =>
+      RealmObjectBase.get<bool>(this, 'enableAddCoApplicant') as bool?;
+  @override
+  set enableAddCoApplicant(bool? value) =>
+      RealmObjectBase.set(this, 'enableAddCoApplicant', value);
+
+  @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1160,6 +1169,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'enableRepaymentSchedule': enableRepaymentSchedule.toEJson(),
       'enablePayoutDetail': enablePayoutDetail.toEJson(),
       'enableAddIncomeDetails': enableAddIncomeDetails.toEJson(),
+      'enableAddCoApplicant': enableAddCoApplicant.toEJson(),
     };
   }
 
@@ -1196,6 +1206,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           enableRepaymentSchedule: fromEJson(ejson['enableRepaymentSchedule']),
           enablePayoutDetail: fromEJson(ejson['enablePayoutDetail']),
           enableAddIncomeDetails: fromEJson(ejson['enableAddIncomeDetails']),
+          enableAddCoApplicant: fromEJson(ejson['enableAddCoApplicant']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1232,6 +1243,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('enablePayoutDetail', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('enableAddIncomeDetails', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableAddCoApplicant', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
@@ -4066,6 +4079,8 @@ class OfferDataDB extends _OfferDataDB
       'id': id.toEJson(),
       'offerId': offerId.toEJson(),
       'amountSanctioned': amountSanctioned.toEJson(),
+      'financeAmountRequested': financeAmountRequested.toEJson(),
+      'tentativeLoanAmount': tentativeLoanAmount.toEJson(),
       'availUpto': availUpto.toEJson(),
       'rate': rate.toEJson(),
       'tenure': tenure.toEJson(),
@@ -4135,6 +4150,8 @@ class OfferDataDB extends _OfferDataDB
         'id': EJsonValue id,
         'offerId': EJsonValue offerId,
         'amountSanctioned': EJsonValue amountSanctioned,
+        'financeAmountRequested': EJsonValue financeAmountRequested,
+        'tentativeLoanAmount': EJsonValue tentativeLoanAmount,
         'availUpto': EJsonValue availUpto,
         'rate': EJsonValue rate,
         'tenure': EJsonValue tenure,
@@ -4232,6 +4249,8 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('id', RealmPropertyType.objectid),
       SchemaProperty('offerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('amountSanctioned', RealmPropertyType.double),
+      SchemaProperty('financeAmountRequested', RealmPropertyType.double),
+      SchemaProperty('tentativeLoanAmount', RealmPropertyType.double),
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
       SchemaProperty('tenure', RealmPropertyType.int),
