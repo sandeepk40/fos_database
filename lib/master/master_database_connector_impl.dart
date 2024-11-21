@@ -797,4 +797,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
     return assetMasterDB.first;
   }
+  BankMasterDB queryBankDetailsInBankMasterForBankName({required String bankName}){
+    RealmResults<BankMasterDB> bankMasterData =
+    _realm.query<BankMasterDB>("bankName == \$0", [bankName]);
+    return bankMasterData.first;
+  }
 }
