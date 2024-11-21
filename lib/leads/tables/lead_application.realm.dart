@@ -3525,8 +3525,6 @@ class OfferDataDB extends _OfferDataDB
     ObjectId id,
     String offerId,
     double amountSanctioned,
-    double financeAmountRequested,
-    double tentativeLoanAmount,
     double availUpto,
     double rate,
     int tenure,
@@ -3587,8 +3585,6 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'offerId', offerId);
     RealmObjectBase.set(this, 'amountSanctioned', amountSanctioned);
-    RealmObjectBase.set(this, 'financeAmountRequested', financeAmountRequested);
-    RealmObjectBase.set(this, 'tentativeLoanAmount', tentativeLoanAmount);
     RealmObjectBase.set(this, 'availUpto', availUpto);
     RealmObjectBase.set(this, 'rate', rate);
     RealmObjectBase.set(this, 'tenure', tenure);
@@ -3674,20 +3670,6 @@ class OfferDataDB extends _OfferDataDB
   @override
   set amountSanctioned(double value) =>
       RealmObjectBase.set(this, 'amountSanctioned', value);
-
-  @override
-  double get financeAmountRequested =>
-      RealmObjectBase.get<double>(this, 'financeAmountRequested') as double;
-  @override
-  set financeAmountRequested(double value) =>
-      RealmObjectBase.set(this, 'financeAmountRequested', value);
-
-  @override
-  double get tentativeLoanAmount =>
-      RealmObjectBase.get<double>(this, 'tentativeLoanAmount') as double;
-  @override
-  set tentativeLoanAmount(double value) =>
-      RealmObjectBase.set(this, 'tentativeLoanAmount', value);
 
   @override
   double get availUpto =>
@@ -4197,8 +4179,6 @@ class OfferDataDB extends _OfferDataDB
           fromEJson(id),
           fromEJson(offerId),
           fromEJson(amountSanctioned),
-          fromEJson(financeAmountRequested),
-          fromEJson(tentativeLoanAmount),
           fromEJson(availUpto),
           fromEJson(rate),
           fromEJson(tenure),
