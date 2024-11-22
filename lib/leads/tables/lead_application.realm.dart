@@ -3542,8 +3542,7 @@ class OfferDataDB extends _OfferDataDB
     bool repaymentScheduleGeneratedStatus,
     bool isDeviationConditionsSubmitted,
     bool needsUnderwriterApproval,
-    bool isActive,
-    bool enableValuationInsuranceNudge, {
+    bool isActive, {
     double? emiAmount,
     double? stampDutyCharges,
     double? sanctionAmountMaxCap,
@@ -3646,8 +3645,6 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'tentativeLoanAmount', tentativeLoanAmount);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
-    RealmObjectBase.set(
-        this, 'enableValuationInsuranceNudge', enableValuationInsuranceNudge);
     RealmObjectBase.set<RealmList<DeductionChargesDB>>(this, 'deductionCharges',
         RealmList<DeductionChargesDB>(deductionCharges));
   }
@@ -4034,12 +4031,6 @@ class OfferDataDB extends _OfferDataDB
   set enableInsuranceAddOn(bool? value) =>
       RealmObjectBase.set(this, 'enableInsuranceAddOn', value);
 
-  @override
-  bool get enableValuationInsuranceNudge =>
-      RealmObjectBase.get<bool>(this, 'enableValuationInsuranceNudge') as bool;
-  @override
-  set enableValuationInsuranceNudge(bool value) =>
-      RealmObjectBase.set(this, 'enableValuationInsuranceNudge', value);
 
   @override
   RealmList<DeductionChargesDB> get deductionCharges =>
@@ -4135,7 +4126,6 @@ class OfferDataDB extends _OfferDataDB
       'tentativeLoanAmount': tentativeLoanAmount.toEJson(),
       'isActive': isActive.toEJson(),
       'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
-      'enableValuationInsuranceNudge': enableValuationInsuranceNudge.toEJson(),
       'deductionCharges': deductionCharges.toEJson(),
     };
   }
@@ -4168,8 +4158,6 @@ class OfferDataDB extends _OfferDataDB
             isDeviationConditionsSubmitted,
         'needsUnderwriterApproval': EJsonValue needsUnderwriterApproval,
         'isActive': EJsonValue isActive,
-        'enableValuationInsuranceNudge': EJsonValue
-            enableValuationInsuranceNudge,
       } =>
         OfferDataDB(
           fromEJson(id),
@@ -4193,7 +4181,6 @@ class OfferDataDB extends _OfferDataDB
           fromEJson(isDeviationConditionsSubmitted),
           fromEJson(needsUnderwriterApproval),
           fromEJson(isActive),
-          fromEJson(enableValuationInsuranceNudge),
           emiAmount: fromEJson(ejson['emiAmount']),
           stampDutyCharges: fromEJson(ejson['stampDutyCharges']),
           sanctionAmountMaxCap: fromEJson(ejson['sanctionAmountMaxCap']),
@@ -4325,7 +4312,6 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
           optional: true),
-      SchemaProperty('enableValuationInsuranceNudge', RealmPropertyType.bool),
       SchemaProperty('deductionCharges', RealmPropertyType.object,
           linkTarget: 'DeductionChargesDB',
           collectionType: RealmCollectionType.list),
