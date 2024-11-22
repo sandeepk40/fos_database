@@ -39,6 +39,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     bool? isCustomerNotEligible,
     bool isActive = false,
     String customerType = "",
+    bool isCoAppAndGuarEditable = true,
+    bool isEditApplicationEnable = true,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadApplicationDB>({
@@ -58,6 +60,8 @@ class LeadApplicationDB extends _LeadApplicationDB
         'isNewOfferRequired': false,
         'isActive': false,
         'customerType': "",
+        'isCoAppAndGuarEditable': true,
+        'isEditApplicationEnable': true,
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -92,6 +96,9 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'isCustomerNotEligible', isCustomerNotEligible);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
+    RealmObjectBase.set(
+        this, 'isEditApplicationEnable', isEditApplicationEnable);
   }
 
   LeadApplicationDB._();
@@ -275,6 +282,20 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
+  bool get isCoAppAndGuarEditable =>
+      RealmObjectBase.get<bool>(this, 'isCoAppAndGuarEditable') as bool;
+  @override
+  set isCoAppAndGuarEditable(bool value) =>
+      RealmObjectBase.set(this, 'isCoAppAndGuarEditable', value);
+
+  @override
+  bool get isEditApplicationEnable =>
+      RealmObjectBase.get<bool>(this, 'isEditApplicationEnable') as bool;
+  @override
+  set isEditApplicationEnable(bool value) =>
+      RealmObjectBase.set(this, 'isEditApplicationEnable', value);
+
+  @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
       RealmObjectBase.getChanges<LeadApplicationDB>(this);
 
@@ -316,6 +337,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       'isCustomerNotEligible': isCustomerNotEligible.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
+      'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
+      'isEditApplicationEnable': isEditApplicationEnable.toEJson(),
     };
   }
 
@@ -357,6 +380,10 @@ class LeadApplicationDB extends _LeadApplicationDB
           isCustomerNotEligible: fromEJson(ejson['isCustomerNotEligible']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
+          isCoAppAndGuarEditable:
+              fromEJson(ejson['isCoAppAndGuarEditable'], defaultValue: true),
+          isEditApplicationEnable:
+              fromEJson(ejson['isEditApplicationEnable'], defaultValue: true),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -407,6 +434,8 @@ class LeadApplicationDB extends _LeadApplicationDB
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
+      SchemaProperty('isCoAppAndGuarEditable', RealmPropertyType.bool),
+      SchemaProperty('isEditApplicationEnable', RealmPropertyType.bool),
     ]);
   }();
 
