@@ -3974,7 +3974,14 @@ class OfferDataDB extends _OfferDataDB
   set isRepaymentModeCash(bool? value) =>
       RealmObjectBase.set(this, 'isRepaymentModeCash', value);
 
-@override
+  @override
+  bool? get hardValuation =>
+      RealmObjectBase.get<bool>(this, 'hardValuation') as bool?;
+  @override
+  set hardValuation(bool? value) =>
+      RealmObjectBase.set(this, 'hardValuation', value);
+
+  @override
   bool? get caseOnHold =>
       RealmObjectBase.get<bool>(this, 'caseOnHold') as bool?;
   @override
@@ -3986,13 +3993,6 @@ class OfferDataDB extends _OfferDataDB
   @override
   set isCustomerNotEligible(bool? value) =>
       RealmObjectBase.set(this, 'isCustomerNotEligible', value);
-
-  @override
-  bool? get hardValuation =>
-      RealmObjectBase.get<bool>(this, 'hardValuation') as bool?;
-  @override
-  set hardValuation(bool? value) =>
-      RealmObjectBase.set(this, 'hardValuation', value);
 
   @override
   bool? get enableSubValInsNudge =>
@@ -4079,8 +4079,6 @@ class OfferDataDB extends _OfferDataDB
       'id': id.toEJson(),
       'offerId': offerId.toEJson(),
       'amountSanctioned': amountSanctioned.toEJson(),
-      'financeAmountRequested': financeAmountRequested.toEJson(),
-      'tentativeLoanAmount': tentativeLoanAmount.toEJson(),
       'availUpto': availUpto.toEJson(),
       'rate': rate.toEJson(),
       'tenure': tenure.toEJson(),
@@ -4128,13 +4126,13 @@ class OfferDataDB extends _OfferDataDB
       'payoutDetails': payoutDetails.toEJson(),
       'schemeType': schemeType.toEJson(),
       'isRepaymentModeCash': isRepaymentModeCash.toEJson(),
+      'hardValuation': hardValuation.toEJson(),
+      'caseOnHold': caseOnHold.toEJson(),
+      'isCustomerNotEligible': isCustomerNotEligible.toEJson(),
       'enableSubValInsNudge': enableSubValInsNudge.toEJson(),
       'isSubjectToValuationVerified': isSubjectToValuationVerified.toEJson(),
       'financeAmountRequested': financeAmountRequested.toEJson(),
       'tentativeLoanAmount': tentativeLoanAmount.toEJson(),
-      'hardValuation': hardValuation.toEJson(),
-      'caseOnHold': caseOnHold.toEJson(),
-      'isCustomerNotEligible': isCustomerNotEligible.toEJson(),
       'isActive': isActive.toEJson(),
       'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
       'enableValuationInsuranceNudge': enableValuationInsuranceNudge.toEJson(),
@@ -4150,8 +4148,6 @@ class OfferDataDB extends _OfferDataDB
         'id': EJsonValue id,
         'offerId': EJsonValue offerId,
         'amountSanctioned': EJsonValue amountSanctioned,
-        'financeAmountRequested': EJsonValue financeAmountRequested,
-        'tentativeLoanAmount': EJsonValue tentativeLoanAmount,
         'availUpto': EJsonValue availUpto,
         'rate': EJsonValue rate,
         'tenure': EJsonValue tenure,
@@ -4226,9 +4222,9 @@ class OfferDataDB extends _OfferDataDB
           payoutDetails: fromEJson(ejson['payoutDetails']),
           schemeType: fromEJson(ejson['schemeType']),
           isRepaymentModeCash: fromEJson(ejson['isRepaymentModeCash']),
+          hardValuation: fromEJson(ejson['hardValuation']),
           caseOnHold: fromEJson(ejson['caseOnHold']),
           isCustomerNotEligible: fromEJson(ejson['isCustomerNotEligible']),
-          hardValuation: fromEJson(ejson['hardValuation']),
           enableSubValInsNudge: fromEJson(ejson['enableSubValInsNudge']),
           isSubjectToValuationVerified:
               fromEJson(ejson['isSubjectToValuationVerified']),
@@ -4249,8 +4245,6 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('id', RealmPropertyType.objectid),
       SchemaProperty('offerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('amountSanctioned', RealmPropertyType.double),
-      SchemaProperty('financeAmountRequested', RealmPropertyType.double),
-      SchemaProperty('tentativeLoanAmount', RealmPropertyType.double),
       SchemaProperty('availUpto', RealmPropertyType.double),
       SchemaProperty('rate', RealmPropertyType.double),
       SchemaProperty('tenure', RealmPropertyType.int),
@@ -4316,7 +4310,10 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('schemeType', RealmPropertyType.string, optional: true),
       SchemaProperty('isRepaymentModeCash', RealmPropertyType.bool,
           optional: true),
-
+      SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
+      SchemaProperty('caseOnHold', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isCustomerNotEligible', RealmPropertyType.bool,
+          optional: true),
       SchemaProperty('enableSubValInsNudge', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('isSubjectToValuationVerified', RealmPropertyType.bool,
@@ -4324,10 +4321,6 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('financeAmountRequested', RealmPropertyType.double,
           optional: true),
       SchemaProperty('tentativeLoanAmount', RealmPropertyType.double,
-          optional: true),
-      SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
-      SchemaProperty('caseOnHold', RealmPropertyType.bool, optional: true),
-      SchemaProperty('isCustomerNotEligible', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
