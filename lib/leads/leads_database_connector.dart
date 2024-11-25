@@ -200,6 +200,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String addressType,
       required String customerId});
 
+  List<LeadApplicationDB> queryAllPersonaByLeadId({required String leadId});
+
   List<BREChargesDB> getAllBreCharges();
 
   void addBreChargesToDB(List<BREChargesDB> breCharges);
@@ -1120,6 +1122,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         }
       });
     }
+  }
+
+  @override
+  List<LeadApplicationDB> queryAllPersonaByLeadId({required String leadId}) {
+    return _realm
+        .all<LeadApplicationDB>()
+        .query("leadId == \$0", [leadId]).toList();
   }
 
   @override
