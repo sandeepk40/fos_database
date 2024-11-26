@@ -30,6 +30,8 @@ class _LeadApplicationDB {
   // Maintainable field
   late bool isActive = false;
   late String customerType = "";
+  late bool isCoAppAndGuarEditable = true;
+  late bool isEditApplicationEnable = true;
 }
 
 @RealmModel()
