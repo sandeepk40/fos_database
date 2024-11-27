@@ -30,6 +30,8 @@ class _LeadApplicationDB {
   late bool? hardValuation;
   late bool? caseOnHold;
   late bool? isCustomerNotEligible;
+  late String? dealerCode;
+  late String? dealerLocationCode;
 
 
   // Maintainable field

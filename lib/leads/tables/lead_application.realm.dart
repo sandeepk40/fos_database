@@ -37,6 +37,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     bool? hardValuation,
     bool? caseOnHold,
     bool? isCustomerNotEligible,
+    String? dealerCode,
+    String? dealerLocationCode,
     bool isActive = false,
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
@@ -94,6 +96,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'hardValuation', hardValuation);
     RealmObjectBase.set(this, 'caseOnHold', caseOnHold);
     RealmObjectBase.set(this, 'isCustomerNotEligible', isCustomerNotEligible);
+    RealmObjectBase.set(this, 'dealerCode', dealerCode);
+    RealmObjectBase.set(this, 'dealerLocationCode', dealerLocationCode);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
@@ -270,6 +274,20 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'isCustomerNotEligible', value);
 
   @override
+  String? get dealerCode =>
+      RealmObjectBase.get<String>(this, 'dealerCode') as String?;
+  @override
+  set dealerCode(String? value) =>
+      RealmObjectBase.set(this, 'dealerCode', value);
+
+  @override
+  String? get dealerLocationCode =>
+      RealmObjectBase.get<String>(this, 'dealerLocationCode') as String?;
+  @override
+  set dealerLocationCode(String? value) =>
+      RealmObjectBase.set(this, 'dealerLocationCode', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -335,6 +353,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       'hardValuation': hardValuation.toEJson(),
       'caseOnHold': caseOnHold.toEJson(),
       'isCustomerNotEligible': isCustomerNotEligible.toEJson(),
+      'dealerCode': dealerCode.toEJson(),
+      'dealerLocationCode': dealerLocationCode.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
@@ -378,6 +398,8 @@ class LeadApplicationDB extends _LeadApplicationDB
           hardValuation: fromEJson(ejson['hardValuation']),
           caseOnHold: fromEJson(ejson['caseOnHold']),
           isCustomerNotEligible: fromEJson(ejson['isCustomerNotEligible']),
+          dealerCode: fromEJson(ejson['dealerCode']),
+          dealerLocationCode: fromEJson(ejson['dealerLocationCode']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
           isCoAppAndGuarEditable:
@@ -431,6 +453,9 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
       SchemaProperty('caseOnHold', RealmPropertyType.bool, optional: true),
       SchemaProperty('isCustomerNotEligible', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('dealerLocationCode', RealmPropertyType.string,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
