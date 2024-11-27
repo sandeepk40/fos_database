@@ -428,7 +428,6 @@ class _OfferDataDB {
   // Maintainable field
   late bool isActive;
   late bool? enableInsuranceAddOn;
-  late bool enableValuationInsuranceNudge;
   late List<_DeductionChargesDB> deductionCharges;
 }
 
