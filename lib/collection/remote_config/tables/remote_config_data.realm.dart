@@ -21,6 +21,9 @@ class RemoteConfigData extends _RemoteConfigData
     bool? enableRootDetection,
     bool? enableDaemonApp,
     int? demonAppVersion,
+    int? cashDueDayMaxLimit,
+    int? chequeDdDueDayMaxLimit,
+    bool? isAppInaccessible,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'forceUpdateTitle', forceUpdateTitle);
@@ -33,6 +36,9 @@ class RemoteConfigData extends _RemoteConfigData
     RealmObjectBase.set(this, 'enableRootDetection', enableRootDetection);
     RealmObjectBase.set(this, 'enableDaemonApp', enableDaemonApp);
     RealmObjectBase.set(this, 'demonAppVersion', demonAppVersion);
+    RealmObjectBase.set(this, 'cashDueDayMaxLimit', cashDueDayMaxLimit);
+    RealmObjectBase.set(this, 'chequeDdDueDayMaxLimit', chequeDdDueDayMaxLimit);
+    RealmObjectBase.set(this, 'isAppInaccessible', isAppInaccessible);
   }
 
   RemoteConfigData._();
@@ -113,6 +119,27 @@ class RemoteConfigData extends _RemoteConfigData
       RealmObjectBase.set(this, 'demonAppVersion', value);
 
   @override
+  int? get cashDueDayMaxLimit =>
+      RealmObjectBase.get<int>(this, 'cashDueDayMaxLimit') as int?;
+  @override
+  set cashDueDayMaxLimit(int? value) =>
+      RealmObjectBase.set(this, 'cashDueDayMaxLimit', value);
+
+  @override
+  int? get chequeDdDueDayMaxLimit =>
+      RealmObjectBase.get<int>(this, 'chequeDdDueDayMaxLimit') as int?;
+  @override
+  set chequeDdDueDayMaxLimit(int? value) =>
+      RealmObjectBase.set(this, 'chequeDdDueDayMaxLimit', value);
+
+  @override
+  bool? get isAppInaccessible =>
+      RealmObjectBase.get<bool>(this, 'isAppInaccessible') as bool?;
+  @override
+  set isAppInaccessible(bool? value) =>
+      RealmObjectBase.set(this, 'isAppInaccessible', value);
+
+  @override
   Stream<RealmObjectChanges<RemoteConfigData>> get changes =>
       RealmObjectBase.getChanges<RemoteConfigData>(this);
 
@@ -138,6 +165,9 @@ class RemoteConfigData extends _RemoteConfigData
       'enableRootDetection': enableRootDetection.toEJson(),
       'enableDaemonApp': enableDaemonApp.toEJson(),
       'demonAppVersion': demonAppVersion.toEJson(),
+      'cashDueDayMaxLimit': cashDueDayMaxLimit.toEJson(),
+      'chequeDdDueDayMaxLimit': chequeDdDueDayMaxLimit.toEJson(),
+      'isAppInaccessible': isAppInaccessible.toEJson(),
     };
   }
 
@@ -160,6 +190,9 @@ class RemoteConfigData extends _RemoteConfigData
           enableRootDetection: fromEJson(ejson['enableRootDetection']),
           enableDaemonApp: fromEJson(ejson['enableDaemonApp']),
           demonAppVersion: fromEJson(ejson['demonAppVersion']),
+          cashDueDayMaxLimit: fromEJson(ejson['cashDueDayMaxLimit']),
+          chequeDdDueDayMaxLimit: fromEJson(ejson['chequeDdDueDayMaxLimit']),
+          isAppInaccessible: fromEJson(ejson['isAppInaccessible']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -186,9 +219,12 @@ class RemoteConfigData extends _RemoteConfigData
           optional: true),
       SchemaProperty('enableDaemonApp', RealmPropertyType.bool, optional: true),
       SchemaProperty('demonAppVersion', RealmPropertyType.int, optional: true),
+      SchemaProperty('cashDueDayMaxLimit', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('chequeDdDueDayMaxLimit', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('isAppInaccessible', RealmPropertyType.bool,
+          optional: true),
     ]);
   }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }
