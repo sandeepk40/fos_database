@@ -227,4 +227,7 @@ class RemoteConfigData extends _RemoteConfigData
           optional: true),
     ]);
   }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
 }
