@@ -119,6 +119,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     String customerStage,
     bool isDeleted,
     bool isOSV,
+    bool osv,
     bool isCPCSentBack,
     bool isDeferred,
     bool isRequired,
@@ -146,6 +147,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     RealmObjectBase.set(this, 'customerStage', customerStage);
     RealmObjectBase.set(this, 'isDeleted', isDeleted);
     RealmObjectBase.set(this, 'isOSV', isOSV);
+    RealmObjectBase.set(this, 'osv', osv);
     RealmObjectBase.set(this, 'isCPCSentBack', isCPCSentBack);
     RealmObjectBase.set(this, 'isDeferred', isDeferred);
     RealmObjectBase.set(this, 'isRequired', isRequired);
@@ -272,6 +274,11 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
   set isOSV(bool value) => RealmObjectBase.set(this, 'isOSV', value);
 
   @override
+  bool get osv => RealmObjectBase.get<bool>(this, 'osv') as bool;
+  @override
+  set osv(bool value) => RealmObjectBase.set(this, 'osv', value);
+
+  @override
   bool get isCPCSentBack =>
       RealmObjectBase.get<bool>(this, 'isCPCSentBack') as bool;
   @override
@@ -349,6 +356,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       'customerStage': customerStage.toEJson(),
       'isDeleted': isDeleted.toEJson(),
       'isOSV': isOSV.toEJson(),
+      'osv': osv.toEJson(),
       'isCPCSentBack': isCPCSentBack.toEJson(),
       'isDeferred': isDeferred.toEJson(),
       'isRequired': isRequired.toEJson(),
@@ -383,6 +391,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
         'customerStage': EJsonValue customerStage,
         'isDeleted': EJsonValue isDeleted,
         'isOSV': EJsonValue isOSV,
+        'osv': EJsonValue osv,
         'isCPCSentBack': EJsonValue isCPCSentBack,
         'isDeferred': EJsonValue isDeferred,
         'isRequired': EJsonValue isRequired,
@@ -410,6 +419,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
           fromEJson(customerStage),
           fromEJson(isDeleted),
           fromEJson(isOSV),
+          fromEJson(osv),
           fromEJson(isCPCSentBack),
           fromEJson(isDeferred),
           fromEJson(isRequired),
@@ -445,6 +455,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       SchemaProperty('customerStage', RealmPropertyType.string),
       SchemaProperty('isDeleted', RealmPropertyType.bool),
       SchemaProperty('isOSV', RealmPropertyType.bool),
+      SchemaProperty('osv', RealmPropertyType.bool),
       SchemaProperty('isCPCSentBack', RealmPropertyType.bool),
       SchemaProperty('isDeferred', RealmPropertyType.bool),
       SchemaProperty('isRequired', RealmPropertyType.bool),

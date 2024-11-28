@@ -1,6 +1,6 @@
 import "package:realm/realm.dart";
 
-part 'upload_document_db.realm.dart';
+part "upload_document_db.realm.dart";
 
 typedef DocReferenceId = String;
 
@@ -31,6 +31,7 @@ class _UploadDocumentsDataModelDB {
   late String customerStage;
   late bool isDeleted;
   late bool isOSV;
+  late bool osv;
   late bool isCPCSentBack;
   late bool isDeferred;
   late bool isRequired;
