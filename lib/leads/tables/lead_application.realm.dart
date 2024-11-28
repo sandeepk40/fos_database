@@ -35,8 +35,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     Iterable<NudgeHeaderDB> nudgeHeader = const [],
     bool isNewOfferRequired = false,
     bool? hardValuation,
-    bool? caseOnHold,
-    bool? isCustomerNotEligible,
+    bool? enableCaseOnHold,
+    bool? enableCustomerNotEligible,
     String? dealerCode,
     String? dealerLocationCode,
     bool isActive = false,
@@ -94,8 +94,9 @@ class LeadApplicationDB extends _LeadApplicationDB
         this, 'nudgeHeader', RealmList<NudgeHeaderDB>(nudgeHeader));
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'hardValuation', hardValuation);
-    RealmObjectBase.set(this, 'caseOnHold', caseOnHold);
-    RealmObjectBase.set(this, 'isCustomerNotEligible', isCustomerNotEligible);
+    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
+    RealmObjectBase.set(
+        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
     RealmObjectBase.set(this, 'dealerCode', dealerCode);
     RealmObjectBase.set(this, 'dealerLocationCode', dealerLocationCode);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -261,17 +262,18 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'hardValuation', value);
 
   @override
-  bool? get caseOnHold =>
-      RealmObjectBase.get<bool>(this, 'caseOnHold') as bool?;
+  bool? get enableCaseOnHold =>
+      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
   @override
-  set caseOnHold(bool? value) => RealmObjectBase.set(this, 'caseOnHold', value);
+  set enableCaseOnHold(bool? value) =>
+      RealmObjectBase.set(this, 'enableCaseOnHold', value);
 
   @override
-  bool? get isCustomerNotEligible =>
-      RealmObjectBase.get<bool>(this, 'isCustomerNotEligible') as bool?;
+  bool? get enableCustomerNotEligible =>
+      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
   @override
-  set isCustomerNotEligible(bool? value) =>
-      RealmObjectBase.set(this, 'isCustomerNotEligible', value);
+  set enableCustomerNotEligible(bool? value) =>
+      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
 
   @override
   String? get dealerCode =>
@@ -351,8 +353,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       'nudgeHeader': nudgeHeader.toEJson(),
       'isNewOfferRequired': isNewOfferRequired.toEJson(),
       'hardValuation': hardValuation.toEJson(),
-      'caseOnHold': caseOnHold.toEJson(),
-      'isCustomerNotEligible': isCustomerNotEligible.toEJson(),
+      'enableCaseOnHold': enableCaseOnHold.toEJson(),
+      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
       'dealerCode': dealerCode.toEJson(),
       'dealerLocationCode': dealerLocationCode.toEJson(),
       'isActive': isActive.toEJson(),
@@ -396,8 +398,9 @@ class LeadApplicationDB extends _LeadApplicationDB
           isNewOfferRequired:
               fromEJson(ejson['isNewOfferRequired'], defaultValue: false),
           hardValuation: fromEJson(ejson['hardValuation']),
-          caseOnHold: fromEJson(ejson['caseOnHold']),
-          isCustomerNotEligible: fromEJson(ejson['isCustomerNotEligible']),
+          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
+          enableCustomerNotEligible:
+              fromEJson(ejson['enableCustomerNotEligible']),
           dealerCode: fromEJson(ejson['dealerCode']),
           dealerLocationCode: fromEJson(ejson['dealerLocationCode']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
@@ -451,8 +454,9 @@ class LeadApplicationDB extends _LeadApplicationDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
-      SchemaProperty('caseOnHold', RealmPropertyType.bool, optional: true),
-      SchemaProperty('isCustomerNotEligible', RealmPropertyType.bool,
+      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
       SchemaProperty('dealerLocationCode', RealmPropertyType.string,
@@ -1022,6 +1026,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     bool? enablePayoutDetail,
     bool? enableAddIncomeDetails,
     bool? enableAddCoApplicant,
+    bool? enableCaseOnHold,
+    bool? enableCustomerNotEligible,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -1045,6 +1051,9 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
     RealmObjectBase.set(this, 'enableAddIncomeDetails', enableAddIncomeDetails);
     RealmObjectBase.set(this, 'enableAddCoApplicant', enableAddCoApplicant);
+    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
+    RealmObjectBase.set(
+        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
   }
 
   PrimaryStagesDB._();
@@ -1178,6 +1187,20 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.set(this, 'enableAddCoApplicant', value);
 
   @override
+  bool? get enableCaseOnHold =>
+      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
+  @override
+  set enableCaseOnHold(bool? value) =>
+      RealmObjectBase.set(this, 'enableCaseOnHold', value);
+
+  @override
+  bool? get enableCustomerNotEligible =>
+      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
+  @override
+  set enableCustomerNotEligible(bool? value) =>
+      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
+
+  @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1224,6 +1247,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'enablePayoutDetail': enablePayoutDetail.toEJson(),
       'enableAddIncomeDetails': enableAddIncomeDetails.toEJson(),
       'enableAddCoApplicant': enableAddCoApplicant.toEJson(),
+      'enableCaseOnHold': enableCaseOnHold.toEJson(),
+      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
     };
   }
 
@@ -1261,6 +1286,9 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           enablePayoutDetail: fromEJson(ejson['enablePayoutDetail']),
           enableAddIncomeDetails: fromEJson(ejson['enableAddIncomeDetails']),
           enableAddCoApplicant: fromEJson(ejson['enableAddCoApplicant']),
+          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
+          enableCustomerNotEligible:
+              fromEJson(ejson['enableCustomerNotEligible']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1299,6 +1327,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       SchemaProperty('enableAddIncomeDetails', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('enableAddCoApplicant', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
@@ -3626,8 +3658,8 @@ class OfferDataDB extends _OfferDataDB
     String? schemeType,
     bool? isRepaymentModeCash,
     bool? hardValuation,
-    bool? caseOnHold,
-    bool? isCustomerNotEligible,
+    bool? enableCaseOnHold,
+    bool? enableCustomerNotEligible,
     bool? enableSubValInsNudge,
     bool? isSubjectToValuationVerified,
     double? financeAmountRequested,
@@ -3690,8 +3722,9 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'schemeType', schemeType);
     RealmObjectBase.set(this, 'isRepaymentModeCash', isRepaymentModeCash);
     RealmObjectBase.set(this, 'hardValuation', hardValuation);
-    RealmObjectBase.set(this, 'caseOnHold', caseOnHold);
-    RealmObjectBase.set(this, 'isCustomerNotEligible', isCustomerNotEligible);
+    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
+    RealmObjectBase.set(
+        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
     RealmObjectBase.set(this, 'enableSubValInsNudge', enableSubValInsNudge);
     RealmObjectBase.set(
         this, 'isSubjectToValuationVerified', isSubjectToValuationVerified);
@@ -4033,17 +4066,18 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'hardValuation', value);
 
   @override
-  bool? get caseOnHold =>
-      RealmObjectBase.get<bool>(this, 'caseOnHold') as bool?;
+  bool? get enableCaseOnHold =>
+      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
   @override
-  set caseOnHold(bool? value) => RealmObjectBase.set(this, 'caseOnHold', value);
+  set enableCaseOnHold(bool? value) =>
+      RealmObjectBase.set(this, 'enableCaseOnHold', value);
 
   @override
-  bool? get isCustomerNotEligible =>
-      RealmObjectBase.get<bool>(this, 'isCustomerNotEligible') as bool?;
+  bool? get enableCustomerNotEligible =>
+      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
   @override
-  set isCustomerNotEligible(bool? value) =>
-      RealmObjectBase.set(this, 'isCustomerNotEligible', value);
+  set enableCustomerNotEligible(bool? value) =>
+      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
 
   @override
   bool? get enableSubValInsNudge =>
@@ -4084,7 +4118,6 @@ class OfferDataDB extends _OfferDataDB
   @override
   set enableInsuranceAddOn(bool? value) =>
       RealmObjectBase.set(this, 'enableInsuranceAddOn', value);
-
 
   @override
   RealmList<DeductionChargesDB> get deductionCharges =>
@@ -4172,8 +4205,8 @@ class OfferDataDB extends _OfferDataDB
       'schemeType': schemeType.toEJson(),
       'isRepaymentModeCash': isRepaymentModeCash.toEJson(),
       'hardValuation': hardValuation.toEJson(),
-      'caseOnHold': caseOnHold.toEJson(),
-      'isCustomerNotEligible': isCustomerNotEligible.toEJson(),
+      'enableCaseOnHold': enableCaseOnHold.toEJson(),
+      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
       'enableSubValInsNudge': enableSubValInsNudge.toEJson(),
       'isSubjectToValuationVerified': isSubjectToValuationVerified.toEJson(),
       'financeAmountRequested': financeAmountRequested.toEJson(),
@@ -4264,8 +4297,9 @@ class OfferDataDB extends _OfferDataDB
           schemeType: fromEJson(ejson['schemeType']),
           isRepaymentModeCash: fromEJson(ejson['isRepaymentModeCash']),
           hardValuation: fromEJson(ejson['hardValuation']),
-          caseOnHold: fromEJson(ejson['caseOnHold']),
-          isCustomerNotEligible: fromEJson(ejson['isCustomerNotEligible']),
+          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
+          enableCustomerNotEligible:
+              fromEJson(ejson['enableCustomerNotEligible']),
           enableSubValInsNudge: fromEJson(ejson['enableSubValInsNudge']),
           isSubjectToValuationVerified:
               fromEJson(ejson['isSubjectToValuationVerified']),
@@ -4352,8 +4386,9 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('isRepaymentModeCash', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
-      SchemaProperty('caseOnHold', RealmPropertyType.bool, optional: true),
-      SchemaProperty('isCustomerNotEligible', RealmPropertyType.bool,
+      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('enableSubValInsNudge', RealmPropertyType.bool,
           optional: true),
