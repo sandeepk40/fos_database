@@ -2,12 +2,15 @@ import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
+import "../collection/remote_config/tables/remote_config_data.dart";
+import "../collection/user_location/tables/user_location_data.dart";
 import "../master/tables/bank_master.dart";
 import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
 import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
 import "../master/tables/customer_relationship_master.dart";
+import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
@@ -234,6 +237,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
           UserProfileDB.schema,
           ReporteeModel.schema,
+          UserLocationData.schema,
+          RemoteConfigData.schema,
+          DealerLocationMasterDB.schema,
+          DealerMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
