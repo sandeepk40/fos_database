@@ -650,6 +650,7 @@ class _NudgeHeaderDB {
   late String date;
   late String path;
   late String stage = "";
+  late String customerId;
 }
 
 @RealmModel()

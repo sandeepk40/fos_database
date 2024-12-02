@@ -4060,7 +4060,6 @@ class OfferDataDB extends _OfferDataDB
   set enableInsuranceAddOn(bool? value) =>
       RealmObjectBase.set(this, 'enableInsuranceAddOn', value);
 
-
   @override
   RealmList<DeductionChargesDB> get deductionCharges =>
       RealmObjectBase.get<DeductionChargesDB>(this, 'deductionCharges')
@@ -6443,7 +6442,8 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     String label,
     String jsonKey,
     String date,
-    String path, {
+    String path,
+    String customerId, {
     String stage = "",
   }) {
     if (!_defaultsSet) {
@@ -6457,6 +6457,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
     RealmObjectBase.set(this, 'stage', stage);
+    RealmObjectBase.set(this, 'customerId', customerId);
   }
 
   NudgeHeaderDB._();
@@ -6493,6 +6494,13 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   set stage(String value) => RealmObjectBase.set(this, 'stage', value);
 
   @override
+  String get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String;
+  @override
+  set customerId(String value) =>
+      RealmObjectBase.set(this, 'customerId', value);
+
+  @override
   Stream<RealmObjectChanges<NudgeHeaderDB>> get changes =>
       RealmObjectBase.getChanges<NudgeHeaderDB>(this);
 
@@ -6512,6 +6520,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       'date': date.toEJson(),
       'path': path.toEJson(),
       'stage': stage.toEJson(),
+      'customerId': customerId.toEJson(),
     };
   }
 
@@ -6525,6 +6534,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
         'jsonKey': EJsonValue jsonKey,
         'date': EJsonValue date,
         'path': EJsonValue path,
+        'customerId': EJsonValue customerId,
       } =>
         NudgeHeaderDB(
           fromEJson(uniqueId),
@@ -6532,6 +6542,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
           fromEJson(jsonKey),
           fromEJson(date),
           fromEJson(path),
+          fromEJson(customerId),
           stage: fromEJson(ejson['stage'], defaultValue: ""),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -6549,6 +6560,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
       SchemaProperty('stage', RealmPropertyType.string),
+      SchemaProperty('customerId', RealmPropertyType.string),
     ]);
   }();
 
