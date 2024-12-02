@@ -30,6 +30,8 @@ class _LeadApplicationDB {
   late bool? hardValuation;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const[];
+  late List<String> customerNotEligibleReasons = const[];
   late String? dealerCode;
   late String? dealerLocationCode;
 
@@ -124,6 +126,8 @@ class _PrimaryStagesDB {
   late bool? enableAddCoApplicant;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const[];
+  late List<String> customerNotEligibleReasons = const[];
 }
 
 @RealmModel()
@@ -419,6 +423,8 @@ class _OfferDataDB {
   late bool? hardValuation;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const[];
+  late List<String> customerNotEligibleReasons = const[];
   late bool? enableSubValInsNudge;
   late bool? isSubjectToValuationVerified;
   late double? financeAmountRequested;

@@ -37,6 +37,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     bool? hardValuation,
     bool? enableCaseOnHold,
     bool? enableCustomerNotEligible,
+    Iterable<String> caseOnHoldReasons = const [],
+    Iterable<String> customerNotEligibleReasons = const [],
     String? dealerCode,
     String? dealerLocationCode,
     bool isActive = false,
@@ -97,6 +99,10 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
     RealmObjectBase.set(
         this, 'enableCustomerNotEligible', enableCustomerNotEligible);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
+    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
+        RealmList<String>(customerNotEligibleReasons));
     RealmObjectBase.set(this, 'dealerCode', dealerCode);
     RealmObjectBase.set(this, 'dealerLocationCode', dealerLocationCode);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -276,6 +282,22 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
 
   @override
+  RealmList<String> get caseOnHoldReasons =>
+      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
+          as RealmList<String>;
+  @override
+  set caseOnHoldReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get customerNotEligibleReasons =>
+      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
+          as RealmList<String>;
+  @override
+  set customerNotEligibleReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   String? get dealerCode =>
       RealmObjectBase.get<String>(this, 'dealerCode') as String?;
   @override
@@ -355,6 +377,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       'hardValuation': hardValuation.toEJson(),
       'enableCaseOnHold': enableCaseOnHold.toEJson(),
       'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
+      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
+      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
       'dealerCode': dealerCode.toEJson(),
       'dealerLocationCode': dealerLocationCode.toEJson(),
       'isActive': isActive.toEJson(),
@@ -401,6 +425,11 @@ class LeadApplicationDB extends _LeadApplicationDB
           enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
           enableCustomerNotEligible:
               fromEJson(ejson['enableCustomerNotEligible']),
+          caseOnHoldReasons:
+              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
+          customerNotEligibleReasons: fromEJson(
+              ejson['customerNotEligibleReasons'],
+              defaultValue: const []),
           dealerCode: fromEJson(ejson['dealerCode']),
           dealerLocationCode: fromEJson(ejson['dealerLocationCode']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
@@ -458,6 +487,10 @@ class LeadApplicationDB extends _LeadApplicationDB
           optional: true),
       SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
       SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
       SchemaProperty('dealerLocationCode', RealmPropertyType.string,
           optional: true),
@@ -1028,6 +1061,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     bool? enableAddCoApplicant,
     bool? enableCaseOnHold,
     bool? enableCustomerNotEligible,
+    Iterable<String> caseOnHoldReasons = const [],
+    Iterable<String> customerNotEligibleReasons = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -1054,6 +1089,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
     RealmObjectBase.set(
         this, 'enableCustomerNotEligible', enableCustomerNotEligible);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
+    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
+        RealmList<String>(customerNotEligibleReasons));
   }
 
   PrimaryStagesDB._();
@@ -1201,6 +1240,22 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
 
   @override
+  RealmList<String> get caseOnHoldReasons =>
+      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
+          as RealmList<String>;
+  @override
+  set caseOnHoldReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get customerNotEligibleReasons =>
+      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
+          as RealmList<String>;
+  @override
+  set customerNotEligibleReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1249,6 +1304,8 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'enableAddCoApplicant': enableAddCoApplicant.toEJson(),
       'enableCaseOnHold': enableCaseOnHold.toEJson(),
       'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
+      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
+      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
     };
   }
 
@@ -1289,6 +1346,11 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
           enableCustomerNotEligible:
               fromEJson(ejson['enableCustomerNotEligible']),
+          caseOnHoldReasons:
+              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
+          customerNotEligibleReasons: fromEJson(
+              ejson['customerNotEligibleReasons'],
+              defaultValue: const []),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1332,6 +1394,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           optional: true),
       SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
           collectionType: RealmCollectionType.list,
@@ -3660,6 +3726,8 @@ class OfferDataDB extends _OfferDataDB
     bool? hardValuation,
     bool? enableCaseOnHold,
     bool? enableCustomerNotEligible,
+    Iterable<String> caseOnHoldReasons = const [],
+    Iterable<String> customerNotEligibleReasons = const [],
     bool? enableSubValInsNudge,
     bool? isSubjectToValuationVerified,
     double? financeAmountRequested,
@@ -3725,6 +3793,10 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
     RealmObjectBase.set(
         this, 'enableCustomerNotEligible', enableCustomerNotEligible);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
+    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
+        RealmList<String>(customerNotEligibleReasons));
     RealmObjectBase.set(this, 'enableSubValInsNudge', enableSubValInsNudge);
     RealmObjectBase.set(
         this, 'isSubjectToValuationVerified', isSubjectToValuationVerified);
@@ -4080,6 +4152,22 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
 
   @override
+  RealmList<String> get caseOnHoldReasons =>
+      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
+          as RealmList<String>;
+  @override
+  set caseOnHoldReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get customerNotEligibleReasons =>
+      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
+          as RealmList<String>;
+  @override
+  set customerNotEligibleReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   bool? get enableSubValInsNudge =>
       RealmObjectBase.get<bool>(this, 'enableSubValInsNudge') as bool?;
   @override
@@ -4207,6 +4295,8 @@ class OfferDataDB extends _OfferDataDB
       'hardValuation': hardValuation.toEJson(),
       'enableCaseOnHold': enableCaseOnHold.toEJson(),
       'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
+      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
+      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
       'enableSubValInsNudge': enableSubValInsNudge.toEJson(),
       'isSubjectToValuationVerified': isSubjectToValuationVerified.toEJson(),
       'financeAmountRequested': financeAmountRequested.toEJson(),
@@ -4300,6 +4390,11 @@ class OfferDataDB extends _OfferDataDB
           enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
           enableCustomerNotEligible:
               fromEJson(ejson['enableCustomerNotEligible']),
+          caseOnHoldReasons:
+              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
+          customerNotEligibleReasons: fromEJson(
+              ejson['customerNotEligibleReasons'],
+              defaultValue: const []),
           enableSubValInsNudge: fromEJson(ejson['enableSubValInsNudge']),
           isSubjectToValuationVerified:
               fromEJson(ejson['isSubjectToValuationVerified']),
@@ -4390,6 +4485,10 @@ class OfferDataDB extends _OfferDataDB
           optional: true),
       SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
       SchemaProperty('enableSubValInsNudge', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('isSubjectToValuationVerified', RealmPropertyType.bool,
