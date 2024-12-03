@@ -28,8 +28,10 @@ class _LeadApplicationDB {
   late List<_NudgeHeaderDB> nudgeHeader;
   late bool isNewOfferRequired = false;
   late bool? hardValuation;
-  late bool? caseOnHold;
-  late bool? isCustomerNotEligible;
+  late bool? enableCaseOnHold;
+  late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const[];
+  late List<String> customerNotEligibleReasons = const[];
   late String? dealerCode;
   late String? dealerLocationCode;
 
@@ -122,6 +124,10 @@ class _PrimaryStagesDB {
   late bool? enablePayoutDetail;
   late bool? enableAddIncomeDetails;
   late bool? enableAddCoApplicant;
+  late bool? enableCaseOnHold;
+  late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const[];
+  late List<String> customerNotEligibleReasons = const[];
 }
 
 @RealmModel()
@@ -415,8 +421,10 @@ class _OfferDataDB {
   late String? schemeType;
   late bool? isRepaymentModeCash;
   late bool? hardValuation;
-  late bool? caseOnHold;
-  late bool? isCustomerNotEligible;
+  late bool? enableCaseOnHold;
+  late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const[];
+  late List<String> customerNotEligibleReasons = const[];
   late bool? enableSubValInsNudge;
   late bool? isSubjectToValuationVerified;
   late double? financeAmountRequested;
