@@ -664,7 +664,7 @@ class _NudgeHeaderDB {
 
 @RealmModel()
 class _DeviationsDB {
-  late String referStatus;
+  late String? referStatus;
   late String deviationCode;
   late String deviationDescription;
   late String deviationAuthority;
@@ -675,7 +675,7 @@ class _DeviationsDB {
 
 @RealmModel()
 class _DeferralsDB {
-  late String referStatus;
+  late String? referStatus;
   late String deviationCode;
   late String deviationDescription;
   late String deviationAuthority;
