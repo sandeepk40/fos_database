@@ -30,11 +30,10 @@ class _LeadApplicationDB {
   late bool? hardValuation;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
-  late List<String> caseOnHoldReasons = const[];
-  late List<String> customerNotEligibleReasons = const[];
+  late List<String> caseOnHoldReasons = const [];
+  late List<String> customerNotEligibleReasons = const [];
   late String? dealerCode;
   late String? dealerLocationCode;
-
 
   // Maintainable field
   late bool isActive = false;
@@ -126,8 +125,8 @@ class _PrimaryStagesDB {
   late bool? enableAddCoApplicant;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
-  late List<String> caseOnHoldReasons = const[];
-  late List<String> customerNotEligibleReasons = const[];
+  late List<String> caseOnHoldReasons = const [];
+  late List<String> customerNotEligibleReasons = const [];
 }
 
 @RealmModel()
@@ -423,8 +422,8 @@ class _OfferDataDB {
   late bool? hardValuation;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
-  late List<String> caseOnHoldReasons = const[];
-  late List<String> customerNotEligibleReasons = const[];
+  late List<String> caseOnHoldReasons = const [];
+  late List<String> customerNotEligibleReasons = const [];
   late bool? enableSubValInsNudge;
   late bool? isSubjectToValuationVerified;
   late double? financeAmountRequested;
@@ -665,9 +664,9 @@ class _NudgeHeaderDB {
 @RealmModel()
 class _DeviationsDB {
   late String? referStatus;
-  late String deviationCode;
-  late String deviationDescription;
-  late String deviationAuthority;
+  late String? deviationCode;
+  late String? deviationDescription;
+  late String? deviationAuthority;
 
   // Maintainable field
   late bool isActive;
@@ -676,9 +675,9 @@ class _DeviationsDB {
 @RealmModel()
 class _DeferralsDB {
   late String? referStatus;
-  late String deviationCode;
-  late String deviationDescription;
-  late String deviationAuthority;
+  late String? deviationCode;
+  late String? deviationDescription;
+  late String? deviationAuthority;
 
   // Maintainable field
   late bool isActive;

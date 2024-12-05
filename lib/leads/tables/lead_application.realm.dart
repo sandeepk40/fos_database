@@ -6718,11 +6718,11 @@ class NudgeHeaderDB extends _NudgeHeaderDB
 class DeviationsDB extends _DeviationsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DeviationsDB(
-    String deviationCode,
-    String deviationDescription,
-    String deviationAuthority,
     bool isActive, {
     String? referStatus,
+    String? deviationCode,
+    String? deviationDescription,
+    String? deviationAuthority,
   }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
@@ -6741,24 +6741,24 @@ class DeviationsDB extends _DeviationsDB
       RealmObjectBase.set(this, 'referStatus', value);
 
   @override
-  String get deviationCode =>
-      RealmObjectBase.get<String>(this, 'deviationCode') as String;
+  String? get deviationCode =>
+      RealmObjectBase.get<String>(this, 'deviationCode') as String?;
   @override
-  set deviationCode(String value) =>
+  set deviationCode(String? value) =>
       RealmObjectBase.set(this, 'deviationCode', value);
 
   @override
-  String get deviationDescription =>
-      RealmObjectBase.get<String>(this, 'deviationDescription') as String;
+  String? get deviationDescription =>
+      RealmObjectBase.get<String>(this, 'deviationDescription') as String?;
   @override
-  set deviationDescription(String value) =>
+  set deviationDescription(String? value) =>
       RealmObjectBase.set(this, 'deviationDescription', value);
 
   @override
-  String get deviationAuthority =>
-      RealmObjectBase.get<String>(this, 'deviationAuthority') as String;
+  String? get deviationAuthority =>
+      RealmObjectBase.get<String>(this, 'deviationAuthority') as String?;
   @override
-  set deviationAuthority(String value) =>
+  set deviationAuthority(String? value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
 
   @override
@@ -6793,17 +6793,14 @@ class DeviationsDB extends _DeviationsDB
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'deviationCode': EJsonValue deviationCode,
-        'deviationDescription': EJsonValue deviationDescription,
-        'deviationAuthority': EJsonValue deviationAuthority,
         'isActive': EJsonValue isActive,
       } =>
         DeviationsDB(
-          fromEJson(deviationCode),
-          fromEJson(deviationDescription),
-          fromEJson(deviationAuthority),
           fromEJson(isActive),
           referStatus: fromEJson(ejson['referStatus']),
+          deviationCode: fromEJson(ejson['deviationCode']),
+          deviationDescription: fromEJson(ejson['deviationDescription']),
+          deviationAuthority: fromEJson(ejson['deviationAuthority']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6815,9 +6812,11 @@ class DeviationsDB extends _DeviationsDB
     return const SchemaObject(
         ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
       SchemaProperty('referStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('deviationCode', RealmPropertyType.string),
-      SchemaProperty('deviationDescription', RealmPropertyType.string),
-      SchemaProperty('deviationAuthority', RealmPropertyType.string),
+      SchemaProperty('deviationCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('deviationDescription', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('deviationAuthority', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();
@@ -6829,11 +6828,11 @@ class DeviationsDB extends _DeviationsDB
 class DeferralsDB extends _DeferralsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DeferralsDB(
-    String deviationCode,
-    String deviationDescription,
-    String deviationAuthority,
     bool isActive, {
     String? referStatus,
+    String? deviationCode,
+    String? deviationDescription,
+    String? deviationAuthority,
   }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
@@ -6852,24 +6851,24 @@ class DeferralsDB extends _DeferralsDB
       RealmObjectBase.set(this, 'referStatus', value);
 
   @override
-  String get deviationCode =>
-      RealmObjectBase.get<String>(this, 'deviationCode') as String;
+  String? get deviationCode =>
+      RealmObjectBase.get<String>(this, 'deviationCode') as String?;
   @override
-  set deviationCode(String value) =>
+  set deviationCode(String? value) =>
       RealmObjectBase.set(this, 'deviationCode', value);
 
   @override
-  String get deviationDescription =>
-      RealmObjectBase.get<String>(this, 'deviationDescription') as String;
+  String? get deviationDescription =>
+      RealmObjectBase.get<String>(this, 'deviationDescription') as String?;
   @override
-  set deviationDescription(String value) =>
+  set deviationDescription(String? value) =>
       RealmObjectBase.set(this, 'deviationDescription', value);
 
   @override
-  String get deviationAuthority =>
-      RealmObjectBase.get<String>(this, 'deviationAuthority') as String;
+  String? get deviationAuthority =>
+      RealmObjectBase.get<String>(this, 'deviationAuthority') as String?;
   @override
-  set deviationAuthority(String value) =>
+  set deviationAuthority(String? value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
 
   @override
@@ -6904,17 +6903,14 @@ class DeferralsDB extends _DeferralsDB
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'deviationCode': EJsonValue deviationCode,
-        'deviationDescription': EJsonValue deviationDescription,
-        'deviationAuthority': EJsonValue deviationAuthority,
         'isActive': EJsonValue isActive,
       } =>
         DeferralsDB(
-          fromEJson(deviationCode),
-          fromEJson(deviationDescription),
-          fromEJson(deviationAuthority),
           fromEJson(isActive),
           referStatus: fromEJson(ejson['referStatus']),
+          deviationCode: fromEJson(ejson['deviationCode']),
+          deviationDescription: fromEJson(ejson['deviationDescription']),
+          deviationAuthority: fromEJson(ejson['deviationAuthority']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6926,9 +6922,11 @@ class DeferralsDB extends _DeferralsDB
     return const SchemaObject(
         ObjectType.realmObject, DeferralsDB, 'DeferralsDB', [
       SchemaProperty('referStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('deviationCode', RealmPropertyType.string),
-      SchemaProperty('deviationDescription', RealmPropertyType.string),
-      SchemaProperty('deviationAuthority', RealmPropertyType.string),
+      SchemaProperty('deviationCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('deviationDescription', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('deviationAuthority', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();
