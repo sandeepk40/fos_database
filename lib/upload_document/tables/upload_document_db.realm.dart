@@ -281,9 +281,11 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
   set osv(bool value) => RealmObjectBase.set(this, 'osv', value);
 
   @override
-  bool get isOSVFinalStage => RealmObjectBase.get<bool>(this, 'isOSVFinalStage') as bool;
+  bool get isOSVFinalStage =>
+      RealmObjectBase.get<bool>(this, 'isOSVFinalStage') as bool;
   @override
-  set isOSVFinalStage(bool value) => RealmObjectBase.set(this, 'isOSVFinalStage', value);
+  set isOSVFinalStage(bool value) =>
+      RealmObjectBase.set(this, 'isOSVFinalStage', value);
 
   @override
   bool get isCPCSentBack =>

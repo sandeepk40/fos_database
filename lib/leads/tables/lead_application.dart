@@ -404,6 +404,7 @@ class _OfferDataDB {
   late _InsurerDataDB? primaryInsurer;
   late _CpvDB? cpv;
   late double? agreementValue;
+  late String? schemeName;
   late int? maximumTenure;
   late int? noOfCoApplicants;
   late int? maxNoOfCoApplicants;

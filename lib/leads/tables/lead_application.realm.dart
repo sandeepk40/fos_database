@@ -3708,6 +3708,7 @@ class OfferDataDB extends _OfferDataDB
     InsurerDataDB? primaryInsurer,
     CpvDB? cpv,
     double? agreementValue,
+    String? schemeName,
     int? maximumTenure,
     int? noOfCoApplicants,
     int? maxNoOfCoApplicants,
@@ -3774,6 +3775,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
     RealmObjectBase.set(this, 'cpv', cpv);
     RealmObjectBase.set(this, 'agreementValue', agreementValue);
+    RealmObjectBase.set(this, 'schemeName', schemeName);
     RealmObjectBase.set(this, 'maximumTenure', maximumTenure);
     RealmObjectBase.set(this, 'noOfCoApplicants', noOfCoApplicants);
     RealmObjectBase.set(this, 'maxNoOfCoApplicants', maxNoOfCoApplicants);
@@ -4029,6 +4031,13 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'agreementValue', value);
 
   @override
+  String? get schemeName =>
+      RealmObjectBase.get<String>(this, 'schemeName') as String?;
+  @override
+  set schemeName(String? value) =>
+      RealmObjectBase.set(this, 'schemeName', value);
+
+  @override
   int? get maximumTenure =>
       RealmObjectBase.get<int>(this, 'maximumTenure') as int?;
   @override
@@ -4277,6 +4286,7 @@ class OfferDataDB extends _OfferDataDB
       'primaryInsurer': primaryInsurer.toEJson(),
       'cpv': cpv.toEJson(),
       'agreementValue': agreementValue.toEJson(),
+      'schemeName': schemeName.toEJson(),
       'maximumTenure': maximumTenure.toEJson(),
       'noOfCoApplicants': noOfCoApplicants.toEJson(),
       'maxNoOfCoApplicants': maxNoOfCoApplicants.toEJson(),
@@ -4371,6 +4381,7 @@ class OfferDataDB extends _OfferDataDB
           primaryInsurer: fromEJson(ejson['primaryInsurer']),
           cpv: fromEJson(ejson['cpv']),
           agreementValue: fromEJson(ejson['agreementValue']),
+          schemeName: fromEJson(ejson['schemeName']),
           maximumTenure: fromEJson(ejson['maximumTenure']),
           noOfCoApplicants: fromEJson(ejson['noOfCoApplicants']),
           maxNoOfCoApplicants: fromEJson(ejson['maxNoOfCoApplicants']),
@@ -4458,6 +4469,7 @@ class OfferDataDB extends _OfferDataDB
           optional: true, linkTarget: 'CpvDB'),
       SchemaProperty('agreementValue', RealmPropertyType.double,
           optional: true),
+      SchemaProperty('schemeName', RealmPropertyType.string, optional: true),
       SchemaProperty('maximumTenure', RealmPropertyType.int, optional: true),
       SchemaProperty('noOfCoApplicants', RealmPropertyType.int, optional: true),
       SchemaProperty('maxNoOfCoApplicants', RealmPropertyType.int,
