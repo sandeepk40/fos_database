@@ -69,8 +69,6 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   Future<void> addFamilyConstructToMasterDB();
 
-  Future<void> addComboDataOptionsToMasterDB();
-
   Future<void> addDeferralReasonDataToMasterDB();
 
   List<DocumentsReferenceMaster> getDocumentCheckListFromMaster();
@@ -98,7 +96,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       {required String searchString});
 
   List<InsuranceComboOptionMasterDB>? queryComboOptions(
-      {required String familyConstructCode});
+      {required String familyConstructCode, required String verticalCode});
 
   CustomerDetailDB? storeCustomerDetailsToDatabase(
       {required CustomerDetailDB customerDetail,
@@ -438,110 +436,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  Future<void> addComboDataOptionsToMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-        InsuranceComboOptionMasterDB(
-            "1", "1A", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "2", "2A", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "3", "2A+1C", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "4", "2A+2C", "3 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "5", "1A", "3 yr, H.I. S.I is 1 Lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "6", "2A", "3 yr, H.I. S.I is 1 Lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "7", "2A+1C", "3 yr, H.I. S.I is 1 Lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "8", "2A+2C", "3 yr, H.I. S.I is 1 Lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "9", "1A", "3 yr, H.I. S.I is 2 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "10", "2A", "3 yr, H.I. S.I is 2 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "11", "2A+1C", "3 yr, H.I. S.I is 2 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "12", "2A+2C", "3 yr, H.I. S.I is 2 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "13", "1A", "3 yr, H.I. S.I is 5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "14", "2A", "3 yr, H.I. S.I is 5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "15", "2A+1C", "3 yr, H.I. S.I is 5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "16", "2A+2C", "3 yr, H.I. S.I is 5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "17", "1A", "2 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "18", "2A", "2 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "19", "2A+1C", "2 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "20", "2A+2C", "2 yr, H.I. S.I is 50K & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "21", "1A", "2 yr, H.I. S.I is 2 Lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "22", "2A", "2 yr, H.I. S.I is 2 Lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "23", "2A+1C", "2 yr, H.I. S.I is 2 Lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "24", "2A+2C", "2 yr, H.I. S.I is 2 Lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "25", "1A", "2 yr, H.I. S.I is 4 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "26", "2A", "2 yr, H.I. S.I is 4 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "27", "2A+1C", "2 yr, H.I. S.I is 4 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "28", "2A+2C", "2 yr, H.I. S.I is 4 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "29", "1A", "2 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "30", "2A", "2 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB("31", "2A+1C",
-            "2 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB("32", "2A+2C",
-            "2 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "33", "1A", "1 yr, H.I. S.I is 2 Lac & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "34", "2A", "1 yr, H.I. S.I is 2 Lac & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "35", "2A+1C", "1 yr, H.I. S.I is 2 Lac & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "36", "2A+2C", "1 yr, H.I. S.I is 2 Lac & PA S.I. is 2 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "37", "1A", "1 yr, H.I. S.I is 3 lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "38", "2A", "1 yr, H.I. S.I is 3 lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "39", "2A+1C", "1 yr, H.I. S.I is 3 lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "40", "2A+2C", "1 yr, H.I. S.I is 3 lac & PA S.I. is 3 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "41", "1A", "1 yr, H.I. S.I is 5 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "42", "2A", "1 yr, H.I. S.I is 5 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "43", "2A+1C", "1 yr, H.I. S.I is 5 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "44", "2A+2C", "1 yr, H.I. S.I is 5 Lac & PA S.I. is 4 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "45", "1A", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "46", "2A", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB("47", "2A+1C",
-            "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true),
-        InsuranceComboOptionMasterDB(
-            "48", "2A+2C", "1 yr, H.I. S.I is 7.5 Lac & PA S.I. is 5 Lac", true)
-      ], update: true);
-    });
-  }
-
-  @override
   List<GenderMasterDB> queryGenderDataFromMasterDB() {
     List<GenderMasterDB> listOfGender =
         _realm.all<GenderMasterDB>().map((item) => item).toList();
@@ -626,9 +520,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<InsuranceComboOptionMasterDB>? queryComboOptions(
-      {required String familyConstructCode}) {
+      {required String familyConstructCode, required String verticalCode}) {
     final comboOptionsList = _realm.query<InsuranceComboOptionMasterDB>(
-        "familyConstructCode == \$0", [familyConstructCode]).toList();
+        "familyConstructCode == \$0 && verticalCode == \$1",
+        [familyConstructCode, verticalCode]).toList();
     return comboOptionsList;
   }
 

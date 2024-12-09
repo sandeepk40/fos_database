@@ -1,3 +1,4 @@
+import "package:database/leads/tables/insurance_combo_option_master.dart";
 import "package:json_annotation/json_annotation.dart";
 
 import "../tables/address_proof_type_master.dart";
@@ -273,17 +274,64 @@ class InsuranceComboOptionModel {
   String? code;
 
   @JsonKey(name: "name")
-  String? name;
+  String? comboCoverageOptionName;
 
   @JsonKey(name: "construct_code")
-  String? constructCode;
+  String? familyConstructCode;
 
-  InsuranceComboOptionModel({this.code, this.name, this.constructCode});
+  @JsonKey(name: "premium_id")
+  String? premiumId;
+
+  @JsonKey(name: "vertical_code")
+  String? verticalCode;
+
+  @JsonKey(name: "fin_amount_min")
+  String? finAmountMin;
+
+  @JsonKey(name: "fin_amount_max")
+  String? finAmountMax;
+
+  @JsonKey(name: "coverage_tenure")
+  String? coverageTenure;
+
+  @JsonKey(name: "start_tenure_month")
+  String? startTenureMonth;
+
+  @JsonKey(name: "end_tenure_month")
+  String? endTenureMonth;
+
+  InsuranceComboOptionModel({
+    this.code,
+    this.comboCoverageOptionName,
+    this.familyConstructCode,
+    this.premiumId,
+    this.verticalCode,
+    this.finAmountMin,
+    this.finAmountMax,
+    this.coverageTenure,
+    this.startTenureMonth,
+    this.endTenureMonth,
+  });
 
   factory InsuranceComboOptionModel.fromJson(Map<String, dynamic> json) =>
       _$InsuranceComboOptionModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$InsuranceComboOptionModelToJson(this);
+
+  InsuranceComboOptionMasterDB get dbObject =>
+      InsuranceComboOptionMasterDB(
+        premiumId ?? "",
+        familyConstructCode ?? "",
+        comboCoverageOptionName ?? "",
+        code ?? "",
+        verticalCode ?? "",
+        finAmountMin ?? "",
+        finAmountMax ?? "",
+        coverageTenure ?? "",
+        startTenureMonth ?? "",
+        endTenureMonth ?? "",
+        true
+      );
 }
 
 @JsonSerializable()
