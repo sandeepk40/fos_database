@@ -1,3 +1,4 @@
+import "package:database/leads/tables/insurance_combo_option_master.dart";
 import 'package:database/master/tables/master_tables_detail.dart';
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
@@ -67,6 +68,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               ChangeOfBusinessUnitMasterDB.schema,
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
+              InsuranceComboOptionMasterDB.schema,
               BranchMasterDB.schema,
               MasterTablesDetailDB.schema
             ], schemaVersion: buildNumber)) {
@@ -89,7 +91,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
-      _realm.addAll(masterData, update: true);
+      try{
+        _realm.addAll(masterData, update: true);
+      } catch(e){
+        debugPrint("Exception in storeMasterData");
+        debugPrint(e.toString());
+      }
+
     });
   }
 

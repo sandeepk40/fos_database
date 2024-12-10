@@ -231,16 +231,30 @@ InsuranceComboOptionModel _$InsuranceComboOptionModelFromJson(
         Map<String, dynamic> json) =>
     InsuranceComboOptionModel(
       code: json['code'] as String?,
-      name: json['name'] as String?,
-      constructCode: json['construct_code'] as String?,
+      comboCoverageOptionName: json['name'] as String?,
+      familyConstructCode: json['construct_code'] as String?,
+      premiumId: json['premium_id'] as String?,
+      verticalCode: json['vertical_code'] as String?,
+      finAmountMin: json['fin_amount_min'] as String?,
+      finAmountMax: json['fin_amount_max'] as String?,
+      coverageTenure: json['coverage_tenure'] as String?,
+      startTenureMonth: json['start_tenure_month'] as String?,
+      endTenureMonth: json['end_tenure_month'] as String?,
     );
 
 Map<String, dynamic> _$InsuranceComboOptionModelToJson(
         InsuranceComboOptionModel instance) =>
     <String, dynamic>{
       'code': instance.code,
-      'name': instance.name,
-      'construct_code': instance.constructCode,
+      'name': instance.comboCoverageOptionName,
+      'construct_code': instance.familyConstructCode,
+      'premium_id': instance.premiumId,
+      'vertical_code': instance.verticalCode,
+      'fin_amount_min': instance.finAmountMin,
+      'fin_amount_max': instance.finAmountMax,
+      'coverage_tenure': instance.coverageTenure,
+      'start_tenure_month': instance.startTenureMonth,
+      'end_tenure_month': instance.endTenureMonth,
     };
 
 CropCategoryModel _$CropCategoryModelFromJson(Map<String, dynamic> json) =>
