@@ -515,6 +515,7 @@ class _FieldsDB {
   late String minValue;
   late bool isMandatory;
   late bool isEditable;
+  late String? parentJsonKey;
   late String jsonKey;
   late String subJsonKey;
   late int fieldLength;
@@ -628,6 +629,7 @@ class _TabFieldsDB {
   late String value;
   late bool isMandatory;
   late bool isEditable;
+  late String? parentJsonKey;
   late String jsonKey;
   late String subJsonKey;
   late int fieldLength;
