@@ -362,11 +362,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     return allLeads.toList();
   }
 
-  List<FieldsDB> queryAllFieldsByUniqueId(String uniqueId) {
+  /*
+  List<FieldsDB> queryAllFieldsByUniqueId({required String uniqueId}) {
     final allFields = _realm.query<FieldsDB>("uniqueId == \$0)", [uniqueId]);
     return allFields.toList();
   }
-
+  */
+  
   @override
   LeadInfoDB queryLeadInfoByApplicantId(
       {required String leadId, required String applicantId}) {
