@@ -6281,8 +6281,8 @@ class TabFieldsDB extends _TabFieldsDB
     bool isVerified,
     String suffixHelperText,
     String iconTemplate,
-    bool isActive, {
-    String? parentJsonKey,
+    bool isActive,
+    String? epdfStatus, {
     Iterable<String> fieldRules = const [],
     Iterable<String> options = const [],
     Iterable<String> subOptions = const [],
@@ -6295,7 +6295,6 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'isEditable', isEditable);
-    RealmObjectBase.set(this, 'parentJsonKey', parentJsonKey);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'subJsonKey', subJsonKey);
     RealmObjectBase.set(this, 'fieldLength', fieldLength);
@@ -6315,6 +6314,7 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'epdfStatus', epdfStatus);
   }
 
   TabFieldsDB._();
@@ -6364,13 +6364,6 @@ class TabFieldsDB extends _TabFieldsDB
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
   @override
   set isEditable(bool value) => RealmObjectBase.set(this, 'isEditable', value);
-
-  @override
-  String? get parentJsonKey =>
-      RealmObjectBase.get<String>(this, 'parentJsonKey') as String?;
-  @override
-  set parentJsonKey(String? value) =>
-      RealmObjectBase.set(this, 'parentJsonKey', value);
 
   @override
   String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
@@ -6471,6 +6464,10 @@ class TabFieldsDB extends _TabFieldsDB
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+  @override
+  String get epdfStatus => RealmObjectBase.get<String>(this, 'epdfStatus') as String;
+  @override
+  set epdfStatus(String? value) => RealmObjectBase.set(this, 'epdfStatus', value);
 
   @override
   RealmResults<TabsDB> get linkedTabs {
@@ -6507,7 +6504,6 @@ class TabFieldsDB extends _TabFieldsDB
       'value': value.toEJson(),
       'isMandatory': isMandatory.toEJson(),
       'isEditable': isEditable.toEJson(),
-      'parentJsonKey': parentJsonKey.toEJson(),
       'jsonKey': jsonKey.toEJson(),
       'subJsonKey': subJsonKey.toEJson(),
       'fieldLength': fieldLength.toEJson(),
@@ -6524,6 +6520,7 @@ class TabFieldsDB extends _TabFieldsDB
       'suffixHelperText': suffixHelperText.toEJson(),
       'iconTemplate': iconTemplate.toEJson(),
       'isActive': isActive.toEJson(),
+      'epdfStatus' : epdfStatus.toEJson()
     };
   }
 
@@ -6553,6 +6550,7 @@ class TabFieldsDB extends _TabFieldsDB
         'suffixHelperText': EJsonValue suffixHelperText,
         'iconTemplate': EJsonValue iconTemplate,
         'isActive': EJsonValue isActive,
+        'epdfStatus' : EJsonValue epdfStatus
       } =>
         TabFieldsDB(
           fromEJson(uniqueId),
@@ -6576,7 +6574,7 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(suffixHelperText),
           fromEJson(iconTemplate),
           fromEJson(isActive),
-          parentJsonKey: fromEJson(ejson['parentJsonKey']),
+          fromEJson(epdfStatus),
           fieldRules: fromEJson(ejson['fieldRules']),
           options: fromEJson(ejson['options']),
           subOptions: fromEJson(ejson['subOptions']),
@@ -6598,7 +6596,6 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('value', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
-      SchemaProperty('parentJsonKey', RealmPropertyType.string, optional: true),
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('subJsonKey', RealmPropertyType.string),
       SchemaProperty('fieldLength', RealmPropertyType.int),
@@ -6618,11 +6615,12 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('suffixHelperText', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('epdfStatus', RealmPropertyType.string),
       SchemaProperty('linkedTabs', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tabFields',
           collectionType: RealmCollectionType.list,
           linkTarget: 'TabsDB'),
-    ]);
+  ]);
   }();
 
   @override
