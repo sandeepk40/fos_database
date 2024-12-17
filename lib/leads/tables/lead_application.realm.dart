@@ -6639,7 +6639,8 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     String jsonKey,
     String date,
     String path,
-    String customerId, {
+    String customerId,
+    bool isCpvNegative, {
     String stage = "",
   }) {
     if (!_defaultsSet) {
@@ -6654,6 +6655,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'path', path);
     RealmObjectBase.set(this, 'stage', stage);
     RealmObjectBase.set(this, 'customerId', customerId);
+    RealmObjectBase.set(this, 'isCpvNegative', isCpvNegative);
   }
 
   NudgeHeaderDB._();
@@ -6697,6 +6699,13 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       RealmObjectBase.set(this, 'customerId', value);
 
   @override
+  bool get isCpvNegative =>
+      RealmObjectBase.get<bool>(this, 'isCpvNegative') as bool;
+  @override
+  set isCpvNegative(bool value) =>
+      RealmObjectBase.set(this, 'isCpvNegative', value);
+
+  @override
   Stream<RealmObjectChanges<NudgeHeaderDB>> get changes =>
       RealmObjectBase.getChanges<NudgeHeaderDB>(this);
 
@@ -6717,6 +6726,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       'path': path.toEJson(),
       'stage': stage.toEJson(),
       'customerId': customerId.toEJson(),
+      'isCpvNegative': isCpvNegative.toEJson(),
     };
   }
 
@@ -6731,6 +6741,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
         'date': EJsonValue date,
         'path': EJsonValue path,
         'customerId': EJsonValue customerId,
+        'isCpvNegative': EJsonValue isCpvNegative,
       } =>
         NudgeHeaderDB(
           fromEJson(uniqueId),
@@ -6739,6 +6750,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
           fromEJson(date),
           fromEJson(path),
           fromEJson(customerId),
+          fromEJson(isCpvNegative),
           stage: fromEJson(ejson['stage'], defaultValue: ""),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -6757,6 +6769,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('path', RealmPropertyType.string),
       SchemaProperty('stage', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('isCpvNegative', RealmPropertyType.bool),
     ]);
   }();
 

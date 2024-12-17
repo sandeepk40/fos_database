@@ -663,6 +663,7 @@ class _NudgeHeaderDB {
   late String path;
   late String stage = "";
   late String customerId;
+  late bool isCpvNegative;
 }
 
 @RealmModel()
