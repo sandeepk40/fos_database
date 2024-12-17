@@ -6282,7 +6282,8 @@ class TabFieldsDB extends _TabFieldsDB
     String suffixHelperText,
     String iconTemplate,
     bool isActive,
-    String? epdfStatus, {
+    String? epdfStatus,{
+    String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<String> options = const [],
     Iterable<String> subOptions = const [],
@@ -6295,6 +6296,7 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'isEditable', isEditable);
+    RealmObjectBase.set(this, 'parentJsonKey', parentJsonKey);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'subJsonKey', subJsonKey);
     RealmObjectBase.set(this, 'fieldLength', fieldLength);
@@ -6364,6 +6366,13 @@ class TabFieldsDB extends _TabFieldsDB
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
   @override
   set isEditable(bool value) => RealmObjectBase.set(this, 'isEditable', value);
+
+  @override
+  String? get parentJsonKey =>
+      RealmObjectBase.get<String>(this, 'parentJsonKey') as String?;
+  @override
+  set parentJsonKey(String? value) =>
+      RealmObjectBase.set(this, 'parentJsonKey', value);
 
   @override
   String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
@@ -6504,6 +6513,7 @@ class TabFieldsDB extends _TabFieldsDB
       'value': value.toEJson(),
       'isMandatory': isMandatory.toEJson(),
       'isEditable': isEditable.toEJson(),
+      'parentJsonKey': parentJsonKey.toEJson(),
       'jsonKey': jsonKey.toEJson(),
       'subJsonKey': subJsonKey.toEJson(),
       'fieldLength': fieldLength.toEJson(),
@@ -6575,6 +6585,7 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(iconTemplate),
           fromEJson(isActive),
           fromEJson(epdfStatus),
+          parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
           options: fromEJson(ejson['options']),
           subOptions: fromEJson(ejson['subOptions']),
@@ -6596,6 +6607,7 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('value', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
+      SchemaProperty('parentJsonKey', RealmPropertyType.string, optional: true),
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('subJsonKey', RealmPropertyType.string),
       SchemaProperty('fieldLength', RealmPropertyType.int),
