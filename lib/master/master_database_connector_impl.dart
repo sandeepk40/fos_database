@@ -556,6 +556,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  Future<List<SalesmanMasterDB>> querySalesmanList(
+      {required String dealerCode}) async {
+    if (dealerCode.isNotEmpty) {
+      return _realm
+          .query<SalesmanMasterDB>("dealerCode == \$0", [dealerCode]).toList();
+    }
+    return [];
+  }
+
+  @override
   Future<List<SalesmanMasterDB>> querySalesmanMaster(
       String searchString, String salesmanCode, String dealerCode) async {
     List<SalesmanMasterDB> salesman = [];

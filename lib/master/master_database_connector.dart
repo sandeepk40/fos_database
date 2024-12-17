@@ -106,6 +106,9 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<CityDistrictStateMasterDB> queryCityDataByCityCode(
       {required List<String> cityCodeList});
 
+  Future<List<SalesmanMasterDB>> querySalesmanList(
+      {required String dealerCode});
+
   Future<List<SalesmanMasterDB>> querySalesmanMaster(
       String searchString, String salesmanCode, String dealerCode);
 

@@ -35,8 +35,12 @@ class LeadApplicationDB extends _LeadApplicationDB
     Iterable<NudgeHeaderDB> nudgeHeader = const [],
     bool isNewOfferRequired = false,
     bool? hardValuation,
-    bool? caseOnHold,
-    bool? isCustomerNotEligible,
+    bool? enableCaseOnHold,
+    bool? enableCustomerNotEligible,
+    Iterable<String> caseOnHoldReasons = const [],
+    Iterable<String> customerNotEligibleReasons = const [],
+    String? dealerCode,
+    String? dealerLocationCode,
     bool isActive = false,
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
@@ -92,8 +96,15 @@ class LeadApplicationDB extends _LeadApplicationDB
         this, 'nudgeHeader', RealmList<NudgeHeaderDB>(nudgeHeader));
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
     RealmObjectBase.set(this, 'hardValuation', hardValuation);
-    RealmObjectBase.set(this, 'caseOnHold', caseOnHold);
-    RealmObjectBase.set(this, 'isCustomerNotEligible', isCustomerNotEligible);
+    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
+    RealmObjectBase.set(
+        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
+    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
+        RealmList<String>(customerNotEligibleReasons));
+    RealmObjectBase.set(this, 'dealerCode', dealerCode);
+    RealmObjectBase.set(this, 'dealerLocationCode', dealerLocationCode);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
@@ -257,17 +268,48 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'hardValuation', value);
 
   @override
-  bool? get caseOnHold =>
-      RealmObjectBase.get<bool>(this, 'caseOnHold') as bool?;
+  bool? get enableCaseOnHold =>
+      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
   @override
-  set caseOnHold(bool? value) => RealmObjectBase.set(this, 'caseOnHold', value);
+  set enableCaseOnHold(bool? value) =>
+      RealmObjectBase.set(this, 'enableCaseOnHold', value);
 
   @override
-  bool? get isCustomerNotEligible =>
-      RealmObjectBase.get<bool>(this, 'isCustomerNotEligible') as bool?;
+  bool? get enableCustomerNotEligible =>
+      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
   @override
-  set isCustomerNotEligible(bool? value) =>
-      RealmObjectBase.set(this, 'isCustomerNotEligible', value);
+  set enableCustomerNotEligible(bool? value) =>
+      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
+
+  @override
+  RealmList<String> get caseOnHoldReasons =>
+      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
+          as RealmList<String>;
+  @override
+  set caseOnHoldReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get customerNotEligibleReasons =>
+      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
+          as RealmList<String>;
+  @override
+  set customerNotEligibleReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  String? get dealerCode =>
+      RealmObjectBase.get<String>(this, 'dealerCode') as String?;
+  @override
+  set dealerCode(String? value) =>
+      RealmObjectBase.set(this, 'dealerCode', value);
+
+  @override
+  String? get dealerLocationCode =>
+      RealmObjectBase.get<String>(this, 'dealerLocationCode') as String?;
+  @override
+  set dealerLocationCode(String? value) =>
+      RealmObjectBase.set(this, 'dealerLocationCode', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -333,8 +375,12 @@ class LeadApplicationDB extends _LeadApplicationDB
       'nudgeHeader': nudgeHeader.toEJson(),
       'isNewOfferRequired': isNewOfferRequired.toEJson(),
       'hardValuation': hardValuation.toEJson(),
-      'caseOnHold': caseOnHold.toEJson(),
-      'isCustomerNotEligible': isCustomerNotEligible.toEJson(),
+      'enableCaseOnHold': enableCaseOnHold.toEJson(),
+      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
+      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
+      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
+      'dealerCode': dealerCode.toEJson(),
+      'dealerLocationCode': dealerLocationCode.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
@@ -376,8 +422,16 @@ class LeadApplicationDB extends _LeadApplicationDB
           isNewOfferRequired:
               fromEJson(ejson['isNewOfferRequired'], defaultValue: false),
           hardValuation: fromEJson(ejson['hardValuation']),
-          caseOnHold: fromEJson(ejson['caseOnHold']),
-          isCustomerNotEligible: fromEJson(ejson['isCustomerNotEligible']),
+          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
+          enableCustomerNotEligible:
+              fromEJson(ejson['enableCustomerNotEligible']),
+          caseOnHoldReasons:
+              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
+          customerNotEligibleReasons: fromEJson(
+              ejson['customerNotEligibleReasons'],
+              defaultValue: const []),
+          dealerCode: fromEJson(ejson['dealerCode']),
+          dealerLocationCode: fromEJson(ejson['dealerLocationCode']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
           isCoAppAndGuarEditable:
@@ -429,8 +483,16 @@ class LeadApplicationDB extends _LeadApplicationDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
       SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
-      SchemaProperty('caseOnHold', RealmPropertyType.bool, optional: true),
-      SchemaProperty('isCustomerNotEligible', RealmPropertyType.bool,
+      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('dealerLocationCode', RealmPropertyType.string,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
@@ -997,6 +1059,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     bool? enablePayoutDetail,
     bool? enableAddIncomeDetails,
     bool? enableAddCoApplicant,
+    bool? enableCaseOnHold,
+    bool? enableCustomerNotEligible,
+    Iterable<String> caseOnHoldReasons = const [],
+    Iterable<String> customerNotEligibleReasons = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -1020,6 +1086,13 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
     RealmObjectBase.set(this, 'enableAddIncomeDetails', enableAddIncomeDetails);
     RealmObjectBase.set(this, 'enableAddCoApplicant', enableAddCoApplicant);
+    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
+    RealmObjectBase.set(
+        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
+    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
+        RealmList<String>(customerNotEligibleReasons));
   }
 
   PrimaryStagesDB._();
@@ -1153,6 +1226,36 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.set(this, 'enableAddCoApplicant', value);
 
   @override
+  bool? get enableCaseOnHold =>
+      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
+  @override
+  set enableCaseOnHold(bool? value) =>
+      RealmObjectBase.set(this, 'enableCaseOnHold', value);
+
+  @override
+  bool? get enableCustomerNotEligible =>
+      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
+  @override
+  set enableCustomerNotEligible(bool? value) =>
+      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
+
+  @override
+  RealmList<String> get caseOnHoldReasons =>
+      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
+          as RealmList<String>;
+  @override
+  set caseOnHoldReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get customerNotEligibleReasons =>
+      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
+          as RealmList<String>;
+  @override
+  set customerNotEligibleReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1199,6 +1302,10 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'enablePayoutDetail': enablePayoutDetail.toEJson(),
       'enableAddIncomeDetails': enableAddIncomeDetails.toEJson(),
       'enableAddCoApplicant': enableAddCoApplicant.toEJson(),
+      'enableCaseOnHold': enableCaseOnHold.toEJson(),
+      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
+      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
+      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
     };
   }
 
@@ -1236,6 +1343,14 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           enablePayoutDetail: fromEJson(ejson['enablePayoutDetail']),
           enableAddIncomeDetails: fromEJson(ejson['enableAddIncomeDetails']),
           enableAddCoApplicant: fromEJson(ejson['enableAddCoApplicant']),
+          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
+          enableCustomerNotEligible:
+              fromEJson(ejson['enableCustomerNotEligible']),
+          caseOnHoldReasons:
+              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
+          customerNotEligibleReasons: fromEJson(
+              ejson['customerNotEligibleReasons'],
+              defaultValue: const []),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1275,6 +1390,14 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           optional: true),
       SchemaProperty('enableAddCoApplicant', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
           collectionType: RealmCollectionType.list,
@@ -3585,6 +3708,7 @@ class OfferDataDB extends _OfferDataDB
     InsurerDataDB? primaryInsurer,
     CpvDB? cpv,
     double? agreementValue,
+    String? schemeName,
     int? maximumTenure,
     int? noOfCoApplicants,
     int? maxNoOfCoApplicants,
@@ -3601,8 +3725,10 @@ class OfferDataDB extends _OfferDataDB
     String? schemeType,
     bool? isRepaymentModeCash,
     bool? hardValuation,
-    bool? caseOnHold,
-    bool? isCustomerNotEligible,
+    bool? enableCaseOnHold,
+    bool? enableCustomerNotEligible,
+    Iterable<String> caseOnHoldReasons = const [],
+    Iterable<String> customerNotEligibleReasons = const [],
     bool? enableSubValInsNudge,
     bool? isSubjectToValuationVerified,
     double? financeAmountRequested,
@@ -3649,6 +3775,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
     RealmObjectBase.set(this, 'cpv', cpv);
     RealmObjectBase.set(this, 'agreementValue', agreementValue);
+    RealmObjectBase.set(this, 'schemeName', schemeName);
     RealmObjectBase.set(this, 'maximumTenure', maximumTenure);
     RealmObjectBase.set(this, 'noOfCoApplicants', noOfCoApplicants);
     RealmObjectBase.set(this, 'maxNoOfCoApplicants', maxNoOfCoApplicants);
@@ -3665,8 +3792,13 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'schemeType', schemeType);
     RealmObjectBase.set(this, 'isRepaymentModeCash', isRepaymentModeCash);
     RealmObjectBase.set(this, 'hardValuation', hardValuation);
-    RealmObjectBase.set(this, 'caseOnHold', caseOnHold);
-    RealmObjectBase.set(this, 'isCustomerNotEligible', isCustomerNotEligible);
+    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
+    RealmObjectBase.set(
+        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
+    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
+        RealmList<String>(customerNotEligibleReasons));
     RealmObjectBase.set(this, 'enableSubValInsNudge', enableSubValInsNudge);
     RealmObjectBase.set(
         this, 'isSubjectToValuationVerified', isSubjectToValuationVerified);
@@ -3899,6 +4031,13 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'agreementValue', value);
 
   @override
+  String? get schemeName =>
+      RealmObjectBase.get<String>(this, 'schemeName') as String?;
+  @override
+  set schemeName(String? value) =>
+      RealmObjectBase.set(this, 'schemeName', value);
+
+  @override
   int? get maximumTenure =>
       RealmObjectBase.get<int>(this, 'maximumTenure') as int?;
   @override
@@ -4008,17 +4147,34 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'hardValuation', value);
 
   @override
-  bool? get caseOnHold =>
-      RealmObjectBase.get<bool>(this, 'caseOnHold') as bool?;
+  bool? get enableCaseOnHold =>
+      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
   @override
-  set caseOnHold(bool? value) => RealmObjectBase.set(this, 'caseOnHold', value);
+  set enableCaseOnHold(bool? value) =>
+      RealmObjectBase.set(this, 'enableCaseOnHold', value);
 
   @override
-  bool? get isCustomerNotEligible =>
-      RealmObjectBase.get<bool>(this, 'isCustomerNotEligible') as bool?;
+  bool? get enableCustomerNotEligible =>
+      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
   @override
-  set isCustomerNotEligible(bool? value) =>
-      RealmObjectBase.set(this, 'isCustomerNotEligible', value);
+  set enableCustomerNotEligible(bool? value) =>
+      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
+
+  @override
+  RealmList<String> get caseOnHoldReasons =>
+      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
+          as RealmList<String>;
+  @override
+  set caseOnHoldReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get customerNotEligibleReasons =>
+      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
+          as RealmList<String>;
+  @override
+  set customerNotEligibleReasons(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   bool? get enableSubValInsNudge =>
@@ -4130,6 +4286,7 @@ class OfferDataDB extends _OfferDataDB
       'primaryInsurer': primaryInsurer.toEJson(),
       'cpv': cpv.toEJson(),
       'agreementValue': agreementValue.toEJson(),
+      'schemeName': schemeName.toEJson(),
       'maximumTenure': maximumTenure.toEJson(),
       'noOfCoApplicants': noOfCoApplicants.toEJson(),
       'maxNoOfCoApplicants': maxNoOfCoApplicants.toEJson(),
@@ -4146,8 +4303,10 @@ class OfferDataDB extends _OfferDataDB
       'schemeType': schemeType.toEJson(),
       'isRepaymentModeCash': isRepaymentModeCash.toEJson(),
       'hardValuation': hardValuation.toEJson(),
-      'caseOnHold': caseOnHold.toEJson(),
-      'isCustomerNotEligible': isCustomerNotEligible.toEJson(),
+      'enableCaseOnHold': enableCaseOnHold.toEJson(),
+      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
+      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
+      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
       'enableSubValInsNudge': enableSubValInsNudge.toEJson(),
       'isSubjectToValuationVerified': isSubjectToValuationVerified.toEJson(),
       'financeAmountRequested': financeAmountRequested.toEJson(),
@@ -4222,6 +4381,7 @@ class OfferDataDB extends _OfferDataDB
           primaryInsurer: fromEJson(ejson['primaryInsurer']),
           cpv: fromEJson(ejson['cpv']),
           agreementValue: fromEJson(ejson['agreementValue']),
+          schemeName: fromEJson(ejson['schemeName']),
           maximumTenure: fromEJson(ejson['maximumTenure']),
           noOfCoApplicants: fromEJson(ejson['noOfCoApplicants']),
           maxNoOfCoApplicants: fromEJson(ejson['maxNoOfCoApplicants']),
@@ -4238,8 +4398,14 @@ class OfferDataDB extends _OfferDataDB
           schemeType: fromEJson(ejson['schemeType']),
           isRepaymentModeCash: fromEJson(ejson['isRepaymentModeCash']),
           hardValuation: fromEJson(ejson['hardValuation']),
-          caseOnHold: fromEJson(ejson['caseOnHold']),
-          isCustomerNotEligible: fromEJson(ejson['isCustomerNotEligible']),
+          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
+          enableCustomerNotEligible:
+              fromEJson(ejson['enableCustomerNotEligible']),
+          caseOnHoldReasons:
+              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
+          customerNotEligibleReasons: fromEJson(
+              ejson['customerNotEligibleReasons'],
+              defaultValue: const []),
           enableSubValInsNudge: fromEJson(ejson['enableSubValInsNudge']),
           isSubjectToValuationVerified:
               fromEJson(ejson['isSubjectToValuationVerified']),
@@ -4303,6 +4469,7 @@ class OfferDataDB extends _OfferDataDB
           optional: true, linkTarget: 'CpvDB'),
       SchemaProperty('agreementValue', RealmPropertyType.double,
           optional: true),
+      SchemaProperty('schemeName', RealmPropertyType.string, optional: true),
       SchemaProperty('maximumTenure', RealmPropertyType.int, optional: true),
       SchemaProperty('noOfCoApplicants', RealmPropertyType.int, optional: true),
       SchemaProperty('maxNoOfCoApplicants', RealmPropertyType.int,
@@ -4326,9 +4493,14 @@ class OfferDataDB extends _OfferDataDB
       SchemaProperty('isRepaymentModeCash', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
-      SchemaProperty('caseOnHold', RealmPropertyType.bool, optional: true),
-      SchemaProperty('isCustomerNotEligible', RealmPropertyType.bool,
+      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
       SchemaProperty('enableSubValInsNudge', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('isSubjectToValuationVerified', RealmPropertyType.bool,
@@ -5024,6 +5196,7 @@ class FieldsDB extends _FieldsDB
     String iconTemplate,
     String docId,
     bool isActive, {
+    String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<LabelModelDB> labelValueList = const [],
     Iterable<String> options = const [],
@@ -5044,6 +5217,7 @@ class FieldsDB extends _FieldsDB
     RealmObjectBase.set(this, 'minValue', minValue);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'isEditable', isEditable);
+    RealmObjectBase.set(this, 'parentJsonKey', parentJsonKey);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'subJsonKey', subJsonKey);
     RealmObjectBase.set(this, 'fieldLength', fieldLength);
@@ -5129,6 +5303,13 @@ class FieldsDB extends _FieldsDB
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
   @override
   set isEditable(bool value) => RealmObjectBase.set(this, 'isEditable', value);
+
+  @override
+  String? get parentJsonKey =>
+      RealmObjectBase.get<String>(this, 'parentJsonKey') as String?;
+  @override
+  set parentJsonKey(String? value) =>
+      RealmObjectBase.set(this, 'parentJsonKey', value);
 
   @override
   String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
@@ -5317,6 +5498,7 @@ class FieldsDB extends _FieldsDB
       'minValue': minValue.toEJson(),
       'isMandatory': isMandatory.toEJson(),
       'isEditable': isEditable.toEJson(),
+      'parentJsonKey': parentJsonKey.toEJson(),
       'jsonKey': jsonKey.toEJson(),
       'subJsonKey': subJsonKey.toEJson(),
       'fieldLength': fieldLength.toEJson(),
@@ -5397,6 +5579,7 @@ class FieldsDB extends _FieldsDB
           fromEJson(iconTemplate),
           fromEJson(docId),
           fromEJson(isActive),
+          parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
           labelValueList: fromEJson(ejson['labelValueList']),
           options: fromEJson(ejson['options']),
@@ -5425,6 +5608,7 @@ class FieldsDB extends _FieldsDB
       SchemaProperty('minValue', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
+      SchemaProperty('parentJsonKey', RealmPropertyType.string, optional: true),
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('subJsonKey', RealmPropertyType.string),
       SchemaProperty('fieldLength', RealmPropertyType.int),
@@ -6098,6 +6282,7 @@ class TabFieldsDB extends _TabFieldsDB
     String suffixHelperText,
     String iconTemplate,
     bool isActive, {
+    String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<String> options = const [],
     Iterable<String> subOptions = const [],
@@ -6110,6 +6295,7 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'isEditable', isEditable);
+    RealmObjectBase.set(this, 'parentJsonKey', parentJsonKey);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'subJsonKey', subJsonKey);
     RealmObjectBase.set(this, 'fieldLength', fieldLength);
@@ -6178,6 +6364,13 @@ class TabFieldsDB extends _TabFieldsDB
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
   @override
   set isEditable(bool value) => RealmObjectBase.set(this, 'isEditable', value);
+
+  @override
+  String? get parentJsonKey =>
+      RealmObjectBase.get<String>(this, 'parentJsonKey') as String?;
+  @override
+  set parentJsonKey(String? value) =>
+      RealmObjectBase.set(this, 'parentJsonKey', value);
 
   @override
   String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
@@ -6314,6 +6507,7 @@ class TabFieldsDB extends _TabFieldsDB
       'value': value.toEJson(),
       'isMandatory': isMandatory.toEJson(),
       'isEditable': isEditable.toEJson(),
+      'parentJsonKey': parentJsonKey.toEJson(),
       'jsonKey': jsonKey.toEJson(),
       'subJsonKey': subJsonKey.toEJson(),
       'fieldLength': fieldLength.toEJson(),
@@ -6382,6 +6576,7 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(suffixHelperText),
           fromEJson(iconTemplate),
           fromEJson(isActive),
+          parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
           options: fromEJson(ejson['options']),
           subOptions: fromEJson(ejson['subOptions']),
@@ -6403,6 +6598,7 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('value', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
+      SchemaProperty('parentJsonKey', RealmPropertyType.string, optional: true),
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('subJsonKey', RealmPropertyType.string),
       SchemaProperty('fieldLength', RealmPropertyType.int),
@@ -6571,12 +6767,12 @@ class NudgeHeaderDB extends _NudgeHeaderDB
 class DeviationsDB extends _DeviationsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DeviationsDB(
-    String referStatus,
-    String deviationCode,
-    String deviationDescription,
-    String deviationAuthority,
-    bool isActive,
-  ) {
+    bool isActive, {
+    String? referStatus,
+    String? deviationCode,
+    String? deviationDescription,
+    String? deviationAuthority,
+  }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
@@ -6587,31 +6783,31 @@ class DeviationsDB extends _DeviationsDB
   DeviationsDB._();
 
   @override
-  String get referStatus =>
-      RealmObjectBase.get<String>(this, 'referStatus') as String;
+  String? get referStatus =>
+      RealmObjectBase.get<String>(this, 'referStatus') as String?;
   @override
-  set referStatus(String value) =>
+  set referStatus(String? value) =>
       RealmObjectBase.set(this, 'referStatus', value);
 
   @override
-  String get deviationCode =>
-      RealmObjectBase.get<String>(this, 'deviationCode') as String;
+  String? get deviationCode =>
+      RealmObjectBase.get<String>(this, 'deviationCode') as String?;
   @override
-  set deviationCode(String value) =>
+  set deviationCode(String? value) =>
       RealmObjectBase.set(this, 'deviationCode', value);
 
   @override
-  String get deviationDescription =>
-      RealmObjectBase.get<String>(this, 'deviationDescription') as String;
+  String? get deviationDescription =>
+      RealmObjectBase.get<String>(this, 'deviationDescription') as String?;
   @override
-  set deviationDescription(String value) =>
+  set deviationDescription(String? value) =>
       RealmObjectBase.set(this, 'deviationDescription', value);
 
   @override
-  String get deviationAuthority =>
-      RealmObjectBase.get<String>(this, 'deviationAuthority') as String;
+  String? get deviationAuthority =>
+      RealmObjectBase.get<String>(this, 'deviationAuthority') as String?;
   @override
-  set deviationAuthority(String value) =>
+  set deviationAuthority(String? value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
 
   @override
@@ -6646,18 +6842,14 @@ class DeviationsDB extends _DeviationsDB
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'referStatus': EJsonValue referStatus,
-        'deviationCode': EJsonValue deviationCode,
-        'deviationDescription': EJsonValue deviationDescription,
-        'deviationAuthority': EJsonValue deviationAuthority,
         'isActive': EJsonValue isActive,
       } =>
         DeviationsDB(
-          fromEJson(referStatus),
-          fromEJson(deviationCode),
-          fromEJson(deviationDescription),
-          fromEJson(deviationAuthority),
           fromEJson(isActive),
+          referStatus: fromEJson(ejson['referStatus']),
+          deviationCode: fromEJson(ejson['deviationCode']),
+          deviationDescription: fromEJson(ejson['deviationDescription']),
+          deviationAuthority: fromEJson(ejson['deviationAuthority']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6668,10 +6860,12 @@ class DeviationsDB extends _DeviationsDB
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
-      SchemaProperty('referStatus', RealmPropertyType.string),
-      SchemaProperty('deviationCode', RealmPropertyType.string),
-      SchemaProperty('deviationDescription', RealmPropertyType.string),
-      SchemaProperty('deviationAuthority', RealmPropertyType.string),
+      SchemaProperty('referStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('deviationCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('deviationDescription', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('deviationAuthority', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();
@@ -6683,12 +6877,12 @@ class DeviationsDB extends _DeviationsDB
 class DeferralsDB extends _DeferralsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DeferralsDB(
-    String referStatus,
-    String deviationCode,
-    String deviationDescription,
-    String deviationAuthority,
-    bool isActive,
-  ) {
+    bool isActive, {
+    String? referStatus,
+    String? deviationCode,
+    String? deviationDescription,
+    String? deviationAuthority,
+  }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
@@ -6699,31 +6893,31 @@ class DeferralsDB extends _DeferralsDB
   DeferralsDB._();
 
   @override
-  String get referStatus =>
-      RealmObjectBase.get<String>(this, 'referStatus') as String;
+  String? get referStatus =>
+      RealmObjectBase.get<String>(this, 'referStatus') as String?;
   @override
-  set referStatus(String value) =>
+  set referStatus(String? value) =>
       RealmObjectBase.set(this, 'referStatus', value);
 
   @override
-  String get deviationCode =>
-      RealmObjectBase.get<String>(this, 'deviationCode') as String;
+  String? get deviationCode =>
+      RealmObjectBase.get<String>(this, 'deviationCode') as String?;
   @override
-  set deviationCode(String value) =>
+  set deviationCode(String? value) =>
       RealmObjectBase.set(this, 'deviationCode', value);
 
   @override
-  String get deviationDescription =>
-      RealmObjectBase.get<String>(this, 'deviationDescription') as String;
+  String? get deviationDescription =>
+      RealmObjectBase.get<String>(this, 'deviationDescription') as String?;
   @override
-  set deviationDescription(String value) =>
+  set deviationDescription(String? value) =>
       RealmObjectBase.set(this, 'deviationDescription', value);
 
   @override
-  String get deviationAuthority =>
-      RealmObjectBase.get<String>(this, 'deviationAuthority') as String;
+  String? get deviationAuthority =>
+      RealmObjectBase.get<String>(this, 'deviationAuthority') as String?;
   @override
-  set deviationAuthority(String value) =>
+  set deviationAuthority(String? value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
 
   @override
@@ -6758,18 +6952,14 @@ class DeferralsDB extends _DeferralsDB
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'referStatus': EJsonValue referStatus,
-        'deviationCode': EJsonValue deviationCode,
-        'deviationDescription': EJsonValue deviationDescription,
-        'deviationAuthority': EJsonValue deviationAuthority,
         'isActive': EJsonValue isActive,
       } =>
         DeferralsDB(
-          fromEJson(referStatus),
-          fromEJson(deviationCode),
-          fromEJson(deviationDescription),
-          fromEJson(deviationAuthority),
           fromEJson(isActive),
+          referStatus: fromEJson(ejson['referStatus']),
+          deviationCode: fromEJson(ejson['deviationCode']),
+          deviationDescription: fromEJson(ejson['deviationDescription']),
+          deviationAuthority: fromEJson(ejson['deviationAuthority']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6780,10 +6970,12 @@ class DeferralsDB extends _DeferralsDB
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, DeferralsDB, 'DeferralsDB', [
-      SchemaProperty('referStatus', RealmPropertyType.string),
-      SchemaProperty('deviationCode', RealmPropertyType.string),
-      SchemaProperty('deviationDescription', RealmPropertyType.string),
-      SchemaProperty('deviationAuthority', RealmPropertyType.string),
+      SchemaProperty('referStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('deviationCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('deviationDescription', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('deviationAuthority', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();

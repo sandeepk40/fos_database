@@ -153,6 +153,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String imageCategory,
       required Map<String, dynamic> data});
 
+  /*
   DeferredImageInfoDB? getDeferredImageInfoFromDB(
       {required String leadId,
       required String applicantId,
@@ -162,7 +163,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       {required String leadId,
       required String applicantId,
       required String imageCategory});
-
+  */
   Future<void> addChangeRequestOfferToMasterDB(
       ChangeRequestOfferDB changeRequestOfferDB);
 
@@ -362,11 +363,13 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     return allLeads.toList();
   }
 
-  List<FieldsDB> queryAllFieldsByUniqueId(String uniqueId) {
+  /*
+  List<FieldsDB> queryAllFieldsByUniqueId({required String uniqueId}) {
     final allFields = _realm.query<FieldsDB>("uniqueId == \$0)", [uniqueId]);
     return allFields.toList();
   }
-
+  */
+  
   @override
   LeadInfoDB queryLeadInfoByApplicantId(
       {required String leadId, required String applicantId}) {
@@ -789,7 +792,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           isActive: true)),
     );
   }
-
+  /* Unused
   @override
   DeferredImageInfoDB? getDeferredImageInfoFromDB(
       {required String leadId,
@@ -811,6 +814,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.delete(deferredImageInfoDB);
     });
   }
+   */
 
   @override
   List<DocumentDefferralDeviationMappingMaster> getDocDefDevFromMaster() {

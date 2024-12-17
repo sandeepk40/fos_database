@@ -28,9 +28,12 @@ class _LeadApplicationDB {
   late List<_NudgeHeaderDB> nudgeHeader;
   late bool isNewOfferRequired = false;
   late bool? hardValuation;
-  late bool? caseOnHold;
-  late bool? isCustomerNotEligible;
-
+  late bool? enableCaseOnHold;
+  late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const [];
+  late List<String> customerNotEligibleReasons = const [];
+  late String? dealerCode;
+  late String? dealerLocationCode;
 
   // Maintainable field
   late bool isActive = false;
@@ -120,6 +123,10 @@ class _PrimaryStagesDB {
   late bool? enablePayoutDetail;
   late bool? enableAddIncomeDetails;
   late bool? enableAddCoApplicant;
+  late bool? enableCaseOnHold;
+  late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const [];
+  late List<String> customerNotEligibleReasons = const [];
 }
 
 @RealmModel()
@@ -397,6 +404,7 @@ class _OfferDataDB {
   late _InsurerDataDB? primaryInsurer;
   late _CpvDB? cpv;
   late double? agreementValue;
+  late String? schemeName;
   late int? maximumTenure;
   late int? noOfCoApplicants;
   late int? maxNoOfCoApplicants;
@@ -413,8 +421,10 @@ class _OfferDataDB {
   late String? schemeType;
   late bool? isRepaymentModeCash;
   late bool? hardValuation;
-  late bool? caseOnHold;
-  late bool? isCustomerNotEligible;
+  late bool? enableCaseOnHold;
+  late bool? enableCustomerNotEligible;
+  late List<String> caseOnHoldReasons = const [];
+  late List<String> customerNotEligibleReasons = const [];
   late bool? enableSubValInsNudge;
   late bool? isSubjectToValuationVerified;
   late double? financeAmountRequested;
@@ -505,6 +515,7 @@ class _FieldsDB {
   late String minValue;
   late bool isMandatory;
   late bool isEditable;
+  late String? parentJsonKey;
   late String jsonKey;
   late String subJsonKey;
   late int fieldLength;
@@ -618,6 +629,7 @@ class _TabFieldsDB {
   late String value;
   late bool isMandatory;
   late bool isEditable;
+  late String? parentJsonKey;
   late String jsonKey;
   late String subJsonKey;
   late int fieldLength;
@@ -655,10 +667,10 @@ class _NudgeHeaderDB {
 
 @RealmModel()
 class _DeviationsDB {
-  late String referStatus;
-  late String deviationCode;
-  late String deviationDescription;
-  late String deviationAuthority;
+  late String? referStatus;
+  late String? deviationCode;
+  late String? deviationDescription;
+  late String? deviationAuthority;
 
   // Maintainable field
   late bool isActive;
@@ -666,10 +678,10 @@ class _DeviationsDB {
 
 @RealmModel()
 class _DeferralsDB {
-  late String referStatus;
-  late String deviationCode;
-  late String deviationDescription;
-  late String deviationAuthority;
+  late String? referStatus;
+  late String? deviationCode;
+  late String? deviationDescription;
+  late String? deviationAuthority;
 
   // Maintainable field
   late bool isActive;
