@@ -867,6 +867,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String customerType,
     bool isRepayer,
     int age,
+    bool isCpvNegative,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -879,6 +880,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isRepayer', isRepayer);
     RealmObjectBase.set(this, 'age', age);
+    RealmObjectBase.set(this, 'isCpvNegative', isCpvNegative);
   }
 
   SecondaryApplicantsDB._();
@@ -952,6 +954,13 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
   set age(int value) => RealmObjectBase.set(this, 'age', value);
 
   @override
+  bool get isCpvNegative =>
+      RealmObjectBase.get<bool>(this, 'isCpvNegative') as bool;
+  @override
+  set isCpvNegative(bool value) =>
+      RealmObjectBase.set(this, 'isCpvNegative', value);
+
+  @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
       RealmObjectBase.getChanges<SecondaryApplicantsDB>(this);
 
@@ -977,6 +986,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       'customerType': customerType.toEJson(),
       'isRepayer': isRepayer.toEJson(),
       'age': age.toEJson(),
+      'isCpvNegative': isCpvNegative.toEJson(),
     };
   }
 
@@ -996,6 +1006,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
         'customerType': EJsonValue customerType,
         'isRepayer': EJsonValue isRepayer,
         'age': EJsonValue age,
+        'isCpvNegative': EJsonValue isCpvNegative,
       } =>
         SecondaryApplicantsDB(
           fromEJson(uniqueId),
@@ -1009,6 +1020,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
           fromEJson(customerType),
           fromEJson(isRepayer),
           fromEJson(age),
+          fromEJson(isCpvNegative),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1030,6 +1042,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isRepayer', RealmPropertyType.bool),
       SchemaProperty('age', RealmPropertyType.int),
+      SchemaProperty('isCpvNegative', RealmPropertyType.bool),
     ]);
   }();
 
@@ -6638,9 +6651,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     String label,
     String jsonKey,
     String date,
-    String path,
-    String customerId,
-    bool isCpvNegative, {
+    String path, {
     String stage = "",
   }) {
     if (!_defaultsSet) {
@@ -6654,8 +6665,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
     RealmObjectBase.set(this, 'stage', stage);
-    RealmObjectBase.set(this, 'customerId', customerId);
-    RealmObjectBase.set(this, 'isCpvNegative', isCpvNegative);
   }
 
   NudgeHeaderDB._();
@@ -6692,20 +6701,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   set stage(String value) => RealmObjectBase.set(this, 'stage', value);
 
   @override
-  String get customerId =>
-      RealmObjectBase.get<String>(this, 'customerId') as String;
-  @override
-  set customerId(String value) =>
-      RealmObjectBase.set(this, 'customerId', value);
-
-  @override
-  bool get isCpvNegative =>
-      RealmObjectBase.get<bool>(this, 'isCpvNegative') as bool;
-  @override
-  set isCpvNegative(bool value) =>
-      RealmObjectBase.set(this, 'isCpvNegative', value);
-
-  @override
   Stream<RealmObjectChanges<NudgeHeaderDB>> get changes =>
       RealmObjectBase.getChanges<NudgeHeaderDB>(this);
 
@@ -6725,8 +6720,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       'date': date.toEJson(),
       'path': path.toEJson(),
       'stage': stage.toEJson(),
-      'customerId': customerId.toEJson(),
-      'isCpvNegative': isCpvNegative.toEJson(),
     };
   }
 
@@ -6740,8 +6733,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
         'jsonKey': EJsonValue jsonKey,
         'date': EJsonValue date,
         'path': EJsonValue path,
-        'customerId': EJsonValue customerId,
-        'isCpvNegative': EJsonValue isCpvNegative,
       } =>
         NudgeHeaderDB(
           fromEJson(uniqueId),
@@ -6749,8 +6740,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
           fromEJson(jsonKey),
           fromEJson(date),
           fromEJson(path),
-          fromEJson(customerId),
-          fromEJson(isCpvNegative),
           stage: fromEJson(ejson['stage'], defaultValue: ""),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -6768,8 +6757,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
       SchemaProperty('stage', RealmPropertyType.string),
-      SchemaProperty('customerId', RealmPropertyType.string),
-      SchemaProperty('isCpvNegative', RealmPropertyType.bool),
     ]);
   }();
 

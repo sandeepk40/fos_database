@@ -93,6 +93,7 @@ class _SecondaryApplicantsDB {
   late String customerType;
   late bool isRepayer;
   late int age;
+  late bool isCpvNegative;
 }
 
 @RealmModel()
@@ -662,8 +663,6 @@ class _NudgeHeaderDB {
   late String date;
   late String path;
   late String stage = "";
-  late String customerId;
-  late bool isCpvNegative;
 }
 
 @RealmModel()
