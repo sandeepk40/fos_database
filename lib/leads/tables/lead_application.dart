@@ -645,6 +645,7 @@ class _TabFieldsDB {
   late bool isVerified;
   late String suffixHelperText;
   late String iconTemplate;
+  late String bankDocumentVerifyStatus;
 
   @Backlink(#tabFields)
   late Iterable<_TabsDB> linkedTabs;

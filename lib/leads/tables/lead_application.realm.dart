@@ -6281,6 +6281,7 @@ class TabFieldsDB extends _TabFieldsDB
     bool isVerified,
     String suffixHelperText,
     String iconTemplate,
+    String bankDocumentVerifyStatus,
     bool isActive, {
     String? parentJsonKey,
     Iterable<String> fieldRules = const [],
@@ -6314,6 +6315,8 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'isVerified', isVerified);
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
+    RealmObjectBase.set(
+        this, 'bankDocumentVerifyStatus', bankDocumentVerifyStatus);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -6468,6 +6471,13 @@ class TabFieldsDB extends _TabFieldsDB
       RealmObjectBase.set(this, 'iconTemplate', value);
 
   @override
+  String get bankDocumentVerifyStatus =>
+      RealmObjectBase.get<String>(this, 'bankDocumentVerifyStatus') as String;
+  @override
+  set bankDocumentVerifyStatus(String value) =>
+      RealmObjectBase.set(this, 'bankDocumentVerifyStatus', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -6523,6 +6533,7 @@ class TabFieldsDB extends _TabFieldsDB
       'isVerified': isVerified.toEJson(),
       'suffixHelperText': suffixHelperText.toEJson(),
       'iconTemplate': iconTemplate.toEJson(),
+      'bankDocumentVerifyStatus': bankDocumentVerifyStatus.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -6552,6 +6563,7 @@ class TabFieldsDB extends _TabFieldsDB
         'isVerified': EJsonValue isVerified,
         'suffixHelperText': EJsonValue suffixHelperText,
         'iconTemplate': EJsonValue iconTemplate,
+        'bankDocumentVerifyStatus': EJsonValue bankDocumentVerifyStatus,
         'isActive': EJsonValue isActive,
       } =>
         TabFieldsDB(
@@ -6575,6 +6587,7 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(isVerified),
           fromEJson(suffixHelperText),
           fromEJson(iconTemplate),
+          fromEJson(bankDocumentVerifyStatus),
           fromEJson(isActive),
           parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
@@ -6617,6 +6630,7 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('isVerified', RealmPropertyType.bool),
       SchemaProperty('suffixHelperText', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
+      SchemaProperty('bankDocumentVerifyStatus', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedTabs', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tabFields',
