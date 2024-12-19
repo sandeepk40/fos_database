@@ -867,6 +867,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String customerType,
     bool isRepayer,
     int age,
+    bool isCpvNegative,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -879,6 +880,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isRepayer', isRepayer);
     RealmObjectBase.set(this, 'age', age);
+    RealmObjectBase.set(this, 'isCpvNegative', isCpvNegative);
   }
 
   SecondaryApplicantsDB._();
@@ -952,6 +954,13 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
   set age(int value) => RealmObjectBase.set(this, 'age', value);
 
   @override
+  bool get isCpvNegative =>
+      RealmObjectBase.get<bool>(this, 'isCpvNegative') as bool;
+  @override
+  set isCpvNegative(bool value) =>
+      RealmObjectBase.set(this, 'isCpvNegative', value);
+
+  @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
       RealmObjectBase.getChanges<SecondaryApplicantsDB>(this);
 
@@ -977,6 +986,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       'customerType': customerType.toEJson(),
       'isRepayer': isRepayer.toEJson(),
       'age': age.toEJson(),
+      'isCpvNegative': isCpvNegative.toEJson(),
     };
   }
 
@@ -996,6 +1006,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
         'customerType': EJsonValue customerType,
         'isRepayer': EJsonValue isRepayer,
         'age': EJsonValue age,
+        'isCpvNegative': EJsonValue isCpvNegative,
       } =>
         SecondaryApplicantsDB(
           fromEJson(uniqueId),
@@ -1009,6 +1020,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
           fromEJson(customerType),
           fromEJson(isRepayer),
           fromEJson(age),
+          fromEJson(isCpvNegative),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1030,6 +1042,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isRepayer', RealmPropertyType.bool),
       SchemaProperty('age', RealmPropertyType.int),
+      SchemaProperty('isCpvNegative', RealmPropertyType.bool),
     ]);
   }();
 

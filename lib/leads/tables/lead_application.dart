@@ -93,6 +93,7 @@ class _SecondaryApplicantsDB {
   late String customerType;
   late bool isRepayer;
   late int age;
+  late bool isCpvNegative;
 }
 
 @RealmModel()
