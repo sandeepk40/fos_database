@@ -299,7 +299,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ReporteeModel.schema,
 
           DeductionChargesDB.schema,
-          ChargesDataDB.schema
+          ChargesDataDB.schema,
           UserLocationData.schema,
           RemoteConfigData.schema,
           DealerLocationMasterDB.schema,
