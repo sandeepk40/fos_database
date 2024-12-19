@@ -16,4 +16,7 @@ class _RemoteConfigData {
   late bool? enableRootDetection;
   late bool? enableDaemonApp;
   late int? demonAppVersion;
+  late int? cashDueDayMaxLimit;
+  late int? chequeDdDueDayMaxLimit;
+  late bool? isAppInaccessible;
 }
