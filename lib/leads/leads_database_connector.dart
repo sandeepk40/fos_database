@@ -241,6 +241,14 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           DealerLocationMasterDB.schema,
           DealerMasterDB.schema,
           AllocatedAccountDB.schema,
+          ContactNumberListDB.schema,
+          ContactAddressListDB.schema,
+          PaymentHistoryDataDB.schema,
+          LoanDetailsDB.schema,
+          VehicleDetailsDB.schema,
+          PaymentHistoryDB.schema,
+          PaymentDenominationDB.schema,
+          PaymentTransactionDetailDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
