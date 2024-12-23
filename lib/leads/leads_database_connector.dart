@@ -2,6 +2,7 @@ import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
+import "../collection/data_sync/tables/allocated_account_db.dart";
 import "../collection/remote_config/tables/remote_config_data.dart";
 import "../collection/user_location/tables/user_location_data.dart";
 import "../master/tables/bank_master.dart";
@@ -238,7 +239,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           UserLocationData.schema,
           RemoteConfigData.schema,
           DealerLocationMasterDB.schema,
-          DealerMasterDB.schema
+          DealerMasterDB.schema,
+          AllocatedAccountDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

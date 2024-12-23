@@ -80,6 +80,7 @@ class _AllocatedAccountDB {
   late DateTime? srVisitStatusDspDate;
   late DateTime? srVisitStatusExpDate;
   late String? nachOfflineStatus;
+  late bool? isRepaymentAboveTwoLakh;
 }
 
 @RealmModel()
