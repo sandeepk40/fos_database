@@ -293,6 +293,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           ECCCustomerAddressesDB.schema,
           BREChargesDB.schema,
           AddressDB.schema,
+          CpvNudgeAddressDB.schema,
+          CpvAddressResponseDB.schema,
 
           /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
           UserProfileDB.schema,

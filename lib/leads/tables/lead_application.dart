@@ -663,6 +663,40 @@ class _NudgeHeaderDB {
   late String date;
   late String path;
   late String stage = "";
+  late _CpvNudgeAddressDB? cpvNudgeAddressDB;
+}
+
+@RealmModel()
+class _CpvNudgeAddressDB {
+  late String? addressId;
+  late String? addressType;
+  late String? isMandatory;
+  late String? cpvOutcome;
+  late String? assignerName;
+  late String? assignerContact;
+  late String? assigneeName;
+  late String? assigneeContact;
+  late String? assignedTo;
+  late String? assignerUserId;
+  late String? assignerRemarks;
+  late String? updatedAt;
+  late String? customerType;
+  late  String? cpvStatus;
+  late  bool? reAssignEnabled;
+  late String? cpvID;
+  late _CpvAddressResponseDB? cpvAddressResponse;
+}
+
+@RealmModel()
+class _CpvAddressResponseDB{
+  late String? addressLine1;
+  late String? addressLine2;
+  late String? addressLine3;
+  late String? pincode;
+  late  String? city;
+  late String? taluk;
+  late String? district;
+  late String? state;
 }
 
 @RealmModel()
