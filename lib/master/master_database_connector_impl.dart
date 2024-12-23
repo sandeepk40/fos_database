@@ -1,4 +1,6 @@
 import "tables/deviation_reason_master.dart";
+import "package:database/leads/tables/insurance_combo_option_master.dart";
+import 'package:database/master/tables/master_tables_detail.dart';
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 import "../utils/core_db_util.dart";
@@ -75,6 +77,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               ChangeOfBusinessUnitMasterDB.schema,
               LanguageMasterDB.schema,
               AddressProofTypeMasterDB.schema,
+              InsuranceComboOptionMasterDB.schema,
               BranchMasterDB.schema,
               DocumentsReferenceMaster.schema,
               DocumentsRefMaster.schema,
@@ -84,6 +87,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               ProcessSelectionMatrixMasterDB.schema,
               ProductMatrixTypeMasterDB.schema,
               DeviationReasonMasterDB.schema,
+              MasterTablesDetailDB.schema
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -104,7 +108,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
-      _realm.addAll(masterData, update: true);
+      try{
+        _realm.addAll(masterData, update: true);
+      } catch(e){
+        debugPrint("Exception in storeMasterData");
+        debugPrint(e.toString());
+      }
+
     });
   }
 
@@ -121,6 +131,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<DealerMasterDB>();
       _realm.deleteAll<DealerAssetMasterDB>();
       _realm.deleteAll<DealerLocationMasterDB>();
+      _realm.deleteAll<DocumentsReferenceMaster>();
       _realm.deleteAll<AddOnProductsMasterDB>();
       _realm.deleteAll<SalesmanMasterDB>();
       _realm.deleteAll<ResidencyTypeMasterDB>();
@@ -166,26 +177,28 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   bool isMasterDataSynced({bool checkForAssetMasterDB = false}) {
-    if (checkForAssetMasterDB) {
-      final assetsStatus = _realm.all<AssetMasterDB>().isNotEmpty;
-      if (assetsStatus == false) return assetsStatus;
-      final dealerAssetStata = _realm.all<DealerAssetMasterDB>().isNotEmpty;
-      if (dealerAssetStata == false) return dealerAssetStata;
-      final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
-      if (dealerStata == false) return dealerStata;
-      final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
-      if (salesManMaster == false) return salesManMaster;
-      final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
-      if (documentMaster == false) return documentMaster;
-      final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
-      if (addonMaster == false) return addonMaster;
-      final documentRef = _realm.all<DocumentsRefMaster>().isNotEmpty;
-      if (documentRef == false) return documentRef;
-      final documentCatMaster = _realm.all<DocumentsCategoryMaster>().isNotEmpty;
-      if (documentCatMaster == false) return documentCatMaster;
-      final docDefMappMaster = _realm.all<DocumentDefferralDeviationMappingMaster>().isNotEmpty;
-      if (docDefMappMaster == false) return docDefMappMaster;
-    }
+    //MASTER-SYNC FLOW CHANGED FOR FOS USER
+    //TODO: merge fix: Co-app code commented it 
+    // if (checkForAssetMasterDB) {
+    //   final assetsStatus = _realm.all<AssetMasterDB>().isNotEmpty;
+    //   if (assetsStatus == false) return assetsStatus;
+    //   final dealerAssetStata = _realm.all<DealerAssetMasterDB>().isNotEmpty;
+    //   if (dealerAssetStata == false) return dealerAssetStata;
+    //   final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
+    //   if (dealerStata == false) return dealerStata;
+    //   final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
+    //   if (salesManMaster == false) return salesManMaster;
+    //   final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
+    //   if (documentMaster == false) return documentMaster;
+    //   final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
+    //   if (addonMaster == false) return addonMaster;
+    //   final documentRef = _realm.all<DocumentsRefMaster>().isNotEmpty;
+    //   if (documentRef == false) return documentRef;
+    //   final documentCatMaster = _realm.all<DocumentsCategoryMaster>().isNotEmpty;
+    //   if (documentCatMaster == false) return documentCatMaster;
+    //   final docDefMappMaster = _realm.all<DocumentDefferralDeviationMappingMaster>().isNotEmpty;
+    //   if (docDefMappMaster == false) return docDefMappMaster;
+    // }
     final cityDistrictStateMaster =
         _realm.all<CityDistrictStateMasterDB>().isNotEmpty;
     if (cityDistrictStateMaster == false) return cityDistrictStateMaster;
@@ -212,7 +225,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         .map((item) => item.name)
         .toList()
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-
+//
     return districtNamesList;
   }*/
 
@@ -445,6 +458,52 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
     return bankMasterData.first;
   }
+
+//////////////////////////////////////////////////////////////////////////////////////
+//CHECK TABLE EMPTY OR NOT
+  @override
+  bool isMasterMetadataTableEmpty() {
+    return _realm.all<MasterTablesDetailDB>().isEmpty;
+  }
+
+  @override
+  void clearMasterMetadataTable() {
+    _realm.write(() {
+      _realm.deleteAll<MasterTablesDetailDB>();
+    });
+  }
+
+  //GET ONE TABLE RECORD
+  @override
+  MasterTablesDetailDB? queryTableDetailsInMaster({required String id}) {
+    MasterTablesDetailDB? tableDetails = _realm.find<MasterTablesDetailDB>(id);
+    return tableDetails;
+  }
+
+  //INSERT ONE RECORD
+  @override
+  void queryInsertTableDetailsInMaster({required MasterTablesDetailDB data}) {
+    if (_realm.isClosed) return;
+    _realm.write(() {
+      _realm.add<MasterTablesDetailDB>(data);
+    });
+  }
+
+  //UPDATE ONE RECORD
+  @override
+  void queryUpdataTableDetailsInMaster(
+      {required String id, required int jobVersion}) {
+    if (_realm.isClosed) return;
+    _realm.write(() {
+      MasterTablesDetailDB? result = _realm.find<MasterTablesDetailDB>(id);
+      if (result != null) {
+        result.jobVersion = jobVersion;
+        _realm.add<MasterTablesDetailDB>(result, update: true);
+      }
+    });
+  }
+
+  /////////////////////////////////////////////////////////////////////////////////////////////
 
   @override
   List<BankMasterDB> queryBankListInBankMaster({required String neftCode}) {

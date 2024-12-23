@@ -13,12 +13,26 @@ class InsuranceComboOptionMasterDB extends _InsuranceComboOptionMasterDB
     String premiumId,
     String familyConstructCode,
     String comboCoverageOptionName,
+    String code,
+    String verticalCode,
+    String finAmountMin,
+    String finAmountMax,
+    String coverageTenure,
+    String startTenureMonth,
+    String endTenureMonth,
     bool isActive,
   ) {
     RealmObjectBase.set(this, 'premiumId', premiumId);
     RealmObjectBase.set(this, 'familyConstructCode', familyConstructCode);
     RealmObjectBase.set(
         this, 'comboCoverageOptionName', comboCoverageOptionName);
+    RealmObjectBase.set(this, 'code', code);
+    RealmObjectBase.set(this, 'verticalCode', verticalCode);
+    RealmObjectBase.set(this, 'finAmountMin', finAmountMin);
+    RealmObjectBase.set(this, 'finAmountMax', finAmountMax);
+    RealmObjectBase.set(this, 'coverageTenure', coverageTenure);
+    RealmObjectBase.set(this, 'startTenureMonth', startTenureMonth);
+    RealmObjectBase.set(this, 'endTenureMonth', endTenureMonth);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -45,6 +59,53 @@ class InsuranceComboOptionMasterDB extends _InsuranceComboOptionMasterDB
       RealmObjectBase.set(this, 'comboCoverageOptionName', value);
 
   @override
+  String get code => RealmObjectBase.get<String>(this, 'code') as String;
+  @override
+  set code(String value) => RealmObjectBase.set(this, 'code', value);
+
+  @override
+  String get verticalCode =>
+      RealmObjectBase.get<String>(this, 'verticalCode') as String;
+  @override
+  set verticalCode(String value) =>
+      RealmObjectBase.set(this, 'verticalCode', value);
+
+  @override
+  String get finAmountMin =>
+      RealmObjectBase.get<String>(this, 'finAmountMin') as String;
+  @override
+  set finAmountMin(String value) =>
+      RealmObjectBase.set(this, 'finAmountMin', value);
+
+  @override
+  String get finAmountMax =>
+      RealmObjectBase.get<String>(this, 'finAmountMax') as String;
+  @override
+  set finAmountMax(String value) =>
+      RealmObjectBase.set(this, 'finAmountMax', value);
+
+  @override
+  String get coverageTenure =>
+      RealmObjectBase.get<String>(this, 'coverageTenure') as String;
+  @override
+  set coverageTenure(String value) =>
+      RealmObjectBase.set(this, 'coverageTenure', value);
+
+  @override
+  String get startTenureMonth =>
+      RealmObjectBase.get<String>(this, 'startTenureMonth') as String;
+  @override
+  set startTenureMonth(String value) =>
+      RealmObjectBase.set(this, 'startTenureMonth', value);
+
+  @override
+  String get endTenureMonth =>
+      RealmObjectBase.get<String>(this, 'endTenureMonth') as String;
+  @override
+  set endTenureMonth(String value) =>
+      RealmObjectBase.set(this, 'endTenureMonth', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -68,6 +129,13 @@ class InsuranceComboOptionMasterDB extends _InsuranceComboOptionMasterDB
       'premiumId': premiumId.toEJson(),
       'familyConstructCode': familyConstructCode.toEJson(),
       'comboCoverageOptionName': comboCoverageOptionName.toEJson(),
+      'code': code.toEJson(),
+      'verticalCode': verticalCode.toEJson(),
+      'finAmountMin': finAmountMin.toEJson(),
+      'finAmountMax': finAmountMax.toEJson(),
+      'coverageTenure': coverageTenure.toEJson(),
+      'startTenureMonth': startTenureMonth.toEJson(),
+      'endTenureMonth': endTenureMonth.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -81,12 +149,26 @@ class InsuranceComboOptionMasterDB extends _InsuranceComboOptionMasterDB
         'premiumId': EJsonValue premiumId,
         'familyConstructCode': EJsonValue familyConstructCode,
         'comboCoverageOptionName': EJsonValue comboCoverageOptionName,
+        'code': EJsonValue code,
+        'verticalCode': EJsonValue verticalCode,
+        'finAmountMin': EJsonValue finAmountMin,
+        'finAmountMax': EJsonValue finAmountMax,
+        'coverageTenure': EJsonValue coverageTenure,
+        'startTenureMonth': EJsonValue startTenureMonth,
+        'endTenureMonth': EJsonValue endTenureMonth,
         'isActive': EJsonValue isActive,
       } =>
         InsuranceComboOptionMasterDB(
           fromEJson(premiumId),
           fromEJson(familyConstructCode),
           fromEJson(comboCoverageOptionName),
+          fromEJson(code),
+          fromEJson(verticalCode),
+          fromEJson(finAmountMin),
+          fromEJson(finAmountMax),
+          fromEJson(coverageTenure),
+          fromEJson(startTenureMonth),
+          fromEJson(endTenureMonth),
           fromEJson(isActive),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -101,6 +183,13 @@ class InsuranceComboOptionMasterDB extends _InsuranceComboOptionMasterDB
       SchemaProperty('premiumId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('familyConstructCode', RealmPropertyType.string),
       SchemaProperty('comboCoverageOptionName', RealmPropertyType.string),
+      SchemaProperty('code', RealmPropertyType.string),
+      SchemaProperty('verticalCode', RealmPropertyType.string),
+      SchemaProperty('finAmountMin', RealmPropertyType.string),
+      SchemaProperty('finAmountMax', RealmPropertyType.string),
+      SchemaProperty('coverageTenure', RealmPropertyType.string),
+      SchemaProperty('startTenureMonth', RealmPropertyType.string),
+      SchemaProperty('endTenureMonth', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();

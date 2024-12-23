@@ -25,6 +25,7 @@ import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
 import "tables/zipcode_taluk_master.dart";
+import "package:database/master/tables/master_tables_detail.dart";
 
 abstract class MasterDatabaseConnector with CoreDBUtil {
   // Master data sync - Storing to Database
@@ -35,10 +36,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   Future<void> deleteDynamicMaster();
 
   bool isMasterDataSynced({bool checkForAssetMasterDB});
-
-  /*List<String> queryzipcodePlaceNameInMaster({required String searchString});
-
-  List<String> queryDistrictNameInMaster({required String searchString});*/
 
   AssetMasterDB queryAssetDetailsBasedOnNameInMaster(
       {required String searchString});
@@ -57,6 +54,17 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<String> queryDealerLocationsListInMaster({required String dealerCode});
 
   String queryDealerLocationBasedOnCodeInMaster({required String locationCode});
+
+  bool isMasterMetadataTableEmpty();
+
+  void clearMasterMetadataTable();
+
+  MasterTablesDetailDB? queryTableDetailsInMaster({required String id});
+
+  void queryInsertTableDetailsInMaster({required MasterTablesDetailDB data});
+
+  void queryUpdataTableDetailsInMaster(
+      {required String id, required int jobVersion});
 
   List<DealerMasterDB> queryDealerDetailsBasedOnNameAndCodeInMaster(
       {required String searchString, required String code});
