@@ -6294,8 +6294,9 @@ class TabFieldsDB extends _TabFieldsDB
     bool isVerified,
     String suffixHelperText,
     String iconTemplate,
-    String bankDocumentVerifyStatus,
-    bool isActive, {
+    bool isActive,
+    String? epdfStatus,
+      String bankDocumentVerifyStatus,{
     String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<String> options = const [],
@@ -6331,6 +6332,7 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(
         this, 'bankDocumentVerifyStatus', bankDocumentVerifyStatus);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'epdfStatus', epdfStatus);
   }
 
   TabFieldsDB._();
@@ -6494,6 +6496,10 @@ class TabFieldsDB extends _TabFieldsDB
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
+  @override
+  String get epdfStatus => RealmObjectBase.get<String>(this, 'epdfStatus') as String;
+  @override
+  set epdfStatus(String? value) => RealmObjectBase.set(this, 'epdfStatus', value);
 
   @override
   RealmResults<TabsDB> get linkedTabs {
@@ -6548,6 +6554,7 @@ class TabFieldsDB extends _TabFieldsDB
       'iconTemplate': iconTemplate.toEJson(),
       'bankDocumentVerifyStatus': bankDocumentVerifyStatus.toEJson(),
       'isActive': isActive.toEJson(),
+      'epdfStatus' : epdfStatus.toEJson()
     };
   }
 
@@ -6578,6 +6585,7 @@ class TabFieldsDB extends _TabFieldsDB
         'iconTemplate': EJsonValue iconTemplate,
         'bankDocumentVerifyStatus': EJsonValue bankDocumentVerifyStatus,
         'isActive': EJsonValue isActive,
+        'epdfStatus' : EJsonValue epdfStatus
       } =>
         TabFieldsDB(
           fromEJson(uniqueId),
@@ -6602,6 +6610,7 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(iconTemplate),
           fromEJson(bankDocumentVerifyStatus),
           fromEJson(isActive),
+          fromEJson(epdfStatus),
           parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
           options: fromEJson(ejson['options']),
@@ -6645,11 +6654,12 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('iconTemplate', RealmPropertyType.string),
       SchemaProperty('bankDocumentVerifyStatus', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
+      SchemaProperty('epdfStatus', RealmPropertyType.string),
       SchemaProperty('linkedTabs', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tabFields',
           collectionType: RealmCollectionType.list,
           linkTarget: 'TabsDB'),
-    ]);
+  ]);
   }();
 
   @override
