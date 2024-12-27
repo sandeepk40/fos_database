@@ -6677,6 +6677,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     String date,
     String path, {
     String stage = "",
+    CpvNudgeAddressDB? cpvNudgeAddressDB,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<NudgeHeaderDB>({
@@ -6689,6 +6690,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
     RealmObjectBase.set(this, 'stage', stage);
+    RealmObjectBase.set(this, 'cpvNudgeAddressDB', cpvNudgeAddressDB);
   }
 
   NudgeHeaderDB._();
@@ -6725,6 +6727,14 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   set stage(String value) => RealmObjectBase.set(this, 'stage', value);
 
   @override
+  CpvNudgeAddressDB? get cpvNudgeAddressDB =>
+      RealmObjectBase.get<CpvNudgeAddressDB>(this, 'cpvNudgeAddressDB')
+          as CpvNudgeAddressDB?;
+  @override
+  set cpvNudgeAddressDB(covariant CpvNudgeAddressDB? value) =>
+      RealmObjectBase.set(this, 'cpvNudgeAddressDB', value);
+
+  @override
   Stream<RealmObjectChanges<NudgeHeaderDB>> get changes =>
       RealmObjectBase.getChanges<NudgeHeaderDB>(this);
 
@@ -6744,6 +6754,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       'date': date.toEJson(),
       'path': path.toEJson(),
       'stage': stage.toEJson(),
+      'cpvNudgeAddressDB': cpvNudgeAddressDB.toEJson(),
     };
   }
 
@@ -6765,6 +6776,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
           fromEJson(date),
           fromEJson(path),
           stage: fromEJson(ejson['stage'], defaultValue: ""),
+          cpvNudgeAddressDB: fromEJson(ejson['cpvNudgeAddressDB']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6781,6 +6793,391 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
       SchemaProperty('stage', RealmPropertyType.string),
+      SchemaProperty('cpvNudgeAddressDB', RealmPropertyType.object,
+          optional: true, linkTarget: 'CpvNudgeAddressDB'),
+    ]);
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
+}
+
+class CpvNudgeAddressDB extends _CpvNudgeAddressDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  CpvNudgeAddressDB({
+    String? addressId,
+    String? addressType,
+    String? isMandatory,
+    String? cpvOutcome,
+    String? assignerName,
+    String? assignerContact,
+    String? assigneeName,
+    String? assigneeContact,
+    String? assignedTo,
+    String? assignerUserId,
+    String? assignerRemarks,
+    String? updatedAt,
+    String? customerType,
+    String? cpvStatus,
+    bool? reAssignEnabled,
+    String? cpvID,
+    CpvAddressResponseDB? cpvAddressResponse,
+  }) {
+    RealmObjectBase.set(this, 'addressId', addressId);
+    RealmObjectBase.set(this, 'addressType', addressType);
+    RealmObjectBase.set(this, 'isMandatory', isMandatory);
+    RealmObjectBase.set(this, 'cpvOutcome', cpvOutcome);
+    RealmObjectBase.set(this, 'assignerName', assignerName);
+    RealmObjectBase.set(this, 'assignerContact', assignerContact);
+    RealmObjectBase.set(this, 'assigneeName', assigneeName);
+    RealmObjectBase.set(this, 'assigneeContact', assigneeContact);
+    RealmObjectBase.set(this, 'assignedTo', assignedTo);
+    RealmObjectBase.set(this, 'assignerUserId', assignerUserId);
+    RealmObjectBase.set(this, 'assignerRemarks', assignerRemarks);
+    RealmObjectBase.set(this, 'updatedAt', updatedAt);
+    RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(this, 'cpvStatus', cpvStatus);
+    RealmObjectBase.set(this, 'reAssignEnabled', reAssignEnabled);
+    RealmObjectBase.set(this, 'cpvID', cpvID);
+    RealmObjectBase.set(this, 'cpvAddressResponse', cpvAddressResponse);
+  }
+
+  CpvNudgeAddressDB._();
+
+  @override
+  String? get addressId =>
+      RealmObjectBase.get<String>(this, 'addressId') as String?;
+  @override
+  set addressId(String? value) => RealmObjectBase.set(this, 'addressId', value);
+
+  @override
+  String? get addressType =>
+      RealmObjectBase.get<String>(this, 'addressType') as String?;
+  @override
+  set addressType(String? value) =>
+      RealmObjectBase.set(this, 'addressType', value);
+
+  @override
+  String? get isMandatory =>
+      RealmObjectBase.get<String>(this, 'isMandatory') as String?;
+  @override
+  set isMandatory(String? value) =>
+      RealmObjectBase.set(this, 'isMandatory', value);
+
+  @override
+  String? get cpvOutcome =>
+      RealmObjectBase.get<String>(this, 'cpvOutcome') as String?;
+  @override
+  set cpvOutcome(String? value) =>
+      RealmObjectBase.set(this, 'cpvOutcome', value);
+
+  @override
+  String? get assignerName =>
+      RealmObjectBase.get<String>(this, 'assignerName') as String?;
+  @override
+  set assignerName(String? value) =>
+      RealmObjectBase.set(this, 'assignerName', value);
+
+  @override
+  String? get assignerContact =>
+      RealmObjectBase.get<String>(this, 'assignerContact') as String?;
+  @override
+  set assignerContact(String? value) =>
+      RealmObjectBase.set(this, 'assignerContact', value);
+
+  @override
+  String? get assigneeName =>
+      RealmObjectBase.get<String>(this, 'assigneeName') as String?;
+  @override
+  set assigneeName(String? value) =>
+      RealmObjectBase.set(this, 'assigneeName', value);
+
+  @override
+  String? get assigneeContact =>
+      RealmObjectBase.get<String>(this, 'assigneeContact') as String?;
+  @override
+  set assigneeContact(String? value) =>
+      RealmObjectBase.set(this, 'assigneeContact', value);
+
+  @override
+  String? get assignedTo =>
+      RealmObjectBase.get<String>(this, 'assignedTo') as String?;
+  @override
+  set assignedTo(String? value) =>
+      RealmObjectBase.set(this, 'assignedTo', value);
+
+  @override
+  String? get assignerUserId =>
+      RealmObjectBase.get<String>(this, 'assignerUserId') as String?;
+  @override
+  set assignerUserId(String? value) =>
+      RealmObjectBase.set(this, 'assignerUserId', value);
+
+  @override
+  String? get assignerRemarks =>
+      RealmObjectBase.get<String>(this, 'assignerRemarks') as String?;
+  @override
+  set assignerRemarks(String? value) =>
+      RealmObjectBase.set(this, 'assignerRemarks', value);
+
+  @override
+  String? get updatedAt =>
+      RealmObjectBase.get<String>(this, 'updatedAt') as String?;
+  @override
+  set updatedAt(String? value) => RealmObjectBase.set(this, 'updatedAt', value);
+
+  @override
+  String? get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String?;
+  @override
+  set customerType(String? value) =>
+      RealmObjectBase.set(this, 'customerType', value);
+
+  @override
+  String? get cpvStatus =>
+      RealmObjectBase.get<String>(this, 'cpvStatus') as String?;
+  @override
+  set cpvStatus(String? value) => RealmObjectBase.set(this, 'cpvStatus', value);
+
+  @override
+  bool? get reAssignEnabled =>
+      RealmObjectBase.get<bool>(this, 'reAssignEnabled') as bool?;
+  @override
+  set reAssignEnabled(bool? value) =>
+      RealmObjectBase.set(this, 'reAssignEnabled', value);
+
+  @override
+  String? get cpvID => RealmObjectBase.get<String>(this, 'cpvID') as String?;
+  @override
+  set cpvID(String? value) => RealmObjectBase.set(this, 'cpvID', value);
+
+  @override
+  CpvAddressResponseDB? get cpvAddressResponse =>
+      RealmObjectBase.get<CpvAddressResponseDB>(this, 'cpvAddressResponse')
+          as CpvAddressResponseDB?;
+  @override
+  set cpvAddressResponse(covariant CpvAddressResponseDB? value) =>
+      RealmObjectBase.set(this, 'cpvAddressResponse', value);
+
+  @override
+  Stream<RealmObjectChanges<CpvNudgeAddressDB>> get changes =>
+      RealmObjectBase.getChanges<CpvNudgeAddressDB>(this);
+
+  @override
+  Stream<RealmObjectChanges<CpvNudgeAddressDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<CpvNudgeAddressDB>(this, keyPaths);
+
+  @override
+  CpvNudgeAddressDB freeze() =>
+      RealmObjectBase.freezeObject<CpvNudgeAddressDB>(this);
+
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'addressId': addressId.toEJson(),
+      'addressType': addressType.toEJson(),
+      'isMandatory': isMandatory.toEJson(),
+      'cpvOutcome': cpvOutcome.toEJson(),
+      'assignerName': assignerName.toEJson(),
+      'assignerContact': assignerContact.toEJson(),
+      'assigneeName': assigneeName.toEJson(),
+      'assigneeContact': assigneeContact.toEJson(),
+      'assignedTo': assignedTo.toEJson(),
+      'assignerUserId': assignerUserId.toEJson(),
+      'assignerRemarks': assignerRemarks.toEJson(),
+      'updatedAt': updatedAt.toEJson(),
+      'customerType': customerType.toEJson(),
+      'cpvStatus': cpvStatus.toEJson(),
+      'reAssignEnabled': reAssignEnabled.toEJson(),
+      'cpvID': cpvID.toEJson(),
+      'cpvAddressResponse': cpvAddressResponse.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(CpvNudgeAddressDB value) => value.toEJson();
+  static CpvNudgeAddressDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return CpvNudgeAddressDB(
+      addressId: fromEJson(ejson['addressId']),
+      addressType: fromEJson(ejson['addressType']),
+      isMandatory: fromEJson(ejson['isMandatory']),
+      cpvOutcome: fromEJson(ejson['cpvOutcome']),
+      assignerName: fromEJson(ejson['assignerName']),
+      assignerContact: fromEJson(ejson['assignerContact']),
+      assigneeName: fromEJson(ejson['assigneeName']),
+      assigneeContact: fromEJson(ejson['assigneeContact']),
+      assignedTo: fromEJson(ejson['assignedTo']),
+      assignerUserId: fromEJson(ejson['assignerUserId']),
+      assignerRemarks: fromEJson(ejson['assignerRemarks']),
+      updatedAt: fromEJson(ejson['updatedAt']),
+      customerType: fromEJson(ejson['customerType']),
+      cpvStatus: fromEJson(ejson['cpvStatus']),
+      reAssignEnabled: fromEJson(ejson['reAssignEnabled']),
+      cpvID: fromEJson(ejson['cpvID']),
+      cpvAddressResponse: fromEJson(ejson['cpvAddressResponse']),
+    );
+  }
+
+  static final schema = () {
+    RealmObjectBase.registerFactory(CpvNudgeAddressDB._);
+    register(_toEJson, _fromEJson);
+    return const SchemaObject(
+        ObjectType.realmObject, CpvNudgeAddressDB, 'CpvNudgeAddressDB', [
+      SchemaProperty('addressId', RealmPropertyType.string, optional: true),
+      SchemaProperty('addressType', RealmPropertyType.string, optional: true),
+      SchemaProperty('isMandatory', RealmPropertyType.string, optional: true),
+      SchemaProperty('cpvOutcome', RealmPropertyType.string, optional: true),
+      SchemaProperty('assignerName', RealmPropertyType.string, optional: true),
+      SchemaProperty('assignerContact', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('assigneeName', RealmPropertyType.string, optional: true),
+      SchemaProperty('assigneeContact', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('assignedTo', RealmPropertyType.string, optional: true),
+      SchemaProperty('assignerUserId', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('assignerRemarks', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('updatedAt', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerType', RealmPropertyType.string, optional: true),
+      SchemaProperty('cpvStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('reAssignEnabled', RealmPropertyType.bool, optional: true),
+      SchemaProperty('cpvID', RealmPropertyType.string, optional: true),
+      SchemaProperty('cpvAddressResponse', RealmPropertyType.object,
+          optional: true, linkTarget: 'CpvAddressResponseDB'),
+    ]);
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
+}
+
+class CpvAddressResponseDB extends _CpvAddressResponseDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  CpvAddressResponseDB({
+    String? addressLine1,
+    String? addressLine2,
+    String? addressLine3,
+    String? pincode,
+    String? city,
+    String? taluk,
+    String? district,
+    String? state,
+  }) {
+    RealmObjectBase.set(this, 'addressLine1', addressLine1);
+    RealmObjectBase.set(this, 'addressLine2', addressLine2);
+    RealmObjectBase.set(this, 'addressLine3', addressLine3);
+    RealmObjectBase.set(this, 'pincode', pincode);
+    RealmObjectBase.set(this, 'city', city);
+    RealmObjectBase.set(this, 'taluk', taluk);
+    RealmObjectBase.set(this, 'district', district);
+    RealmObjectBase.set(this, 'state', state);
+  }
+
+  CpvAddressResponseDB._();
+
+  @override
+  String? get addressLine1 =>
+      RealmObjectBase.get<String>(this, 'addressLine1') as String?;
+  @override
+  set addressLine1(String? value) =>
+      RealmObjectBase.set(this, 'addressLine1', value);
+
+  @override
+  String? get addressLine2 =>
+      RealmObjectBase.get<String>(this, 'addressLine2') as String?;
+  @override
+  set addressLine2(String? value) =>
+      RealmObjectBase.set(this, 'addressLine2', value);
+
+  @override
+  String? get addressLine3 =>
+      RealmObjectBase.get<String>(this, 'addressLine3') as String?;
+  @override
+  set addressLine3(String? value) =>
+      RealmObjectBase.set(this, 'addressLine3', value);
+
+  @override
+  String? get pincode =>
+      RealmObjectBase.get<String>(this, 'pincode') as String?;
+  @override
+  set pincode(String? value) => RealmObjectBase.set(this, 'pincode', value);
+
+  @override
+  String? get city => RealmObjectBase.get<String>(this, 'city') as String?;
+  @override
+  set city(String? value) => RealmObjectBase.set(this, 'city', value);
+
+  @override
+  String? get taluk => RealmObjectBase.get<String>(this, 'taluk') as String?;
+  @override
+  set taluk(String? value) => RealmObjectBase.set(this, 'taluk', value);
+
+  @override
+  String? get district =>
+      RealmObjectBase.get<String>(this, 'district') as String?;
+  @override
+  set district(String? value) => RealmObjectBase.set(this, 'district', value);
+
+  @override
+  String? get state => RealmObjectBase.get<String>(this, 'state') as String?;
+  @override
+  set state(String? value) => RealmObjectBase.set(this, 'state', value);
+
+  @override
+  Stream<RealmObjectChanges<CpvAddressResponseDB>> get changes =>
+      RealmObjectBase.getChanges<CpvAddressResponseDB>(this);
+
+  @override
+  Stream<RealmObjectChanges<CpvAddressResponseDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<CpvAddressResponseDB>(this, keyPaths);
+
+  @override
+  CpvAddressResponseDB freeze() =>
+      RealmObjectBase.freezeObject<CpvAddressResponseDB>(this);
+
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'addressLine1': addressLine1.toEJson(),
+      'addressLine2': addressLine2.toEJson(),
+      'addressLine3': addressLine3.toEJson(),
+      'pincode': pincode.toEJson(),
+      'city': city.toEJson(),
+      'taluk': taluk.toEJson(),
+      'district': district.toEJson(),
+      'state': state.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(CpvAddressResponseDB value) => value.toEJson();
+  static CpvAddressResponseDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return CpvAddressResponseDB(
+      addressLine1: fromEJson(ejson['addressLine1']),
+      addressLine2: fromEJson(ejson['addressLine2']),
+      addressLine3: fromEJson(ejson['addressLine3']),
+      pincode: fromEJson(ejson['pincode']),
+      city: fromEJson(ejson['city']),
+      taluk: fromEJson(ejson['taluk']),
+      district: fromEJson(ejson['district']),
+      state: fromEJson(ejson['state']),
+    );
+  }
+
+  static final schema = () {
+    RealmObjectBase.registerFactory(CpvAddressResponseDB._);
+    register(_toEJson, _fromEJson);
+    return const SchemaObject(
+        ObjectType.realmObject, CpvAddressResponseDB, 'CpvAddressResponseDB', [
+      SchemaProperty('addressLine1', RealmPropertyType.string, optional: true),
+      SchemaProperty('addressLine2', RealmPropertyType.string, optional: true),
+      SchemaProperty('addressLine3', RealmPropertyType.string, optional: true),
+      SchemaProperty('pincode', RealmPropertyType.string, optional: true),
+      SchemaProperty('city', RealmPropertyType.string, optional: true),
+      SchemaProperty('taluk', RealmPropertyType.string, optional: true),
+      SchemaProperty('district', RealmPropertyType.string, optional: true),
+      SchemaProperty('state', RealmPropertyType.string, optional: true),
     ]);
   }();
 
