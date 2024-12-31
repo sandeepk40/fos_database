@@ -647,6 +647,8 @@ class _TabFieldsDB {
   late String suffixHelperText;
   late String iconTemplate;
 
+  late String? epdfStatus;
+  
   @Backlink(#tabFields)
   late Iterable<_TabsDB> linkedTabs;
 

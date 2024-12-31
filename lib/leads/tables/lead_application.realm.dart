@@ -6294,12 +6294,12 @@ class TabFieldsDB extends _TabFieldsDB
     bool isVerified,
     String suffixHelperText,
     String iconTemplate,
-    bool isActive,
-    String? epdfStatus,{
+    bool isActive, {
     String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<String> options = const [],
     Iterable<String> subOptions = const [],
+    String? epdfStatus,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'fieldTemplate', fieldTemplate);
@@ -6328,8 +6328,8 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'isVerified', isVerified);
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
-    RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'epdfStatus', epdfStatus);
+    RealmObjectBase.set(this, 'isActive', isActive);
   }
 
   TabFieldsDB._();
@@ -6483,13 +6483,16 @@ class TabFieldsDB extends _TabFieldsDB
       RealmObjectBase.set(this, 'iconTemplate', value);
 
   @override
+  String? get epdfStatus =>
+      RealmObjectBase.get<String>(this, 'epdfStatus') as String?;
+  @override
+  set epdfStatus(String? value) =>
+      RealmObjectBase.set(this, 'epdfStatus', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
-  @override
-  String get epdfStatus => RealmObjectBase.get<String>(this, 'epdfStatus') as String;
-  @override
-  set epdfStatus(String? value) => RealmObjectBase.set(this, 'epdfStatus', value);
 
   @override
   RealmResults<TabsDB> get linkedTabs {
@@ -6542,8 +6545,8 @@ class TabFieldsDB extends _TabFieldsDB
       'isVerified': isVerified.toEJson(),
       'suffixHelperText': suffixHelperText.toEJson(),
       'iconTemplate': iconTemplate.toEJson(),
+      'epdfStatus': epdfStatus.toEJson(),
       'isActive': isActive.toEJson(),
-      'epdfStatus' : epdfStatus.toEJson()
     };
   }
 
@@ -6573,7 +6576,6 @@ class TabFieldsDB extends _TabFieldsDB
         'suffixHelperText': EJsonValue suffixHelperText,
         'iconTemplate': EJsonValue iconTemplate,
         'isActive': EJsonValue isActive,
-        'epdfStatus' : EJsonValue epdfStatus
       } =>
         TabFieldsDB(
           fromEJson(uniqueId),
@@ -6597,11 +6599,11 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(suffixHelperText),
           fromEJson(iconTemplate),
           fromEJson(isActive),
-          fromEJson(epdfStatus),
           parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
           options: fromEJson(ejson['options']),
           subOptions: fromEJson(ejson['subOptions']),
+          epdfStatus: fromEJson(ejson['epdfStatus']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6639,13 +6641,13 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('isVerified', RealmPropertyType.bool),
       SchemaProperty('suffixHelperText', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
+      SchemaProperty('epdfStatus', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
-      SchemaProperty('epdfStatus', RealmPropertyType.string),
       SchemaProperty('linkedTabs', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tabFields',
           collectionType: RealmCollectionType.list,
           linkTarget: 'TabsDB'),
-  ]);
+    ]);
   }();
 
   @override
