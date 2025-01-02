@@ -5,6 +5,7 @@ import "package:realm/realm.dart";
 
 import "../collection/remote_config/tables/remote_config_data.dart";
 import "../collection/user_location/tables/user_location_data.dart";
+import "../master/tables/asset_master.dart";
 import "../master/tables/bank_master.dart";
 import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
@@ -306,7 +307,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           UserLocationData.schema,
           RemoteConfigData.schema,
           DealerLocationMasterDB.schema,
-          DealerMasterDB.schema
+          DealerMasterDB.schema,
+          AssetMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
