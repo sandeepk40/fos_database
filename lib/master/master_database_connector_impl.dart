@@ -346,8 +346,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         /* dealer = _realm
             .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;*/
         dealer = _realm.query<DealerLocationMasterDB>(
-            "code CONTAINS \$0 and dealerCappingPercentage > '0' and salesmanCappingAmt > 0",
-            [locationCode]).first;
+            "code CONTAINS \$0", [locationCode]).first;
       }
     } catch (e) {
       debugPrint("$e");
@@ -739,29 +738,31 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     DealerLocationMasterDB dealer = DealerLocationMasterDB("",
         name: "", salesmanCappingAmt: 0, dealerCappingPercentage: "0");
     try {
-      if (assetName != null && assetName.isNotEmpty) {
+      var dealerModelCode = dealerLocationCode?.trim() ?? "";
+      if (assetName != null &&
+          assetName.isNotEmpty &&
+          assetName.trim().toUpperCase() != "NA") {
         AssetMasterDB? asset =
             _realm.query<AssetMasterDB>("name == \$0", [assetName]).first;
         if (asset != null &&
             asset.modelCode != null &&
             asset.modelCode!.isNotEmpty) {
-          var dealerModelCode = dealerLocationCode;
-          if (dealerLocationCode != null &&
-              dealerLocationCode.isNotEmpty &&
-              dealerLocationCode.contains("-")) {
-            dealerModelCode = dealerLocationCode.split("-").first.trim();
+          if (dealerLocationCode != null && dealerLocationCode.isNotEmpty) {
+            if (dealerLocationCode.contains("-")) {
+              dealerModelCode = dealerLocationCode.split("-").first.trim();
+            }
             dealerModelCode = dealerModelCode + "-${asset.modelCode!}";
           }
-          List<DealerLocationMasterDB>? dealerLocation = _realm
-              .query<DealerLocationMasterDB>(
-                  "code == \$0",
-                  [dealerModelCode]).toList();
-          return dealerLocation.first;
         }
       }
+      List<DealerLocationMasterDB>? dealerLocation = _realm
+          .query<DealerLocationMasterDB>(
+              "code == \$0", [dealerModelCode]).toList();
+      return dealerLocation.first;
     } catch (e) {
       debugPrint("$e");
     }
     return dealer;
   }
+
 }
