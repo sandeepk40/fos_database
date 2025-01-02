@@ -91,13 +91,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
-      try{
+      try {
         _realm.addAll(masterData, update: true);
-      } catch(e){
+      } catch (e) {
         debugPrint("Exception in storeMasterData");
         debugPrint(e.toString());
       }
-
     });
   }
 
@@ -341,10 +340,18 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         DealerLocationMasterDB("", name: "", salesmanCappingAmt: 0);
     try {
       if (locationCode.isNotEmpty) {
-        dealer = _realm
-            .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;
+        if (locationCode.contains("-")) {
+          locationCode = locationCode.split("-").first.trim();
+        }
+        /* dealer = _realm
+            .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;*/
+        dealer = _realm.query<DealerLocationMasterDB>(
+            "code CONTAINS \$0 and dealerCappingPercentage > '0' and salesmanCappingAmt > 0",
+            [locationCode]).first;
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint("$e");
+    }
     return dealer;
   }
 
@@ -725,4 +732,36 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<BranchMasterDB> queryBranchMaster() =>
       _realm.all<BranchMasterDB>().toList();
+
+  @override
+  DealerLocationMasterDB queryDealerLocationFromAssetModelCode(
+      {required String? assetName, required String? dealerLocationCode}) {
+    DealerLocationMasterDB dealer = DealerLocationMasterDB("",
+        name: "", salesmanCappingAmt: 0, dealerCappingPercentage: "0");
+    try {
+      if (assetName != null && assetName.isNotEmpty) {
+        AssetMasterDB? asset =
+            _realm.query<AssetMasterDB>("name == \$0", [assetName]).first;
+        if (asset != null &&
+            asset.modelCode != null &&
+            asset.modelCode!.isNotEmpty) {
+          var dealerModelCode = dealerLocationCode;
+          if (dealerLocationCode != null &&
+              dealerLocationCode.isNotEmpty &&
+              dealerLocationCode.contains("-")) {
+            dealerModelCode = dealerLocationCode.split("-").first.trim();
+            dealerModelCode = dealerModelCode + "-${asset.modelCode!}";
+          }
+          List<DealerLocationMasterDB>? dealerLocation = _realm
+              .query<DealerLocationMasterDB>(
+                  "code == \$0",
+                  [dealerModelCode]).toList();
+          return dealerLocation.first;
+        }
+      }
+    } catch (e) {
+      debugPrint("$e");
+    }
+    return dealer;
+  }
 }
