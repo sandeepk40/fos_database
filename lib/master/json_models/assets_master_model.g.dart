@@ -12,7 +12,7 @@ AssetMaster _$AssetMasterFromJson(Map<String, dynamic> json) => AssetMaster(
       cost: (json['cost'] as num?)?.toDouble(),
       vertical: json['vertical'] as String?,
       isActive: json['isActive'] as bool?,
-      modelCode: json['modelCode'] as String?
+      modelCode: json['modelCode'] as String?,
     );
 
 Map<String, dynamic> _$AssetMasterToJson(AssetMaster instance) =>
@@ -22,5 +22,5 @@ Map<String, dynamic> _$AssetMasterToJson(AssetMaster instance) =>
       'cost': instance.cost,
       'isActive': instance.isActive,
       'vertical': instance.vertical,
-       'modelCode':instance.modelCode
+      'modelCode': instance.modelCode,
     };
