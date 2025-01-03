@@ -97,8 +97,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<String> querySecondarySourceNameAndCodeInMaster(
       {required String searchString});
 
-  List<InsuranceComboOptionMasterDB>? queryComboOptions(
-      {required String familyConstructCode, required String verticalCode});
+  List<InsuranceComboOptionMasterDB>? queryComboOptions();
 
   CustomerDetailDB? storeCustomerDetailsToDatabase(
       {required CustomerDetailDB customerDetail,
@@ -527,11 +526,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<InsuranceComboOptionMasterDB>? queryComboOptions(
-      {required String familyConstructCode, required String verticalCode}) {
-    final comboOptionsList = _realm.query<InsuranceComboOptionMasterDB>(
-        "familyConstructCode == \$0 && verticalCode == \$1",
-        [familyConstructCode, verticalCode]).toList();
+  List<InsuranceComboOptionMasterDB>? queryComboOptions() {
+    final comboOptionsList = _realm.all<InsuranceComboOptionMasterDB>().toList();
     return comboOptionsList;
   }
 
