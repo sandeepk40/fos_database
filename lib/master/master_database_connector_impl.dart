@@ -746,7 +746,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
             _realm.query<AssetMasterDB>("name == \$0", [assetName]).first;
         if (asset != null &&
             asset.modelCode != null &&
-            asset.modelCode!.isNotEmpty) {
+            asset.modelCode!.isNotEmpty && ((asset.modelCode!.toUpperCase() != "NA") && (asset.modelCode!.toUpperCase() != "NULL"))) {
           if (dealerLocationCode != null && dealerLocationCode.isNotEmpty) {
             if (dealerLocationCode.contains("-")) {
               dealerModelCode = dealerLocationCode.split("-").first.trim();

@@ -120,7 +120,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
     String? code, {
     String? name,
     String? modelCode,
-    int? salesmanCappingAmt,
+    double? salesmanCappingAmt,
     String? dealerCappingPercentage,
     String? salesmanPayoutType,
   }) {
@@ -152,10 +152,10 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
   set modelCode(String? value) => RealmObjectBase.set(this, 'modelCode', value);
 
   @override
-  int? get salesmanCappingAmt =>
-      RealmObjectBase.get<int>(this, 'salesmanCappingAmt') as int?;
+  double? get salesmanCappingAmt =>
+      RealmObjectBase.get<double>(this, 'salesmanCappingAmt') as double?;
   @override
-  set salesmanCappingAmt(int? value) =>
+  set salesmanCappingAmt(double? value) =>
       RealmObjectBase.set(this, 'salesmanCappingAmt', value);
 
   @override
@@ -224,7 +224,7 @@ class DealerLocationMasterDB extends _DealerLocationMasterDB
           optional: true, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('modelCode', RealmPropertyType.string, optional: true),
-      SchemaProperty('salesmanCappingAmt', RealmPropertyType.int,
+      SchemaProperty('salesmanCappingAmt', RealmPropertyType.double,
           optional: true),
       SchemaProperty('dealerCappingPercentage', RealmPropertyType.string,
           optional: true),

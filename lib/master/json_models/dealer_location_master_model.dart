@@ -46,7 +46,7 @@ class DealerLocationMaster {
   @JsonKey(name: "name")
   String? name;
   @JsonKey(name: "salesmanCappingAmt")
-  int? cost;
+  double? cost;
   @JsonKey(name: "dealerCappingPercentage")
   String? dealerCappingPercentage;
   @JsonKey(name: "modelCode")
