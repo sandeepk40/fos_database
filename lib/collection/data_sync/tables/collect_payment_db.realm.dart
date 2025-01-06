@@ -400,12 +400,14 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
     String transactionTypeDesc,
     int transactionTypeCode,
     double transactionAmount, {
+    double? dueAmount,
     String? insuranceType,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'transactionTypeDesc', transactionTypeDesc);
     RealmObjectBase.set(this, 'transactionTypeCode', transactionTypeCode);
     RealmObjectBase.set(this, 'transactionAmount', transactionAmount);
+    RealmObjectBase.set(this, 'dueAmount', dueAmount);
     RealmObjectBase.set(this, 'insuranceType', insuranceType);
   }
 
@@ -438,6 +440,12 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
       RealmObjectBase.set(this, 'transactionAmount', value);
 
   @override
+  double? get dueAmount =>
+      RealmObjectBase.get<double>(this, 'dueAmount') as double?;
+  @override
+  set dueAmount(double? value) => RealmObjectBase.set(this, 'dueAmount', value);
+
+  @override
   String? get insuranceType =>
       RealmObjectBase.get<String>(this, 'insuranceType') as String?;
   @override
@@ -464,6 +472,7 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
       'transactionTypeDesc': transactionTypeDesc.toEJson(),
       'transactionTypeCode': transactionTypeCode.toEJson(),
       'transactionAmount': transactionAmount.toEJson(),
+      'dueAmount': dueAmount.toEJson(),
       'insuranceType': insuranceType.toEJson(),
     };
   }
@@ -484,6 +493,7 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
           fromEJson(transactionTypeDesc),
           fromEJson(transactionTypeCode),
           fromEJson(transactionAmount),
+          dueAmount: fromEJson(ejson['dueAmount']),
           insuranceType: fromEJson(ejson['insuranceType']),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -499,6 +509,7 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
       SchemaProperty('transactionTypeDesc', RealmPropertyType.string),
       SchemaProperty('transactionTypeCode', RealmPropertyType.int),
       SchemaProperty('transactionAmount', RealmPropertyType.double),
+      SchemaProperty('dueAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('insuranceType', RealmPropertyType.string, optional: true),
     ]);
   }();
