@@ -429,7 +429,6 @@ class _OfferDataDB {
   late bool? enableSubValInsNudge;
   late bool? isSubjectToValuationVerified;
   late double? financeAmountRequested;
-  late double? tentativeLoanAmount;
 
   @Backlink(#offerData)
   late Iterable<_LeadOfferCardsDB> linkedOfferCardsDB;
@@ -648,7 +647,7 @@ class _TabFieldsDB {
   late String iconTemplate;
 
   late String? epdfStatus;
-  
+
   @Backlink(#tabFields)
   late Iterable<_TabsDB> linkedTabs;
 
@@ -683,19 +682,19 @@ class _CpvNudgeAddressDB {
   late String? assignerRemarks;
   late String? updatedAt;
   late String? customerType;
-  late  String? cpvStatus;
-  late  bool? reAssignEnabled;
+  late String? cpvStatus;
+  late bool? reAssignEnabled;
   late String? cpvID;
   late _CpvAddressResponseDB? cpvAddressResponse;
 }
 
 @RealmModel()
-class _CpvAddressResponseDB{
+class _CpvAddressResponseDB {
   late String? addressLine1;
   late String? addressLine2;
   late String? addressLine3;
   late String? pincode;
-  late  String? city;
+  late String? city;
   late String? taluk;
   late String? district;
   late String? state;
