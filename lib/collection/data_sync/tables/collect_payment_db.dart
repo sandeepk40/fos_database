@@ -50,6 +50,7 @@ class _CollectPaymentTransactionDB {
   late String transactionTypeDesc;
   late int transactionTypeCode;
   late double transactionAmount;
+  late double? dueAmount;
   late String? insuranceType;
 }
 
