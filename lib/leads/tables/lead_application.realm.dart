@@ -6294,9 +6294,8 @@ class TabFieldsDB extends _TabFieldsDB
     bool isVerified,
     String suffixHelperText,
     String iconTemplate,
-    bool isActive,
     String bankDocumentVerifyStatus,
-    {
+    bool isActive, {
     String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<String> options = const [],
@@ -6330,9 +6329,9 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'isVerified', isVerified);
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
-    RealmObjectBase.set(this, 'epdfStatus', epdfStatus);
     RealmObjectBase.set(
         this, 'bankDocumentVerifyStatus', bankDocumentVerifyStatus);
+    RealmObjectBase.set(this, 'epdfStatus', epdfStatus);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -6556,8 +6555,8 @@ class TabFieldsDB extends _TabFieldsDB
       'isVerified': isVerified.toEJson(),
       'suffixHelperText': suffixHelperText.toEJson(),
       'iconTemplate': iconTemplate.toEJson(),
-      'epdfStatus': epdfStatus.toEJson(),
       'bankDocumentVerifyStatus': bankDocumentVerifyStatus.toEJson(),
+      'epdfStatus': epdfStatus.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -6655,8 +6654,8 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('isVerified', RealmPropertyType.bool),
       SchemaProperty('suffixHelperText', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
-      SchemaProperty('epdfStatus', RealmPropertyType.string, optional: true),
       SchemaProperty('bankDocumentVerifyStatus', RealmPropertyType.string),
+      SchemaProperty('epdfStatus', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedTabs', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tabFields',
