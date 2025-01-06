@@ -41,6 +41,8 @@ class LeadInfoDB extends _LeadInfoDB
     String? searchIndex,
     String? brokerCode,
     String? sourceType,
+    String? branch,
+    bool? assigned,
     bool isActive = false,
   }) {
     if (!_defaultsSet) {
@@ -77,6 +79,8 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'searchIndex', searchIndex);
     RealmObjectBase.set(this, 'brokerCode', brokerCode);
     RealmObjectBase.set(this, 'sourceType', sourceType);
+    RealmObjectBase.set(this, 'branch', branch);
+    RealmObjectBase.set(this, 'assigned', assigned);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -270,6 +274,16 @@ class LeadInfoDB extends _LeadInfoDB
       RealmObjectBase.set(this, 'sourceType', value);
 
   @override
+  String? get branch => RealmObjectBase.get<String>(this, 'branch') as String?;
+  @override
+  set branch(String? value) => RealmObjectBase.set(this, 'branch', value);
+
+  @override
+  bool? get assigned => RealmObjectBase.get<bool>(this, 'assigned') as bool?;
+  @override
+  set assigned(bool? value) => RealmObjectBase.set(this, 'assigned', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -316,6 +330,8 @@ class LeadInfoDB extends _LeadInfoDB
       'searchIndex': searchIndex.toEJson(),
       'brokerCode': brokerCode.toEJson(),
       'sourceType': sourceType.toEJson(),
+      'branch': branch.toEJson(),
+      'assigned': assigned.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -357,6 +373,8 @@ class LeadInfoDB extends _LeadInfoDB
           searchIndex: fromEJson(ejson['searchIndex']),
           brokerCode: fromEJson(ejson['brokerCode']),
           sourceType: fromEJson(ejson['sourceType']),
+          branch: fromEJson(ejson['branch']),
+          assigned: fromEJson(ejson['assigned']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -402,6 +420,8 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('searchIndex', RealmPropertyType.string, optional: true),
       SchemaProperty('brokerCode', RealmPropertyType.string, optional: true),
       SchemaProperty('sourceType', RealmPropertyType.string, optional: true),
+      SchemaProperty('branch', RealmPropertyType.string, optional: true),
+      SchemaProperty('assigned', RealmPropertyType.bool, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();

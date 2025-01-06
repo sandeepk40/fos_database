@@ -43,7 +43,9 @@ class _LeadInfoDB {
   String? searchIndex;
   String? brokerCode;
   String? sourceType;
-
+  String? branch;
+  bool? assigned;
+  
   // Maintainable field
   late bool isActive = false;
 }
