@@ -18,6 +18,7 @@ class BankMasterDB extends _BankMasterDB
     String? bankBranchCode,
     bool? accountAggregatorEnabled,
     bool? ePdfEnabled,
+    String? perfiosInstitutionId,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'neftCode', neftCode);
@@ -28,6 +29,7 @@ class BankMasterDB extends _BankMasterDB
     RealmObjectBase.set(
         this, 'accountaggregatorEnabled', accountAggregatorEnabled);
     RealmObjectBase.set(this, 'epdfEnabled', ePdfEnabled);
+    RealmObjectBase.set(this, 'perfiosInstitutionId', perfiosInstitutionId);
   }
 
   BankMasterDB._();
@@ -84,6 +86,13 @@ class BankMasterDB extends _BankMasterDB
       RealmObjectBase.set(this, 'epdfEnabled', value);
 
   @override
+  String? get perfiosInstitutionId =>
+      RealmObjectBase.get<String>(this, 'perfiosInstitutionId') as String?;
+  @override
+  set perfiosInstitutionId(String? value) =>
+      RealmObjectBase.set(this, 'perfiosInstitutionId', value);
+
+  @override
   Stream<RealmObjectChanges<BankMasterDB>> get changes =>
       RealmObjectBase.getChanges<BankMasterDB>(this);
 
@@ -105,6 +114,7 @@ class BankMasterDB extends _BankMasterDB
       'bankBranchCode': bankBranchCode.toEJson(),
       'accountaggregatorEnabled': accountAggregatorEnabled.toEJson(),
       'epdfEnabled': ePdfEnabled.toEJson(),
+      'perfiosInstitutionId': perfiosInstitutionId.toEJson(),
     };
   }
 
@@ -125,6 +135,7 @@ class BankMasterDB extends _BankMasterDB
           accountAggregatorEnabled:
               fromEJson(ejson['accountaggregatorEnabled']),
           ePdfEnabled: fromEJson(ejson['epdfEnabled']),
+          perfiosInstitutionId: fromEJson(ejson['perfiosInstitutionId']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -147,6 +158,8 @@ class BankMasterDB extends _BankMasterDB
           mapTo: 'accountaggregatorEnabled', optional: true),
       SchemaProperty('ePdfEnabled', RealmPropertyType.bool,
           mapTo: 'epdfEnabled', optional: true),
+      SchemaProperty('perfiosInstitutionId', RealmPropertyType.string,
+          optional: true),
     ]);
   }();
 

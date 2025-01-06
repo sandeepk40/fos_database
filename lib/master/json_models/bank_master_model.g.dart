@@ -16,6 +16,7 @@ BankMasterModel _$BankMasterModelFromJson(Map<String, dynamic> json) =>
       bankBranchCode: json['bankBranchCode'] as String?,
       accountAggregatorEnabled: json['accountaggregatorEnabled'] as bool?,
       ePdfEnabled: json['epdfEnabled'] as bool?,
+      perfiosInstitutionId: json['perfiosInstitutionId'] as String?,
     );
 
 Map<String, dynamic> _$BankMasterModelToJson(BankMasterModel instance) =>
@@ -28,4 +29,5 @@ Map<String, dynamic> _$BankMasterModelToJson(BankMasterModel instance) =>
       'bankBranchCode': instance.bankBranchCode,
       'accountaggregatorEnabled': instance.accountAggregatorEnabled,
       'epdfEnabled': instance.ePdfEnabled,
+      'perfiosInstitutionId': instance.perfiosInstitutionId,
     };

@@ -30,27 +30,35 @@ class BankMasterModel {
   @JsonKey(name: "epdfEnabled")
   bool? ePdfEnabled;
 
-  BankMasterModel(
-      {required this.id,
-      required this.neftCode,
-      required this.bankGroup,
-      required this.bankName,
-      required this.bankBranch,
-      required this.bankBranchCode,
-      required this.accountAggregatorEnabled,
-      required this.ePdfEnabled});
+  @JsonKey(name: "perfiosInstitutionId")
+  String? perfiosInstitutionId;
+
+  BankMasterModel({
+    required this.id,
+    required this.neftCode,
+    required this.bankGroup,
+    required this.bankName,
+    required this.bankBranch,
+    required this.bankBranchCode,
+    required this.accountAggregatorEnabled,
+    required this.ePdfEnabled,
+    required this.perfiosInstitutionId,
+  });
 
   factory BankMasterModel.fromJson(Map<String, dynamic> json) =>
       _$BankMasterModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$BankMasterModelToJson(this);
 
-  BankMasterDB get dbObject => BankMasterDB(id,
-      neftCode: neftCode,
-      bankGroup: bankGroup,
-      bankName: bankName,
-      bankBranch: bankBranch,
-      bankBranchCode: bankBranchCode,
-      accountAggregatorEnabled: accountAggregatorEnabled,
-      ePdfEnabled: ePdfEnabled);
+  BankMasterDB get dbObject => BankMasterDB(
+        id,
+        neftCode: neftCode,
+        bankGroup: bankGroup,
+        bankName: bankName,
+        bankBranch: bankBranch,
+        bankBranchCode: bankBranchCode,
+        accountAggregatorEnabled: accountAggregatorEnabled,
+        ePdfEnabled: ePdfEnabled,
+        perfiosInstitutionId: perfiosInstitutionId,
+      );
 }

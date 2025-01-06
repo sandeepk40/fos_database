@@ -15,4 +15,5 @@ class _BankMasterDB {
   late bool? accountAggregatorEnabled;
   @MapTo("epdfEnabled")
   late bool? ePdfEnabled;
+  late String? perfiosInstitutionId;
 }
