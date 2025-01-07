@@ -1,7 +1,6 @@
-import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
+import "../collection/data_sync/tables/allocated_account_db.dart";
 import "../collection/remote_config/tables/remote_config_data.dart";
 import "../collection/user_location/tables/user_location_data.dart";
 import "../master/tables/asset_master.dart";
@@ -16,6 +15,7 @@ import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
+import "../upload_document/tables/upload_document_db.dart";
 import "../user/user_profile_db.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
@@ -239,7 +239,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           RemoteConfigData.schema,
           DealerLocationMasterDB.schema,
           DealerMasterDB.schema,
-          AssetMasterDB.schema
+          AssetMasterDB.schema,
+          AllocatedAccountDB.schema,
+          ContactNumberListDB.schema,
+          ContactAddressListDB.schema,
+          PaymentHistoryDataDB.schema,
+          LoanDetailsDB.schema,
+          VehicleDetailsDB.schema,
+          PaymentHistoryDB.schema,
+          PaymentDenominationDB.schema,
+          PaymentTransactionDetailDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
