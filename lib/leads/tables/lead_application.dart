@@ -27,6 +27,7 @@ class _LeadApplicationDB {
   late List<_SecondaryApplicantsDB> guarantors;
   late List<_NudgeHeaderDB> nudgeHeader;
   late bool isNewOfferRequired = false;
+  late bool achallowed = false;
   late bool? hardValuation;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
