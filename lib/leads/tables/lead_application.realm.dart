@@ -7292,11 +7292,14 @@ class DeferralsDB extends _DeferralsDB
     String? deviationCode,
     String? deviationDescription,
     String? deviationAuthority,
+    String? docName,
+
   }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
     RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
+    RealmObjectBase.set(this, 'docName', docName);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -7329,7 +7332,12 @@ class DeferralsDB extends _DeferralsDB
   @override
   set deviationAuthority(String? value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
-
+  @override
+  String? get docName =>
+      RealmObjectBase.get<String>(this, 'docName') as String?;
+  @override
+  set docName(String? value) =>
+      RealmObjectBase.set(this, 'docName', value);
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
@@ -7353,6 +7361,7 @@ class DeferralsDB extends _DeferralsDB
       'deviationCode': deviationCode.toEJson(),
       'deviationDescription': deviationDescription.toEJson(),
       'deviationAuthority': deviationAuthority.toEJson(),
+      'docName': docName.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -7370,6 +7379,7 @@ class DeferralsDB extends _DeferralsDB
           deviationCode: fromEJson(ejson['deviationCode']),
           deviationDescription: fromEJson(ejson['deviationDescription']),
           deviationAuthority: fromEJson(ejson['deviationAuthority']),
+          docName: fromEJson(ejson['docName']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -7386,6 +7396,7 @@ class DeferralsDB extends _DeferralsDB
           optional: true),
       SchemaProperty('deviationAuthority', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('docName', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();
