@@ -646,8 +646,8 @@ class _TabFieldsDB {
   late String suffixHelperText;
   late String iconTemplate;
   late String bankDocumentVerifyStatus;
-
   late String? epdfStatus;
+  late String pirimidVerifyStatus;
 
   @Backlink(#tabFields)
   late Iterable<_TabsDB> linkedTabs;
