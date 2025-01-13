@@ -33,6 +33,9 @@ class BankMasterModel {
   @JsonKey(name: "perfiosInstitutionId")
   String? perfiosInstitutionId;
 
+  @JsonKey(name: "fipId")
+  String? fipId;
+
   BankMasterModel({
     required this.id,
     required this.neftCode,
@@ -43,6 +46,7 @@ class BankMasterModel {
     required this.accountAggregatorEnabled,
     required this.ePdfEnabled,
     required this.perfiosInstitutionId,
+    required this.fipId
   });
 
   factory BankMasterModel.fromJson(Map<String, dynamic> json) =>
@@ -60,5 +64,6 @@ class BankMasterModel {
         accountAggregatorEnabled: accountAggregatorEnabled,
         ePdfEnabled: ePdfEnabled,
         perfiosInstitutionId: perfiosInstitutionId,
-      );
+        fipId: fipId
+  );
 }
