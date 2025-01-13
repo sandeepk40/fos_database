@@ -707,6 +707,7 @@ class _DeviationsDB {
   late String? deviationCode;
   late String? deviationDescription;
   late String? deviationAuthority;
+  late String? docName;
 
   // Maintainable field
   late bool isActive;
@@ -718,6 +719,7 @@ class _DeferralsDB {
   late String? deviationCode;
   late String? deviationDescription;
   late String? deviationAuthority;
+  late String? docName;
 
   // Maintainable field
   late bool isActive;
