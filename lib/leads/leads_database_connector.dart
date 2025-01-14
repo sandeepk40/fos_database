@@ -1,10 +1,9 @@
-import "package:database/upload_document/tables/upload_document_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
-
 import "../collection/data_sync/tables/allocated_account_db.dart";
 import "../collection/remote_config/tables/remote_config_data.dart";
 import "../collection/user_location/tables/user_location_data.dart";
+import "../master/tables/asset_master.dart";
 import "../master/tables/bank_master.dart";
 import "../master/tables/change_of_business_unit_master.dart";
 import "../master/tables/charge_master.dart";
@@ -16,6 +15,7 @@ import "../master/tables/deferral_reason_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
+import "../upload_document/tables/upload_document_db.dart";
 import "../user/user_profile_db.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
@@ -97,8 +97,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<String> querySecondarySourceNameAndCodeInMaster(
       {required String searchString});
 
-  List<InsuranceComboOptionMasterDB>? queryComboOptions(
-      {required String familyConstructCode, required String verticalCode});
+  List<InsuranceComboOptionMasterDB>? queryComboOptions();
 
   CustomerDetailDB? storeCustomerDetailsToDatabase(
       {required CustomerDetailDB customerDetail,
@@ -240,6 +239,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           RemoteConfigData.schema,
           DealerLocationMasterDB.schema,
           DealerMasterDB.schema,
+          AssetMasterDB.schema,
           AllocatedAccountDB.schema,
           ContactNumberListDB.schema,
           ContactAddressListDB.schema,
@@ -535,11 +535,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  List<InsuranceComboOptionMasterDB>? queryComboOptions(
-      {required String familyConstructCode, required String verticalCode}) {
-    final comboOptionsList = _realm.query<InsuranceComboOptionMasterDB>(
-        "familyConstructCode == \$0 && verticalCode == \$1",
-        [familyConstructCode, verticalCode]).toList();
+  List<InsuranceComboOptionMasterDB>? queryComboOptions() {
+    final comboOptionsList = _realm.all<InsuranceComboOptionMasterDB>().toList();
     return comboOptionsList;
   }
 

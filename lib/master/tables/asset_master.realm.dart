@@ -15,12 +15,14 @@ class AssetMasterDB extends _AssetMasterDB
     double? cost,
     String? vertical,
     bool? isActive,
+    String? modelCode,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'cost', cost);
     RealmObjectBase.set(this, 'vertical', vertical);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'modelCode', modelCode);
   }
 
   AssetMasterDB._();
@@ -52,6 +54,12 @@ class AssetMasterDB extends _AssetMasterDB
   set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  String? get modelCode =>
+      RealmObjectBase.get<String>(this, 'modelCode') as String?;
+  @override
+  set modelCode(String? value) => RealmObjectBase.set(this, 'modelCode', value);
+
+  @override
   Stream<RealmObjectChanges<AssetMasterDB>> get changes =>
       RealmObjectBase.getChanges<AssetMasterDB>(this);
 
@@ -70,6 +78,7 @@ class AssetMasterDB extends _AssetMasterDB
       'cost': cost.toEJson(),
       'vertical': vertical.toEJson(),
       'isActive': isActive.toEJson(),
+      'modelCode': modelCode.toEJson(),
     };
   }
 
@@ -86,6 +95,7 @@ class AssetMasterDB extends _AssetMasterDB
           cost: fromEJson(ejson['cost']),
           vertical: fromEJson(ejson['vertical']),
           isActive: fromEJson(ejson['isActive']),
+          modelCode: fromEJson(ejson['modelCode']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -102,6 +112,7 @@ class AssetMasterDB extends _AssetMasterDB
       SchemaProperty('cost', RealmPropertyType.double, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
+      SchemaProperty('modelCode', RealmPropertyType.string, optional: true),
     ]);
   }();
 

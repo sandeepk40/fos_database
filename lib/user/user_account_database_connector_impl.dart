@@ -31,7 +31,7 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
   @override
   UserProfileDB queryUserInfo() {
     final userInfo = _realm.all<UserProfileDB>();
-    return userInfo.first;
+    return userInfo.last;
   }
 
   @override
