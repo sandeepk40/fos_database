@@ -93,6 +93,7 @@ class _ContactNumberListDB {
   late String? contactNumber;
   late bool? invalidContactNumber;
   late bool? isMobileNo;
+  late bool? isUnverified;
 }
 
 @RealmModel()
