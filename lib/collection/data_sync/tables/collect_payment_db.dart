@@ -41,6 +41,7 @@ class _CollectPaymentDB {
   late String? depositorName;
   late String? depositorMobileNumber;
   late String? customerState;
+  late String? primaryContactNo;
 }
 
 @RealmModel()

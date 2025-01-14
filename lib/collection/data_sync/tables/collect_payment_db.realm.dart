@@ -37,6 +37,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     String? depositorName,
     String? depositorMobileNumber,
     String? customerState,
+    String? primaryContactNo,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'recordPtpDB', recordPtpDB);
@@ -69,6 +70,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     RealmObjectBase.set(this, 'depositorName', depositorName);
     RealmObjectBase.set(this, 'depositorMobileNumber', depositorMobileNumber);
     RealmObjectBase.set(this, 'customerState', customerState);
+    RealmObjectBase.set(this, 'primaryContactNo', primaryContactNo);
   }
 
   CollectPaymentDB._();
@@ -256,6 +258,13 @@ class CollectPaymentDB extends _CollectPaymentDB
       RealmObjectBase.set(this, 'customerState', value);
 
   @override
+  String? get primaryContactNo =>
+      RealmObjectBase.get<String>(this, 'primaryContactNo') as String?;
+  @override
+  set primaryContactNo(String? value) =>
+      RealmObjectBase.set(this, 'primaryContactNo', value);
+
+  @override
   Stream<RealmObjectChanges<CollectPaymentDB>> get changes =>
       RealmObjectBase.getChanges<CollectPaymentDB>(this);
 
@@ -297,6 +306,7 @@ class CollectPaymentDB extends _CollectPaymentDB
       'depositorName': depositorName.toEJson(),
       'depositorMobileNumber': depositorMobileNumber.toEJson(),
       'customerState': customerState.toEJson(),
+      'primaryContactNo': primaryContactNo.toEJson(),
     };
   }
 
@@ -335,6 +345,7 @@ class CollectPaymentDB extends _CollectPaymentDB
           depositorName: fromEJson(ejson['depositorName']),
           depositorMobileNumber: fromEJson(ejson['depositorMobileNumber']),
           customerState: fromEJson(ejson['customerState']),
+          primaryContactNo: fromEJson(ejson['primaryContactNo']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -386,6 +397,8 @@ class CollectPaymentDB extends _CollectPaymentDB
       SchemaProperty('depositorMobileNumber', RealmPropertyType.string,
           optional: true),
       SchemaProperty('customerState', RealmPropertyType.string, optional: true),
+      SchemaProperty('primaryContactNo', RealmPropertyType.string,
+          optional: true),
     ]);
   }();
 
