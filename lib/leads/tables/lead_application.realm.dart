@@ -868,6 +868,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     bool isRepayer,
     int age,
     bool isCpvNegative,
+    String kycMode,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -881,6 +882,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'isRepayer', isRepayer);
     RealmObjectBase.set(this, 'age', age);
     RealmObjectBase.set(this, 'isCpvNegative', isCpvNegative);
+    RealmObjectBase.set(this, 'kycMode', kycMode);
   }
 
   SecondaryApplicantsDB._();
@@ -961,6 +963,11 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'isCpvNegative', value);
 
   @override
+  String get kycMode => RealmObjectBase.get<String>(this, 'kycMode') as String;
+  @override
+  set kycMode(String value) => RealmObjectBase.set(this, 'kycMode', value);
+
+  @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
       RealmObjectBase.getChanges<SecondaryApplicantsDB>(this);
 
@@ -987,6 +994,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       'isRepayer': isRepayer.toEJson(),
       'age': age.toEJson(),
       'isCpvNegative': isCpvNegative.toEJson(),
+      'kycMode': kycMode.toEJson(),
     };
   }
 
@@ -1007,6 +1015,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
         'isRepayer': EJsonValue isRepayer,
         'age': EJsonValue age,
         'isCpvNegative': EJsonValue isCpvNegative,
+        'kycMode': EJsonValue kycMode,
       } =>
         SecondaryApplicantsDB(
           fromEJson(uniqueId),
@@ -1021,6 +1030,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
           fromEJson(isRepayer),
           fromEJson(age),
           fromEJson(isCpvNegative),
+          fromEJson(kycMode),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1043,6 +1053,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('isRepayer', RealmPropertyType.bool),
       SchemaProperty('age', RealmPropertyType.int),
       SchemaProperty('isCpvNegative', RealmPropertyType.bool),
+      SchemaProperty('kycMode', RealmPropertyType.string),
     ]);
   }();
 
@@ -6491,7 +6502,6 @@ class TabFieldsDB extends _TabFieldsDB
   @override
   String get pirimidVerifyStatus =>
       RealmObjectBase.get<String>(this, 'pirimidVerifyStatus') as String;
-
   @override
   set pirimidVerifyStatus(String value) =>
       RealmObjectBase.set(this, 'pirimidVerifyStatus', value);
