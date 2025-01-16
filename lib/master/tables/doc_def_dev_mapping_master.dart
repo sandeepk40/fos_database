@@ -4,7 +4,6 @@ part "doc_def_dev_mapping_master.realm.dart";
 
 @RealmModel()
 class _DocumentDefferralDeviationMappingMaster {
-  @PrimaryKey()
   String? documentReferenceId;
   String? lob;
   String? vertical;

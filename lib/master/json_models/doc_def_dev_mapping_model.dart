@@ -41,7 +41,7 @@ class DocumentDefferralDeviationMapping {
 
   DocumentDefferralDeviationMappingMaster get dbObject =>
       DocumentDefferralDeviationMappingMaster(
-        documentReferenceId,
+        documentReferenceId: documentReferenceId,
         lob: lob,
         vertical: vertical,
         eligibleForDeviation: eligibleForDeviation,

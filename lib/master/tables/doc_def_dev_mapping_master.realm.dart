@@ -10,8 +10,8 @@ part of 'doc_def_dev_mapping_master.dart';
 class DocumentDefferralDeviationMappingMaster
     extends _DocumentDefferralDeviationMappingMaster
     with RealmEntity, RealmObjectBase, RealmObject {
-  DocumentDefferralDeviationMappingMaster(
-    String? documentReferenceId, {
+  DocumentDefferralDeviationMappingMaster({
+    String? documentReferenceId,
     String? lob,
     String? vertical,
     bool? eligibleForDeviation,
@@ -118,22 +118,16 @@ class DocumentDefferralDeviationMappingMaster
       value.toEJson();
   static DocumentDefferralDeviationMappingMaster _fromEJson(EJsonValue ejson) {
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return switch (ejson) {
-      {
-        'documentReferenceId': EJsonValue documentReferenceId,
-      } =>
-        DocumentDefferralDeviationMappingMaster(
-          fromEJson(ejson['documentReferenceId']),
-          lob: fromEJson(ejson['lob']),
-          vertical: fromEJson(ejson['vertical']),
-          eligibleForDeviation: fromEJson(ejson['eligibleForDeviation']),
-          deviationApprovalLevel: fromEJson(ejson['deviationApprovalLevel']),
-          eligibleForDeferel: fromEJson(ejson['eligibleForDeferel']),
-          deferralApprovalLevel: fromEJson(ejson['deferralApprovalLevel']),
-          autoDeferral: fromEJson(ejson['autoDeferral']),
-        ),
-      _ => raiseInvalidEJson(ejson),
-    };
+    return DocumentDefferralDeviationMappingMaster(
+      documentReferenceId: fromEJson(ejson['documentReferenceId']),
+      lob: fromEJson(ejson['lob']),
+      vertical: fromEJson(ejson['vertical']),
+      eligibleForDeviation: fromEJson(ejson['eligibleForDeviation']),
+      deviationApprovalLevel: fromEJson(ejson['deviationApprovalLevel']),
+      eligibleForDeferel: fromEJson(ejson['eligibleForDeferel']),
+      deferralApprovalLevel: fromEJson(ejson['deferralApprovalLevel']),
+      autoDeferral: fromEJson(ejson['autoDeferral']),
+    );
   }
 
   static final schema = () {
@@ -144,7 +138,7 @@ class DocumentDefferralDeviationMappingMaster
         DocumentDefferralDeviationMappingMaster,
         'DocumentDefferralDeviationMappingMaster', [
       SchemaProperty('documentReferenceId', RealmPropertyType.string,
-          optional: true, primaryKey: true),
+          optional: true),
       SchemaProperty('lob', RealmPropertyType.string, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('eligibleForDeviation', RealmPropertyType.bool,
