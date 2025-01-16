@@ -19,6 +19,7 @@ class BankMasterDB extends _BankMasterDB
     bool? accountAggregatorEnabled,
     bool? ePdfEnabled,
     String? perfiosInstitutionId,
+        String? fipId,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'neftCode', neftCode);
@@ -30,6 +31,7 @@ class BankMasterDB extends _BankMasterDB
         this, 'accountaggregatorEnabled', accountAggregatorEnabled);
     RealmObjectBase.set(this, 'epdfEnabled', ePdfEnabled);
     RealmObjectBase.set(this, 'perfiosInstitutionId', perfiosInstitutionId);
+    RealmObjectBase.set(this, 'fipId', fipId);
   }
 
   BankMasterDB._();
@@ -93,6 +95,13 @@ class BankMasterDB extends _BankMasterDB
       RealmObjectBase.set(this, 'perfiosInstitutionId', value);
 
   @override
+  String? get fipId =>
+      RealmObjectBase.get<String>(this, 'fipId') as String?;
+  @override
+  set fipId(String? value) =>
+      RealmObjectBase.set(this, 'fipId', value);
+
+  @override
   Stream<RealmObjectChanges<BankMasterDB>> get changes =>
       RealmObjectBase.getChanges<BankMasterDB>(this);
 
@@ -115,6 +124,7 @@ class BankMasterDB extends _BankMasterDB
       'accountaggregatorEnabled': accountAggregatorEnabled.toEJson(),
       'epdfEnabled': ePdfEnabled.toEJson(),
       'perfiosInstitutionId': perfiosInstitutionId.toEJson(),
+      'fipId': fipId.toEJson(),
     };
   }
 
@@ -136,6 +146,7 @@ class BankMasterDB extends _BankMasterDB
               fromEJson(ejson['accountaggregatorEnabled']),
           ePdfEnabled: fromEJson(ejson['epdfEnabled']),
           perfiosInstitutionId: fromEJson(ejson['perfiosInstitutionId']),
+          fipId: fromEJson(ejson['fipId']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -160,6 +171,7 @@ class BankMasterDB extends _BankMasterDB
           mapTo: 'epdfEnabled', optional: true),
       SchemaProperty('perfiosInstitutionId', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('fipId', RealmPropertyType.string, optional: true),
     ]);
   }();
 

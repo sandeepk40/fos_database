@@ -868,6 +868,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     bool isRepayer,
     int age,
     bool isCpvNegative,
+    String kycMode,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -881,6 +882,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'isRepayer', isRepayer);
     RealmObjectBase.set(this, 'age', age);
     RealmObjectBase.set(this, 'isCpvNegative', isCpvNegative);
+    RealmObjectBase.set(this, 'kycMode', kycMode);
   }
 
   SecondaryApplicantsDB._();
@@ -961,6 +963,11 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'isCpvNegative', value);
 
   @override
+  String get kycMode => RealmObjectBase.get<String>(this, 'kycMode') as String;
+  @override
+  set kycMode(String value) => RealmObjectBase.set(this, 'kycMode', value);
+
+  @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
       RealmObjectBase.getChanges<SecondaryApplicantsDB>(this);
 
@@ -987,6 +994,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       'isRepayer': isRepayer.toEJson(),
       'age': age.toEJson(),
       'isCpvNegative': isCpvNegative.toEJson(),
+      'kycMode': kycMode.toEJson(),
     };
   }
 
@@ -1007,6 +1015,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
         'isRepayer': EJsonValue isRepayer,
         'age': EJsonValue age,
         'isCpvNegative': EJsonValue isCpvNegative,
+        'kycMode': EJsonValue kycMode,
       } =>
         SecondaryApplicantsDB(
           fromEJson(uniqueId),
@@ -1021,6 +1030,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
           fromEJson(isRepayer),
           fromEJson(age),
           fromEJson(isCpvNegative),
+          fromEJson(kycMode),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1043,6 +1053,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('isRepayer', RealmPropertyType.bool),
       SchemaProperty('age', RealmPropertyType.int),
       SchemaProperty('isCpvNegative', RealmPropertyType.bool),
+      SchemaProperty('kycMode', RealmPropertyType.string),
     ]);
   }();
 
@@ -6282,6 +6293,7 @@ class TabFieldsDB extends _TabFieldsDB
     String suffixHelperText,
     String iconTemplate,
     String bankDocumentVerifyStatus,
+    String pirimidVerifyStatus,
     bool isActive, {
     String? parentJsonKey,
     Iterable<String> fieldRules = const [],
@@ -6319,6 +6331,7 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(
         this, 'bankDocumentVerifyStatus', bankDocumentVerifyStatus);
     RealmObjectBase.set(this, 'epdfStatus', epdfStatus);
+    RealmObjectBase.set(this, 'pirimidVerifyStatus', pirimidVerifyStatus);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -6487,6 +6500,13 @@ class TabFieldsDB extends _TabFieldsDB
       RealmObjectBase.set(this, 'epdfStatus', value);
 
   @override
+  String get pirimidVerifyStatus =>
+      RealmObjectBase.get<String>(this, 'pirimidVerifyStatus') as String;
+  @override
+  set pirimidVerifyStatus(String value) =>
+      RealmObjectBase.set(this, 'pirimidVerifyStatus', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -6544,6 +6564,7 @@ class TabFieldsDB extends _TabFieldsDB
       'iconTemplate': iconTemplate.toEJson(),
       'bankDocumentVerifyStatus': bankDocumentVerifyStatus.toEJson(),
       'epdfStatus': epdfStatus.toEJson(),
+      'pirimidVerifyStatus': pirimidVerifyStatus.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -6574,6 +6595,7 @@ class TabFieldsDB extends _TabFieldsDB
         'suffixHelperText': EJsonValue suffixHelperText,
         'iconTemplate': EJsonValue iconTemplate,
         'bankDocumentVerifyStatus': EJsonValue bankDocumentVerifyStatus,
+        'pirimidVerifyStatus': EJsonValue pirimidVerifyStatus,
         'isActive': EJsonValue isActive,
       } =>
         TabFieldsDB(
@@ -6598,6 +6620,7 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(suffixHelperText),
           fromEJson(iconTemplate),
           fromEJson(bankDocumentVerifyStatus),
+          fromEJson(pirimidVerifyStatus),
           fromEJson(isActive),
           parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
@@ -6643,6 +6666,7 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('iconTemplate', RealmPropertyType.string),
       SchemaProperty('bankDocumentVerifyStatus', RealmPropertyType.string),
       SchemaProperty('epdfStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('pirimidVerifyStatus', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedTabs', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tabFields',
@@ -7292,11 +7316,14 @@ class DeferralsDB extends _DeferralsDB
     String? deviationCode,
     String? deviationDescription,
     String? deviationAuthority,
+    String? docName,
+
   }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
     RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
+    RealmObjectBase.set(this, 'docName', docName);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -7329,7 +7356,12 @@ class DeferralsDB extends _DeferralsDB
   @override
   set deviationAuthority(String? value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
-
+  @override
+  String? get docName =>
+      RealmObjectBase.get<String>(this, 'docName') as String?;
+  @override
+  set docName(String? value) =>
+      RealmObjectBase.set(this, 'docName', value);
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
@@ -7353,6 +7385,7 @@ class DeferralsDB extends _DeferralsDB
       'deviationCode': deviationCode.toEJson(),
       'deviationDescription': deviationDescription.toEJson(),
       'deviationAuthority': deviationAuthority.toEJson(),
+      'docName': docName.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -7370,6 +7403,7 @@ class DeferralsDB extends _DeferralsDB
           deviationCode: fromEJson(ejson['deviationCode']),
           deviationDescription: fromEJson(ejson['deviationDescription']),
           deviationAuthority: fromEJson(ejson['deviationAuthority']),
+          docName: fromEJson(ejson['docName']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -7386,6 +7420,7 @@ class DeferralsDB extends _DeferralsDB
           optional: true),
       SchemaProperty('deviationAuthority', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('docName', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();

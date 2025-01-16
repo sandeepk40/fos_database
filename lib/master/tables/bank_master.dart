@@ -16,4 +16,5 @@ class _BankMasterDB {
   @MapTo("epdfEnabled")
   late bool? ePdfEnabled;
   late String? perfiosInstitutionId;
+  late String? fipId;
 }

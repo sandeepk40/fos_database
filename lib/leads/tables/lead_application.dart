@@ -94,6 +94,7 @@ class _SecondaryApplicantsDB {
   late bool isRepayer;
   late int age;
   late bool isCpvNegative;
+  late String kycMode;
 }
 
 @RealmModel()
@@ -646,8 +647,8 @@ class _TabFieldsDB {
   late String suffixHelperText;
   late String iconTemplate;
   late String bankDocumentVerifyStatus;
-
   late String? epdfStatus;
+  late String pirimidVerifyStatus;
 
   @Backlink(#tabFields)
   late Iterable<_TabsDB> linkedTabs;
@@ -707,6 +708,7 @@ class _DeviationsDB {
   late String? deviationCode;
   late String? deviationDescription;
   late String? deviationAuthority;
+  late String? docName;
 
   // Maintainable field
   late bool isActive;
@@ -718,6 +720,7 @@ class _DeferralsDB {
   late String? deviationCode;
   late String? deviationDescription;
   late String? deviationAuthority;
+  late String? docName;
 
   // Maintainable field
   late bool isActive;
