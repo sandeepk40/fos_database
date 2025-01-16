@@ -14,6 +14,7 @@ abstract class UserAccountDatabaseConnector with CoreDBUtil {
       String? designationCode,
       String? branchCode,
       String? mobileNo,
+      String? operationCategory,
       String? reportingTo,
       String? userRole,
       String? verticalCode,

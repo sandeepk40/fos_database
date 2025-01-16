@@ -19,6 +19,7 @@ class UserProfileDB extends _UserProfileDB
     String? designationCode,
     String? branchCode,
     String? mobileNo,
+    String? operationCategory,
     String? reportingTo,
     String? userRole,
     String? verticalCode,
@@ -38,6 +39,7 @@ class UserProfileDB extends _UserProfileDB
     RealmObjectBase.set(this, 'designationCode', designationCode);
     RealmObjectBase.set(this, 'branchCode', branchCode);
     RealmObjectBase.set(this, 'mobileNo', mobileNo);
+    RealmObjectBase.set(this, 'operationCategory', operationCategory);
     RealmObjectBase.set(this, 'reportingTo', reportingTo);
     RealmObjectBase.set(this, 'userRole', userRole);
     RealmObjectBase.set(this, 'verticalCode', verticalCode);
@@ -89,6 +91,13 @@ class UserProfileDB extends _UserProfileDB
       RealmObjectBase.get<String>(this, 'mobileNo') as String?;
   @override
   set mobileNo(String? value) => RealmObjectBase.set(this, 'mobileNo', value);
+
+  @override
+  String? get operationCategory =>
+      RealmObjectBase.get<String>(this, 'operationCategory') as String?;
+  @override
+  set operationCategory(String? value) =>
+      RealmObjectBase.set(this, 'operationCategory', value);
 
   @override
   String? get reportingTo =>
@@ -145,6 +154,7 @@ class UserProfileDB extends _UserProfileDB
       'designationCode': designationCode.toEJson(),
       'branchCode': branchCode.toEJson(),
       'mobileNo': mobileNo.toEJson(),
+      'operationCategory': operationCategory.toEJson(),
       'reportingTo': reportingTo.toEJson(),
       'userRole': userRole.toEJson(),
       'verticalCode': verticalCode.toEJson(),
@@ -170,6 +180,7 @@ class UserProfileDB extends _UserProfileDB
           designationCode: fromEJson(ejson['designationCode']),
           branchCode: fromEJson(ejson['branchCode']),
           mobileNo: fromEJson(ejson['mobileNo']),
+          operationCategory: fromEJson(ejson['operationCategory']),
           reportingTo: fromEJson(ejson['reportingTo']),
           userRole: fromEJson(ejson['userRole']),
           verticalCode: fromEJson(ejson['verticalCode']),
@@ -196,6 +207,8 @@ class UserProfileDB extends _UserProfileDB
           optional: true),
       SchemaProperty('branchCode', RealmPropertyType.string, optional: true),
       SchemaProperty('mobileNo', RealmPropertyType.string, optional: true),
+      SchemaProperty('operationCategory', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('reportingTo', RealmPropertyType.string, optional: true),
       SchemaProperty('userRole', RealmPropertyType.string, optional: true),
       SchemaProperty('verticalCode', RealmPropertyType.string, optional: true),
