@@ -94,7 +94,7 @@ class _SecondaryApplicantsDB {
   late bool isRepayer;
   late int age;
   late bool isCpvNegative;
-  late String kycMode;
+  late bool form60Checked;
 }
 
 @RealmModel()
