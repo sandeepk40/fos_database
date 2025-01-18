@@ -7206,11 +7206,13 @@ class DeviationsDB extends _DeviationsDB
     String? deviationCode,
     String? deviationDescription,
     String? deviationAuthority,
+    String? docName,
   }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
     RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
+    RealmObjectBase.set(this, 'docName', docName);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -7245,6 +7247,12 @@ class DeviationsDB extends _DeviationsDB
       RealmObjectBase.set(this, 'deviationAuthority', value);
 
   @override
+  String? get docName =>
+      RealmObjectBase.get<String>(this, 'docName') as String?;
+  @override
+  set docName(String? value) => RealmObjectBase.set(this, 'docName', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -7267,6 +7275,7 @@ class DeviationsDB extends _DeviationsDB
       'deviationCode': deviationCode.toEJson(),
       'deviationDescription': deviationDescription.toEJson(),
       'deviationAuthority': deviationAuthority.toEJson(),
+      'docName': docName.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -7284,6 +7293,7 @@ class DeviationsDB extends _DeviationsDB
           deviationCode: fromEJson(ejson['deviationCode']),
           deviationDescription: fromEJson(ejson['deviationDescription']),
           deviationAuthority: fromEJson(ejson['deviationAuthority']),
+          docName: fromEJson(ejson['docName']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -7300,6 +7310,7 @@ class DeviationsDB extends _DeviationsDB
           optional: true),
       SchemaProperty('deviationAuthority', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('docName', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();
@@ -7317,13 +7328,14 @@ class DeferralsDB extends _DeferralsDB
     String? deviationDescription,
     String? deviationAuthority,
     String? docName,
-
+    String? deferralTillDate,
   }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
     RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
     RealmObjectBase.set(this, 'docName', docName);
+    RealmObjectBase.set(this, 'deferralTillDate', deferralTillDate);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -7356,12 +7368,20 @@ class DeferralsDB extends _DeferralsDB
   @override
   set deviationAuthority(String? value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
+
   @override
   String? get docName =>
       RealmObjectBase.get<String>(this, 'docName') as String?;
   @override
-  set docName(String? value) =>
-      RealmObjectBase.set(this, 'docName', value);
+  set docName(String? value) => RealmObjectBase.set(this, 'docName', value);
+
+  @override
+  String? get deferralTillDate =>
+      RealmObjectBase.get<String>(this, 'deferralTillDate') as String?;
+  @override
+  set deferralTillDate(String? value) =>
+      RealmObjectBase.set(this, 'deferralTillDate', value);
+
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
@@ -7386,6 +7406,7 @@ class DeferralsDB extends _DeferralsDB
       'deviationDescription': deviationDescription.toEJson(),
       'deviationAuthority': deviationAuthority.toEJson(),
       'docName': docName.toEJson(),
+      'deferralTillDate': deferralTillDate.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -7404,6 +7425,7 @@ class DeferralsDB extends _DeferralsDB
           deviationDescription: fromEJson(ejson['deviationDescription']),
           deviationAuthority: fromEJson(ejson['deviationAuthority']),
           docName: fromEJson(ejson['docName']),
+          deferralTillDate: fromEJson(ejson['deferralTillDate']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -7421,6 +7443,8 @@ class DeferralsDB extends _DeferralsDB
       SchemaProperty('deviationAuthority', RealmPropertyType.string,
           optional: true),
       SchemaProperty('docName', RealmPropertyType.string, optional: true),
+      SchemaProperty('deferralTillDate', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();

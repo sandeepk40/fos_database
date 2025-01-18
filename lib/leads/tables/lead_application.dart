@@ -721,6 +721,7 @@ class _DeferralsDB {
   late String? deviationDescription;
   late String? deviationAuthority;
   late String? docName;
+  late String? deferralTillDate;
 
   // Maintainable field
   late bool isActive;
