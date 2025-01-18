@@ -868,7 +868,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     bool isRepayer,
     int age,
     bool isCpvNegative,
-    String kycMode,
+    bool form60Checked,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -882,7 +882,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'isRepayer', isRepayer);
     RealmObjectBase.set(this, 'age', age);
     RealmObjectBase.set(this, 'isCpvNegative', isCpvNegative);
-    RealmObjectBase.set(this, 'kycMode', kycMode);
+    RealmObjectBase.set(this, 'form60Checked', form60Checked);
   }
 
   SecondaryApplicantsDB._();
@@ -963,9 +963,9 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'isCpvNegative', value);
 
   @override
-  String get kycMode => RealmObjectBase.get<String>(this, 'kycMode') as String;
+  bool get form60Checked => RealmObjectBase.get<bool>(this, 'form60Checked') as bool;
   @override
-  set kycMode(String value) => RealmObjectBase.set(this, 'kycMode', value);
+  set form60Checked(bool value) => RealmObjectBase.set(this, 'form60Checked', value);
 
   @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
@@ -994,7 +994,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       'isRepayer': isRepayer.toEJson(),
       'age': age.toEJson(),
       'isCpvNegative': isCpvNegative.toEJson(),
-      'kycMode': kycMode.toEJson(),
+      'form60Checked': form60Checked.toEJson(),
     };
   }
 
@@ -1015,7 +1015,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
         'isRepayer': EJsonValue isRepayer,
         'age': EJsonValue age,
         'isCpvNegative': EJsonValue isCpvNegative,
-        'kycMode': EJsonValue kycMode,
+        'form60Checked': EJsonValue form60Checked,
       } =>
         SecondaryApplicantsDB(
           fromEJson(uniqueId),
@@ -1030,7 +1030,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
           fromEJson(isRepayer),
           fromEJson(age),
           fromEJson(isCpvNegative),
-          fromEJson(kycMode),
+          fromEJson(form60Checked),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1053,7 +1053,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('isRepayer', RealmPropertyType.bool),
       SchemaProperty('age', RealmPropertyType.int),
       SchemaProperty('isCpvNegative', RealmPropertyType.bool),
-      SchemaProperty('kycMode', RealmPropertyType.string),
+      SchemaProperty('form60Checked', RealmPropertyType.bool),
     ]);
   }();
 
