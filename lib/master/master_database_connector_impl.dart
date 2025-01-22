@@ -447,7 +447,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   String queryBankNameInBankMaster({required String neftCode}) {
     RealmResults<BankMasterDB> bankMasterData =
-        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
+        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode.toUpperCase()]);
 
     return bankMasterData.first.bankName ?? "";
   }
@@ -455,7 +455,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   BankMasterDB queryBankInBankMaster({required String neftCode}) {
     RealmResults<BankMasterDB> bankMasterData =
-        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
+        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode.toUpperCase()]);
     return bankMasterData.first;
   }
 
@@ -508,7 +508,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<BankMasterDB> queryBankListInBankMaster({required String neftCode}) {
     List<BankMasterDB> bankMasterData =
-        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]).toList();
+        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode.toUpperCase()]).toList();
     return bankMasterData;
   }
 
