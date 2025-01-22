@@ -438,7 +438,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     RealmResults<BankMasterDB> bankMasterData =
         _realm.query<BankMasterDB>("id == \$0", [uuid]);
     if (bankMasterData.isNotEmpty) {
-      return bankMasterData.first.neftCode ?? "";
+      return bankMasterData.first.neftCode?.toUpperCase() ?? "";
     } else {
       return "";
     }
