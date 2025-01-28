@@ -16,6 +16,7 @@ class AssetMasterDB extends _AssetMasterDB
     String? vertical,
     String? assetRegistrable,
     bool? isActive,
+    String? modelCode,
   }) {
     RealmObjectBase.set(this, 'code', code);
     RealmObjectBase.set(this, 'name', name);
@@ -23,6 +24,7 @@ class AssetMasterDB extends _AssetMasterDB
     RealmObjectBase.set(this, 'vertical', vertical);
     RealmObjectBase.set(this, 'assetRegistrable', assetRegistrable);
     RealmObjectBase.set(this, 'isActive', isActive);
+    RealmObjectBase.set(this, 'modelCode', modelCode);
   }
 
   AssetMasterDB._();
@@ -61,6 +63,13 @@ class AssetMasterDB extends _AssetMasterDB
   set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
 
   @override
+  String? get modelCode =>
+      RealmObjectBase.get<String>(this, 'modelCode') as String?;
+  @override
+  set modelCode(String? value) => RealmObjectBase.set(this, 'modelCode', value);
+
+
+  @override
   Stream<RealmObjectChanges<AssetMasterDB>> get changes =>
       RealmObjectBase.getChanges<AssetMasterDB>(this);
 
@@ -80,6 +89,7 @@ class AssetMasterDB extends _AssetMasterDB
       'vertical': vertical.toEJson(),
       'assetRegistrable': assetRegistrable.toEJson(),
       'isActive': isActive.toEJson(),
+      'modelCode': modelCode.toEJson(),
     };
   }
 
@@ -97,6 +107,7 @@ class AssetMasterDB extends _AssetMasterDB
           vertical: fromEJson(ejson['vertical']),
           assetRegistrable: fromEJson(ejson['assetRegistrable']),
           isActive: fromEJson(ejson['isActive']),
+          modelCode: fromEJson(ejson['modelCode']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -115,6 +126,7 @@ class AssetMasterDB extends _AssetMasterDB
       SchemaProperty('assetRegistrable', RealmPropertyType.string,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
+      SchemaProperty('modelCode', RealmPropertyType.string, optional: true),
     ]);
   }();
 

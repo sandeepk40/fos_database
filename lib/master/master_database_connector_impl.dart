@@ -871,4 +871,44 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     _realm.query<BankMasterDB>("bankName == \$0", [bankName]);
     return bankMasterData.first;
   }
+
+  @override
+  DealerLocationMasterDB queryDealerLocationFromAssetModelCode(
+      {required String? assetName, required String? dealerLocationCode}) {
+    DealerLocationMasterDB dealer = DealerLocationMasterDB("",
+        name: "", salesmanCappingAmt: 0, dealerCappingPercentage: "0");
+    try {
+      var dealerModelCode = dealerLocationCode?.trim() ?? "";
+      if (assetName != null &&
+          assetName.isNotEmpty &&
+          assetName.trim().toUpperCase() != "NA") {
+        AssetMasterDB? asset =
+            _realm.query<AssetMasterDB>("name == \$0", [assetName]).first;
+        if (asset != null &&
+            asset.modelCode != null &&
+            asset.modelCode!.isNotEmpty &&
+            ((asset.modelCode!.toUpperCase() != "NA") &&
+                (asset.modelCode!.toUpperCase() != "NULL"))) {
+          if (dealerLocationCode != null && dealerLocationCode.isNotEmpty) {
+            if (dealerLocationCode.contains("-")) {
+              dealerModelCode = dealerLocationCode.split("-").first.trim();
+            }
+            dealerModelCode = dealerModelCode + "-${asset.modelCode!}";
+          }
+        }
+      }
+      List<DealerLocationMasterDB>? dealerLocation = _realm
+          .query<DealerLocationMasterDB>(
+          "code == \$0", [dealerModelCode]).toList();
+      if (dealerLocation == null || dealerLocation.isEmpty) {
+        dealerLocation = _realm
+            .query<DealerLocationMasterDB>(
+            "code == \$0", [dealerLocationCode?.trim() ?? ""]).toList();
+      }
+      return dealerLocation.first;
+    } catch (e) {
+      debugPrint("$e");
+    }
+    return dealer;
+  }
 }
