@@ -667,6 +667,7 @@ class _NudgeHeaderDB {
   late String path;
   late String stage = "";
   late _CpvNudgeAddressDB? cpvNudgeAddressDB;
+  late String customerType;
 }
 
 @RealmModel()
