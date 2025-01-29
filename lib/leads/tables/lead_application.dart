@@ -34,6 +34,7 @@ class _LeadApplicationDB {
   late List<String> customerNotEligibleReasons = const [];
   late String? dealerCode;
   late String? dealerLocationCode;
+  late bool achallowed = false;
 
   // Maintainable field
   late bool isActive = false;

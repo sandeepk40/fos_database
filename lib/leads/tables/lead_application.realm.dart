@@ -41,6 +41,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     Iterable<String> customerNotEligibleReasons = const [],
     String? dealerCode,
     String? dealerLocationCode,
+    bool achallowed = false,
     bool isActive = false,
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
@@ -62,6 +63,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'currentApplicationStatus': "",
         'applicationState': "",
         'isNewOfferRequired': false,
+        'achallowed': false,
         'isActive': false,
         'customerType': "",
         'isCoAppAndGuarEditable': true,
@@ -105,6 +107,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         RealmList<String>(customerNotEligibleReasons));
     RealmObjectBase.set(this, 'dealerCode', dealerCode);
     RealmObjectBase.set(this, 'dealerLocationCode', dealerLocationCode);
+    RealmObjectBase.set(this, 'achallowed', achallowed);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
@@ -312,6 +315,11 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'dealerLocationCode', value);
 
   @override
+  bool get achallowed => RealmObjectBase.get<bool>(this, 'achallowed') as bool;
+  @override
+  set achallowed(bool value) => RealmObjectBase.set(this, 'achallowed', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -381,6 +389,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
       'dealerCode': dealerCode.toEJson(),
       'dealerLocationCode': dealerLocationCode.toEJson(),
+      'achallowed': achallowed.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
@@ -432,6 +441,7 @@ class LeadApplicationDB extends _LeadApplicationDB
               defaultValue: const []),
           dealerCode: fromEJson(ejson['dealerCode']),
           dealerLocationCode: fromEJson(ejson['dealerLocationCode']),
+          achallowed: fromEJson(ejson['achallowed'], defaultValue: false),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
           isCoAppAndGuarEditable:
@@ -494,6 +504,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
       SchemaProperty('dealerLocationCode', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('achallowed', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isCoAppAndGuarEditable', RealmPropertyType.bool),
@@ -963,9 +974,11 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'isCpvNegative', value);
 
   @override
-  bool get form60Checked => RealmObjectBase.get<bool>(this, 'form60Checked') as bool;
+  bool get form60Checked =>
+      RealmObjectBase.get<bool>(this, 'form60Checked') as bool;
   @override
-  set form60Checked(bool value) => RealmObjectBase.set(this, 'form60Checked', value);
+  set form60Checked(bool value) =>
+      RealmObjectBase.set(this, 'form60Checked', value);
 
   @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
