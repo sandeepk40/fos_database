@@ -330,6 +330,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     int locationFailureRetryCount = 0,
     int locateOnMapRetryCount = 0,
     bool isAddressSameAsPrimary = false,
+    bool? isReassignEnabled,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<CustomerAddressesDB>({
@@ -377,6 +378,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
         this, 'locationFailureRetryCount', locationFailureRetryCount);
     RealmObjectBase.set(this, 'locateOnMapRetryCount', locateOnMapRetryCount);
     RealmObjectBase.set(this, 'isAddressSameAsPrimary', isAddressSameAsPrimary);
+    RealmObjectBase.set(this, 'isReassignEnabled', isReassignEnabled);
   }
 
   CustomerAddressesDB._();
@@ -510,6 +512,13 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       RealmObjectBase.set(this, 'isAddressSameAsPrimary', value);
 
   @override
+  bool? get isReassignEnabled =>
+      RealmObjectBase.get<bool>(this, 'isReassignEnabled') as bool?;
+  @override
+  set isReassignEnabled(bool? value) =>
+      RealmObjectBase.set(this, 'isReassignEnabled', value);
+
+  @override
   Stream<RealmObjectChanges<CustomerAddressesDB>> get changes =>
       RealmObjectBase.getChanges<CustomerAddressesDB>(this);
 
@@ -544,6 +553,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       'locationFailureRetryCount': locationFailureRetryCount.toEJson(),
       'locateOnMapRetryCount': locateOnMapRetryCount.toEJson(),
       'isAddressSameAsPrimary': isAddressSameAsPrimary.toEJson(),
+      'isReassignEnabled': isReassignEnabled.toEJson(),
     };
   }
 
@@ -583,6 +593,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
               fromEJson(ejson['locateOnMapRetryCount'], defaultValue: 0),
           isAddressSameAsPrimary:
               fromEJson(ejson['isAddressSameAsPrimary'], defaultValue: false),
+          isReassignEnabled: fromEJson(ejson['isReassignEnabled']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -613,6 +624,8 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       SchemaProperty('locationFailureRetryCount', RealmPropertyType.int),
       SchemaProperty('locateOnMapRetryCount', RealmPropertyType.int),
       SchemaProperty('isAddressSameAsPrimary', RealmPropertyType.bool),
+      SchemaProperty('isReassignEnabled', RealmPropertyType.bool,
+          optional: true),
     ]);
   }();
 
