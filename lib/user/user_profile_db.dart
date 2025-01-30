@@ -19,6 +19,8 @@ class _UserProfileDB {
   late String? verticalCode;
   late String? userAccessType;
   late bool? isConsentRequired = true;
+  late String? endDate;
+  late String? active;
 
   VerticalCode? get vertical {
     return verticalCode != null ? VerticalCode.fromName(verticalCode!) : null;
