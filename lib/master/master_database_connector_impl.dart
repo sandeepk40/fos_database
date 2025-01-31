@@ -871,7 +871,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     _realm.query<BankMasterDB>("bankName == \$0", [bankName]);
     return bankMasterData.first;
   }
-
   @override
   DealerLocationMasterDB queryDealerLocationFromAssetModelCode(
       {required String? assetName, required String? dealerLocationCode}) {

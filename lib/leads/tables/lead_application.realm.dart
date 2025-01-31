@@ -963,9 +963,11 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'isCpvNegative', value);
 
   @override
-  bool get form60Checked => RealmObjectBase.get<bool>(this, 'form60Checked') as bool;
+  bool get form60Checked =>
+      RealmObjectBase.get<bool>(this, 'form60Checked') as bool;
   @override
-  set form60Checked(bool value) => RealmObjectBase.set(this, 'form60Checked', value);
+  set form60Checked(bool value) =>
+      RealmObjectBase.set(this, 'form60Checked', value);
 
   @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
