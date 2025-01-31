@@ -68,7 +68,6 @@ class AssetMasterDB extends _AssetMasterDB
   @override
   set modelCode(String? value) => RealmObjectBase.set(this, 'modelCode', value);
 
-
   @override
   Stream<RealmObjectChanges<AssetMasterDB>> get changes =>
       RealmObjectBase.getChanges<AssetMasterDB>(this);

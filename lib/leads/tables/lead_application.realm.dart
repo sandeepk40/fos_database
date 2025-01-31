@@ -963,9 +963,11 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'isCpvNegative', value);
 
   @override
-  bool get form60Checked => RealmObjectBase.get<bool>(this, 'form60Checked') as bool;
+  bool get form60Checked =>
+      RealmObjectBase.get<bool>(this, 'form60Checked') as bool;
   @override
-  set form60Checked(bool value) => RealmObjectBase.set(this, 'form60Checked', value);
+  set form60Checked(bool value) =>
+      RealmObjectBase.set(this, 'form60Checked', value);
 
   @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
@@ -6688,7 +6690,8 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     String label,
     String jsonKey,
     String date,
-    String path, {
+    String path,
+    String customerType, {
     String stage = "",
     CpvNudgeAddressDB? cpvNudgeAddressDB,
   }) {
@@ -6704,6 +6707,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'path', path);
     RealmObjectBase.set(this, 'stage', stage);
     RealmObjectBase.set(this, 'cpvNudgeAddressDB', cpvNudgeAddressDB);
+    RealmObjectBase.set(this, 'customerType', customerType);
   }
 
   NudgeHeaderDB._();
@@ -6748,6 +6752,13 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       RealmObjectBase.set(this, 'cpvNudgeAddressDB', value);
 
   @override
+  String get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String;
+  @override
+  set customerType(String value) =>
+      RealmObjectBase.set(this, 'customerType', value);
+
+  @override
   Stream<RealmObjectChanges<NudgeHeaderDB>> get changes =>
       RealmObjectBase.getChanges<NudgeHeaderDB>(this);
 
@@ -6768,6 +6779,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       'path': path.toEJson(),
       'stage': stage.toEJson(),
       'cpvNudgeAddressDB': cpvNudgeAddressDB.toEJson(),
+      'customerType': customerType.toEJson(),
     };
   }
 
@@ -6781,6 +6793,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
         'jsonKey': EJsonValue jsonKey,
         'date': EJsonValue date,
         'path': EJsonValue path,
+        'customerType': EJsonValue customerType,
       } =>
         NudgeHeaderDB(
           fromEJson(uniqueId),
@@ -6788,6 +6801,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
           fromEJson(jsonKey),
           fromEJson(date),
           fromEJson(path),
+          fromEJson(customerType),
           stage: fromEJson(ejson['stage'], defaultValue: ""),
           cpvNudgeAddressDB: fromEJson(ejson['cpvNudgeAddressDB']),
         ),
@@ -6808,6 +6822,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('stage', RealmPropertyType.string),
       SchemaProperty('cpvNudgeAddressDB', RealmPropertyType.object,
           optional: true, linkTarget: 'CpvNudgeAddressDB'),
+      SchemaProperty('customerType', RealmPropertyType.string),
     ]);
   }();
 
