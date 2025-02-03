@@ -51,6 +51,7 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
       String? mobileNo,
       String? reportingTo,
       String? userRole,
+      String? operationCategory,
       String? verticalCode,
       bool? isConsentRequired,
       String? userAccessType,
@@ -60,6 +61,7 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
       await _realm.writeAsync(() {
         userInfo.designationCode = designationCode;
         userInfo.branchCode = branchCode;
+        userInfo.operationCategory = operationCategory;
         userInfo.mobileNo = mobileNo;
         userInfo.reportingTo = reportingTo;
         userInfo.userRole = userRole;

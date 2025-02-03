@@ -6697,17 +6697,22 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   static var _defaultsSet = false;
 
   NudgeHeaderDB(
-    String uniqueId,
-    String label,
-    String jsonKey,
-    String date,
-    String path,
-    String customerType, {
+    String uniqueId, {
+    String label = "",
+    String jsonKey = "",
+    String date = "",
+    String path = "",
     String stage = "",
     CpvNudgeAddressDB? cpvNudgeAddressDB,
+    String? customerType,
+    String? customerId,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<NudgeHeaderDB>({
+        'label': "",
+        'jsonKey': "",
+        'date': "",
+        'path': "",
         'stage': "",
       });
     }
@@ -6719,6 +6724,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'stage', stage);
     RealmObjectBase.set(this, 'cpvNudgeAddressDB', cpvNudgeAddressDB);
     RealmObjectBase.set(this, 'customerType', customerType);
+    RealmObjectBase.set(this, 'customerId', customerId);
   }
 
   NudgeHeaderDB._();
@@ -6763,11 +6769,18 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       RealmObjectBase.set(this, 'cpvNudgeAddressDB', value);
 
   @override
-  String get customerType =>
-      RealmObjectBase.get<String>(this, 'customerType') as String;
+  String? get customerType =>
+      RealmObjectBase.get<String>(this, 'customerType') as String?;
   @override
-  set customerType(String value) =>
+  set customerType(String? value) =>
       RealmObjectBase.set(this, 'customerType', value);
+
+  @override
+  String? get customerId =>
+      RealmObjectBase.get<String>(this, 'customerId') as String?;
+  @override
+  set customerId(String? value) =>
+      RealmObjectBase.set(this, 'customerId', value);
 
   @override
   Stream<RealmObjectChanges<NudgeHeaderDB>> get changes =>
@@ -6791,6 +6804,7 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       'stage': stage.toEJson(),
       'cpvNudgeAddressDB': cpvNudgeAddressDB.toEJson(),
       'customerType': customerType.toEJson(),
+      'customerId': customerId.toEJson(),
     };
   }
 
@@ -6800,21 +6814,17 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     return switch (ejson) {
       {
         'uniqueId': EJsonValue uniqueId,
-        'label': EJsonValue label,
-        'jsonKey': EJsonValue jsonKey,
-        'date': EJsonValue date,
-        'path': EJsonValue path,
-        'customerType': EJsonValue customerType,
       } =>
         NudgeHeaderDB(
           fromEJson(uniqueId),
-          fromEJson(label),
-          fromEJson(jsonKey),
-          fromEJson(date),
-          fromEJson(path),
-          fromEJson(customerType),
+          label: fromEJson(ejson['label'], defaultValue: ""),
+          jsonKey: fromEJson(ejson['jsonKey'], defaultValue: ""),
+          date: fromEJson(ejson['date'], defaultValue: ""),
+          path: fromEJson(ejson['path'], defaultValue: ""),
           stage: fromEJson(ejson['stage'], defaultValue: ""),
           cpvNudgeAddressDB: fromEJson(ejson['cpvNudgeAddressDB']),
+          customerType: fromEJson(ejson['customerType']),
+          customerId: fromEJson(ejson['customerId']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6833,7 +6843,8 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('stage', RealmPropertyType.string),
       SchemaProperty('cpvNudgeAddressDB', RealmPropertyType.object,
           optional: true, linkTarget: 'CpvNudgeAddressDB'),
-      SchemaProperty('customerType', RealmPropertyType.string),
+      SchemaProperty('customerType', RealmPropertyType.string, optional: true),
+      SchemaProperty('customerId', RealmPropertyType.string, optional: true),
     ]);
   }();
 
