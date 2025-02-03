@@ -16,6 +16,8 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   Future<bool> clearAllocatedAccountsOldThan(DateTime date);
 
+  Future<bool> isAllocationAvailable({required String hpaNumber});
+
   Future<bool> addAddressAllocatedAccount(
       {required String hpaNumber,
       required List<ContactAddressListDB> contactAddressListDB});
@@ -120,6 +122,20 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         _realm.addAll(accounts, update: true);
       });
       return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> isAllocationAvailable({required String hpaNumber}) async {
+    try {
+      AllocatedAccountDB? allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (allocatedAccountDB != null) {
+        return true;
+      }
+      return false;
     } catch (err) {
       return false;
     }
