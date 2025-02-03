@@ -185,4 +185,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
 
   BankMasterDB queryBankDetailsInBankMasterForBankName({required String bankName});
+
+  DealerLocationMasterDB queryDealerLocationFromAssetModelCode(
+      {required String? assetName,required String? dealerLocationCode});
 }
