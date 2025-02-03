@@ -34,6 +34,7 @@ class _LeadApplicationDB {
   late List<String> customerNotEligibleReasons = const [];
   late String? dealerCode;
   late String? dealerLocationCode;
+  late bool achallowed = false;
 
   // Maintainable field
   late bool isActive = false;
@@ -661,13 +662,14 @@ class _TabFieldsDB {
 class _NudgeHeaderDB {
   @PrimaryKey()
   late String uniqueId;
-  late String label;
-  late String jsonKey;
-  late String date;
-  late String path;
+  late String label = "";
+  late String jsonKey = "";
+  late String date = "";
+  late String path = "";
   late String stage = "";
   late _CpvNudgeAddressDB? cpvNudgeAddressDB;
-  late String customerType;
+  late String? customerType;
+  late String? customerId;
 }
 
 @RealmModel()

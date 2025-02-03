@@ -13,6 +13,7 @@ class _UserProfileDB {
   late String? designationCode;
   late String? branchCode;
   late String? mobileNo;
+  late String? operationCategory;
   late String? reportingTo;
   late String? userRole;
   late String? verticalCode;
