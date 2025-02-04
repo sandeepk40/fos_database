@@ -12,9 +12,6 @@ class BankMasterModel {
   @JsonKey(name: "neftCode")
   String? neftCode;
 
-  @JsonKey(name: "bankGroup")
-  String? bankGroup;
-
   @JsonKey(name: "bankName")
   String? bankName;
 
@@ -27,7 +24,6 @@ class BankMasterModel {
   BankMasterModel(
       {required this.id,
       required this.neftCode,
-      required this.bankGroup,
       required this.bankName,
       required this.bankBranch,
       required this.bankBranchCode});
@@ -39,7 +35,6 @@ class BankMasterModel {
 
   BankMasterDB get dbObject => BankMasterDB(id,
       neftCode: neftCode,
-      bankGroup: bankGroup,
       bankName: bankName,
       bankBranch: bankBranch,
       bankBranchCode: bankBranchCode);
