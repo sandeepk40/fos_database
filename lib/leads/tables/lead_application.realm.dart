@@ -7244,12 +7244,15 @@ class DeviationsDB extends _DeviationsDB
     String? deviationDescription,
     String? deviationAuthority,
     String? docName,
+    String? deviationCreditAuthority,
   }) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
     RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
     RealmObjectBase.set(this, 'docName', docName);
+    RealmObjectBase.set(
+        this, 'deviationCreditAuthority', deviationCreditAuthority);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -7290,6 +7293,13 @@ class DeviationsDB extends _DeviationsDB
   set docName(String? value) => RealmObjectBase.set(this, 'docName', value);
 
   @override
+  String? get deviationCreditAuthority =>
+      RealmObjectBase.get<String>(this, 'deviationCreditAuthority') as String?;
+  @override
+  set deviationCreditAuthority(String? value) =>
+      RealmObjectBase.set(this, 'deviationCreditAuthority', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -7313,6 +7323,7 @@ class DeviationsDB extends _DeviationsDB
       'deviationDescription': deviationDescription.toEJson(),
       'deviationAuthority': deviationAuthority.toEJson(),
       'docName': docName.toEJson(),
+      'deviationCreditAuthority': deviationCreditAuthority.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -7331,6 +7342,8 @@ class DeviationsDB extends _DeviationsDB
           deviationDescription: fromEJson(ejson['deviationDescription']),
           deviationAuthority: fromEJson(ejson['deviationAuthority']),
           docName: fromEJson(ejson['docName']),
+          deviationCreditAuthority:
+              fromEJson(ejson['deviationCreditAuthority']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -7348,6 +7361,8 @@ class DeviationsDB extends _DeviationsDB
       SchemaProperty('deviationAuthority', RealmPropertyType.string,
           optional: true),
       SchemaProperty('docName', RealmPropertyType.string, optional: true),
+      SchemaProperty('deviationCreditAuthority', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();

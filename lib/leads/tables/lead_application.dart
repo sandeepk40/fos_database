@@ -712,6 +712,7 @@ class _DeviationsDB {
   late String? deviationDescription;
   late String? deviationAuthority;
   late String? docName;
+  late String? deviationCreditAuthority;
 
   // Maintainable field
   late bool isActive;
