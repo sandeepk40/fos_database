@@ -831,7 +831,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       String vertical, String contractType, String source) {
     final processSelectionMatrixData = _realm
         .query<ProcessSelectionMatrixMasterDB>(
-            "vertical == \$0 AND contractType == \$1 AND source == \$2",
+            "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2",
             [vertical, contractType, source]).toList();
     return processSelectionMatrixData;
   }
