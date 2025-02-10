@@ -252,7 +252,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           PaymentDenominationDB.schema,
           PaymentTransactionDetailDB.schema,
           RecordPtpDB.schema,
-          CollectPaymentDB.schema
+          RecordPtpFileDB.schema,
+          RecordPtpTransactionDetailDB.schema,
+          CollectPaymentDB.schema,
+          CollectPaymentTransactionDB.schema,
+          CollectPaymentDenominationDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -540,7 +544,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
 
   @override
   List<InsuranceComboOptionMasterDB>? queryComboOptions() {
-    final comboOptionsList = _realm.all<InsuranceComboOptionMasterDB>().toList();
+    final comboOptionsList =
+        _realm.all<InsuranceComboOptionMasterDB>().toList();
     return comboOptionsList;
   }
 
