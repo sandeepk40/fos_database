@@ -582,7 +582,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           "name CONTAINS[c] \$0 && dealerCode == \$1",
           [searchString, dealerCode]).toList();
       final codeSearch = _realm.query<SalesmanMasterDB>(
-          "code CONTAINS[c] \$0 && dealerCode == \$1",
+          "code == \$0 && dealerCode == \$1",
           [salesmanCode, dealerCode]).toList();
 
       final salesmanSearchList = [
@@ -600,7 +600,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           [searchString, dealerCode]).toList();
     } else if (salesmanCode.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
-          "code CONTAINS[c] \$0", [salesmanCode]).toList();
+          "code == \$0", [salesmanCode]).toList();
     } else if (searchString.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
           "name CONTAINS[c] \$0", [searchString]).toList();
