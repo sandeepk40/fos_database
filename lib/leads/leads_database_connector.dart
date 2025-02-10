@@ -3,6 +3,8 @@ import "package:database/master/tables/document_reference_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 import "../collection/data_sync/tables/allocated_account_db.dart";
+import "../collection/data_sync/tables/collect_payment_db.dart";
+import "../collection/data_sync/tables/record_ptp_db.dart";
 import "../collection/remote_config/tables/remote_config_data.dart";
 import "../collection/user_location/tables/user_location_data.dart";
 import "../master/tables/asset_master.dart";
@@ -320,6 +322,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           PaymentHistoryDB.schema,
           PaymentDenominationDB.schema,
           PaymentTransactionDetailDB.schema,
+          RecordPtpDB.schema,
+          CollectPaymentDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
