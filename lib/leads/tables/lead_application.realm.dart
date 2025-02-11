@@ -40,6 +40,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     Iterable<String> caseOnHoldReasons = const [],
     Iterable<String> customerNotEligibleReasons = const [],
     String? dealerCode,
+    String? brokerCode,
     String? dealerLocationCode,
     bool achallowed = false,
     bool isActive = false,
@@ -106,6 +107,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
         RealmList<String>(customerNotEligibleReasons));
     RealmObjectBase.set(this, 'dealerCode', dealerCode);
+    RealmObjectBase.set(this, 'brokerCode', brokerCode);
     RealmObjectBase.set(this, 'dealerLocationCode', dealerLocationCode);
     RealmObjectBase.set(this, 'achallowed', achallowed);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -308,6 +310,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'dealerCode', value);
 
   @override
+  String? get brokerCode =>
+      RealmObjectBase.get<String>(this, 'brokerCode') as String?;
+  @override
+  set brokerCode(String? value) =>
+      RealmObjectBase.set(this, 'brokerCode', value);
+
+  @override
   String? get dealerLocationCode =>
       RealmObjectBase.get<String>(this, 'dealerLocationCode') as String?;
   @override
@@ -388,6 +397,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
       'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
       'dealerCode': dealerCode.toEJson(),
+      'brokerCode': brokerCode.toEJson(),
       'dealerLocationCode': dealerLocationCode.toEJson(),
       'achallowed': achallowed.toEJson(),
       'isActive': isActive.toEJson(),
@@ -440,6 +450,7 @@ class LeadApplicationDB extends _LeadApplicationDB
               ejson['customerNotEligibleReasons'],
               defaultValue: const []),
           dealerCode: fromEJson(ejson['dealerCode']),
+          brokerCode: fromEJson(ejson['brokerCode']),
           dealerLocationCode: fromEJson(ejson['dealerLocationCode']),
           achallowed: fromEJson(ejson['achallowed'], defaultValue: false),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
@@ -502,6 +513,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
       SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('brokerCode', RealmPropertyType.string, optional: true),
       SchemaProperty('dealerLocationCode', RealmPropertyType.string,
           optional: true),
       SchemaProperty('achallowed', RealmPropertyType.bool),

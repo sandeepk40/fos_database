@@ -33,6 +33,7 @@ class _LeadApplicationDB {
   late List<String> caseOnHoldReasons = const [];
   late List<String> customerNotEligibleReasons = const [];
   late String? dealerCode;
+  late String? brokerCode;
   late String? dealerLocationCode;
   late bool achallowed = false;
 
