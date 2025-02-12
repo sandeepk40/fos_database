@@ -6319,6 +6319,7 @@ class TabFieldsDB extends _TabFieldsDB
     String iconTemplate,
     String bankDocumentVerifyStatus,
     String pirimidVerifyStatus,
+      String consentReceivedTime,
     bool isActive, {
     String? parentJsonKey,
     Iterable<String> fieldRules = const [],
@@ -6357,6 +6358,7 @@ class TabFieldsDB extends _TabFieldsDB
         this, 'bankDocumentVerifyStatus', bankDocumentVerifyStatus);
     RealmObjectBase.set(this, 'epdfStatus', epdfStatus);
     RealmObjectBase.set(this, 'pirimidVerifyStatus', pirimidVerifyStatus);
+    RealmObjectBase.set(this, 'consentReceivedTime', consentReceivedTime);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -6532,6 +6534,13 @@ class TabFieldsDB extends _TabFieldsDB
       RealmObjectBase.set(this, 'pirimidVerifyStatus', value);
 
   @override
+  String get consentReceivedTime =>
+      RealmObjectBase.get<String>(this, 'consentReceivedTime') as String;
+  @override
+  set consentReceivedTime(String value) =>
+      RealmObjectBase.set(this, 'consentReceivedTime', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -6590,6 +6599,7 @@ class TabFieldsDB extends _TabFieldsDB
       'bankDocumentVerifyStatus': bankDocumentVerifyStatus.toEJson(),
       'epdfStatus': epdfStatus.toEJson(),
       'pirimidVerifyStatus': pirimidVerifyStatus.toEJson(),
+      'consentReceivedTime': consentReceivedTime.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -6621,7 +6631,8 @@ class TabFieldsDB extends _TabFieldsDB
         'iconTemplate': EJsonValue iconTemplate,
         'bankDocumentVerifyStatus': EJsonValue bankDocumentVerifyStatus,
         'pirimidVerifyStatus': EJsonValue pirimidVerifyStatus,
-        'isActive': EJsonValue isActive,
+      'consentReceivedTime': EJsonValue consentReceivedTime,
+      'isActive': EJsonValue isActive,
       } =>
         TabFieldsDB(
           fromEJson(uniqueId),
@@ -6646,6 +6657,7 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(iconTemplate),
           fromEJson(bankDocumentVerifyStatus),
           fromEJson(pirimidVerifyStatus),
+          fromEJson(consentReceivedTime),
           fromEJson(isActive),
           parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
@@ -6692,6 +6704,7 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('bankDocumentVerifyStatus', RealmPropertyType.string),
       SchemaProperty('epdfStatus', RealmPropertyType.string, optional: true),
       SchemaProperty('pirimidVerifyStatus', RealmPropertyType.string),
+      SchemaProperty('consentReceivedTime', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedTabs', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tabFields',

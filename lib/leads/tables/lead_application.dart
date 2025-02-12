@@ -651,6 +651,7 @@ class _TabFieldsDB {
   late String bankDocumentVerifyStatus;
   late String? epdfStatus;
   late String pirimidVerifyStatus;
+  late String consentReceivedTime;
 
   @Backlink(#tabFields)
   late Iterable<_TabsDB> linkedTabs;
