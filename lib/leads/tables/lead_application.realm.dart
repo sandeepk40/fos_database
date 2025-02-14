@@ -37,7 +37,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
     bool isEditApplicationEnable = true,
-    bool achallowed = false,
+    bool achandForm60Allowed = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadApplicationDB>({
@@ -58,7 +58,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'customerType': "",
         'isCoAppAndGuarEditable': true,
         'isEditApplicationEnable': true,
-        'achallowed': false,
+        'achandForm60Allowed': false,
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -92,7 +92,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
     RealmObjectBase.set(
         this, 'isEditApplicationEnable', isEditApplicationEnable);
-    RealmObjectBase.set(this, 'achallowed', achallowed);
+    RealmObjectBase.set(this, 'achandForm60Allowed', achandForm60Allowed);
   }
 
   LeadApplicationDB._();
@@ -263,9 +263,9 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'isEditApplicationEnable', value);
 
   @override
-  bool get achallowed => RealmObjectBase.get<bool>(this, 'achallowed') as bool;
+  bool get achandForm60Allowed => RealmObjectBase.get<bool>(this, 'achandForm60Allowed') as bool;
   @override
-  set achallowed(bool value) => RealmObjectBase.set(this, 'achallowed', value);
+  set achandForm60Allowed(bool value) => RealmObjectBase.set(this, 'achandForm60Allowed', value);
 
   @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
@@ -307,7 +307,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
       'isEditApplicationEnable': isEditApplicationEnable.toEJson(),
-      'achallowed': achallowed.toEJson(),
+      'achandForm60Allowed': achandForm60Allowed.toEJson(),
     };
   }
 
@@ -348,7 +348,7 @@ class LeadApplicationDB extends _LeadApplicationDB
               fromEJson(ejson['isCoAppAndGuarEditable'], defaultValue: true),
           isEditApplicationEnable:
               fromEJson(ejson['isEditApplicationEnable'], defaultValue: true),
-          achallowed: fromEJson(ejson['achallowed'], defaultValue: true),
+          achandForm60Allowed: fromEJson(ejson['achandForm60Allowed'], defaultValue: true),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -395,7 +395,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isCoAppAndGuarEditable', RealmPropertyType.bool),
       SchemaProperty('isEditApplicationEnable', RealmPropertyType.bool),
-      SchemaProperty('achallowed', RealmPropertyType.bool),
+      SchemaProperty('achandForm60Allowed', RealmPropertyType.bool),
     ]);
   }();
 
