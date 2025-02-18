@@ -22,8 +22,10 @@ class ProductMatrixMaster {
   final String? hypothecationStatus;
   @JsonKey(name: "decision")
   final String? decision;
+  @JsonKey(name: "decisionDDE")
+  final String? decisionDDE;
 
-  ProductMatrixMaster ({
+  ProductMatrixMaster({
     this.id,
     this.vertical,
     this.contractType,
@@ -32,6 +34,7 @@ class ProductMatrixMaster {
     this.liveLoanOf,
     this.hypothecationStatus,
     this.decision,
+    this.decisionDDE,
   });
 
   factory ProductMatrixMaster.fromJson(Map<String, dynamic> json) {
@@ -42,7 +45,22 @@ class ProductMatrixMaster {
     return _$ProductMatrixMasterToJson(this);
   }
 
-  ProductMatrixTypeMasterDB get dbObject => ProductMatrixTypeMasterDB(id, vertical: vertical, contractType: contractType, processType: processType, assetOwnership: assetOwnership, liveLoanOf: liveLoanOf, hypothecationStatus: hypothecationStatus, decision: decision );
+  ProductMatrixTypeMasterDB get dbObject => ProductMatrixTypeMasterDB(
+        id,
+        vertical: vertical,
+        contractType: contractType,
+        processType: processType,
+        assetOwnership: assetOwnership,
+        liveLoanOf: liveLoanOf,
+        hypothecationStatus: hypothecationStatus,
+        decision: decision,
+        decisionDDE: decisionDDE,
+      );
 }
 
+enum ProductMatrixMasterDBDecision {
+  proceed(name: "Proceed");
 
+  const ProductMatrixMasterDBDecision({required this.name});
+  final String name;
+}

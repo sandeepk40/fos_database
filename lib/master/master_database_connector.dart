@@ -182,6 +182,16 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
       String assetOwnership,
       String liveLoanOf,
       String hypothecationStatus);
+  
+  String? fetchProductMatrixDecisionForDDE({
+    String? vertical,
+    String? contractType,
+    String? processType,
+    String? assetOwnership,
+    String? liveLoanOf,
+    String? hypothecationStatus,
+  });
+  
   AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
 
   BankMasterDB queryBankDetailsInBankMasterForBankName({required String bankName});

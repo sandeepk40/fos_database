@@ -13,4 +13,5 @@ class _ProductMatrixTypeMasterDB {
   String? liveLoanOf;
   String? hypothecationStatus;
   String? decision;
+  String? decisionDDE;
 }

@@ -18,6 +18,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
     String? liveLoanOf,
     String? hypothecationStatus,
     String? decision,
+    String? decisionDDE,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'vertical', vertical);
@@ -27,6 +28,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
     RealmObjectBase.set(this, 'liveLoanOf', liveLoanOf);
     RealmObjectBase.set(this, 'hypothecationStatus', hypothecationStatus);
     RealmObjectBase.set(this, 'decision', decision);
+    RealmObjectBase.set(this, 'decisionDDE', decisionDDE);
   }
 
   ProductMatrixTypeMasterDB._();
@@ -84,6 +86,13 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
   set decision(String? value) => RealmObjectBase.set(this, 'decision', value);
 
   @override
+  String? get decisionDDE =>
+      RealmObjectBase.get<String>(this, 'decisionDDE') as String?;
+  @override
+  set decisionDDE(String? value) =>
+      RealmObjectBase.set(this, 'decisionDDE', value);
+
+  @override
   Stream<RealmObjectChanges<ProductMatrixTypeMasterDB>> get changes =>
       RealmObjectBase.getChanges<ProductMatrixTypeMasterDB>(this);
 
@@ -106,6 +115,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
       'liveLoanOf': liveLoanOf.toEJson(),
       'hypothecationStatus': hypothecationStatus.toEJson(),
       'decision': decision.toEJson(),
+      'decisionDDE': decisionDDE.toEJson(),
     };
   }
 
@@ -126,6 +136,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
           liveLoanOf: fromEJson(ejson['liveLoanOf']),
           hypothecationStatus: fromEJson(ejson['hypothecationStatus']),
           decision: fromEJson(ejson['decision']),
+          decisionDDE: fromEJson(ejson['decisionDDE']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -147,6 +158,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
       SchemaProperty('hypothecationStatus', RealmPropertyType.string,
           optional: true),
       SchemaProperty('decision', RealmPropertyType.string, optional: true),
+      SchemaProperty('decisionDDE', RealmPropertyType.string, optional: true),
     ]);
   }();
 

@@ -859,6 +859,29 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     return productMatrixMasterData.first.decision ?? "";
   }
 
+  @override
+  String? fetchProductMatrixDecisionForDDE({
+    String? vertical,
+    String? contractType,
+    String? processType,
+    String? assetOwnership,
+    String? liveLoanOf,
+    String? hypothecationStatus,
+  }) {
+    final productMatrixMasterData = _realm.query<ProductMatrixTypeMasterDB>(
+        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5",
+        [
+          vertical,
+          contractType,
+          processType,
+          assetOwnership,
+          liveLoanOf,
+          hypothecationStatus,
+        ]);
+    return productMatrixMasterData.firstOrNull?.decisionDDE;
+  }
+
+  @override
   AssetMasterDB queryAssetRegistrableInAssetMaster(
       {required String assetName}) {
     RealmResults<AssetMasterDB> assetMasterDB =
@@ -866,6 +889,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
     return assetMasterDB.first;
   }
+  @override
   BankMasterDB queryBankDetailsInBankMasterForBankName({required String bankName}){
     RealmResults<BankMasterDB> bankMasterData =
     _realm.query<BankMasterDB>("bankName == \$0", [bankName]);

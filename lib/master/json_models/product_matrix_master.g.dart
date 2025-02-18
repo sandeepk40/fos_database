@@ -16,6 +16,7 @@ ProductMatrixMaster _$ProductMatrixMasterFromJson(Map<String, dynamic> json) =>
       liveLoanOf: json['liveLoanOf'] as String?,
       hypothecationStatus: json['hypothecationStatus'] as String?,
       decision: json['decision'] as String?,
+      decisionDDE: json['decisionDDE'] as String?,
     );
 
 Map<String, dynamic> _$ProductMatrixMasterToJson(
@@ -29,4 +30,5 @@ Map<String, dynamic> _$ProductMatrixMasterToJson(
       'liveLoanOf': instance.liveLoanOf,
       'hypothecationStatus': instance.hypothecationStatus,
       'decision': instance.decision,
+      'decisionDDE': instance.decisionDDE,
     };
