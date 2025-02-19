@@ -215,6 +215,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       {required String? cpvStatus,
       required String addressType,
       required String customerId});
+
+  void updateStageInLeadDB({required PrimaryStagesDB details});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -1099,5 +1101,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         }
       });
     }
+  }
+
+  @override
+  void updateStageInLeadDB({required PrimaryStagesDB details}) {
+    _realm.write<PrimaryStagesDB>(() {
+      return _realm.add(details, update: true);
+    });
   }
 }
