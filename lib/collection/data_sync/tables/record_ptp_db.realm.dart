@@ -54,6 +54,8 @@ class RecordPtpDB extends $RecordPtpDB
     Iterable<RecordPtpFileDB> consentLetterImages = const [],
     bool? allowLinkedLoanDisposition,
     bool? isSupervisor,
+    bool? isContactUnverified,
+    String? primaryContactNo,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
@@ -122,6 +124,8 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(
         this, 'allowLinkedLoanDisposition', allowLinkedLoanDisposition);
     RealmObjectBase.set(this, 'isSupervisor', isSupervisor);
+    RealmObjectBase.set(this, 'isContactUnverified', isContactUnverified);
+    RealmObjectBase.set(this, 'primaryContactNo', primaryContactNo);
   }
 
   RecordPtpDB._();
@@ -434,6 +438,20 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'isSupervisor', value);
 
   @override
+  bool? get isContactUnverified =>
+      RealmObjectBase.get<bool>(this, 'isContactUnverified') as bool?;
+  @override
+  set isContactUnverified(bool? value) =>
+      RealmObjectBase.set(this, 'isContactUnverified', value);
+
+  @override
+  String? get primaryContactNo =>
+      RealmObjectBase.get<String>(this, 'primaryContactNo') as String?;
+  @override
+  set primaryContactNo(String? value) =>
+      RealmObjectBase.set(this, 'primaryContactNo', value);
+
+  @override
   Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
       RealmObjectBase.getChanges<RecordPtpDB>(this);
 
@@ -491,6 +509,8 @@ class RecordPtpDB extends $RecordPtpDB
       'consentLetterImages': consentLetterImages.toEJson(),
       'allowLinkedLoanDisposition': allowLinkedLoanDisposition.toEJson(),
       'isSupervisor': isSupervisor.toEJson(),
+      'isContactUnverified': isContactUnverified.toEJson(),
+      'primaryContactNo': primaryContactNo.toEJson(),
     };
   }
 
@@ -549,6 +569,8 @@ class RecordPtpDB extends $RecordPtpDB
           allowLinkedLoanDisposition:
               fromEJson(ejson['allowLinkedLoanDisposition']),
           isSupervisor: fromEJson(ejson['isSupervisor']),
+          isContactUnverified: fromEJson(ejson['isContactUnverified']),
+          primaryContactNo: fromEJson(ejson['primaryContactNo']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -633,6 +655,10 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('allowLinkedLoanDisposition', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('isSupervisor', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isContactUnverified', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('primaryContactNo', RealmPropertyType.string,
+          optional: true),
     ]);
   }();
 

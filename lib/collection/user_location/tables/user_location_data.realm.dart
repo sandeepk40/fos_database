@@ -16,6 +16,8 @@ class UserLocationData extends _UserLocationData
     double? latitude,
     double? longitude,
     bool? isSynced,
+    String? appVersion,
+    String? buildNumber,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'locationEvent', locationEvent);
@@ -23,6 +25,8 @@ class UserLocationData extends _UserLocationData
     RealmObjectBase.set(this, 'latitude', latitude);
     RealmObjectBase.set(this, 'longitude', longitude);
     RealmObjectBase.set(this, 'isSynced', isSynced);
+    RealmObjectBase.set(this, 'appVersion', appVersion);
+    RealmObjectBase.set(this, 'buildNumber', buildNumber);
   }
 
   UserLocationData._();
@@ -63,6 +67,20 @@ class UserLocationData extends _UserLocationData
   set isSynced(bool? value) => RealmObjectBase.set(this, 'isSynced', value);
 
   @override
+  String? get appVersion =>
+      RealmObjectBase.get<String>(this, 'appVersion') as String?;
+  @override
+  set appVersion(String? value) =>
+      RealmObjectBase.set(this, 'appVersion', value);
+
+  @override
+  String? get buildNumber =>
+      RealmObjectBase.get<String>(this, 'buildNumber') as String?;
+  @override
+  set buildNumber(String? value) =>
+      RealmObjectBase.set(this, 'buildNumber', value);
+
+  @override
   Stream<RealmObjectChanges<UserLocationData>> get changes =>
       RealmObjectBase.getChanges<UserLocationData>(this);
 
@@ -83,6 +101,8 @@ class UserLocationData extends _UserLocationData
       'latitude': latitude.toEJson(),
       'longitude': longitude.toEJson(),
       'isSynced': isSynced.toEJson(),
+      'appVersion': appVersion.toEJson(),
+      'buildNumber': buildNumber.toEJson(),
     };
   }
 
@@ -100,6 +120,8 @@ class UserLocationData extends _UserLocationData
           latitude: fromEJson(ejson['latitude']),
           longitude: fromEJson(ejson['longitude']),
           isSynced: fromEJson(ejson['isSynced']),
+          appVersion: fromEJson(ejson['appVersion']),
+          buildNumber: fromEJson(ejson['buildNumber']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -117,6 +139,8 @@ class UserLocationData extends _UserLocationData
       SchemaProperty('latitude', RealmPropertyType.double, optional: true),
       SchemaProperty('longitude', RealmPropertyType.double, optional: true),
       SchemaProperty('isSynced', RealmPropertyType.bool, optional: true),
+      SchemaProperty('appVersion', RealmPropertyType.string, optional: true),
+      SchemaProperty('buildNumber', RealmPropertyType.string, optional: true),
     ]);
   }();
 

@@ -37,6 +37,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     String? depositorName,
     String? depositorMobileNumber,
     String? customerState,
+    String? primaryContactNo,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'recordPtpDB', recordPtpDB);
@@ -69,6 +70,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     RealmObjectBase.set(this, 'depositorName', depositorName);
     RealmObjectBase.set(this, 'depositorMobileNumber', depositorMobileNumber);
     RealmObjectBase.set(this, 'customerState', customerState);
+    RealmObjectBase.set(this, 'primaryContactNo', primaryContactNo);
   }
 
   CollectPaymentDB._();
@@ -256,6 +258,13 @@ class CollectPaymentDB extends _CollectPaymentDB
       RealmObjectBase.set(this, 'customerState', value);
 
   @override
+  String? get primaryContactNo =>
+      RealmObjectBase.get<String>(this, 'primaryContactNo') as String?;
+  @override
+  set primaryContactNo(String? value) =>
+      RealmObjectBase.set(this, 'primaryContactNo', value);
+
+  @override
   Stream<RealmObjectChanges<CollectPaymentDB>> get changes =>
       RealmObjectBase.getChanges<CollectPaymentDB>(this);
 
@@ -297,6 +306,7 @@ class CollectPaymentDB extends _CollectPaymentDB
       'depositorName': depositorName.toEJson(),
       'depositorMobileNumber': depositorMobileNumber.toEJson(),
       'customerState': customerState.toEJson(),
+      'primaryContactNo': primaryContactNo.toEJson(),
     };
   }
 
@@ -335,6 +345,7 @@ class CollectPaymentDB extends _CollectPaymentDB
           depositorName: fromEJson(ejson['depositorName']),
           depositorMobileNumber: fromEJson(ejson['depositorMobileNumber']),
           customerState: fromEJson(ejson['customerState']),
+          primaryContactNo: fromEJson(ejson['primaryContactNo']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -386,6 +397,8 @@ class CollectPaymentDB extends _CollectPaymentDB
       SchemaProperty('depositorMobileNumber', RealmPropertyType.string,
           optional: true),
       SchemaProperty('customerState', RealmPropertyType.string, optional: true),
+      SchemaProperty('primaryContactNo', RealmPropertyType.string,
+          optional: true),
     ]);
   }();
 
@@ -400,12 +413,14 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
     String transactionTypeDesc,
     int transactionTypeCode,
     double transactionAmount, {
+    double? dueAmount,
     String? insuranceType,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'transactionTypeDesc', transactionTypeDesc);
     RealmObjectBase.set(this, 'transactionTypeCode', transactionTypeCode);
     RealmObjectBase.set(this, 'transactionAmount', transactionAmount);
+    RealmObjectBase.set(this, 'dueAmount', dueAmount);
     RealmObjectBase.set(this, 'insuranceType', insuranceType);
   }
 
@@ -438,6 +453,12 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
       RealmObjectBase.set(this, 'transactionAmount', value);
 
   @override
+  double? get dueAmount =>
+      RealmObjectBase.get<double>(this, 'dueAmount') as double?;
+  @override
+  set dueAmount(double? value) => RealmObjectBase.set(this, 'dueAmount', value);
+
+  @override
   String? get insuranceType =>
       RealmObjectBase.get<String>(this, 'insuranceType') as String?;
   @override
@@ -464,6 +485,7 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
       'transactionTypeDesc': transactionTypeDesc.toEJson(),
       'transactionTypeCode': transactionTypeCode.toEJson(),
       'transactionAmount': transactionAmount.toEJson(),
+      'dueAmount': dueAmount.toEJson(),
       'insuranceType': insuranceType.toEJson(),
     };
   }
@@ -484,6 +506,7 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
           fromEJson(transactionTypeDesc),
           fromEJson(transactionTypeCode),
           fromEJson(transactionAmount),
+          dueAmount: fromEJson(ejson['dueAmount']),
           insuranceType: fromEJson(ejson['insuranceType']),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -499,6 +522,7 @@ class CollectPaymentTransactionDB extends _CollectPaymentTransactionDB
       SchemaProperty('transactionTypeDesc', RealmPropertyType.string),
       SchemaProperty('transactionTypeCode', RealmPropertyType.int),
       SchemaProperty('transactionAmount', RealmPropertyType.double),
+      SchemaProperty('dueAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('insuranceType', RealmPropertyType.string, optional: true),
     ]);
   }();

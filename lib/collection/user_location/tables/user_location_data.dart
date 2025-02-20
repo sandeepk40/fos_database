@@ -16,4 +16,6 @@ class _UserLocationData {
   late double? latitude;
   late double? longitude;
   late bool? isSynced;
+  late String? appVersion;
+  late String? buildNumber;
 }

@@ -19,4 +19,8 @@ class _RemoteConfigData {
   late int? cashDueDayMaxLimit;
   late int? chequeDdDueDayMaxLimit;
   late bool? isAppInaccessible;
+  late int? sourceOfFundAmountCash;
+  late int? sourceOfFundAmountCheque;
+  late int? sourceOfFundAmountDD;
+  late int? sourceOfFundAmountDynamicQR;
 }

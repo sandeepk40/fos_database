@@ -24,6 +24,10 @@ class RemoteConfigData extends _RemoteConfigData
     int? cashDueDayMaxLimit,
     int? chequeDdDueDayMaxLimit,
     bool? isAppInaccessible,
+    int? sourceOfFundAmountCash,
+    int? sourceOfFundAmountCheque,
+    int? sourceOfFundAmountDD,
+    int? sourceOfFundAmountDynamicQR,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'forceUpdateTitle', forceUpdateTitle);
@@ -39,6 +43,12 @@ class RemoteConfigData extends _RemoteConfigData
     RealmObjectBase.set(this, 'cashDueDayMaxLimit', cashDueDayMaxLimit);
     RealmObjectBase.set(this, 'chequeDdDueDayMaxLimit', chequeDdDueDayMaxLimit);
     RealmObjectBase.set(this, 'isAppInaccessible', isAppInaccessible);
+    RealmObjectBase.set(this, 'sourceOfFundAmountCash', sourceOfFundAmountCash);
+    RealmObjectBase.set(
+        this, 'sourceOfFundAmountCheque', sourceOfFundAmountCheque);
+    RealmObjectBase.set(this, 'sourceOfFundAmountDD', sourceOfFundAmountDD);
+    RealmObjectBase.set(
+        this, 'sourceOfFundAmountDynamicQR', sourceOfFundAmountDynamicQR);
   }
 
   RemoteConfigData._();
@@ -140,6 +150,34 @@ class RemoteConfigData extends _RemoteConfigData
       RealmObjectBase.set(this, 'isAppInaccessible', value);
 
   @override
+  int? get sourceOfFundAmountCash =>
+      RealmObjectBase.get<int>(this, 'sourceOfFundAmountCash') as int?;
+  @override
+  set sourceOfFundAmountCash(int? value) =>
+      RealmObjectBase.set(this, 'sourceOfFundAmountCash', value);
+
+  @override
+  int? get sourceOfFundAmountCheque =>
+      RealmObjectBase.get<int>(this, 'sourceOfFundAmountCheque') as int?;
+  @override
+  set sourceOfFundAmountCheque(int? value) =>
+      RealmObjectBase.set(this, 'sourceOfFundAmountCheque', value);
+
+  @override
+  int? get sourceOfFundAmountDD =>
+      RealmObjectBase.get<int>(this, 'sourceOfFundAmountDD') as int?;
+  @override
+  set sourceOfFundAmountDD(int? value) =>
+      RealmObjectBase.set(this, 'sourceOfFundAmountDD', value);
+
+  @override
+  int? get sourceOfFundAmountDynamicQR =>
+      RealmObjectBase.get<int>(this, 'sourceOfFundAmountDynamicQR') as int?;
+  @override
+  set sourceOfFundAmountDynamicQR(int? value) =>
+      RealmObjectBase.set(this, 'sourceOfFundAmountDynamicQR', value);
+
+  @override
   Stream<RealmObjectChanges<RemoteConfigData>> get changes =>
       RealmObjectBase.getChanges<RemoteConfigData>(this);
 
@@ -168,6 +206,10 @@ class RemoteConfigData extends _RemoteConfigData
       'cashDueDayMaxLimit': cashDueDayMaxLimit.toEJson(),
       'chequeDdDueDayMaxLimit': chequeDdDueDayMaxLimit.toEJson(),
       'isAppInaccessible': isAppInaccessible.toEJson(),
+      'sourceOfFundAmountCash': sourceOfFundAmountCash.toEJson(),
+      'sourceOfFundAmountCheque': sourceOfFundAmountCheque.toEJson(),
+      'sourceOfFundAmountDD': sourceOfFundAmountDD.toEJson(),
+      'sourceOfFundAmountDynamicQR': sourceOfFundAmountDynamicQR.toEJson(),
     };
   }
 
@@ -193,6 +235,12 @@ class RemoteConfigData extends _RemoteConfigData
           cashDueDayMaxLimit: fromEJson(ejson['cashDueDayMaxLimit']),
           chequeDdDueDayMaxLimit: fromEJson(ejson['chequeDdDueDayMaxLimit']),
           isAppInaccessible: fromEJson(ejson['isAppInaccessible']),
+          sourceOfFundAmountCash: fromEJson(ejson['sourceOfFundAmountCash']),
+          sourceOfFundAmountCheque:
+              fromEJson(ejson['sourceOfFundAmountCheque']),
+          sourceOfFundAmountDD: fromEJson(ejson['sourceOfFundAmountDD']),
+          sourceOfFundAmountDynamicQR:
+              fromEJson(ejson['sourceOfFundAmountDynamicQR']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -224,6 +272,14 @@ class RemoteConfigData extends _RemoteConfigData
       SchemaProperty('chequeDdDueDayMaxLimit', RealmPropertyType.int,
           optional: true),
       SchemaProperty('isAppInaccessible', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('sourceOfFundAmountCash', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('sourceOfFundAmountCheque', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('sourceOfFundAmountDD', RealmPropertyType.int,
+          optional: true),
+      SchemaProperty('sourceOfFundAmountDynamicQR', RealmPropertyType.int,
           optional: true),
     ]);
   }();
