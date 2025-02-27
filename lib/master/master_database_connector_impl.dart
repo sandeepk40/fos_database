@@ -234,10 +234,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       {required List<String> assetCodeList}) {
     final List<String> assetNamesList = [];
     for (String code in assetCodeList) {
-      AssetMasterDB asset =
-          _realm.query<AssetMasterDB>("code == \$0", [code]).first;
-      if (asset.name != null) {
-        assetNamesList.add(asset.name!);
+      final asset =
+          _realm.query<AssetMasterDB>("code == \$0", [code]);
+      if(asset.isNotEmpty){
+        if (asset.first.name != null) {
+          assetNamesList.add(asset.first.name!);
+        }
       }
     }
     return assetNamesList;
