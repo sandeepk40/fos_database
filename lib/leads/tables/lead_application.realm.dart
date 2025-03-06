@@ -42,7 +42,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String? dealerCode,
     String? brokerCode,
     String? dealerLocationCode,
-    bool achallowed = false,
+    bool achandForm60Allowed = false,
     bool isActive = false,
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
@@ -64,7 +64,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'currentApplicationStatus': "",
         'applicationState': "",
         'isNewOfferRequired': false,
-        'achallowed': false,
+        'achandForm60Allowed': false,
         'isActive': false,
         'customerType': "",
         'isCoAppAndGuarEditable': true,
@@ -109,7 +109,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'dealerCode', dealerCode);
     RealmObjectBase.set(this, 'brokerCode', brokerCode);
     RealmObjectBase.set(this, 'dealerLocationCode', dealerLocationCode);
-    RealmObjectBase.set(this, 'achallowed', achallowed);
+    RealmObjectBase.set(this, 'achandForm60Allowed', achandForm60Allowed);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
@@ -324,9 +324,11 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'dealerLocationCode', value);
 
   @override
-  bool get achallowed => RealmObjectBase.get<bool>(this, 'achallowed') as bool;
+  bool get achandForm60Allowed =>
+      RealmObjectBase.get<bool>(this, 'achandForm60Allowed') as bool;
   @override
-  set achallowed(bool value) => RealmObjectBase.set(this, 'achallowed', value);
+  set achandForm60Allowed(bool value) =>
+      RealmObjectBase.set(this, 'achandForm60Allowed', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -399,7 +401,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       'dealerCode': dealerCode.toEJson(),
       'brokerCode': brokerCode.toEJson(),
       'dealerLocationCode': dealerLocationCode.toEJson(),
-      'achallowed': achallowed.toEJson(),
+      'achandForm60Allowed': achandForm60Allowed.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
@@ -452,7 +454,8 @@ class LeadApplicationDB extends _LeadApplicationDB
           dealerCode: fromEJson(ejson['dealerCode']),
           brokerCode: fromEJson(ejson['brokerCode']),
           dealerLocationCode: fromEJson(ejson['dealerLocationCode']),
-          achallowed: fromEJson(ejson['achallowed'], defaultValue: false),
+          achandForm60Allowed:
+              fromEJson(ejson['achandForm60Allowed'], defaultValue: false),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
           isCoAppAndGuarEditable:
@@ -516,7 +519,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('brokerCode', RealmPropertyType.string, optional: true),
       SchemaProperty('dealerLocationCode', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('achallowed', RealmPropertyType.bool),
+      SchemaProperty('achandForm60Allowed', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isCoAppAndGuarEditable', RealmPropertyType.bool),
@@ -6319,7 +6322,7 @@ class TabFieldsDB extends _TabFieldsDB
     String iconTemplate,
     String bankDocumentVerifyStatus,
     String pirimidVerifyStatus,
-      String consentReceivedTime,
+    String consentReceivedTime,
     bool isActive, {
     String? parentJsonKey,
     Iterable<String> fieldRules = const [],
@@ -6631,8 +6634,8 @@ class TabFieldsDB extends _TabFieldsDB
         'iconTemplate': EJsonValue iconTemplate,
         'bankDocumentVerifyStatus': EJsonValue bankDocumentVerifyStatus,
         'pirimidVerifyStatus': EJsonValue pirimidVerifyStatus,
-      'consentReceivedTime': EJsonValue consentReceivedTime,
-      'isActive': EJsonValue isActive,
+        'consentReceivedTime': EJsonValue consentReceivedTime,
+        'isActive': EJsonValue isActive,
       } =>
         TabFieldsDB(
           fromEJson(uniqueId),

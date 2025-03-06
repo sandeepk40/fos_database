@@ -35,7 +35,7 @@ class _LeadApplicationDB {
   late String? dealerCode;
   late String? brokerCode;
   late String? dealerLocationCode;
-  late bool achallowed = false;
+  bool achandForm60Allowed = false;
 
   // Maintainable field
   late bool isActive = false;
