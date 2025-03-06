@@ -111,7 +111,6 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     String category,
     String subCategory,
     bool isNew,
-    bool autoDeferral,
     bool displayOnDocUploadScreen,
     String docId,
     bool canDeleteDocument,
@@ -139,7 +138,6 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     RealmObjectBase.set(this, 'category', category);
     RealmObjectBase.set(this, 'subCategory', subCategory);
     RealmObjectBase.set(this, 'isNew', isNew);
-    RealmObjectBase.set(this, 'autoDeferral', autoDeferral);
     RealmObjectBase.set(
         this, 'displayOnDocUploadScreen', displayOnDocUploadScreen);
     RealmObjectBase.set(this, 'docId', docId);
@@ -224,13 +222,6 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
   bool get isNew => RealmObjectBase.get<bool>(this, 'isNew') as bool;
   @override
   set isNew(bool value) => RealmObjectBase.set(this, 'isNew', value);
-
-  @override
-  bool get autoDeferral =>
-      RealmObjectBase.get<bool>(this, 'autoDeferral') as bool;
-  @override
-  set autoDeferral(bool value) =>
-      RealmObjectBase.set(this, 'autoDeferral', value);
 
   @override
   bool get displayOnDocUploadScreen =>
@@ -357,7 +348,6 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       'category': category.toEJson(),
       'subCategory': subCategory.toEJson(),
       'isNew': isNew.toEJson(),
-      'autoDeferral': autoDeferral.toEJson(),
       'displayOnDocUploadScreen': displayOnDocUploadScreen.toEJson(),
       'docId': docId.toEJson(),
       'canDeleteDocument': canDeleteDocument.toEJson(),
@@ -393,7 +383,6 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
         'category': EJsonValue category,
         'subCategory': EJsonValue subCategory,
         'isNew': EJsonValue isNew,
-        'autoDeferral': EJsonValue autoDeferral,
         'displayOnDocUploadScreen': EJsonValue displayOnDocUploadScreen,
         'docId': EJsonValue docId,
         'canDeleteDocument': EJsonValue canDeleteDocument,
@@ -422,7 +411,6 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
           fromEJson(category),
           fromEJson(subCategory),
           fromEJson(isNew),
-          fromEJson(autoDeferral),
           fromEJson(displayOnDocUploadScreen),
           fromEJson(docId),
           fromEJson(canDeleteDocument),
@@ -459,7 +447,6 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       SchemaProperty('category', RealmPropertyType.string),
       SchemaProperty('subCategory', RealmPropertyType.string),
       SchemaProperty('isNew', RealmPropertyType.bool),
-      SchemaProperty('autoDeferral', RealmPropertyType.bool),
       SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool),
       SchemaProperty('docId', RealmPropertyType.string),
       SchemaProperty('canDeleteDocument', RealmPropertyType.bool),

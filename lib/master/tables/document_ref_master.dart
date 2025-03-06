@@ -8,8 +8,6 @@ class _DocumentsRefMaster {
   String? referenceId;
   String? category;
   String? subCategory;
-  bool? eligibleForDeferral;
-  bool? autoDeferral;
   String? dmsFolderCategory;
   bool? displayOnDocUploadScreen;
   String? applicationStage;

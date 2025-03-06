@@ -13,8 +13,6 @@ class DocumentsRefMaster extends _DocumentsRefMaster
     String? referenceId, {
     String? category,
     String? subCategory,
-    bool? eligibleForDeferral,
-    bool? autoDeferral,
     String? dmsFolderCategory,
     bool? displayOnDocUploadScreen,
     String? applicationStage,
@@ -30,8 +28,6 @@ class DocumentsRefMaster extends _DocumentsRefMaster
     RealmObjectBase.set(this, 'referenceId', referenceId);
     RealmObjectBase.set(this, 'category', category);
     RealmObjectBase.set(this, 'subCategory', subCategory);
-    RealmObjectBase.set(this, 'eligibleForDeferral', eligibleForDeferral);
-    RealmObjectBase.set(this, 'autoDeferral', autoDeferral);
     RealmObjectBase.set(this, 'dmsFolderCategory', dmsFolderCategory);
     RealmObjectBase.set(
         this, 'displayOnDocUploadScreen', displayOnDocUploadScreen);
@@ -67,20 +63,6 @@ class DocumentsRefMaster extends _DocumentsRefMaster
   @override
   set subCategory(String? value) =>
       RealmObjectBase.set(this, 'subCategory', value);
-
-  @override
-  bool? get eligibleForDeferral =>
-      RealmObjectBase.get<bool>(this, 'eligibleForDeferral') as bool?;
-  @override
-  set eligibleForDeferral(bool? value) =>
-      RealmObjectBase.set(this, 'eligibleForDeferral', value);
-
-  @override
-  bool? get autoDeferral =>
-      RealmObjectBase.get<bool>(this, 'autoDeferral') as bool?;
-  @override
-  set autoDeferral(bool? value) =>
-      RealmObjectBase.set(this, 'autoDeferral', value);
 
   @override
   String? get dmsFolderCategory =>
@@ -171,8 +153,6 @@ class DocumentsRefMaster extends _DocumentsRefMaster
       'referenceId': referenceId.toEJson(),
       'category': category.toEJson(),
       'subCategory': subCategory.toEJson(),
-      'eligibleForDeferral': eligibleForDeferral.toEJson(),
-      'autoDeferral': autoDeferral.toEJson(),
       'dmsFolderCategory': dmsFolderCategory.toEJson(),
       'displayOnDocUploadScreen': displayOnDocUploadScreen.toEJson(),
       'applicationStage': applicationStage.toEJson(),
@@ -198,8 +178,6 @@ class DocumentsRefMaster extends _DocumentsRefMaster
           fromEJson(ejson['referenceId']),
           category: fromEJson(ejson['category']),
           subCategory: fromEJson(ejson['subCategory']),
-          eligibleForDeferral: fromEJson(ejson['eligibleForDeferral']),
-          autoDeferral: fromEJson(ejson['autoDeferral']),
           dmsFolderCategory: fromEJson(ejson['dmsFolderCategory']),
           displayOnDocUploadScreen:
               fromEJson(ejson['displayOnDocUploadScreen']),
@@ -226,9 +204,6 @@ class DocumentsRefMaster extends _DocumentsRefMaster
           optional: true, primaryKey: true),
       SchemaProperty('category', RealmPropertyType.string, optional: true),
       SchemaProperty('subCategory', RealmPropertyType.string, optional: true),
-      SchemaProperty('eligibleForDeferral', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('autoDeferral', RealmPropertyType.bool, optional: true),
       SchemaProperty('dmsFolderCategory', RealmPropertyType.string,
           optional: true),
       SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool,

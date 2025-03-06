@@ -23,7 +23,6 @@ class _UploadDocumentsDataModelDB {
   late String category;
   late String subCategory;
   late bool isNew;
-  late bool autoDeferral;
   late bool displayOnDocUploadScreen;
   late String docId;
   late bool canDeleteDocument;
