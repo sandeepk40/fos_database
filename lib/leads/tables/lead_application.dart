@@ -27,6 +27,8 @@ class _LeadApplicationDB {
   late List<_NudgeHeaderDB> nudgeHeader;
   late bool isNewOfferRequired = false;
   bool achandForm60Allowed = false;
+  String? currentApplicationState;
+  String? currentApplicationAction;
 
   // Maintainable field
   late bool isActive = false;

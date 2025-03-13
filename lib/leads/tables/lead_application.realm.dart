@@ -33,11 +33,13 @@ class LeadApplicationDB extends _LeadApplicationDB
     Iterable<SecondaryApplicantsDB> guarantors = const [],
     Iterable<NudgeHeaderDB> nudgeHeader = const [],
     bool isNewOfferRequired = false,
+    bool achandForm60Allowed = false,
+    String? currentApplicationState,
+    String? currentApplicationAction,
     bool isActive = false,
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
     bool isEditApplicationEnable = true,
-    bool achandForm60Allowed = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadApplicationDB>({
@@ -54,11 +56,11 @@ class LeadApplicationDB extends _LeadApplicationDB
         'applicantId': "",
         'currentApplicationStatus': "",
         'isNewOfferRequired': false,
+        'achandForm60Allowed': false,
         'isActive': false,
         'customerType': "",
         'isCoAppAndGuarEditable': true,
         'isEditApplicationEnable': true,
-        'achandForm60Allowed': false,
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -87,12 +89,16 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set<RealmList<NudgeHeaderDB>>(
         this, 'nudgeHeader', RealmList<NudgeHeaderDB>(nudgeHeader));
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
+    RealmObjectBase.set(this, 'achandForm60Allowed', achandForm60Allowed);
+    RealmObjectBase.set(
+        this, 'currentApplicationState', currentApplicationState);
+    RealmObjectBase.set(
+        this, 'currentApplicationAction', currentApplicationAction);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
     RealmObjectBase.set(
         this, 'isEditApplicationEnable', isEditApplicationEnable);
-    RealmObjectBase.set(this, 'achandForm60Allowed', achandForm60Allowed);
   }
 
   LeadApplicationDB._();
@@ -237,6 +243,27 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'isNewOfferRequired', value);
 
   @override
+  bool get achandForm60Allowed =>
+      RealmObjectBase.get<bool>(this, 'achandForm60Allowed') as bool;
+  @override
+  set achandForm60Allowed(bool value) =>
+      RealmObjectBase.set(this, 'achandForm60Allowed', value);
+
+  @override
+  String? get currentApplicationState =>
+      RealmObjectBase.get<String>(this, 'currentApplicationState') as String?;
+  @override
+  set currentApplicationState(String? value) =>
+      RealmObjectBase.set(this, 'currentApplicationState', value);
+
+  @override
+  String? get currentApplicationAction =>
+      RealmObjectBase.get<String>(this, 'currentApplicationAction') as String?;
+  @override
+  set currentApplicationAction(String? value) =>
+      RealmObjectBase.set(this, 'currentApplicationAction', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -261,11 +288,6 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   set isEditApplicationEnable(bool value) =>
       RealmObjectBase.set(this, 'isEditApplicationEnable', value);
-
-  @override
-  bool get achandForm60Allowed => RealmObjectBase.get<bool>(this, 'achandForm60Allowed') as bool;
-  @override
-  set achandForm60Allowed(bool value) => RealmObjectBase.set(this, 'achandForm60Allowed', value);
 
   @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
@@ -303,11 +325,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       'guarantors': guarantors.toEJson(),
       'nudgeHeader': nudgeHeader.toEJson(),
       'isNewOfferRequired': isNewOfferRequired.toEJson(),
+      'achandForm60Allowed': achandForm60Allowed.toEJson(),
+      'currentApplicationState': currentApplicationState.toEJson(),
+      'currentApplicationAction': currentApplicationAction.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
       'isEditApplicationEnable': isEditApplicationEnable.toEJson(),
-      'achandForm60Allowed': achandForm60Allowed.toEJson(),
     };
   }
 
@@ -342,13 +366,17 @@ class LeadApplicationDB extends _LeadApplicationDB
           nudgeHeader: fromEJson(ejson['nudgeHeader']),
           isNewOfferRequired:
               fromEJson(ejson['isNewOfferRequired'], defaultValue: false),
+          achandForm60Allowed:
+              fromEJson(ejson['achandForm60Allowed'], defaultValue: false),
+          currentApplicationState: fromEJson(ejson['currentApplicationState']),
+          currentApplicationAction:
+              fromEJson(ejson['currentApplicationAction']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
           isCoAppAndGuarEditable:
               fromEJson(ejson['isCoAppAndGuarEditable'], defaultValue: true),
           isEditApplicationEnable:
               fromEJson(ejson['isEditApplicationEnable'], defaultValue: true),
-          achandForm60Allowed: fromEJson(ejson['achandForm60Allowed'], defaultValue: true),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -391,11 +419,15 @@ class LeadApplicationDB extends _LeadApplicationDB
           linkTarget: 'NudgeHeaderDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
+      SchemaProperty('achandForm60Allowed', RealmPropertyType.bool),
+      SchemaProperty('currentApplicationState', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('currentApplicationAction', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isCoAppAndGuarEditable', RealmPropertyType.bool),
       SchemaProperty('isEditApplicationEnable', RealmPropertyType.bool),
-      SchemaProperty('achandForm60Allowed', RealmPropertyType.bool),
     ]);
   }();
 
