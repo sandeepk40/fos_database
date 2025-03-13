@@ -26,7 +26,6 @@ class LeadApplicationDB extends _LeadApplicationDB
     String applicationId = "",
     String applicantId = "",
     String? currentApplicationStatus = "",
-    String? applicationState = "",
     String? caseHistoryPath,
     LeadHeaderCardDB? header,
     Iterable<PrimaryStagesDB> stages = const [],
@@ -34,21 +33,13 @@ class LeadApplicationDB extends _LeadApplicationDB
     Iterable<SecondaryApplicantsDB> guarantors = const [],
     Iterable<NudgeHeaderDB> nudgeHeader = const [],
     bool isNewOfferRequired = false,
-    bool? hardValuation,
-    bool? enableCaseOnHold,
-    bool? enableCustomerNotEligible,
-    Iterable<String> caseOnHoldReasons = const [],
-    Iterable<String> customerNotEligibleReasons = const [],
-    String? dealerCode,
-    String? brokerCode,
-    String? assetCode,
-    String? dealerLocationCode,
     bool achandForm60Allowed = false,
+    String? currentApplicationState,
+    String? currentApplicationAction,
     bool isActive = false,
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
     bool isEditApplicationEnable = true,
-    bool achandForm60Allowed = false,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<LeadApplicationDB>({
@@ -64,14 +55,12 @@ class LeadApplicationDB extends _LeadApplicationDB
         'applicationId': "",
         'applicantId': "",
         'currentApplicationStatus': "",
-        'applicationState': "",
         'isNewOfferRequired': false,
         'achandForm60Allowed': false,
         'isActive': false,
         'customerType': "",
         'isCoAppAndGuarEditable': true,
         'isEditApplicationEnable': true,
-        'achandForm60Allowed': false,
       });
     }
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
@@ -89,7 +78,6 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set(
         this, 'currentApplicationStatus', currentApplicationStatus);
-    RealmObjectBase.set(this, 'applicationState', applicationState);
     RealmObjectBase.set(this, 'caseHistoryPath', caseHistoryPath);
     RealmObjectBase.set(this, 'header', header);
     RealmObjectBase.set<RealmList<PrimaryStagesDB>>(
@@ -101,25 +89,16 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set<RealmList<NudgeHeaderDB>>(
         this, 'nudgeHeader', RealmList<NudgeHeaderDB>(nudgeHeader));
     RealmObjectBase.set(this, 'isNewOfferRequired', isNewOfferRequired);
-    RealmObjectBase.set(this, 'hardValuation', hardValuation);
-    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
-    RealmObjectBase.set(
-        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
-    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
-        RealmList<String>(customerNotEligibleReasons));
-    RealmObjectBase.set(this, 'dealerCode', dealerCode);
-    RealmObjectBase.set(this, 'brokerCode', brokerCode);
-    RealmObjectBase.set(this, 'assetCode', assetCode);
-    RealmObjectBase.set(this, 'dealerLocationCode', dealerLocationCode);
     RealmObjectBase.set(this, 'achandForm60Allowed', achandForm60Allowed);
+    RealmObjectBase.set(
+        this, 'currentApplicationState', currentApplicationState);
+    RealmObjectBase.set(
+        this, 'currentApplicationAction', currentApplicationAction);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
     RealmObjectBase.set(
         this, 'isEditApplicationEnable', isEditApplicationEnable);
-    RealmObjectBase.set(this, 'achandForm60Allowed', achandForm60Allowed);
   }
 
   LeadApplicationDB._();
@@ -210,13 +189,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'currentApplicationStatus', value);
 
   @override
-  String? get applicationState =>
-      RealmObjectBase.get<String>(this, 'applicationState') as String?;
-  @override
-  set applicationState(String? value) =>
-      RealmObjectBase.set(this, 'applicationState', value);
-
-  @override
   String? get caseHistoryPath =>
       RealmObjectBase.get<String>(this, 'caseHistoryPath') as String?;
   @override
@@ -271,75 +243,25 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'isNewOfferRequired', value);
 
   @override
-  bool? get hardValuation =>
-      RealmObjectBase.get<bool>(this, 'hardValuation') as bool?;
-  @override
-  set hardValuation(bool? value) =>
-      RealmObjectBase.set(this, 'hardValuation', value);
-
-  @override
-  bool? get enableCaseOnHold =>
-      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
-  @override
-  set enableCaseOnHold(bool? value) =>
-      RealmObjectBase.set(this, 'enableCaseOnHold', value);
-
-  @override
-  bool? get enableCustomerNotEligible =>
-      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
-  @override
-  set enableCustomerNotEligible(bool? value) =>
-      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
-
-  @override
-  RealmList<String> get caseOnHoldReasons =>
-      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
-          as RealmList<String>;
-  @override
-  set caseOnHoldReasons(covariant RealmList<String> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  RealmList<String> get customerNotEligibleReasons =>
-      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
-          as RealmList<String>;
-  @override
-  set customerNotEligibleReasons(covariant RealmList<String> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  String? get dealerCode =>
-      RealmObjectBase.get<String>(this, 'dealerCode') as String?;
-  @override
-  set dealerCode(String? value) =>
-      RealmObjectBase.set(this, 'dealerCode', value);
-
-  @override
-  String? get brokerCode =>
-      RealmObjectBase.get<String>(this, 'brokerCode') as String?;
-  @override
-  set brokerCode(String? value) =>
-      RealmObjectBase.set(this, 'brokerCode', value);
-
-  @override
-  String? get assetCode =>
-      RealmObjectBase.get<String>(this, 'assetCode') as String?;
-  @override
-  set assetCode(String? value) => RealmObjectBase.set(this, 'assetCode', value);
-
-  @override
-  String? get dealerLocationCode =>
-      RealmObjectBase.get<String>(this, 'dealerLocationCode') as String?;
-  @override
-  set dealerLocationCode(String? value) =>
-      RealmObjectBase.set(this, 'dealerLocationCode', value);
-
-  @override
   bool get achandForm60Allowed =>
       RealmObjectBase.get<bool>(this, 'achandForm60Allowed') as bool;
   @override
   set achandForm60Allowed(bool value) =>
       RealmObjectBase.set(this, 'achandForm60Allowed', value);
+
+  @override
+  String? get currentApplicationState =>
+      RealmObjectBase.get<String>(this, 'currentApplicationState') as String?;
+  @override
+  set currentApplicationState(String? value) =>
+      RealmObjectBase.set(this, 'currentApplicationState', value);
+
+  @override
+  String? get currentApplicationAction =>
+      RealmObjectBase.get<String>(this, 'currentApplicationAction') as String?;
+  @override
+  set currentApplicationAction(String? value) =>
+      RealmObjectBase.set(this, 'currentApplicationAction', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -366,11 +288,6 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   set isEditApplicationEnable(bool value) =>
       RealmObjectBase.set(this, 'isEditApplicationEnable', value);
-
-  @override
-  bool get achandForm60Allowed => RealmObjectBase.get<bool>(this, 'achandForm60Allowed') as bool;
-  @override
-  set achandForm60Allowed(bool value) => RealmObjectBase.set(this, 'achandForm60Allowed', value);
 
   @override
   Stream<RealmObjectChanges<LeadApplicationDB>> get changes =>
@@ -401,7 +318,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       'applicationId': applicationId.toEJson(),
       'applicantId': applicantId.toEJson(),
       'currentApplicationStatus': currentApplicationStatus.toEJson(),
-      'applicationState': applicationState.toEJson(),
       'caseHistoryPath': caseHistoryPath.toEJson(),
       'header': header.toEJson(),
       'stages': stages.toEJson(),
@@ -409,21 +325,13 @@ class LeadApplicationDB extends _LeadApplicationDB
       'guarantors': guarantors.toEJson(),
       'nudgeHeader': nudgeHeader.toEJson(),
       'isNewOfferRequired': isNewOfferRequired.toEJson(),
-      'hardValuation': hardValuation.toEJson(),
-      'enableCaseOnHold': enableCaseOnHold.toEJson(),
-      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
-      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
-      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
-      'dealerCode': dealerCode.toEJson(),
-      'brokerCode': brokerCode.toEJson(),
-      'assetCode': assetCode.toEJson(),
-      'dealerLocationCode': dealerLocationCode.toEJson(),
       'achandForm60Allowed': achandForm60Allowed.toEJson(),
+      'currentApplicationState': currentApplicationState.toEJson(),
+      'currentApplicationAction': currentApplicationAction.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
       'isEditApplicationEnable': isEditApplicationEnable.toEJson(),
-      'achandForm60Allowed': achandForm60Allowed.toEJson(),
     };
   }
 
@@ -450,8 +358,6 @@ class LeadApplicationDB extends _LeadApplicationDB
           applicantId: fromEJson(ejson['applicantId'], defaultValue: ""),
           currentApplicationStatus:
               fromEJson(ejson['currentApplicationStatus'], defaultValue: ""),
-          applicationState:
-              fromEJson(ejson['applicationState'], defaultValue: ""),
           caseHistoryPath: fromEJson(ejson['caseHistoryPath']),
           header: fromEJson(ejson['header']),
           stages: fromEJson(ejson['stages']),
@@ -460,28 +366,17 @@ class LeadApplicationDB extends _LeadApplicationDB
           nudgeHeader: fromEJson(ejson['nudgeHeader']),
           isNewOfferRequired:
               fromEJson(ejson['isNewOfferRequired'], defaultValue: false),
-          hardValuation: fromEJson(ejson['hardValuation']),
-          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
-          enableCustomerNotEligible:
-              fromEJson(ejson['enableCustomerNotEligible']),
-          caseOnHoldReasons:
-              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
-          customerNotEligibleReasons: fromEJson(
-              ejson['customerNotEligibleReasons'],
-              defaultValue: const []),
-          dealerCode: fromEJson(ejson['dealerCode']),
-          brokerCode: fromEJson(ejson['brokerCode']),
-          assetCode: fromEJson(ejson['assetCode']),
-          dealerLocationCode: fromEJson(ejson['dealerLocationCode']),
           achandForm60Allowed:
               fromEJson(ejson['achandForm60Allowed'], defaultValue: false),
+          currentApplicationState: fromEJson(ejson['currentApplicationState']),
+          currentApplicationAction:
+              fromEJson(ejson['currentApplicationAction']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
           isCoAppAndGuarEditable:
               fromEJson(ejson['isCoAppAndGuarEditable'], defaultValue: true),
           isEditApplicationEnable:
               fromEJson(ejson['isEditApplicationEnable'], defaultValue: true),
-          achandForm60Allowed: fromEJson(ejson['achandForm60Allowed'], defaultValue: true),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -507,8 +402,6 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('currentApplicationStatus', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('applicationState', RealmPropertyType.string,
-          optional: true),
       SchemaProperty('caseHistoryPath', RealmPropertyType.string,
           optional: true),
       SchemaProperty('header', RealmPropertyType.object,
@@ -526,26 +419,15 @@ class LeadApplicationDB extends _LeadApplicationDB
           linkTarget: 'NudgeHeaderDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('isNewOfferRequired', RealmPropertyType.bool),
-      SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
-      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
-          collectionType: RealmCollectionType.list),
-      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
-          collectionType: RealmCollectionType.list),
-      SchemaProperty('dealerCode', RealmPropertyType.string, optional: true),
-      SchemaProperty('brokerCode', RealmPropertyType.string, optional: true),
-      SchemaProperty('assetCode', RealmPropertyType.string, optional: true),
-      SchemaProperty('dealerLocationCode', RealmPropertyType.string,
-          optional: true),
       SchemaProperty('achandForm60Allowed', RealmPropertyType.bool),
+      SchemaProperty('currentApplicationState', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('currentApplicationAction', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isCoAppAndGuarEditable', RealmPropertyType.bool),
       SchemaProperty('isEditApplicationEnable', RealmPropertyType.bool),
-      SchemaProperty('achandForm60Allowed', RealmPropertyType.bool),
     ]);
   }();
 
@@ -913,10 +795,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String customerId,
     bool isActive,
     String customerType,
-    bool isRepayer,
-    int age,
-    bool isCpvNegative,
-    bool form60Checked,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
@@ -927,10 +805,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
-    RealmObjectBase.set(this, 'isRepayer', isRepayer);
-    RealmObjectBase.set(this, 'age', age);
-    RealmObjectBase.set(this, 'isCpvNegative', isCpvNegative);
-    RealmObjectBase.set(this, 'form60Checked', form60Checked);
   }
 
   SecondaryApplicantsDB._();
@@ -994,30 +868,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       RealmObjectBase.set(this, 'customerType', value);
 
   @override
-  bool get isRepayer => RealmObjectBase.get<bool>(this, 'isRepayer') as bool;
-  @override
-  set isRepayer(bool value) => RealmObjectBase.set(this, 'isRepayer', value);
-
-  @override
-  int get age => RealmObjectBase.get<int>(this, 'age') as int;
-  @override
-  set age(int value) => RealmObjectBase.set(this, 'age', value);
-
-  @override
-  bool get isCpvNegative =>
-      RealmObjectBase.get<bool>(this, 'isCpvNegative') as bool;
-  @override
-  set isCpvNegative(bool value) =>
-      RealmObjectBase.set(this, 'isCpvNegative', value);
-
-  @override
-  bool get form60Checked =>
-      RealmObjectBase.get<bool>(this, 'form60Checked') as bool;
-  @override
-  set form60Checked(bool value) =>
-      RealmObjectBase.set(this, 'form60Checked', value);
-
-  @override
   Stream<RealmObjectChanges<SecondaryApplicantsDB>> get changes =>
       RealmObjectBase.getChanges<SecondaryApplicantsDB>(this);
 
@@ -1041,10 +891,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       'customerId': customerId.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
-      'isRepayer': isRepayer.toEJson(),
-      'age': age.toEJson(),
-      'isCpvNegative': isCpvNegative.toEJson(),
-      'form60Checked': form60Checked.toEJson(),
     };
   }
 
@@ -1062,10 +908,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
         'customerId': EJsonValue customerId,
         'isActive': EJsonValue isActive,
         'customerType': EJsonValue customerType,
-        'isRepayer': EJsonValue isRepayer,
-        'age': EJsonValue age,
-        'isCpvNegative': EJsonValue isCpvNegative,
-        'form60Checked': EJsonValue form60Checked,
       } =>
         SecondaryApplicantsDB(
           fromEJson(uniqueId),
@@ -1077,10 +919,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
           fromEJson(customerId),
           fromEJson(isActive),
           fromEJson(customerType),
-          fromEJson(isRepayer),
-          fromEJson(age),
-          fromEJson(isCpvNegative),
-          fromEJson(form60Checked),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1100,10 +938,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('customerId', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
-      SchemaProperty('isRepayer', RealmPropertyType.bool),
-      SchemaProperty('age', RealmPropertyType.int),
-      SchemaProperty('isCpvNegative', RealmPropertyType.bool),
-      SchemaProperty('form60Checked', RealmPropertyType.bool),
     ]);
   }();
 
@@ -1128,15 +962,6 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     LeadOfferCardsDB? offerPageStages,
     DisbursementDB? disbursement,
     DoIssuanceDB? doIssuance,
-    String? assetCategory,
-    bool? enableRepaymentSchedule,
-    bool? enablePayoutDetail,
-    bool? enableAddIncomeDetails,
-    bool? enableAddCoApplicant,
-    bool? enableCaseOnHold,
-    bool? enableCustomerNotEligible,
-    Iterable<String> caseOnHoldReasons = const [],
-    Iterable<String> customerNotEligibleReasons = const [],
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -1153,20 +978,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
     RealmObjectBase.set(this, 'offerPageStages', offerPageStages);
     RealmObjectBase.set(this, 'disbursement', disbursement);
     RealmObjectBase.set(this, 'doIssuance', doIssuance);
-    RealmObjectBase.set(this, 'assetCategory', assetCategory);
     RealmObjectBase.set(this, 'isActive', isActive);
-    RealmObjectBase.set(
-        this, 'enableRepaymentSchedule', enableRepaymentSchedule);
-    RealmObjectBase.set(this, 'enablePayoutDetail', enablePayoutDetail);
-    RealmObjectBase.set(this, 'enableAddIncomeDetails', enableAddIncomeDetails);
-    RealmObjectBase.set(this, 'enableAddCoApplicant', enableAddCoApplicant);
-    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
-    RealmObjectBase.set(
-        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
-    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
-        RealmList<String>(customerNotEligibleReasons));
   }
 
   PrimaryStagesDB._();
@@ -1260,74 +1072,9 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       RealmObjectBase.set(this, 'doIssuance', value);
 
   @override
-  String? get assetCategory =>
-      RealmObjectBase.get<String>(this, 'assetCategory') as String?;
-  @override
-  set assetCategory(String? value) =>
-      RealmObjectBase.set(this, 'assetCategory', value);
-
-  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
-
-  @override
-  bool? get enableRepaymentSchedule =>
-      RealmObjectBase.get<bool>(this, 'enableRepaymentSchedule') as bool?;
-  @override
-  set enableRepaymentSchedule(bool? value) =>
-      RealmObjectBase.set(this, 'enableRepaymentSchedule', value);
-
-  @override
-  bool? get enablePayoutDetail =>
-      RealmObjectBase.get<bool>(this, 'enablePayoutDetail') as bool?;
-  @override
-  set enablePayoutDetail(bool? value) =>
-      RealmObjectBase.set(this, 'enablePayoutDetail', value);
-
-  @override
-  bool? get enableAddIncomeDetails =>
-      RealmObjectBase.get<bool>(this, 'enableAddIncomeDetails') as bool?;
-  @override
-  set enableAddIncomeDetails(bool? value) =>
-      RealmObjectBase.set(this, 'enableAddIncomeDetails', value);
-
-  @override
-  bool? get enableAddCoApplicant =>
-      RealmObjectBase.get<bool>(this, 'enableAddCoApplicant') as bool?;
-  @override
-  set enableAddCoApplicant(bool? value) =>
-      RealmObjectBase.set(this, 'enableAddCoApplicant', value);
-
-  @override
-  bool? get enableCaseOnHold =>
-      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
-  @override
-  set enableCaseOnHold(bool? value) =>
-      RealmObjectBase.set(this, 'enableCaseOnHold', value);
-
-  @override
-  bool? get enableCustomerNotEligible =>
-      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
-  @override
-  set enableCustomerNotEligible(bool? value) =>
-      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
-
-  @override
-  RealmList<String> get caseOnHoldReasons =>
-      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
-          as RealmList<String>;
-  @override
-  set caseOnHoldReasons(covariant RealmList<String> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  RealmList<String> get customerNotEligibleReasons =>
-      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
-          as RealmList<String>;
-  @override
-  set customerNotEligibleReasons(covariant RealmList<String> value) =>
-      throw RealmUnsupportedSetError();
 
   @override
   RealmResults<PrimaryApplicantDB> get linkedApplicant {
@@ -1370,16 +1117,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
       'offerPageStages': offerPageStages.toEJson(),
       'disbursement': disbursement.toEJson(),
       'doIssuance': doIssuance.toEJson(),
-      'assetCategory': assetCategory.toEJson(),
       'isActive': isActive.toEJson(),
-      'enableRepaymentSchedule': enableRepaymentSchedule.toEJson(),
-      'enablePayoutDetail': enablePayoutDetail.toEJson(),
-      'enableAddIncomeDetails': enableAddIncomeDetails.toEJson(),
-      'enableAddCoApplicant': enableAddCoApplicant.toEJson(),
-      'enableCaseOnHold': enableCaseOnHold.toEJson(),
-      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
-      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
-      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
     };
   }
 
@@ -1412,19 +1150,6 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           offerPageStages: fromEJson(ejson['offerPageStages']),
           disbursement: fromEJson(ejson['disbursement']),
           doIssuance: fromEJson(ejson['doIssuance']),
-          assetCategory: fromEJson(ejson['assetCategory']),
-          enableRepaymentSchedule: fromEJson(ejson['enableRepaymentSchedule']),
-          enablePayoutDetail: fromEJson(ejson['enablePayoutDetail']),
-          enableAddIncomeDetails: fromEJson(ejson['enableAddIncomeDetails']),
-          enableAddCoApplicant: fromEJson(ejson['enableAddCoApplicant']),
-          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
-          enableCustomerNotEligible:
-              fromEJson(ejson['enableCustomerNotEligible']),
-          caseOnHoldReasons:
-              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
-          customerNotEligibleReasons: fromEJson(
-              ejson['customerNotEligibleReasons'],
-              defaultValue: const []),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1454,24 +1179,7 @@ class PrimaryStagesDB extends _PrimaryStagesDB
           optional: true, linkTarget: 'DisbursementDB'),
       SchemaProperty('doIssuance', RealmPropertyType.object,
           optional: true, linkTarget: 'DoIssuanceDB'),
-      SchemaProperty('assetCategory', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
-      SchemaProperty('enableRepaymentSchedule', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('enablePayoutDetail', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('enableAddIncomeDetails', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('enableAddCoApplicant', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
-          collectionType: RealmCollectionType.list),
-      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
-          collectionType: RealmCollectionType.list),
       SchemaProperty('linkedApplicant', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'stages',
           collectionType: RealmCollectionType.list,
@@ -1728,13 +1436,11 @@ class InsurerDataDB extends _InsurerDataDB
     String? name,
     String? gender,
     String? dob,
-    int? age,
     String? relationship,
   }) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'gender', gender);
     RealmObjectBase.set(this, 'dob', dob);
-    RealmObjectBase.set(this, 'age', age);
     RealmObjectBase.set(this, 'relationship', relationship);
   }
 
@@ -1754,11 +1460,6 @@ class InsurerDataDB extends _InsurerDataDB
   String? get dob => RealmObjectBase.get<String>(this, 'dob') as String?;
   @override
   set dob(String? value) => RealmObjectBase.set(this, 'dob', value);
-
-  @override
-  int? get age => RealmObjectBase.get<int>(this, 'age') as int?;
-  @override
-  set age(int? value) => RealmObjectBase.set(this, 'age', value);
 
   @override
   String? get relationship =>
@@ -1797,7 +1498,6 @@ class InsurerDataDB extends _InsurerDataDB
       'name': name.toEJson(),
       'gender': gender.toEJson(),
       'dob': dob.toEJson(),
-      'age': age.toEJson(),
       'relationship': relationship.toEJson(),
     };
   }
@@ -1809,7 +1509,6 @@ class InsurerDataDB extends _InsurerDataDB
       name: fromEJson(ejson['name']),
       gender: fromEJson(ejson['gender']),
       dob: fromEJson(ejson['dob']),
-      age: fromEJson(ejson['age']),
       relationship: fromEJson(ejson['relationship']),
     );
   }
@@ -1822,7 +1521,6 @@ class InsurerDataDB extends _InsurerDataDB
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('gender', RealmPropertyType.string, optional: true),
       SchemaProperty('dob', RealmPropertyType.string, optional: true),
-      SchemaProperty('age', RealmPropertyType.int, optional: true),
       SchemaProperty('relationship', RealmPropertyType.string, optional: true),
       SchemaProperty('linkedOfferDataDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'primaryInsurer',
@@ -1843,18 +1541,14 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
     String docName,
     String period,
     String status,
-    bool isMandatory, {
-    bool? isChoice,
-    bool? isConditionalMandatory,
-  }) {
+    bool isMandatory,
+  ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'refId', refId);
     RealmObjectBase.set(this, 'docName', docName);
     RealmObjectBase.set(this, 'period', period);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
-    RealmObjectBase.set(this, 'isChoice', isChoice);
-    RealmObjectBase.set(this, 'isConditionalMandatory', isConditionalMandatory);
   }
 
   NoOfferDocumentDB._();
@@ -1893,18 +1587,6 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       RealmObjectBase.set(this, 'isMandatory', value);
 
   @override
-  bool? get isChoice => RealmObjectBase.get<bool>(this, 'isChoice') as bool?;
-  @override
-  set isChoice(bool? value) => RealmObjectBase.set(this, 'isChoice', value);
-
-  @override
-  bool? get isConditionalMandatory =>
-      RealmObjectBase.get<bool>(this, 'isConditionalMandatory') as bool?;
-  @override
-  set isConditionalMandatory(bool? value) =>
-      RealmObjectBase.set(this, 'isConditionalMandatory', value);
-
-  @override
   RealmResults<PersonaDocumentsDB> get personaDocList {
     if (!isManaged) {
       throw RealmError('Using backlinks is only possible for managed objects.');
@@ -1938,8 +1620,6 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       'period': period.toEJson(),
       'status': status.toEJson(),
       'isMandatory': isMandatory.toEJson(),
-      'isChoice': isChoice.toEJson(),
-      'isConditionalMandatory': isConditionalMandatory.toEJson(),
     };
   }
 
@@ -1962,8 +1642,6 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
           fromEJson(period),
           fromEJson(status),
           fromEJson(isMandatory),
-          isChoice: fromEJson(ejson['isChoice']),
-          isConditionalMandatory: fromEJson(ejson['isConditionalMandatory']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1980,9 +1658,6 @@ class NoOfferDocumentDB extends _NoOfferDocumentDB
       SchemaProperty('period', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
-      SchemaProperty('isChoice', RealmPropertyType.bool, optional: true),
-      SchemaProperty('isConditionalMandatory', RealmPropertyType.bool,
-          optional: true),
       SchemaProperty('personaDocList', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'noOfferDocList',
           collectionType: RealmCollectionType.list,
@@ -3773,7 +3448,6 @@ class OfferDataDB extends _OfferDataDB
     double? stampDutyCharges,
     double? sanctionAmountMaxCap,
     double? sanctionAmountMinCap,
-    double? totalExposureValue,
     bool? isInvalidOffer,
     bool? isSelected,
     Iterable<CpvStatusOutcomeDB> cpvStatusOutcomes = const [],
@@ -3782,32 +3456,6 @@ class OfferDataDB extends _OfferDataDB
     InsurerDataDB? primaryInsurer,
     CpvDB? cpv,
     double? agreementValue,
-    String? schemeName,
-    int? maximumTenure,
-    int? noOfCoApplicants,
-    int? maxNoOfCoApplicants,
-    String? repaymentFrequency,
-    String? creditDays,
-    String? dealerSubvention,
-    double? customerAir,
-    double? cashHandlingCharges,
-    double? rcDepositCharges,
-    String? validUpto,
-    bool? verify,
-    double? valuationCharges,
-    double? payoutDetails,
-    String? schemeType,
-    bool? isRepaymentModeCash,
-    bool? hardValuation,
-    bool? enableCaseOnHold,
-    bool? enableCustomerNotEligible,
-    Iterable<String> caseOnHoldReasons = const [],
-    Iterable<String> customerNotEligibleReasons = const [],
-    bool? enableSubValInsNudge,
-    bool? isSubjectToValuationVerified,
-    double? financeAmountRequested,
-    bool? enableInsuranceAddOn,
-    Iterable<DeductionChargesDB> deductionCharges = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'offerId', offerId);
@@ -3836,7 +3484,6 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'stampDutyCharges', stampDutyCharges);
     RealmObjectBase.set(this, 'sanctionAmountMaxCap', sanctionAmountMaxCap);
     RealmObjectBase.set(this, 'sanctionAmountMinCap', sanctionAmountMinCap);
-    RealmObjectBase.set(this, 'totalExposureValue', totalExposureValue);
     RealmObjectBase.set(this, 'isInvalidOffer', isInvalidOffer);
     RealmObjectBase.set(this, 'isSelected', isSelected);
     RealmObjectBase.set<RealmList<CpvStatusOutcomeDB>>(this,
@@ -3848,38 +3495,7 @@ class OfferDataDB extends _OfferDataDB
     RealmObjectBase.set(this, 'primaryInsurer', primaryInsurer);
     RealmObjectBase.set(this, 'cpv', cpv);
     RealmObjectBase.set(this, 'agreementValue', agreementValue);
-    RealmObjectBase.set(this, 'schemeName', schemeName);
-    RealmObjectBase.set(this, 'maximumTenure', maximumTenure);
-    RealmObjectBase.set(this, 'noOfCoApplicants', noOfCoApplicants);
-    RealmObjectBase.set(this, 'maxNoOfCoApplicants', maxNoOfCoApplicants);
-    RealmObjectBase.set(this, 'repaymentFrequency', repaymentFrequency);
-    RealmObjectBase.set(this, 'creditDays', creditDays);
-    RealmObjectBase.set(this, 'dealerSubvention', dealerSubvention);
-    RealmObjectBase.set(this, 'customerAir', customerAir);
-    RealmObjectBase.set(this, 'cashHandlingCharges', cashHandlingCharges);
-    RealmObjectBase.set(this, 'rcDepositCharges', rcDepositCharges);
-    RealmObjectBase.set(this, 'validUpto', validUpto);
-    RealmObjectBase.set(this, 'verify', verify);
-    RealmObjectBase.set(this, 'valuationCharges', valuationCharges);
-    RealmObjectBase.set(this, 'payoutDetails', payoutDetails);
-    RealmObjectBase.set(this, 'schemeType', schemeType);
-    RealmObjectBase.set(this, 'isRepaymentModeCash', isRepaymentModeCash);
-    RealmObjectBase.set(this, 'hardValuation', hardValuation);
-    RealmObjectBase.set(this, 'enableCaseOnHold', enableCaseOnHold);
-    RealmObjectBase.set(
-        this, 'enableCustomerNotEligible', enableCustomerNotEligible);
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'caseOnHoldReasons', RealmList<String>(caseOnHoldReasons));
-    RealmObjectBase.set<RealmList<String>>(this, 'customerNotEligibleReasons',
-        RealmList<String>(customerNotEligibleReasons));
-    RealmObjectBase.set(this, 'enableSubValInsNudge', enableSubValInsNudge);
-    RealmObjectBase.set(
-        this, 'isSubjectToValuationVerified', isSubjectToValuationVerified);
-    RealmObjectBase.set(this, 'financeAmountRequested', financeAmountRequested);
     RealmObjectBase.set(this, 'isActive', isActive);
-    RealmObjectBase.set(this, 'enableInsuranceAddOn', enableInsuranceAddOn);
-    RealmObjectBase.set<RealmList<DeductionChargesDB>>(this, 'deductionCharges',
-        RealmList<DeductionChargesDB>(deductionCharges));
   }
 
   OfferDataDB._();
@@ -4039,13 +3655,6 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'sanctionAmountMinCap', value);
 
   @override
-  double? get totalExposureValue =>
-      RealmObjectBase.get<double>(this, 'totalExposureValue') as double?;
-  @override
-  set totalExposureValue(double? value) =>
-      RealmObjectBase.set(this, 'totalExposureValue', value);
-
-  @override
   bool? get isInvalidOffer =>
       RealmObjectBase.get<bool>(this, 'isInvalidOffer') as bool?;
   @override
@@ -4103,191 +3712,9 @@ class OfferDataDB extends _OfferDataDB
       RealmObjectBase.set(this, 'agreementValue', value);
 
   @override
-  String? get schemeName =>
-      RealmObjectBase.get<String>(this, 'schemeName') as String?;
-  @override
-  set schemeName(String? value) =>
-      RealmObjectBase.set(this, 'schemeName', value);
-
-  @override
-  int? get maximumTenure =>
-      RealmObjectBase.get<int>(this, 'maximumTenure') as int?;
-  @override
-  set maximumTenure(int? value) =>
-      RealmObjectBase.set(this, 'maximumTenure', value);
-
-  @override
-  int? get noOfCoApplicants =>
-      RealmObjectBase.get<int>(this, 'noOfCoApplicants') as int?;
-  @override
-  set noOfCoApplicants(int? value) =>
-      RealmObjectBase.set(this, 'noOfCoApplicants', value);
-
-  @override
-  int? get maxNoOfCoApplicants =>
-      RealmObjectBase.get<int>(this, 'maxNoOfCoApplicants') as int?;
-  @override
-  set maxNoOfCoApplicants(int? value) =>
-      RealmObjectBase.set(this, 'maxNoOfCoApplicants', value);
-
-  @override
-  String? get repaymentFrequency =>
-      RealmObjectBase.get<String>(this, 'repaymentFrequency') as String?;
-  @override
-  set repaymentFrequency(String? value) =>
-      RealmObjectBase.set(this, 'repaymentFrequency', value);
-
-  @override
-  String? get creditDays =>
-      RealmObjectBase.get<String>(this, 'creditDays') as String?;
-  @override
-  set creditDays(String? value) =>
-      RealmObjectBase.set(this, 'creditDays', value);
-
-  @override
-  String? get dealerSubvention =>
-      RealmObjectBase.get<String>(this, 'dealerSubvention') as String?;
-  @override
-  set dealerSubvention(String? value) =>
-      RealmObjectBase.set(this, 'dealerSubvention', value);
-
-  @override
-  double? get customerAir =>
-      RealmObjectBase.get<double>(this, 'customerAir') as double?;
-  @override
-  set customerAir(double? value) =>
-      RealmObjectBase.set(this, 'customerAir', value);
-
-  @override
-  double? get cashHandlingCharges =>
-      RealmObjectBase.get<double>(this, 'cashHandlingCharges') as double?;
-  @override
-  set cashHandlingCharges(double? value) =>
-      RealmObjectBase.set(this, 'cashHandlingCharges', value);
-
-  @override
-  double? get rcDepositCharges =>
-      RealmObjectBase.get<double>(this, 'rcDepositCharges') as double?;
-  @override
-  set rcDepositCharges(double? value) =>
-      RealmObjectBase.set(this, 'rcDepositCharges', value);
-
-  @override
-  String? get validUpto =>
-      RealmObjectBase.get<String>(this, 'validUpto') as String?;
-  @override
-  set validUpto(String? value) => RealmObjectBase.set(this, 'validUpto', value);
-
-  @override
-  bool? get verify => RealmObjectBase.get<bool>(this, 'verify') as bool?;
-  @override
-  set verify(bool? value) => RealmObjectBase.set(this, 'verify', value);
-
-  @override
-  double? get valuationCharges =>
-      RealmObjectBase.get<double>(this, 'valuationCharges') as double?;
-  @override
-  set valuationCharges(double? value) =>
-      RealmObjectBase.set(this, 'valuationCharges', value);
-
-  @override
-  double? get payoutDetails =>
-      RealmObjectBase.get<double>(this, 'payoutDetails') as double?;
-  @override
-  set payoutDetails(double? value) =>
-      RealmObjectBase.set(this, 'payoutDetails', value);
-
-  @override
-  String? get schemeType =>
-      RealmObjectBase.get<String>(this, 'schemeType') as String?;
-  @override
-  set schemeType(String? value) =>
-      RealmObjectBase.set(this, 'schemeType', value);
-
-  @override
-  bool? get isRepaymentModeCash =>
-      RealmObjectBase.get<bool>(this, 'isRepaymentModeCash') as bool?;
-  @override
-  set isRepaymentModeCash(bool? value) =>
-      RealmObjectBase.set(this, 'isRepaymentModeCash', value);
-
-  @override
-  bool? get hardValuation =>
-      RealmObjectBase.get<bool>(this, 'hardValuation') as bool?;
-  @override
-  set hardValuation(bool? value) =>
-      RealmObjectBase.set(this, 'hardValuation', value);
-
-  @override
-  bool? get enableCaseOnHold =>
-      RealmObjectBase.get<bool>(this, 'enableCaseOnHold') as bool?;
-  @override
-  set enableCaseOnHold(bool? value) =>
-      RealmObjectBase.set(this, 'enableCaseOnHold', value);
-
-  @override
-  bool? get enableCustomerNotEligible =>
-      RealmObjectBase.get<bool>(this, 'enableCustomerNotEligible') as bool?;
-  @override
-  set enableCustomerNotEligible(bool? value) =>
-      RealmObjectBase.set(this, 'enableCustomerNotEligible', value);
-
-  @override
-  RealmList<String> get caseOnHoldReasons =>
-      RealmObjectBase.get<String>(this, 'caseOnHoldReasons')
-          as RealmList<String>;
-  @override
-  set caseOnHoldReasons(covariant RealmList<String> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  RealmList<String> get customerNotEligibleReasons =>
-      RealmObjectBase.get<String>(this, 'customerNotEligibleReasons')
-          as RealmList<String>;
-  @override
-  set customerNotEligibleReasons(covariant RealmList<String> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  bool? get enableSubValInsNudge =>
-      RealmObjectBase.get<bool>(this, 'enableSubValInsNudge') as bool?;
-  @override
-  set enableSubValInsNudge(bool? value) =>
-      RealmObjectBase.set(this, 'enableSubValInsNudge', value);
-
-  @override
-  bool? get isSubjectToValuationVerified =>
-      RealmObjectBase.get<bool>(this, 'isSubjectToValuationVerified') as bool?;
-  @override
-  set isSubjectToValuationVerified(bool? value) =>
-      RealmObjectBase.set(this, 'isSubjectToValuationVerified', value);
-
-  @override
-  double? get financeAmountRequested =>
-      RealmObjectBase.get<double>(this, 'financeAmountRequested') as double?;
-  @override
-  set financeAmountRequested(double? value) =>
-      RealmObjectBase.set(this, 'financeAmountRequested', value);
-
-  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
-
-  @override
-  bool? get enableInsuranceAddOn =>
-      RealmObjectBase.get<bool>(this, 'enableInsuranceAddOn') as bool?;
-  @override
-  set enableInsuranceAddOn(bool? value) =>
-      RealmObjectBase.set(this, 'enableInsuranceAddOn', value);
-
-  @override
-  RealmList<DeductionChargesDB> get deductionCharges =>
-      RealmObjectBase.get<DeductionChargesDB>(this, 'deductionCharges')
-          as RealmList<DeductionChargesDB>;
-  @override
-  set deductionCharges(covariant RealmList<DeductionChargesDB> value) =>
-      throw RealmUnsupportedSetError();
 
   @override
   RealmResults<LeadOfferCardsDB> get linkedOfferCardsDB {
@@ -4342,7 +3769,6 @@ class OfferDataDB extends _OfferDataDB
       'stampDutyCharges': stampDutyCharges.toEJson(),
       'sanctionAmountMaxCap': sanctionAmountMaxCap.toEJson(),
       'sanctionAmountMinCap': sanctionAmountMinCap.toEJson(),
-      'totalExposureValue': totalExposureValue.toEJson(),
       'isInvalidOffer': isInvalidOffer.toEJson(),
       'isSelected': isSelected.toEJson(),
       'cpvStatusOutcomes': cpvStatusOutcomes.toEJson(),
@@ -4351,33 +3777,7 @@ class OfferDataDB extends _OfferDataDB
       'primaryInsurer': primaryInsurer.toEJson(),
       'cpv': cpv.toEJson(),
       'agreementValue': agreementValue.toEJson(),
-      'schemeName': schemeName.toEJson(),
-      'maximumTenure': maximumTenure.toEJson(),
-      'noOfCoApplicants': noOfCoApplicants.toEJson(),
-      'maxNoOfCoApplicants': maxNoOfCoApplicants.toEJson(),
-      'repaymentFrequency': repaymentFrequency.toEJson(),
-      'creditDays': creditDays.toEJson(),
-      'dealerSubvention': dealerSubvention.toEJson(),
-      'customerAir': customerAir.toEJson(),
-      'cashHandlingCharges': cashHandlingCharges.toEJson(),
-      'rcDepositCharges': rcDepositCharges.toEJson(),
-      'validUpto': validUpto.toEJson(),
-      'verify': verify.toEJson(),
-      'valuationCharges': valuationCharges.toEJson(),
-      'payoutDetails': payoutDetails.toEJson(),
-      'schemeType': schemeType.toEJson(),
-      'isRepaymentModeCash': isRepaymentModeCash.toEJson(),
-      'hardValuation': hardValuation.toEJson(),
-      'enableCaseOnHold': enableCaseOnHold.toEJson(),
-      'enableCustomerNotEligible': enableCustomerNotEligible.toEJson(),
-      'caseOnHoldReasons': caseOnHoldReasons.toEJson(),
-      'customerNotEligibleReasons': customerNotEligibleReasons.toEJson(),
-      'enableSubValInsNudge': enableSubValInsNudge.toEJson(),
-      'isSubjectToValuationVerified': isSubjectToValuationVerified.toEJson(),
-      'financeAmountRequested': financeAmountRequested.toEJson(),
       'isActive': isActive.toEJson(),
-      'enableInsuranceAddOn': enableInsuranceAddOn.toEJson(),
-      'deductionCharges': deductionCharges.toEJson(),
     };
   }
 
@@ -4436,7 +3836,6 @@ class OfferDataDB extends _OfferDataDB
           stampDutyCharges: fromEJson(ejson['stampDutyCharges']),
           sanctionAmountMaxCap: fromEJson(ejson['sanctionAmountMaxCap']),
           sanctionAmountMinCap: fromEJson(ejson['sanctionAmountMinCap']),
-          totalExposureValue: fromEJson(ejson['totalExposureValue']),
           isInvalidOffer: fromEJson(ejson['isInvalidOffer']),
           isSelected: fromEJson(ejson['isSelected']),
           cpvStatusOutcomes: fromEJson(ejson['cpvStatusOutcomes']),
@@ -4445,37 +3844,6 @@ class OfferDataDB extends _OfferDataDB
           primaryInsurer: fromEJson(ejson['primaryInsurer']),
           cpv: fromEJson(ejson['cpv']),
           agreementValue: fromEJson(ejson['agreementValue']),
-          schemeName: fromEJson(ejson['schemeName']),
-          maximumTenure: fromEJson(ejson['maximumTenure']),
-          noOfCoApplicants: fromEJson(ejson['noOfCoApplicants']),
-          maxNoOfCoApplicants: fromEJson(ejson['maxNoOfCoApplicants']),
-          repaymentFrequency: fromEJson(ejson['repaymentFrequency']),
-          creditDays: fromEJson(ejson['creditDays']),
-          dealerSubvention: fromEJson(ejson['dealerSubvention']),
-          customerAir: fromEJson(ejson['customerAir']),
-          cashHandlingCharges: fromEJson(ejson['cashHandlingCharges']),
-          rcDepositCharges: fromEJson(ejson['rcDepositCharges']),
-          validUpto: fromEJson(ejson['validUpto']),
-          verify: fromEJson(ejson['verify']),
-          valuationCharges: fromEJson(ejson['valuationCharges']),
-          payoutDetails: fromEJson(ejson['payoutDetails']),
-          schemeType: fromEJson(ejson['schemeType']),
-          isRepaymentModeCash: fromEJson(ejson['isRepaymentModeCash']),
-          hardValuation: fromEJson(ejson['hardValuation']),
-          enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
-          enableCustomerNotEligible:
-              fromEJson(ejson['enableCustomerNotEligible']),
-          caseOnHoldReasons:
-              fromEJson(ejson['caseOnHoldReasons'], defaultValue: const []),
-          customerNotEligibleReasons: fromEJson(
-              ejson['customerNotEligibleReasons'],
-              defaultValue: const []),
-          enableSubValInsNudge: fromEJson(ejson['enableSubValInsNudge']),
-          isSubjectToValuationVerified:
-              fromEJson(ejson['isSubjectToValuationVerified']),
-          financeAmountRequested: fromEJson(ejson['financeAmountRequested']),
-          enableInsuranceAddOn: fromEJson(ejson['enableInsuranceAddOn']),
-          deductionCharges: fromEJson(ejson['deductionCharges']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -4514,8 +3882,6 @@ class OfferDataDB extends _OfferDataDB
           optional: true),
       SchemaProperty('sanctionAmountMinCap', RealmPropertyType.double,
           optional: true),
-      SchemaProperty('totalExposureValue', RealmPropertyType.double,
-          optional: true),
       SchemaProperty('isInvalidOffer', RealmPropertyType.bool, optional: true),
       SchemaProperty('isSelected', RealmPropertyType.bool, optional: true),
       SchemaProperty('cpvStatusOutcomes', RealmPropertyType.object,
@@ -4532,50 +3898,7 @@ class OfferDataDB extends _OfferDataDB
           optional: true, linkTarget: 'CpvDB'),
       SchemaProperty('agreementValue', RealmPropertyType.double,
           optional: true),
-      SchemaProperty('schemeName', RealmPropertyType.string, optional: true),
-      SchemaProperty('maximumTenure', RealmPropertyType.int, optional: true),
-      SchemaProperty('noOfCoApplicants', RealmPropertyType.int, optional: true),
-      SchemaProperty('maxNoOfCoApplicants', RealmPropertyType.int,
-          optional: true),
-      SchemaProperty('repaymentFrequency', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('creditDays', RealmPropertyType.string, optional: true),
-      SchemaProperty('dealerSubvention', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('customerAir', RealmPropertyType.double, optional: true),
-      SchemaProperty('cashHandlingCharges', RealmPropertyType.double,
-          optional: true),
-      SchemaProperty('rcDepositCharges', RealmPropertyType.double,
-          optional: true),
-      SchemaProperty('validUpto', RealmPropertyType.string, optional: true),
-      SchemaProperty('verify', RealmPropertyType.bool, optional: true),
-      SchemaProperty('valuationCharges', RealmPropertyType.double,
-          optional: true),
-      SchemaProperty('payoutDetails', RealmPropertyType.double, optional: true),
-      SchemaProperty('schemeType', RealmPropertyType.string, optional: true),
-      SchemaProperty('isRepaymentModeCash', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('hardValuation', RealmPropertyType.bool, optional: true),
-      SchemaProperty('enableCaseOnHold', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('enableCustomerNotEligible', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('caseOnHoldReasons', RealmPropertyType.string,
-          collectionType: RealmCollectionType.list),
-      SchemaProperty('customerNotEligibleReasons', RealmPropertyType.string,
-          collectionType: RealmCollectionType.list),
-      SchemaProperty('enableSubValInsNudge', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('isSubjectToValuationVerified', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('financeAmountRequested', RealmPropertyType.double,
-          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
-      SchemaProperty('enableInsuranceAddOn', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('deductionCharges', RealmPropertyType.object,
-          linkTarget: 'DeductionChargesDB',
-          collectionType: RealmCollectionType.list),
       SchemaProperty('linkedOfferCardsDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerData',
           collectionType: RealmCollectionType.list,
@@ -4692,19 +4015,14 @@ class CpvPersonaDB extends _CpvPersonaDB
     String customerId,
     bool verified,
     bool verifiedAtleastOneAddress,
-    bool isCPVRequired,
-    bool isActive, {
-    Iterable<AddressDB> addresses = const [],
-  }) {
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'verified', verified);
     RealmObjectBase.set(
         this, 'verifiedAtleastOneAddress', verifiedAtleastOneAddress);
-    RealmObjectBase.set(this, 'isCPVRequired', isCPVRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
-    RealmObjectBase.set<RealmList<AddressDB>>(
-        this, 'addresses', RealmList<AddressDB>(addresses));
   }
 
   CpvPersonaDB._();
@@ -4734,23 +4052,9 @@ class CpvPersonaDB extends _CpvPersonaDB
       RealmObjectBase.set(this, 'verifiedAtleastOneAddress', value);
 
   @override
-  bool get isCPVRequired =>
-      RealmObjectBase.get<bool>(this, 'isCPVRequired') as bool;
-  @override
-  set isCPVRequired(bool value) =>
-      RealmObjectBase.set(this, 'isCPVRequired', value);
-
-  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
-
-  @override
-  RealmList<AddressDB> get addresses =>
-      RealmObjectBase.get<AddressDB>(this, 'addresses') as RealmList<AddressDB>;
-  @override
-  set addresses(covariant RealmList<AddressDB> value) =>
-      throw RealmUnsupportedSetError();
 
   @override
   Stream<RealmObjectChanges<CpvPersonaDB>> get changes =>
@@ -4770,9 +4074,7 @@ class CpvPersonaDB extends _CpvPersonaDB
       'customerId': customerId.toEJson(),
       'verified': verified.toEJson(),
       'verifiedAtleastOneAddress': verifiedAtleastOneAddress.toEJson(),
-      'isCPVRequired': isCPVRequired.toEJson(),
       'isActive': isActive.toEJson(),
-      'addresses': addresses.toEJson(),
     };
   }
 
@@ -4785,7 +4087,6 @@ class CpvPersonaDB extends _CpvPersonaDB
         'customerId': EJsonValue customerId,
         'verified': EJsonValue verified,
         'verifiedAtleastOneAddress': EJsonValue verifiedAtleastOneAddress,
-        'isCPVRequired': EJsonValue isCPVRequired,
         'isActive': EJsonValue isActive,
       } =>
         CpvPersonaDB(
@@ -4793,9 +4094,7 @@ class CpvPersonaDB extends _CpvPersonaDB
           fromEJson(customerId),
           fromEJson(verified),
           fromEJson(verifiedAtleastOneAddress),
-          fromEJson(isCPVRequired),
           fromEJson(isActive),
-          addresses: fromEJson(ejson['addresses']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -4810,10 +4109,7 @@ class CpvPersonaDB extends _CpvPersonaDB
       SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('verified', RealmPropertyType.bool),
       SchemaProperty('verifiedAtleastOneAddress', RealmPropertyType.bool),
-      SchemaProperty('isCPVRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
-      SchemaProperty('addresses', RealmPropertyType.object,
-          linkTarget: 'AddressDB', collectionType: RealmCollectionType.list),
     ]);
   }();
 
@@ -4936,15 +4232,13 @@ class BreStatusDB extends _BreStatusDB
     String title,
     String subTitle,
     String status,
-    int breNumber, {
-    String? breStage,
-  }) {
+    int breNumber,
+  ) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'breNumber', breNumber);
-    RealmObjectBase.set(this, 'breStage', breStage);
   }
 
   BreStatusDB._();
@@ -4974,12 +4268,6 @@ class BreStatusDB extends _BreStatusDB
   int get breNumber => RealmObjectBase.get<int>(this, 'breNumber') as int;
   @override
   set breNumber(int value) => RealmObjectBase.set(this, 'breNumber', value);
-
-  @override
-  String? get breStage =>
-      RealmObjectBase.get<String>(this, 'breStage') as String?;
-  @override
-  set breStage(String? value) => RealmObjectBase.set(this, 'breStage', value);
 
   @override
   RealmResults<PrimaryStagesDB> get linkedStages {
@@ -5013,7 +4301,6 @@ class BreStatusDB extends _BreStatusDB
       'subTitle': subTitle.toEJson(),
       'status': status.toEJson(),
       'breNumber': breNumber.toEJson(),
-      'breStage': breStage.toEJson(),
     };
   }
 
@@ -5034,7 +4321,6 @@ class BreStatusDB extends _BreStatusDB
           fromEJson(subTitle),
           fromEJson(status),
           fromEJson(breNumber),
-          breStage: fromEJson(ejson['breStage']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -5050,7 +4336,6 @@ class BreStatusDB extends _BreStatusDB
       SchemaProperty('subTitle', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
       SchemaProperty('breNumber', RealmPropertyType.int),
-      SchemaProperty('breStage', RealmPropertyType.string, optional: true),
       SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'breStatus',
           collectionType: RealmCollectionType.list,
@@ -5073,8 +4358,6 @@ class SubStagesDB extends _SubStagesDB
     bool isActive, {
     int? retries,
     Iterable<FieldsDB> fields = const [],
-    String? customerState,
-    String? applicationState,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'title', title);
@@ -5084,8 +4367,6 @@ class SubStagesDB extends _SubStagesDB
     RealmObjectBase.set(this, 'retries', retries);
     RealmObjectBase.set<RealmList<FieldsDB>>(
         this, 'fields', RealmList<FieldsDB>(fields));
-    RealmObjectBase.set(this, 'customerState', customerState);
-    RealmObjectBase.set(this, 'applicationState', applicationState);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -5130,20 +4411,6 @@ class SubStagesDB extends _SubStagesDB
       throw RealmUnsupportedSetError();
 
   @override
-  String? get customerState =>
-      RealmObjectBase.get<String>(this, 'customerState') as String?;
-  @override
-  set customerState(String? value) =>
-      RealmObjectBase.set(this, 'customerState', value);
-
-  @override
-  String? get applicationState =>
-      RealmObjectBase.get<String>(this, 'applicationState') as String?;
-  @override
-  set applicationState(String? value) =>
-      RealmObjectBase.set(this, 'applicationState', value);
-
-  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -5182,8 +4449,6 @@ class SubStagesDB extends _SubStagesDB
       'path': path.toEJson(),
       'retries': retries.toEJson(),
       'fields': fields.toEJson(),
-      'customerState': customerState.toEJson(),
-      'applicationState': applicationState.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -5209,8 +4474,6 @@ class SubStagesDB extends _SubStagesDB
           fromEJson(isActive),
           retries: fromEJson(ejson['retries']),
           fields: fromEJson(ejson['fields']),
-          customerState: fromEJson(ejson['customerState']),
-          applicationState: fromEJson(ejson['applicationState']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -5229,9 +4492,6 @@ class SubStagesDB extends _SubStagesDB
       SchemaProperty('retries', RealmPropertyType.int, optional: true),
       SchemaProperty('fields', RealmPropertyType.object,
           linkTarget: 'FieldsDB', collectionType: RealmCollectionType.list),
-      SchemaProperty('customerState', RealmPropertyType.string, optional: true),
-      SchemaProperty('applicationState', RealmPropertyType.string,
-          optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'subStages',
@@ -5253,7 +4513,6 @@ class FieldsDB extends _FieldsDB
     String title,
     String subTitle,
     String value,
-    String minValue,
     bool isMandatory,
     bool isEditable,
     String jsonKey,
@@ -5270,7 +4529,6 @@ class FieldsDB extends _FieldsDB
     String iconTemplate,
     String docId,
     bool isActive, {
-    String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<LabelModelDB> labelValueList = const [],
     Iterable<String> options = const [],
@@ -5288,10 +4546,8 @@ class FieldsDB extends _FieldsDB
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'subTitle', subTitle);
     RealmObjectBase.set(this, 'value', value);
-    RealmObjectBase.set(this, 'minValue', minValue);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'isEditable', isEditable);
-    RealmObjectBase.set(this, 'parentJsonKey', parentJsonKey);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'subJsonKey', subJsonKey);
     RealmObjectBase.set(this, 'fieldLength', fieldLength);
@@ -5361,12 +4617,6 @@ class FieldsDB extends _FieldsDB
   set value(String value) => RealmObjectBase.set(this, 'value', value);
 
   @override
-  String get minValue =>
-      RealmObjectBase.get<String>(this, 'minValue') as String;
-  @override
-  set minValue(String value) => RealmObjectBase.set(this, 'minValue', value);
-
-  @override
   bool get isMandatory =>
       RealmObjectBase.get<bool>(this, 'isMandatory') as bool;
   @override
@@ -5377,13 +4627,6 @@ class FieldsDB extends _FieldsDB
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
   @override
   set isEditable(bool value) => RealmObjectBase.set(this, 'isEditable', value);
-
-  @override
-  String? get parentJsonKey =>
-      RealmObjectBase.get<String>(this, 'parentJsonKey') as String?;
-  @override
-  set parentJsonKey(String? value) =>
-      RealmObjectBase.set(this, 'parentJsonKey', value);
 
   @override
   String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
@@ -5569,10 +4812,8 @@ class FieldsDB extends _FieldsDB
       'title': title.toEJson(),
       'subTitle': subTitle.toEJson(),
       'value': value.toEJson(),
-      'minValue': minValue.toEJson(),
       'isMandatory': isMandatory.toEJson(),
       'isEditable': isEditable.toEJson(),
-      'parentJsonKey': parentJsonKey.toEJson(),
       'jsonKey': jsonKey.toEJson(),
       'subJsonKey': subJsonKey.toEJson(),
       'fieldLength': fieldLength.toEJson(),
@@ -5611,7 +4852,6 @@ class FieldsDB extends _FieldsDB
         'title': EJsonValue title,
         'subTitle': EJsonValue subTitle,
         'value': EJsonValue value,
-        'minValue': EJsonValue minValue,
         'isMandatory': EJsonValue isMandatory,
         'isEditable': EJsonValue isEditable,
         'jsonKey': EJsonValue jsonKey,
@@ -5636,7 +4876,6 @@ class FieldsDB extends _FieldsDB
           fromEJson(title),
           fromEJson(subTitle),
           fromEJson(value),
-          fromEJson(minValue),
           fromEJson(isMandatory),
           fromEJson(isEditable),
           fromEJson(jsonKey),
@@ -5653,7 +4892,6 @@ class FieldsDB extends _FieldsDB
           fromEJson(iconTemplate),
           fromEJson(docId),
           fromEJson(isActive),
-          parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
           labelValueList: fromEJson(ejson['labelValueList']),
           options: fromEJson(ejson['options']),
@@ -5679,10 +4917,8 @@ class FieldsDB extends _FieldsDB
       SchemaProperty('title', RealmPropertyType.string),
       SchemaProperty('subTitle', RealmPropertyType.string),
       SchemaProperty('value', RealmPropertyType.string),
-      SchemaProperty('minValue', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
-      SchemaProperty('parentJsonKey', RealmPropertyType.string, optional: true),
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('subJsonKey', RealmPropertyType.string),
       SchemaProperty('fieldLength', RealmPropertyType.int),
@@ -6355,15 +5591,10 @@ class TabFieldsDB extends _TabFieldsDB
     bool isVerified,
     String suffixHelperText,
     String iconTemplate,
-    String bankDocumentVerifyStatus,
-    String pirimidVerifyStatus,
-    String consentReceivedTime,
     bool isActive, {
-    String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<String> options = const [],
     Iterable<String> subOptions = const [],
-    String? epdfStatus,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'fieldTemplate', fieldTemplate);
@@ -6373,7 +5604,6 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'value', value);
     RealmObjectBase.set(this, 'isMandatory', isMandatory);
     RealmObjectBase.set(this, 'isEditable', isEditable);
-    RealmObjectBase.set(this, 'parentJsonKey', parentJsonKey);
     RealmObjectBase.set(this, 'jsonKey', jsonKey);
     RealmObjectBase.set(this, 'subJsonKey', subJsonKey);
     RealmObjectBase.set(this, 'fieldLength', fieldLength);
@@ -6392,11 +5622,6 @@ class TabFieldsDB extends _TabFieldsDB
     RealmObjectBase.set(this, 'isVerified', isVerified);
     RealmObjectBase.set(this, 'suffixHelperText', suffixHelperText);
     RealmObjectBase.set(this, 'iconTemplate', iconTemplate);
-    RealmObjectBase.set(
-        this, 'bankDocumentVerifyStatus', bankDocumentVerifyStatus);
-    RealmObjectBase.set(this, 'epdfStatus', epdfStatus);
-    RealmObjectBase.set(this, 'pirimidVerifyStatus', pirimidVerifyStatus);
-    RealmObjectBase.set(this, 'consentReceivedTime', consentReceivedTime);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -6447,13 +5672,6 @@ class TabFieldsDB extends _TabFieldsDB
   bool get isEditable => RealmObjectBase.get<bool>(this, 'isEditable') as bool;
   @override
   set isEditable(bool value) => RealmObjectBase.set(this, 'isEditable', value);
-
-  @override
-  String? get parentJsonKey =>
-      RealmObjectBase.get<String>(this, 'parentJsonKey') as String?;
-  @override
-  set parentJsonKey(String? value) =>
-      RealmObjectBase.set(this, 'parentJsonKey', value);
 
   @override
   String get jsonKey => RealmObjectBase.get<String>(this, 'jsonKey') as String;
@@ -6551,34 +5769,6 @@ class TabFieldsDB extends _TabFieldsDB
       RealmObjectBase.set(this, 'iconTemplate', value);
 
   @override
-  String get bankDocumentVerifyStatus =>
-      RealmObjectBase.get<String>(this, 'bankDocumentVerifyStatus') as String;
-  @override
-  set bankDocumentVerifyStatus(String value) =>
-      RealmObjectBase.set(this, 'bankDocumentVerifyStatus', value);
-
-  @override
-  String? get epdfStatus =>
-      RealmObjectBase.get<String>(this, 'epdfStatus') as String?;
-  @override
-  set epdfStatus(String? value) =>
-      RealmObjectBase.set(this, 'epdfStatus', value);
-
-  @override
-  String get pirimidVerifyStatus =>
-      RealmObjectBase.get<String>(this, 'pirimidVerifyStatus') as String;
-  @override
-  set pirimidVerifyStatus(String value) =>
-      RealmObjectBase.set(this, 'pirimidVerifyStatus', value);
-
-  @override
-  String get consentReceivedTime =>
-      RealmObjectBase.get<String>(this, 'consentReceivedTime') as String;
-  @override
-  set consentReceivedTime(String value) =>
-      RealmObjectBase.set(this, 'consentReceivedTime', value);
-
-  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -6618,7 +5808,6 @@ class TabFieldsDB extends _TabFieldsDB
       'value': value.toEJson(),
       'isMandatory': isMandatory.toEJson(),
       'isEditable': isEditable.toEJson(),
-      'parentJsonKey': parentJsonKey.toEJson(),
       'jsonKey': jsonKey.toEJson(),
       'subJsonKey': subJsonKey.toEJson(),
       'fieldLength': fieldLength.toEJson(),
@@ -6634,10 +5823,6 @@ class TabFieldsDB extends _TabFieldsDB
       'isVerified': isVerified.toEJson(),
       'suffixHelperText': suffixHelperText.toEJson(),
       'iconTemplate': iconTemplate.toEJson(),
-      'bankDocumentVerifyStatus': bankDocumentVerifyStatus.toEJson(),
-      'epdfStatus': epdfStatus.toEJson(),
-      'pirimidVerifyStatus': pirimidVerifyStatus.toEJson(),
-      'consentReceivedTime': consentReceivedTime.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -6667,9 +5852,6 @@ class TabFieldsDB extends _TabFieldsDB
         'isVerified': EJsonValue isVerified,
         'suffixHelperText': EJsonValue suffixHelperText,
         'iconTemplate': EJsonValue iconTemplate,
-        'bankDocumentVerifyStatus': EJsonValue bankDocumentVerifyStatus,
-        'pirimidVerifyStatus': EJsonValue pirimidVerifyStatus,
-        'consentReceivedTime': EJsonValue consentReceivedTime,
         'isActive': EJsonValue isActive,
       } =>
         TabFieldsDB(
@@ -6693,15 +5875,10 @@ class TabFieldsDB extends _TabFieldsDB
           fromEJson(isVerified),
           fromEJson(suffixHelperText),
           fromEJson(iconTemplate),
-          fromEJson(bankDocumentVerifyStatus),
-          fromEJson(pirimidVerifyStatus),
-          fromEJson(consentReceivedTime),
           fromEJson(isActive),
-          parentJsonKey: fromEJson(ejson['parentJsonKey']),
           fieldRules: fromEJson(ejson['fieldRules']),
           options: fromEJson(ejson['options']),
           subOptions: fromEJson(ejson['subOptions']),
-          epdfStatus: fromEJson(ejson['epdfStatus']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6720,7 +5897,6 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('value', RealmPropertyType.string),
       SchemaProperty('isMandatory', RealmPropertyType.bool),
       SchemaProperty('isEditable', RealmPropertyType.bool),
-      SchemaProperty('parentJsonKey', RealmPropertyType.string, optional: true),
       SchemaProperty('jsonKey', RealmPropertyType.string),
       SchemaProperty('subJsonKey', RealmPropertyType.string),
       SchemaProperty('fieldLength', RealmPropertyType.int),
@@ -6739,10 +5915,6 @@ class TabFieldsDB extends _TabFieldsDB
       SchemaProperty('isVerified', RealmPropertyType.bool),
       SchemaProperty('suffixHelperText', RealmPropertyType.string),
       SchemaProperty('iconTemplate', RealmPropertyType.string),
-      SchemaProperty('bankDocumentVerifyStatus', RealmPropertyType.string),
-      SchemaProperty('epdfStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('pirimidVerifyStatus', RealmPropertyType.string),
-      SchemaProperty('consentReceivedTime', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedTabs', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'tabFields',
@@ -6760,22 +5932,15 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   static var _defaultsSet = false;
 
   NudgeHeaderDB(
-    String uniqueId, {
-    String label = "",
-    String jsonKey = "",
-    String date = "",
-    String path = "",
+    String uniqueId,
+    String label,
+    String jsonKey,
+    String date,
+    String path, {
     String stage = "",
-    CpvNudgeAddressDB? cpvNudgeAddressDB,
-    String? customerType,
-    String? customerId,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<NudgeHeaderDB>({
-        'label': "",
-        'jsonKey': "",
-        'date': "",
-        'path': "",
         'stage': "",
       });
     }
@@ -6785,9 +5950,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     RealmObjectBase.set(this, 'date', date);
     RealmObjectBase.set(this, 'path', path);
     RealmObjectBase.set(this, 'stage', stage);
-    RealmObjectBase.set(this, 'cpvNudgeAddressDB', cpvNudgeAddressDB);
-    RealmObjectBase.set(this, 'customerType', customerType);
-    RealmObjectBase.set(this, 'customerId', customerId);
   }
 
   NudgeHeaderDB._();
@@ -6824,28 +5986,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
   set stage(String value) => RealmObjectBase.set(this, 'stage', value);
 
   @override
-  CpvNudgeAddressDB? get cpvNudgeAddressDB =>
-      RealmObjectBase.get<CpvNudgeAddressDB>(this, 'cpvNudgeAddressDB')
-          as CpvNudgeAddressDB?;
-  @override
-  set cpvNudgeAddressDB(covariant CpvNudgeAddressDB? value) =>
-      RealmObjectBase.set(this, 'cpvNudgeAddressDB', value);
-
-  @override
-  String? get customerType =>
-      RealmObjectBase.get<String>(this, 'customerType') as String?;
-  @override
-  set customerType(String? value) =>
-      RealmObjectBase.set(this, 'customerType', value);
-
-  @override
-  String? get customerId =>
-      RealmObjectBase.get<String>(this, 'customerId') as String?;
-  @override
-  set customerId(String? value) =>
-      RealmObjectBase.set(this, 'customerId', value);
-
-  @override
   Stream<RealmObjectChanges<NudgeHeaderDB>> get changes =>
       RealmObjectBase.getChanges<NudgeHeaderDB>(this);
 
@@ -6865,9 +6005,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       'date': date.toEJson(),
       'path': path.toEJson(),
       'stage': stage.toEJson(),
-      'cpvNudgeAddressDB': cpvNudgeAddressDB.toEJson(),
-      'customerType': customerType.toEJson(),
-      'customerId': customerId.toEJson(),
     };
   }
 
@@ -6877,17 +6014,18 @@ class NudgeHeaderDB extends _NudgeHeaderDB
     return switch (ejson) {
       {
         'uniqueId': EJsonValue uniqueId,
+        'label': EJsonValue label,
+        'jsonKey': EJsonValue jsonKey,
+        'date': EJsonValue date,
+        'path': EJsonValue path,
       } =>
         NudgeHeaderDB(
           fromEJson(uniqueId),
-          label: fromEJson(ejson['label'], defaultValue: ""),
-          jsonKey: fromEJson(ejson['jsonKey'], defaultValue: ""),
-          date: fromEJson(ejson['date'], defaultValue: ""),
-          path: fromEJson(ejson['path'], defaultValue: ""),
+          fromEJson(label),
+          fromEJson(jsonKey),
+          fromEJson(date),
+          fromEJson(path),
           stage: fromEJson(ejson['stage'], defaultValue: ""),
-          cpvNudgeAddressDB: fromEJson(ejson['cpvNudgeAddressDB']),
-          customerType: fromEJson(ejson['customerType']),
-          customerId: fromEJson(ejson['customerId']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -6904,393 +6042,6 @@ class NudgeHeaderDB extends _NudgeHeaderDB
       SchemaProperty('date', RealmPropertyType.string),
       SchemaProperty('path', RealmPropertyType.string),
       SchemaProperty('stage', RealmPropertyType.string),
-      SchemaProperty('cpvNudgeAddressDB', RealmPropertyType.object,
-          optional: true, linkTarget: 'CpvNudgeAddressDB'),
-      SchemaProperty('customerType', RealmPropertyType.string, optional: true),
-      SchemaProperty('customerId', RealmPropertyType.string, optional: true),
-    ]);
-  }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
-}
-
-class CpvNudgeAddressDB extends _CpvNudgeAddressDB
-    with RealmEntity, RealmObjectBase, RealmObject {
-  CpvNudgeAddressDB({
-    String? addressId,
-    String? addressType,
-    String? isMandatory,
-    String? cpvOutcome,
-    String? assignerName,
-    String? assignerContact,
-    String? assigneeName,
-    String? assigneeContact,
-    String? assignedTo,
-    String? assignerUserId,
-    String? assignerRemarks,
-    String? updatedAt,
-    String? customerType,
-    String? cpvStatus,
-    bool? reAssignEnabled,
-    String? cpvID,
-    CpvAddressResponseDB? cpvAddressResponse,
-  }) {
-    RealmObjectBase.set(this, 'addressId', addressId);
-    RealmObjectBase.set(this, 'addressType', addressType);
-    RealmObjectBase.set(this, 'isMandatory', isMandatory);
-    RealmObjectBase.set(this, 'cpvOutcome', cpvOutcome);
-    RealmObjectBase.set(this, 'assignerName', assignerName);
-    RealmObjectBase.set(this, 'assignerContact', assignerContact);
-    RealmObjectBase.set(this, 'assigneeName', assigneeName);
-    RealmObjectBase.set(this, 'assigneeContact', assigneeContact);
-    RealmObjectBase.set(this, 'assignedTo', assignedTo);
-    RealmObjectBase.set(this, 'assignerUserId', assignerUserId);
-    RealmObjectBase.set(this, 'assignerRemarks', assignerRemarks);
-    RealmObjectBase.set(this, 'updatedAt', updatedAt);
-    RealmObjectBase.set(this, 'customerType', customerType);
-    RealmObjectBase.set(this, 'cpvStatus', cpvStatus);
-    RealmObjectBase.set(this, 'reAssignEnabled', reAssignEnabled);
-    RealmObjectBase.set(this, 'cpvID', cpvID);
-    RealmObjectBase.set(this, 'cpvAddressResponse', cpvAddressResponse);
-  }
-
-  CpvNudgeAddressDB._();
-
-  @override
-  String? get addressId =>
-      RealmObjectBase.get<String>(this, 'addressId') as String?;
-  @override
-  set addressId(String? value) => RealmObjectBase.set(this, 'addressId', value);
-
-  @override
-  String? get addressType =>
-      RealmObjectBase.get<String>(this, 'addressType') as String?;
-  @override
-  set addressType(String? value) =>
-      RealmObjectBase.set(this, 'addressType', value);
-
-  @override
-  String? get isMandatory =>
-      RealmObjectBase.get<String>(this, 'isMandatory') as String?;
-  @override
-  set isMandatory(String? value) =>
-      RealmObjectBase.set(this, 'isMandatory', value);
-
-  @override
-  String? get cpvOutcome =>
-      RealmObjectBase.get<String>(this, 'cpvOutcome') as String?;
-  @override
-  set cpvOutcome(String? value) =>
-      RealmObjectBase.set(this, 'cpvOutcome', value);
-
-  @override
-  String? get assignerName =>
-      RealmObjectBase.get<String>(this, 'assignerName') as String?;
-  @override
-  set assignerName(String? value) =>
-      RealmObjectBase.set(this, 'assignerName', value);
-
-  @override
-  String? get assignerContact =>
-      RealmObjectBase.get<String>(this, 'assignerContact') as String?;
-  @override
-  set assignerContact(String? value) =>
-      RealmObjectBase.set(this, 'assignerContact', value);
-
-  @override
-  String? get assigneeName =>
-      RealmObjectBase.get<String>(this, 'assigneeName') as String?;
-  @override
-  set assigneeName(String? value) =>
-      RealmObjectBase.set(this, 'assigneeName', value);
-
-  @override
-  String? get assigneeContact =>
-      RealmObjectBase.get<String>(this, 'assigneeContact') as String?;
-  @override
-  set assigneeContact(String? value) =>
-      RealmObjectBase.set(this, 'assigneeContact', value);
-
-  @override
-  String? get assignedTo =>
-      RealmObjectBase.get<String>(this, 'assignedTo') as String?;
-  @override
-  set assignedTo(String? value) =>
-      RealmObjectBase.set(this, 'assignedTo', value);
-
-  @override
-  String? get assignerUserId =>
-      RealmObjectBase.get<String>(this, 'assignerUserId') as String?;
-  @override
-  set assignerUserId(String? value) =>
-      RealmObjectBase.set(this, 'assignerUserId', value);
-
-  @override
-  String? get assignerRemarks =>
-      RealmObjectBase.get<String>(this, 'assignerRemarks') as String?;
-  @override
-  set assignerRemarks(String? value) =>
-      RealmObjectBase.set(this, 'assignerRemarks', value);
-
-  @override
-  String? get updatedAt =>
-      RealmObjectBase.get<String>(this, 'updatedAt') as String?;
-  @override
-  set updatedAt(String? value) => RealmObjectBase.set(this, 'updatedAt', value);
-
-  @override
-  String? get customerType =>
-      RealmObjectBase.get<String>(this, 'customerType') as String?;
-  @override
-  set customerType(String? value) =>
-      RealmObjectBase.set(this, 'customerType', value);
-
-  @override
-  String? get cpvStatus =>
-      RealmObjectBase.get<String>(this, 'cpvStatus') as String?;
-  @override
-  set cpvStatus(String? value) => RealmObjectBase.set(this, 'cpvStatus', value);
-
-  @override
-  bool? get reAssignEnabled =>
-      RealmObjectBase.get<bool>(this, 'reAssignEnabled') as bool?;
-  @override
-  set reAssignEnabled(bool? value) =>
-      RealmObjectBase.set(this, 'reAssignEnabled', value);
-
-  @override
-  String? get cpvID => RealmObjectBase.get<String>(this, 'cpvID') as String?;
-  @override
-  set cpvID(String? value) => RealmObjectBase.set(this, 'cpvID', value);
-
-  @override
-  CpvAddressResponseDB? get cpvAddressResponse =>
-      RealmObjectBase.get<CpvAddressResponseDB>(this, 'cpvAddressResponse')
-          as CpvAddressResponseDB?;
-  @override
-  set cpvAddressResponse(covariant CpvAddressResponseDB? value) =>
-      RealmObjectBase.set(this, 'cpvAddressResponse', value);
-
-  @override
-  Stream<RealmObjectChanges<CpvNudgeAddressDB>> get changes =>
-      RealmObjectBase.getChanges<CpvNudgeAddressDB>(this);
-
-  @override
-  Stream<RealmObjectChanges<CpvNudgeAddressDB>> changesFor(
-          [List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<CpvNudgeAddressDB>(this, keyPaths);
-
-  @override
-  CpvNudgeAddressDB freeze() =>
-      RealmObjectBase.freezeObject<CpvNudgeAddressDB>(this);
-
-  EJsonValue toEJson() {
-    return <String, dynamic>{
-      'addressId': addressId.toEJson(),
-      'addressType': addressType.toEJson(),
-      'isMandatory': isMandatory.toEJson(),
-      'cpvOutcome': cpvOutcome.toEJson(),
-      'assignerName': assignerName.toEJson(),
-      'assignerContact': assignerContact.toEJson(),
-      'assigneeName': assigneeName.toEJson(),
-      'assigneeContact': assigneeContact.toEJson(),
-      'assignedTo': assignedTo.toEJson(),
-      'assignerUserId': assignerUserId.toEJson(),
-      'assignerRemarks': assignerRemarks.toEJson(),
-      'updatedAt': updatedAt.toEJson(),
-      'customerType': customerType.toEJson(),
-      'cpvStatus': cpvStatus.toEJson(),
-      'reAssignEnabled': reAssignEnabled.toEJson(),
-      'cpvID': cpvID.toEJson(),
-      'cpvAddressResponse': cpvAddressResponse.toEJson(),
-    };
-  }
-
-  static EJsonValue _toEJson(CpvNudgeAddressDB value) => value.toEJson();
-  static CpvNudgeAddressDB _fromEJson(EJsonValue ejson) {
-    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return CpvNudgeAddressDB(
-      addressId: fromEJson(ejson['addressId']),
-      addressType: fromEJson(ejson['addressType']),
-      isMandatory: fromEJson(ejson['isMandatory']),
-      cpvOutcome: fromEJson(ejson['cpvOutcome']),
-      assignerName: fromEJson(ejson['assignerName']),
-      assignerContact: fromEJson(ejson['assignerContact']),
-      assigneeName: fromEJson(ejson['assigneeName']),
-      assigneeContact: fromEJson(ejson['assigneeContact']),
-      assignedTo: fromEJson(ejson['assignedTo']),
-      assignerUserId: fromEJson(ejson['assignerUserId']),
-      assignerRemarks: fromEJson(ejson['assignerRemarks']),
-      updatedAt: fromEJson(ejson['updatedAt']),
-      customerType: fromEJson(ejson['customerType']),
-      cpvStatus: fromEJson(ejson['cpvStatus']),
-      reAssignEnabled: fromEJson(ejson['reAssignEnabled']),
-      cpvID: fromEJson(ejson['cpvID']),
-      cpvAddressResponse: fromEJson(ejson['cpvAddressResponse']),
-    );
-  }
-
-  static final schema = () {
-    RealmObjectBase.registerFactory(CpvNudgeAddressDB._);
-    register(_toEJson, _fromEJson);
-    return const SchemaObject(
-        ObjectType.realmObject, CpvNudgeAddressDB, 'CpvNudgeAddressDB', [
-      SchemaProperty('addressId', RealmPropertyType.string, optional: true),
-      SchemaProperty('addressType', RealmPropertyType.string, optional: true),
-      SchemaProperty('isMandatory', RealmPropertyType.string, optional: true),
-      SchemaProperty('cpvOutcome', RealmPropertyType.string, optional: true),
-      SchemaProperty('assignerName', RealmPropertyType.string, optional: true),
-      SchemaProperty('assignerContact', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('assigneeName', RealmPropertyType.string, optional: true),
-      SchemaProperty('assigneeContact', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('assignedTo', RealmPropertyType.string, optional: true),
-      SchemaProperty('assignerUserId', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('assignerRemarks', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('updatedAt', RealmPropertyType.string, optional: true),
-      SchemaProperty('customerType', RealmPropertyType.string, optional: true),
-      SchemaProperty('cpvStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('reAssignEnabled', RealmPropertyType.bool, optional: true),
-      SchemaProperty('cpvID', RealmPropertyType.string, optional: true),
-      SchemaProperty('cpvAddressResponse', RealmPropertyType.object,
-          optional: true, linkTarget: 'CpvAddressResponseDB'),
-    ]);
-  }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
-}
-
-class CpvAddressResponseDB extends _CpvAddressResponseDB
-    with RealmEntity, RealmObjectBase, RealmObject {
-  CpvAddressResponseDB({
-    String? addressLine1,
-    String? addressLine2,
-    String? addressLine3,
-    String? pincode,
-    String? city,
-    String? taluk,
-    String? district,
-    String? state,
-  }) {
-    RealmObjectBase.set(this, 'addressLine1', addressLine1);
-    RealmObjectBase.set(this, 'addressLine2', addressLine2);
-    RealmObjectBase.set(this, 'addressLine3', addressLine3);
-    RealmObjectBase.set(this, 'pincode', pincode);
-    RealmObjectBase.set(this, 'city', city);
-    RealmObjectBase.set(this, 'taluk', taluk);
-    RealmObjectBase.set(this, 'district', district);
-    RealmObjectBase.set(this, 'state', state);
-  }
-
-  CpvAddressResponseDB._();
-
-  @override
-  String? get addressLine1 =>
-      RealmObjectBase.get<String>(this, 'addressLine1') as String?;
-  @override
-  set addressLine1(String? value) =>
-      RealmObjectBase.set(this, 'addressLine1', value);
-
-  @override
-  String? get addressLine2 =>
-      RealmObjectBase.get<String>(this, 'addressLine2') as String?;
-  @override
-  set addressLine2(String? value) =>
-      RealmObjectBase.set(this, 'addressLine2', value);
-
-  @override
-  String? get addressLine3 =>
-      RealmObjectBase.get<String>(this, 'addressLine3') as String?;
-  @override
-  set addressLine3(String? value) =>
-      RealmObjectBase.set(this, 'addressLine3', value);
-
-  @override
-  String? get pincode =>
-      RealmObjectBase.get<String>(this, 'pincode') as String?;
-  @override
-  set pincode(String? value) => RealmObjectBase.set(this, 'pincode', value);
-
-  @override
-  String? get city => RealmObjectBase.get<String>(this, 'city') as String?;
-  @override
-  set city(String? value) => RealmObjectBase.set(this, 'city', value);
-
-  @override
-  String? get taluk => RealmObjectBase.get<String>(this, 'taluk') as String?;
-  @override
-  set taluk(String? value) => RealmObjectBase.set(this, 'taluk', value);
-
-  @override
-  String? get district =>
-      RealmObjectBase.get<String>(this, 'district') as String?;
-  @override
-  set district(String? value) => RealmObjectBase.set(this, 'district', value);
-
-  @override
-  String? get state => RealmObjectBase.get<String>(this, 'state') as String?;
-  @override
-  set state(String? value) => RealmObjectBase.set(this, 'state', value);
-
-  @override
-  Stream<RealmObjectChanges<CpvAddressResponseDB>> get changes =>
-      RealmObjectBase.getChanges<CpvAddressResponseDB>(this);
-
-  @override
-  Stream<RealmObjectChanges<CpvAddressResponseDB>> changesFor(
-          [List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<CpvAddressResponseDB>(this, keyPaths);
-
-  @override
-  CpvAddressResponseDB freeze() =>
-      RealmObjectBase.freezeObject<CpvAddressResponseDB>(this);
-
-  EJsonValue toEJson() {
-    return <String, dynamic>{
-      'addressLine1': addressLine1.toEJson(),
-      'addressLine2': addressLine2.toEJson(),
-      'addressLine3': addressLine3.toEJson(),
-      'pincode': pincode.toEJson(),
-      'city': city.toEJson(),
-      'taluk': taluk.toEJson(),
-      'district': district.toEJson(),
-      'state': state.toEJson(),
-    };
-  }
-
-  static EJsonValue _toEJson(CpvAddressResponseDB value) => value.toEJson();
-  static CpvAddressResponseDB _fromEJson(EJsonValue ejson) {
-    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return CpvAddressResponseDB(
-      addressLine1: fromEJson(ejson['addressLine1']),
-      addressLine2: fromEJson(ejson['addressLine2']),
-      addressLine3: fromEJson(ejson['addressLine3']),
-      pincode: fromEJson(ejson['pincode']),
-      city: fromEJson(ejson['city']),
-      taluk: fromEJson(ejson['taluk']),
-      district: fromEJson(ejson['district']),
-      state: fromEJson(ejson['state']),
-    );
-  }
-
-  static final schema = () {
-    RealmObjectBase.registerFactory(CpvAddressResponseDB._);
-    register(_toEJson, _fromEJson);
-    return const SchemaObject(
-        ObjectType.realmObject, CpvAddressResponseDB, 'CpvAddressResponseDB', [
-      SchemaProperty('addressLine1', RealmPropertyType.string, optional: true),
-      SchemaProperty('addressLine2', RealmPropertyType.string, optional: true),
-      SchemaProperty('addressLine3', RealmPropertyType.string, optional: true),
-      SchemaProperty('pincode', RealmPropertyType.string, optional: true),
-      SchemaProperty('city', RealmPropertyType.string, optional: true),
-      SchemaProperty('taluk', RealmPropertyType.string, optional: true),
-      SchemaProperty('district', RealmPropertyType.string, optional: true),
-      SchemaProperty('state', RealmPropertyType.string, optional: true),
     ]);
   }();
 
@@ -7301,66 +6052,48 @@ class CpvAddressResponseDB extends _CpvAddressResponseDB
 class DeviationsDB extends _DeviationsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   DeviationsDB(
-    bool isActive, {
-    String? referStatus,
-    String? deviationCode,
-    String? deviationDescription,
-    String? deviationAuthority,
-    String? docName,
-    String? deviationCreditAuthority,
-  }) {
+    String referStatus,
+    String deviationCode,
+    String deviationDescription,
+    String deviationAuthority,
+    bool isActive,
+  ) {
     RealmObjectBase.set(this, 'referStatus', referStatus);
     RealmObjectBase.set(this, 'deviationCode', deviationCode);
     RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
     RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
-    RealmObjectBase.set(this, 'docName', docName);
-    RealmObjectBase.set(
-        this, 'deviationCreditAuthority', deviationCreditAuthority);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
   DeviationsDB._();
 
   @override
-  String? get referStatus =>
-      RealmObjectBase.get<String>(this, 'referStatus') as String?;
+  String get referStatus =>
+      RealmObjectBase.get<String>(this, 'referStatus') as String;
   @override
-  set referStatus(String? value) =>
+  set referStatus(String value) =>
       RealmObjectBase.set(this, 'referStatus', value);
 
   @override
-  String? get deviationCode =>
-      RealmObjectBase.get<String>(this, 'deviationCode') as String?;
+  String get deviationCode =>
+      RealmObjectBase.get<String>(this, 'deviationCode') as String;
   @override
-  set deviationCode(String? value) =>
+  set deviationCode(String value) =>
       RealmObjectBase.set(this, 'deviationCode', value);
 
   @override
-  String? get deviationDescription =>
-      RealmObjectBase.get<String>(this, 'deviationDescription') as String?;
+  String get deviationDescription =>
+      RealmObjectBase.get<String>(this, 'deviationDescription') as String;
   @override
-  set deviationDescription(String? value) =>
+  set deviationDescription(String value) =>
       RealmObjectBase.set(this, 'deviationDescription', value);
 
   @override
-  String? get deviationAuthority =>
-      RealmObjectBase.get<String>(this, 'deviationAuthority') as String?;
+  String get deviationAuthority =>
+      RealmObjectBase.get<String>(this, 'deviationAuthority') as String;
   @override
-  set deviationAuthority(String? value) =>
+  set deviationAuthority(String value) =>
       RealmObjectBase.set(this, 'deviationAuthority', value);
-
-  @override
-  String? get docName =>
-      RealmObjectBase.get<String>(this, 'docName') as String?;
-  @override
-  set docName(String? value) => RealmObjectBase.set(this, 'docName', value);
-
-  @override
-  String? get deviationCreditAuthority =>
-      RealmObjectBase.get<String>(this, 'deviationCreditAuthority') as String?;
-  @override
-  set deviationCreditAuthority(String? value) =>
-      RealmObjectBase.set(this, 'deviationCreditAuthority', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -7385,8 +6118,6 @@ class DeviationsDB extends _DeviationsDB
       'deviationCode': deviationCode.toEJson(),
       'deviationDescription': deviationDescription.toEJson(),
       'deviationAuthority': deviationAuthority.toEJson(),
-      'docName': docName.toEJson(),
-      'deviationCreditAuthority': deviationCreditAuthority.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -7396,17 +6127,18 @@ class DeviationsDB extends _DeviationsDB
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
+        'referStatus': EJsonValue referStatus,
+        'deviationCode': EJsonValue deviationCode,
+        'deviationDescription': EJsonValue deviationDescription,
+        'deviationAuthority': EJsonValue deviationAuthority,
         'isActive': EJsonValue isActive,
       } =>
         DeviationsDB(
+          fromEJson(referStatus),
+          fromEJson(deviationCode),
+          fromEJson(deviationDescription),
+          fromEJson(deviationAuthority),
           fromEJson(isActive),
-          referStatus: fromEJson(ejson['referStatus']),
-          deviationCode: fromEJson(ejson['deviationCode']),
-          deviationDescription: fromEJson(ejson['deviationDescription']),
-          deviationAuthority: fromEJson(ejson['deviationAuthority']),
-          docName: fromEJson(ejson['docName']),
-          deviationCreditAuthority:
-              fromEJson(ejson['deviationCreditAuthority']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -7417,149 +6149,10 @@ class DeviationsDB extends _DeviationsDB
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, DeviationsDB, 'DeviationsDB', [
-      SchemaProperty('referStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('deviationCode', RealmPropertyType.string, optional: true),
-      SchemaProperty('deviationDescription', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('deviationAuthority', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('docName', RealmPropertyType.string, optional: true),
-      SchemaProperty('deviationCreditAuthority', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('isActive', RealmPropertyType.bool),
-    ]);
-  }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
-}
-
-class DeferralsDB extends _DeferralsDB
-    with RealmEntity, RealmObjectBase, RealmObject {
-  DeferralsDB(
-    bool isActive, {
-    String? referStatus,
-    String? deviationCode,
-    String? deviationDescription,
-    String? deviationAuthority,
-    String? docName,
-    String? deferralTillDate,
-  }) {
-    RealmObjectBase.set(this, 'referStatus', referStatus);
-    RealmObjectBase.set(this, 'deviationCode', deviationCode);
-    RealmObjectBase.set(this, 'deviationDescription', deviationDescription);
-    RealmObjectBase.set(this, 'deviationAuthority', deviationAuthority);
-    RealmObjectBase.set(this, 'docName', docName);
-    RealmObjectBase.set(this, 'deferralTillDate', deferralTillDate);
-    RealmObjectBase.set(this, 'isActive', isActive);
-  }
-
-  DeferralsDB._();
-
-  @override
-  String? get referStatus =>
-      RealmObjectBase.get<String>(this, 'referStatus') as String?;
-  @override
-  set referStatus(String? value) =>
-      RealmObjectBase.set(this, 'referStatus', value);
-
-  @override
-  String? get deviationCode =>
-      RealmObjectBase.get<String>(this, 'deviationCode') as String?;
-  @override
-  set deviationCode(String? value) =>
-      RealmObjectBase.set(this, 'deviationCode', value);
-
-  @override
-  String? get deviationDescription =>
-      RealmObjectBase.get<String>(this, 'deviationDescription') as String?;
-  @override
-  set deviationDescription(String? value) =>
-      RealmObjectBase.set(this, 'deviationDescription', value);
-
-  @override
-  String? get deviationAuthority =>
-      RealmObjectBase.get<String>(this, 'deviationAuthority') as String?;
-  @override
-  set deviationAuthority(String? value) =>
-      RealmObjectBase.set(this, 'deviationAuthority', value);
-
-  @override
-  String? get docName =>
-      RealmObjectBase.get<String>(this, 'docName') as String?;
-  @override
-  set docName(String? value) => RealmObjectBase.set(this, 'docName', value);
-
-  @override
-  String? get deferralTillDate =>
-      RealmObjectBase.get<String>(this, 'deferralTillDate') as String?;
-  @override
-  set deferralTillDate(String? value) =>
-      RealmObjectBase.set(this, 'deferralTillDate', value);
-
-  @override
-  bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
-  @override
-  set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
-
-  @override
-  Stream<RealmObjectChanges<DeferralsDB>> get changes =>
-      RealmObjectBase.getChanges<DeferralsDB>(this);
-
-  @override
-  Stream<RealmObjectChanges<DeferralsDB>> changesFor(
-          [List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<DeferralsDB>(this, keyPaths);
-
-  @override
-  DeferralsDB freeze() => RealmObjectBase.freezeObject<DeferralsDB>(this);
-
-  EJsonValue toEJson() {
-    return <String, dynamic>{
-      'referStatus': referStatus.toEJson(),
-      'deviationCode': deviationCode.toEJson(),
-      'deviationDescription': deviationDescription.toEJson(),
-      'deviationAuthority': deviationAuthority.toEJson(),
-      'docName': docName.toEJson(),
-      'deferralTillDate': deferralTillDate.toEJson(),
-      'isActive': isActive.toEJson(),
-    };
-  }
-
-  static EJsonValue _toEJson(DeferralsDB value) => value.toEJson();
-  static DeferralsDB _fromEJson(EJsonValue ejson) {
-    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return switch (ejson) {
-      {
-        'isActive': EJsonValue isActive,
-      } =>
-        DeferralsDB(
-          fromEJson(isActive),
-          referStatus: fromEJson(ejson['referStatus']),
-          deviationCode: fromEJson(ejson['deviationCode']),
-          deviationDescription: fromEJson(ejson['deviationDescription']),
-          deviationAuthority: fromEJson(ejson['deviationAuthority']),
-          docName: fromEJson(ejson['docName']),
-          deferralTillDate: fromEJson(ejson['deferralTillDate']),
-        ),
-      _ => raiseInvalidEJson(ejson),
-    };
-  }
-
-  static final schema = () {
-    RealmObjectBase.registerFactory(DeferralsDB._);
-    register(_toEJson, _fromEJson);
-    return const SchemaObject(
-        ObjectType.realmObject, DeferralsDB, 'DeferralsDB', [
-      SchemaProperty('referStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('deviationCode', RealmPropertyType.string, optional: true),
-      SchemaProperty('deviationDescription', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('deviationAuthority', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('docName', RealmPropertyType.string, optional: true),
-      SchemaProperty('deferralTillDate', RealmPropertyType.string,
-          optional: true),
+      SchemaProperty('referStatus', RealmPropertyType.string),
+      SchemaProperty('deviationCode', RealmPropertyType.string),
+      SchemaProperty('deviationDescription', RealmPropertyType.string),
+      SchemaProperty('deviationAuthority', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();
@@ -7578,7 +6171,6 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
     String remarks,
     bool isActive, {
     Iterable<DeviationsDB> deviations = const [],
-    Iterable<DeferralsDB> deferrals = const [],
     Iterable<String> docId = const [],
   }) {
     RealmObjectBase.set(this, 'personaType', personaType);
@@ -7587,8 +6179,6 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
     RealmObjectBase.set(this, 'deviationPersona', deviationPersona);
     RealmObjectBase.set<RealmList<DeviationsDB>>(
         this, 'deviations', RealmList<DeviationsDB>(deviations));
-    RealmObjectBase.set<RealmList<DeferralsDB>>(
-        this, 'deferrals', RealmList<DeferralsDB>(deferrals));
     RealmObjectBase.set(this, 'remarks', remarks);
     RealmObjectBase.set<RealmList<String>>(
         this, 'docId', RealmList<String>(docId));
@@ -7631,14 +6221,6 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
           as RealmList<DeviationsDB>;
   @override
   set deviations(covariant RealmList<DeviationsDB> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  RealmList<DeferralsDB> get deferrals =>
-      RealmObjectBase.get<DeferralsDB>(this, 'deferrals')
-          as RealmList<DeferralsDB>;
-  @override
-  set deferrals(covariant RealmList<DeferralsDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -7691,7 +6273,6 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
       'customerId': customerId.toEJson(),
       'deviationPersona': deviationPersona.toEJson(),
       'deviations': deviations.toEJson(),
-      'deferrals': deferrals.toEJson(),
       'remarks': remarks.toEJson(),
       'docId': docId.toEJson(),
       'isActive': isActive.toEJson(),
@@ -7718,7 +6299,6 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
           fromEJson(remarks),
           fromEJson(isActive),
           deviations: fromEJson(ejson['deviations']),
-          deferrals: fromEJson(ejson['deferrals']),
           docId: fromEJson(ejson['docId']),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -7736,8 +6316,6 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
       SchemaProperty('deviationPersona', RealmPropertyType.string),
       SchemaProperty('deviations', RealmPropertyType.object,
           linkTarget: 'DeviationsDB', collectionType: RealmCollectionType.list),
-      SchemaProperty('deferrals', RealmPropertyType.object,
-          linkTarget: 'DeferralsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('remarks', RealmPropertyType.string),
       SchemaProperty('docId', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
@@ -7874,643 +6452,6 @@ class ConditionsDB extends _ConditionsDB
           linkOriginProperty: 'offerConditions',
           collectionType: RealmCollectionType.list,
           linkTarget: 'OfferDataDB'),
-    ]);
-  }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
-}
-
-class DeductionChargesDB extends _DeductionChargesDB
-    with RealmEntity, RealmObjectBase, RealmObject {
-  DeductionChargesDB(
-    String accountType,
-    String closureAmount, {
-    Iterable<ChargesDataDB> charges = const [],
-  }) {
-    RealmObjectBase.set(this, 'accountType', accountType);
-    RealmObjectBase.set(this, 'closureAmount', closureAmount);
-    RealmObjectBase.set<RealmList<ChargesDataDB>>(
-        this, 'charges', RealmList<ChargesDataDB>(charges));
-  }
-
-  DeductionChargesDB._();
-
-  @override
-  String get accountType =>
-      RealmObjectBase.get<String>(this, 'accountType') as String;
-  @override
-  set accountType(String value) =>
-      RealmObjectBase.set(this, 'accountType', value);
-
-  @override
-  String get closureAmount =>
-      RealmObjectBase.get<String>(this, 'closureAmount') as String;
-  @override
-  set closureAmount(String value) =>
-      RealmObjectBase.set(this, 'closureAmount', value);
-
-  @override
-  RealmList<ChargesDataDB> get charges =>
-      RealmObjectBase.get<ChargesDataDB>(this, 'charges')
-          as RealmList<ChargesDataDB>;
-  @override
-  set charges(covariant RealmList<ChargesDataDB> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  Stream<RealmObjectChanges<DeductionChargesDB>> get changes =>
-      RealmObjectBase.getChanges<DeductionChargesDB>(this);
-
-  @override
-  Stream<RealmObjectChanges<DeductionChargesDB>> changesFor(
-          [List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<DeductionChargesDB>(this, keyPaths);
-
-  @override
-  DeductionChargesDB freeze() =>
-      RealmObjectBase.freezeObject<DeductionChargesDB>(this);
-
-  EJsonValue toEJson() {
-    return <String, dynamic>{
-      'accountType': accountType.toEJson(),
-      'closureAmount': closureAmount.toEJson(),
-      'charges': charges.toEJson(),
-    };
-  }
-
-  static EJsonValue _toEJson(DeductionChargesDB value) => value.toEJson();
-  static DeductionChargesDB _fromEJson(EJsonValue ejson) {
-    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return switch (ejson) {
-      {
-        'accountType': EJsonValue accountType,
-        'closureAmount': EJsonValue closureAmount,
-      } =>
-        DeductionChargesDB(
-          fromEJson(accountType),
-          fromEJson(closureAmount),
-          charges: fromEJson(ejson['charges']),
-        ),
-      _ => raiseInvalidEJson(ejson),
-    };
-  }
-
-  static final schema = () {
-    RealmObjectBase.registerFactory(DeductionChargesDB._);
-    register(_toEJson, _fromEJson);
-    return const SchemaObject(
-        ObjectType.realmObject, DeductionChargesDB, 'DeductionChargesDB', [
-      SchemaProperty('accountType', RealmPropertyType.string),
-      SchemaProperty('closureAmount', RealmPropertyType.string),
-      SchemaProperty('charges', RealmPropertyType.object,
-          linkTarget: 'ChargesDataDB',
-          collectionType: RealmCollectionType.list),
-    ]);
-  }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
-}
-
-class ChargesDataDB extends _ChargesDataDB
-    with RealmEntity, RealmObjectBase, RealmObject {
-  ChargesDataDB(
-    String chargeDescription,
-    String chargeAmount,
-  ) {
-    RealmObjectBase.set(this, 'chargeDescription', chargeDescription);
-    RealmObjectBase.set(this, 'chargeAmount', chargeAmount);
-  }
-
-  ChargesDataDB._();
-
-  @override
-  String get chargeDescription =>
-      RealmObjectBase.get<String>(this, 'chargeDescription') as String;
-  @override
-  set chargeDescription(String value) =>
-      RealmObjectBase.set(this, 'chargeDescription', value);
-
-  @override
-  String get chargeAmount =>
-      RealmObjectBase.get<String>(this, 'chargeAmount') as String;
-  @override
-  set chargeAmount(String value) =>
-      RealmObjectBase.set(this, 'chargeAmount', value);
-
-  @override
-  Stream<RealmObjectChanges<ChargesDataDB>> get changes =>
-      RealmObjectBase.getChanges<ChargesDataDB>(this);
-
-  @override
-  Stream<RealmObjectChanges<ChargesDataDB>> changesFor(
-          [List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<ChargesDataDB>(this, keyPaths);
-
-  @override
-  ChargesDataDB freeze() => RealmObjectBase.freezeObject<ChargesDataDB>(this);
-
-  EJsonValue toEJson() {
-    return <String, dynamic>{
-      'chargeDescription': chargeDescription.toEJson(),
-      'chargeAmount': chargeAmount.toEJson(),
-    };
-  }
-
-  static EJsonValue _toEJson(ChargesDataDB value) => value.toEJson();
-  static ChargesDataDB _fromEJson(EJsonValue ejson) {
-    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return switch (ejson) {
-      {
-        'chargeDescription': EJsonValue chargeDescription,
-        'chargeAmount': EJsonValue chargeAmount,
-      } =>
-        ChargesDataDB(
-          fromEJson(chargeDescription),
-          fromEJson(chargeAmount),
-        ),
-      _ => raiseInvalidEJson(ejson),
-    };
-  }
-
-  static final schema = () {
-    RealmObjectBase.registerFactory(ChargesDataDB._);
-    register(_toEJson, _fromEJson);
-    return const SchemaObject(
-        ObjectType.realmObject, ChargesDataDB, 'ChargesDataDB', [
-      SchemaProperty('chargeDescription', RealmPropertyType.string),
-      SchemaProperty('chargeAmount', RealmPropertyType.string),
-    ]);
-  }();
-
-  @override
-  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
-}
-
-class AddressDB extends _AddressDB
-    with RealmEntity, RealmObjectBase, RealmObject {
-  AddressDB(
-    String addressId,
-    String addressType,
-    String addressLine1,
-    String addressLine2,
-    String addressLine3,
-    String pincode,
-    String cityCode,
-    String talukCode,
-    String districtCode,
-    String stateCode,
-    String city,
-    String taluka,
-    String district,
-    String state,
-    String residenceOwnership,
-    String addressProofType,
-    String addressProofNumber,
-    String geoLocation,
-    String cpvStatus,
-    bool reassigned,
-    bool enableReassign,
-    String reassignedTo,
-    bool nudgeHeader,
-    String assignerName,
-    String assignerRemarks,
-    String assignerContact, {
-    String? addressProofReferenceId,
-    int? noOfYearsInCurrentResidence,
-    String? residenceType,
-    String? residenceStability,
-    String? validTill,
-    String? fileNumber,
-    String? dobOnProof,
-    bool? isVirtualId,
-  }) {
-    RealmObjectBase.set(this, 'addressId', addressId);
-    RealmObjectBase.set(this, 'addressType', addressType);
-    RealmObjectBase.set(this, 'addressLine1', addressLine1);
-    RealmObjectBase.set(this, 'addressLine2', addressLine2);
-    RealmObjectBase.set(this, 'addressLine3', addressLine3);
-    RealmObjectBase.set(this, 'pincode', pincode);
-    RealmObjectBase.set(this, 'cityCode', cityCode);
-    RealmObjectBase.set(this, 'talukCode', talukCode);
-    RealmObjectBase.set(this, 'districtCode', districtCode);
-    RealmObjectBase.set(this, 'stateCode', stateCode);
-    RealmObjectBase.set(this, 'city', city);
-    RealmObjectBase.set(this, 'taluka', taluka);
-    RealmObjectBase.set(this, 'district', district);
-    RealmObjectBase.set(this, 'state', state);
-    RealmObjectBase.set(this, 'residenceOwnership', residenceOwnership);
-    RealmObjectBase.set(this, 'addressProofType', addressProofType);
-    RealmObjectBase.set(this, 'addressProofNumber', addressProofNumber);
-    RealmObjectBase.set(
-        this, 'addressProofReferenceId', addressProofReferenceId);
-    RealmObjectBase.set(
-        this, 'noOfYearsInCurrentResidence', noOfYearsInCurrentResidence);
-    RealmObjectBase.set(this, 'geoLocation', geoLocation);
-    RealmObjectBase.set(this, 'residenceType', residenceType);
-    RealmObjectBase.set(this, 'residenceStability', residenceStability);
-    RealmObjectBase.set(this, 'cpvStatus', cpvStatus);
-    RealmObjectBase.set(this, 'reassigned', reassigned);
-    RealmObjectBase.set(this, 'enableReassign', enableReassign);
-    RealmObjectBase.set(this, 'reassignedTo', reassignedTo);
-    RealmObjectBase.set(this, 'nudgeHeader', nudgeHeader);
-    RealmObjectBase.set(this, 'assignerName', assignerName);
-    RealmObjectBase.set(this, 'assignerRemarks', assignerRemarks);
-    RealmObjectBase.set(this, 'assignerContact', assignerContact);
-    RealmObjectBase.set(this, 'validTill', validTill);
-    RealmObjectBase.set(this, 'fileNumber', fileNumber);
-    RealmObjectBase.set(this, 'dobOnProof', dobOnProof);
-    RealmObjectBase.set(this, 'isVirtualId', isVirtualId);
-  }
-
-  AddressDB._();
-
-  @override
-  String get addressId =>
-      RealmObjectBase.get<String>(this, 'addressId') as String;
-  @override
-  set addressId(String value) => RealmObjectBase.set(this, 'addressId', value);
-
-  @override
-  String get addressType =>
-      RealmObjectBase.get<String>(this, 'addressType') as String;
-  @override
-  set addressType(String value) =>
-      RealmObjectBase.set(this, 'addressType', value);
-
-  @override
-  String get addressLine1 =>
-      RealmObjectBase.get<String>(this, 'addressLine1') as String;
-  @override
-  set addressLine1(String value) =>
-      RealmObjectBase.set(this, 'addressLine1', value);
-
-  @override
-  String get addressLine2 =>
-      RealmObjectBase.get<String>(this, 'addressLine2') as String;
-  @override
-  set addressLine2(String value) =>
-      RealmObjectBase.set(this, 'addressLine2', value);
-
-  @override
-  String get addressLine3 =>
-      RealmObjectBase.get<String>(this, 'addressLine3') as String;
-  @override
-  set addressLine3(String value) =>
-      RealmObjectBase.set(this, 'addressLine3', value);
-
-  @override
-  String get pincode => RealmObjectBase.get<String>(this, 'pincode') as String;
-  @override
-  set pincode(String value) => RealmObjectBase.set(this, 'pincode', value);
-
-  @override
-  String get cityCode =>
-      RealmObjectBase.get<String>(this, 'cityCode') as String;
-  @override
-  set cityCode(String value) => RealmObjectBase.set(this, 'cityCode', value);
-
-  @override
-  String get talukCode =>
-      RealmObjectBase.get<String>(this, 'talukCode') as String;
-  @override
-  set talukCode(String value) => RealmObjectBase.set(this, 'talukCode', value);
-
-  @override
-  String get districtCode =>
-      RealmObjectBase.get<String>(this, 'districtCode') as String;
-  @override
-  set districtCode(String value) =>
-      RealmObjectBase.set(this, 'districtCode', value);
-
-  @override
-  String get stateCode =>
-      RealmObjectBase.get<String>(this, 'stateCode') as String;
-  @override
-  set stateCode(String value) => RealmObjectBase.set(this, 'stateCode', value);
-
-  @override
-  String get city => RealmObjectBase.get<String>(this, 'city') as String;
-  @override
-  set city(String value) => RealmObjectBase.set(this, 'city', value);
-
-  @override
-  String get taluka => RealmObjectBase.get<String>(this, 'taluka') as String;
-  @override
-  set taluka(String value) => RealmObjectBase.set(this, 'taluka', value);
-
-  @override
-  String get district =>
-      RealmObjectBase.get<String>(this, 'district') as String;
-  @override
-  set district(String value) => RealmObjectBase.set(this, 'district', value);
-
-  @override
-  String get state => RealmObjectBase.get<String>(this, 'state') as String;
-  @override
-  set state(String value) => RealmObjectBase.set(this, 'state', value);
-
-  @override
-  String get residenceOwnership =>
-      RealmObjectBase.get<String>(this, 'residenceOwnership') as String;
-  @override
-  set residenceOwnership(String value) =>
-      RealmObjectBase.set(this, 'residenceOwnership', value);
-
-  @override
-  String get addressProofType =>
-      RealmObjectBase.get<String>(this, 'addressProofType') as String;
-  @override
-  set addressProofType(String value) =>
-      RealmObjectBase.set(this, 'addressProofType', value);
-
-  @override
-  String get addressProofNumber =>
-      RealmObjectBase.get<String>(this, 'addressProofNumber') as String;
-  @override
-  set addressProofNumber(String value) =>
-      RealmObjectBase.set(this, 'addressProofNumber', value);
-
-  @override
-  String? get addressProofReferenceId =>
-      RealmObjectBase.get<String>(this, 'addressProofReferenceId') as String?;
-  @override
-  set addressProofReferenceId(String? value) =>
-      RealmObjectBase.set(this, 'addressProofReferenceId', value);
-
-  @override
-  int? get noOfYearsInCurrentResidence =>
-      RealmObjectBase.get<int>(this, 'noOfYearsInCurrentResidence') as int?;
-  @override
-  set noOfYearsInCurrentResidence(int? value) =>
-      RealmObjectBase.set(this, 'noOfYearsInCurrentResidence', value);
-
-  @override
-  String get geoLocation =>
-      RealmObjectBase.get<String>(this, 'geoLocation') as String;
-  @override
-  set geoLocation(String value) =>
-      RealmObjectBase.set(this, 'geoLocation', value);
-
-  @override
-  String? get residenceType =>
-      RealmObjectBase.get<String>(this, 'residenceType') as String?;
-  @override
-  set residenceType(String? value) =>
-      RealmObjectBase.set(this, 'residenceType', value);
-
-  @override
-  String? get residenceStability =>
-      RealmObjectBase.get<String>(this, 'residenceStability') as String?;
-  @override
-  set residenceStability(String? value) =>
-      RealmObjectBase.set(this, 'residenceStability', value);
-
-  @override
-  String get cpvStatus =>
-      RealmObjectBase.get<String>(this, 'cpvStatus') as String;
-  @override
-  set cpvStatus(String value) => RealmObjectBase.set(this, 'cpvStatus', value);
-
-  @override
-  bool get reassigned => RealmObjectBase.get<bool>(this, 'reassigned') as bool;
-  @override
-  set reassigned(bool value) => RealmObjectBase.set(this, 'reassigned', value);
-
-  @override
-  bool get enableReassign =>
-      RealmObjectBase.get<bool>(this, 'enableReassign') as bool;
-  @override
-  set enableReassign(bool value) =>
-      RealmObjectBase.set(this, 'enableReassign', value);
-
-  @override
-  String get reassignedTo =>
-      RealmObjectBase.get<String>(this, 'reassignedTo') as String;
-  @override
-  set reassignedTo(String value) =>
-      RealmObjectBase.set(this, 'reassignedTo', value);
-
-  @override
-  bool get nudgeHeader =>
-      RealmObjectBase.get<bool>(this, 'nudgeHeader') as bool;
-  @override
-  set nudgeHeader(bool value) =>
-      RealmObjectBase.set(this, 'nudgeHeader', value);
-
-  @override
-  String get assignerName =>
-      RealmObjectBase.get<String>(this, 'assignerName') as String;
-  @override
-  set assignerName(String value) =>
-      RealmObjectBase.set(this, 'assignerName', value);
-
-  @override
-  String get assignerRemarks =>
-      RealmObjectBase.get<String>(this, 'assignerRemarks') as String;
-  @override
-  set assignerRemarks(String value) =>
-      RealmObjectBase.set(this, 'assignerRemarks', value);
-
-  @override
-  String get assignerContact =>
-      RealmObjectBase.get<String>(this, 'assignerContact') as String;
-  @override
-  set assignerContact(String value) =>
-      RealmObjectBase.set(this, 'assignerContact', value);
-
-  @override
-  String? get validTill =>
-      RealmObjectBase.get<String>(this, 'validTill') as String?;
-  @override
-  set validTill(String? value) => RealmObjectBase.set(this, 'validTill', value);
-
-  @override
-  String? get fileNumber =>
-      RealmObjectBase.get<String>(this, 'fileNumber') as String?;
-  @override
-  set fileNumber(String? value) =>
-      RealmObjectBase.set(this, 'fileNumber', value);
-
-  @override
-  String? get dobOnProof =>
-      RealmObjectBase.get<String>(this, 'dobOnProof') as String?;
-  @override
-  set dobOnProof(String? value) =>
-      RealmObjectBase.set(this, 'dobOnProof', value);
-
-  @override
-  bool? get isVirtualId =>
-      RealmObjectBase.get<bool>(this, 'isVirtualId') as bool?;
-  @override
-  set isVirtualId(bool? value) =>
-      RealmObjectBase.set(this, 'isVirtualId', value);
-
-  @override
-  Stream<RealmObjectChanges<AddressDB>> get changes =>
-      RealmObjectBase.getChanges<AddressDB>(this);
-
-  @override
-  Stream<RealmObjectChanges<AddressDB>> changesFor([List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<AddressDB>(this, keyPaths);
-
-  @override
-  AddressDB freeze() => RealmObjectBase.freezeObject<AddressDB>(this);
-
-  EJsonValue toEJson() {
-    return <String, dynamic>{
-      'addressId': addressId.toEJson(),
-      'addressType': addressType.toEJson(),
-      'addressLine1': addressLine1.toEJson(),
-      'addressLine2': addressLine2.toEJson(),
-      'addressLine3': addressLine3.toEJson(),
-      'pincode': pincode.toEJson(),
-      'cityCode': cityCode.toEJson(),
-      'talukCode': talukCode.toEJson(),
-      'districtCode': districtCode.toEJson(),
-      'stateCode': stateCode.toEJson(),
-      'city': city.toEJson(),
-      'taluka': taluka.toEJson(),
-      'district': district.toEJson(),
-      'state': state.toEJson(),
-      'residenceOwnership': residenceOwnership.toEJson(),
-      'addressProofType': addressProofType.toEJson(),
-      'addressProofNumber': addressProofNumber.toEJson(),
-      'addressProofReferenceId': addressProofReferenceId.toEJson(),
-      'noOfYearsInCurrentResidence': noOfYearsInCurrentResidence.toEJson(),
-      'geoLocation': geoLocation.toEJson(),
-      'residenceType': residenceType.toEJson(),
-      'residenceStability': residenceStability.toEJson(),
-      'cpvStatus': cpvStatus.toEJson(),
-      'reassigned': reassigned.toEJson(),
-      'enableReassign': enableReassign.toEJson(),
-      'reassignedTo': reassignedTo.toEJson(),
-      'nudgeHeader': nudgeHeader.toEJson(),
-      'assignerName': assignerName.toEJson(),
-      'assignerRemarks': assignerRemarks.toEJson(),
-      'assignerContact': assignerContact.toEJson(),
-      'validTill': validTill.toEJson(),
-      'fileNumber': fileNumber.toEJson(),
-      'dobOnProof': dobOnProof.toEJson(),
-      'isVirtualId': isVirtualId.toEJson(),
-    };
-  }
-
-  static EJsonValue _toEJson(AddressDB value) => value.toEJson();
-  static AddressDB _fromEJson(EJsonValue ejson) {
-    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
-    return switch (ejson) {
-      {
-        'addressId': EJsonValue addressId,
-        'addressType': EJsonValue addressType,
-        'addressLine1': EJsonValue addressLine1,
-        'addressLine2': EJsonValue addressLine2,
-        'addressLine3': EJsonValue addressLine3,
-        'pincode': EJsonValue pincode,
-        'cityCode': EJsonValue cityCode,
-        'talukCode': EJsonValue talukCode,
-        'districtCode': EJsonValue districtCode,
-        'stateCode': EJsonValue stateCode,
-        'city': EJsonValue city,
-        'taluka': EJsonValue taluka,
-        'district': EJsonValue district,
-        'state': EJsonValue state,
-        'residenceOwnership': EJsonValue residenceOwnership,
-        'addressProofType': EJsonValue addressProofType,
-        'addressProofNumber': EJsonValue addressProofNumber,
-        'geoLocation': EJsonValue geoLocation,
-        'cpvStatus': EJsonValue cpvStatus,
-        'reassigned': EJsonValue reassigned,
-        'enableReassign': EJsonValue enableReassign,
-        'reassignedTo': EJsonValue reassignedTo,
-        'nudgeHeader': EJsonValue nudgeHeader,
-        'assignerName': EJsonValue assignerName,
-        'assignerRemarks': EJsonValue assignerRemarks,
-        'assignerContact': EJsonValue assignerContact,
-      } =>
-        AddressDB(
-          fromEJson(addressId),
-          fromEJson(addressType),
-          fromEJson(addressLine1),
-          fromEJson(addressLine2),
-          fromEJson(addressLine3),
-          fromEJson(pincode),
-          fromEJson(cityCode),
-          fromEJson(talukCode),
-          fromEJson(districtCode),
-          fromEJson(stateCode),
-          fromEJson(city),
-          fromEJson(taluka),
-          fromEJson(district),
-          fromEJson(state),
-          fromEJson(residenceOwnership),
-          fromEJson(addressProofType),
-          fromEJson(addressProofNumber),
-          fromEJson(geoLocation),
-          fromEJson(cpvStatus),
-          fromEJson(reassigned),
-          fromEJson(enableReassign),
-          fromEJson(reassignedTo),
-          fromEJson(nudgeHeader),
-          fromEJson(assignerName),
-          fromEJson(assignerRemarks),
-          fromEJson(assignerContact),
-          addressProofReferenceId: fromEJson(ejson['addressProofReferenceId']),
-          noOfYearsInCurrentResidence:
-              fromEJson(ejson['noOfYearsInCurrentResidence']),
-          residenceType: fromEJson(ejson['residenceType']),
-          residenceStability: fromEJson(ejson['residenceStability']),
-          validTill: fromEJson(ejson['validTill']),
-          fileNumber: fromEJson(ejson['fileNumber']),
-          dobOnProof: fromEJson(ejson['dobOnProof']),
-          isVirtualId: fromEJson(ejson['isVirtualId']),
-        ),
-      _ => raiseInvalidEJson(ejson),
-    };
-  }
-
-  static final schema = () {
-    RealmObjectBase.registerFactory(AddressDB._);
-    register(_toEJson, _fromEJson);
-    return const SchemaObject(ObjectType.realmObject, AddressDB, 'AddressDB', [
-      SchemaProperty('addressId', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('addressType', RealmPropertyType.string),
-      SchemaProperty('addressLine1', RealmPropertyType.string),
-      SchemaProperty('addressLine2', RealmPropertyType.string),
-      SchemaProperty('addressLine3', RealmPropertyType.string),
-      SchemaProperty('pincode', RealmPropertyType.string),
-      SchemaProperty('cityCode', RealmPropertyType.string),
-      SchemaProperty('talukCode', RealmPropertyType.string),
-      SchemaProperty('districtCode', RealmPropertyType.string),
-      SchemaProperty('stateCode', RealmPropertyType.string),
-      SchemaProperty('city', RealmPropertyType.string),
-      SchemaProperty('taluka', RealmPropertyType.string),
-      SchemaProperty('district', RealmPropertyType.string),
-      SchemaProperty('state', RealmPropertyType.string),
-      SchemaProperty('residenceOwnership', RealmPropertyType.string),
-      SchemaProperty('addressProofType', RealmPropertyType.string),
-      SchemaProperty('addressProofNumber', RealmPropertyType.string),
-      SchemaProperty('addressProofReferenceId', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('noOfYearsInCurrentResidence', RealmPropertyType.int,
-          optional: true),
-      SchemaProperty('geoLocation', RealmPropertyType.string),
-      SchemaProperty('residenceType', RealmPropertyType.string, optional: true),
-      SchemaProperty('residenceStability', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('cpvStatus', RealmPropertyType.string),
-      SchemaProperty('reassigned', RealmPropertyType.bool),
-      SchemaProperty('enableReassign', RealmPropertyType.bool),
-      SchemaProperty('reassignedTo', RealmPropertyType.string),
-      SchemaProperty('nudgeHeader', RealmPropertyType.bool),
-      SchemaProperty('assignerName', RealmPropertyType.string),
-      SchemaProperty('assignerRemarks', RealmPropertyType.string),
-      SchemaProperty('assignerContact', RealmPropertyType.string),
-      SchemaProperty('validTill', RealmPropertyType.string, optional: true),
-      SchemaProperty('fileNumber', RealmPropertyType.string, optional: true),
-      SchemaProperty('dobOnProof', RealmPropertyType.string, optional: true),
-      SchemaProperty('isVirtualId', RealmPropertyType.bool, optional: true),
     ]);
   }();
 
