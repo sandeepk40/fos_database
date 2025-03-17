@@ -73,9 +73,8 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
     return _realm
         .all<AutoSaveDB>()
         .query(
-        'applicantId == \$0 && stage == \$1 && NOT uniqueId BEGINSWITH "AQB"',
-        [applicantId, stage]); //To Avoid Deletion of AQB values
-
+        'applicantId == \$0 && stage == \$1 && NOT uniqueId BEGINSWITH "AQB"', //To Avoid Deletion of autosaved for AQB
+        [applicantId, stage]);
   }
 
   @override
