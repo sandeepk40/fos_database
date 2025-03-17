@@ -60,19 +60,21 @@ class AutoSaveDatabaseConnectorImpl implements AutoSaveDatabaseConnector {
   AutoSaveDB? getAutoSaveValue({required String uniqueId}) {
     return _realm.find<AutoSaveDB>(uniqueId);
   }
-
+  
   @override
   List<AutoSaveDB> getAutoSaveValuesByStage(
       {required String applicantId, required String stage}) {
     return _getAutoSaveValuesByStage(applicantId: applicantId, stage: stage)
         .toList();
-  }
+  } 
 
   RealmResults<AutoSaveDB> _getAutoSaveValuesByStage(
       {required String applicantId, required String stage}) {
     return _realm
         .all<AutoSaveDB>()
-        .query("applicantId == \$0 && stage == \$1", [applicantId, stage]);
+        .query(
+        'applicantId == \$0 && stage == \$1 && NOT uniqueId BEGINSWITH "AQB"', //To Avoid Deletion of autosaved for AQB
+        [applicantId, stage]);
   }
 
   @override
