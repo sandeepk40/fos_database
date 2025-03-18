@@ -12,7 +12,6 @@ class BankMasterDB extends _BankMasterDB
   BankMasterDB(
     String? id, {
     String? neftCode,
-    String? bankGroup,
     String? bankName,
     String? bankBranch,
     String? bankBranchCode,
@@ -23,7 +22,6 @@ class BankMasterDB extends _BankMasterDB
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'neftCode', neftCode);
-    RealmObjectBase.set(this, 'bankGroup', bankGroup);
     RealmObjectBase.set(this, 'bankName', bankName);
     RealmObjectBase.set(this, 'bankBranch', bankBranch);
     RealmObjectBase.set(this, 'bankBranchCode', bankBranchCode);
@@ -46,12 +44,6 @@ class BankMasterDB extends _BankMasterDB
       RealmObjectBase.get<String>(this, 'neftCode') as String?;
   @override
   set neftCode(String? value) => RealmObjectBase.set(this, 'neftCode', value);
-
-  @override
-  String? get bankGroup =>
-      RealmObjectBase.get<String>(this, 'bankGroup') as String?;
-  @override
-  set bankGroup(String? value) => RealmObjectBase.set(this, 'bankGroup', value);
 
   @override
   String? get bankName =>
@@ -115,7 +107,6 @@ class BankMasterDB extends _BankMasterDB
     return <String, dynamic>{
       'id': id.toEJson(),
       'neftCode': neftCode.toEJson(),
-      'bankGroup': bankGroup.toEJson(),
       'bankName': bankName.toEJson(),
       'bankBranch': bankBranch.toEJson(),
       'bankBranchCode': bankBranchCode.toEJson(),
@@ -136,7 +127,6 @@ class BankMasterDB extends _BankMasterDB
         BankMasterDB(
           fromEJson(ejson['id']),
           neftCode: fromEJson(ejson['neftCode']),
-          bankGroup: fromEJson(ejson['bankGroup']),
           bankName: fromEJson(ejson['bankName']),
           bankBranch: fromEJson(ejson['bankBranch']),
           bankBranchCode: fromEJson(ejson['bankBranchCode']),
@@ -158,7 +148,6 @@ class BankMasterDB extends _BankMasterDB
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('neftCode', RealmPropertyType.string, optional: true),
-      SchemaProperty('bankGroup', RealmPropertyType.string, optional: true),
       SchemaProperty('bankName', RealmPropertyType.string, optional: true),
       SchemaProperty('bankBranch', RealmPropertyType.string, optional: true),
       SchemaProperty('bankBranchCode', RealmPropertyType.string,

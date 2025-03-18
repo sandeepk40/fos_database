@@ -7,7 +7,6 @@ class _BankMasterDB {
   @PrimaryKey()
   late String? id;
   late String? neftCode;
-  late String? bankGroup;
   late String? bankName;
   late String? bankBranch;
   late String? bankBranchCode;
