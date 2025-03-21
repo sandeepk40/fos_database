@@ -34,6 +34,7 @@ class _LeadApplicationDB {
   late List<String> customerNotEligibleReasons = const [];
   late String? dealerCode;
   late String? brokerCode;
+  late String? assetCode;
   late String? dealerLocationCode;
   bool achandForm60Allowed = false;
 
