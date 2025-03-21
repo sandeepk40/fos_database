@@ -108,13 +108,12 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   void storeMasterData({required List<RealmObject> masterData}) {
     _realm.write(() {
-      try{
+      try {
         _realm.addAll(masterData, update: true);
-      } catch(e){
+      } catch (e) {
         debugPrint("Exception in storeMasterData");
         debugPrint(e.toString());
       }
-
     });
   }
 
@@ -178,27 +177,15 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   bool isMasterDataSynced({bool checkForAssetMasterDB = false}) {
     //MASTER-SYNC FLOW CHANGED FOR FOS USER
-    //TODO: merge fix: Co-app code commented it 
-    // if (checkForAssetMasterDB) {
-    //   final assetsStatus = _realm.all<AssetMasterDB>().isNotEmpty;
-    //   if (assetsStatus == false) return assetsStatus;
-    //   final dealerAssetStata = _realm.all<DealerAssetMasterDB>().isNotEmpty;
-    //   if (dealerAssetStata == false) return dealerAssetStata;
-    //   final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
-    //   if (dealerStata == false) return dealerStata;
-    //   final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
-    //   if (salesManMaster == false) return salesManMaster;
-    //   final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
-    //   if (documentMaster == false) return documentMaster;
-    //   final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
-    //   if (addonMaster == false) return addonMaster;
-    //   final documentRef = _realm.all<DocumentsRefMaster>().isNotEmpty;
-    //   if (documentRef == false) return documentRef;
-    //   final documentCatMaster = _realm.all<DocumentsCategoryMaster>().isNotEmpty;
-    //   if (documentCatMaster == false) return documentCatMaster;
-    //   final docDefMappMaster = _realm.all<DocumentDefferralDeviationMappingMaster>().isNotEmpty;
-    //   if (docDefMappMaster == false) return docDefMappMaster;
-    // }
+
+    if (checkForAssetMasterDB) {
+      final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
+      if (salesManMaster == false) return salesManMaster;
+      final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
+      if (documentMaster == false) return documentMaster;
+      final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
+      if (addonMaster == false) return addonMaster;
+    }
     final cityDistrictStateMaster =
         _realm.all<CityDistrictStateMasterDB>().isNotEmpty;
     if (cityDistrictStateMaster == false) return cityDistrictStateMaster;
@@ -234,9 +221,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       {required List<String> assetCodeList}) {
     final List<String> assetNamesList = [];
     for (String code in assetCodeList) {
-      final asset =
-          _realm.query<AssetMasterDB>("code == \$0", [code]);
-      if(asset.isNotEmpty){
+      final asset = _realm.query<AssetMasterDB>("code == \$0", [code]);
+      if (asset.isNotEmpty) {
         if (asset.first.name != null) {
           assetNamesList.add(asset.first.name!);
         }
@@ -509,8 +495,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<BankMasterDB> queryBankListInBankMaster({required String neftCode}) {
-    List<BankMasterDB> bankMasterData =
-        _realm.query<BankMasterDB>("neftCode == \$0", [neftCode.toUpperCase()]).toList();
+    List<BankMasterDB> bankMasterData = _realm.query<BankMasterDB>(
+        "neftCode == \$0", [neftCode.toUpperCase()]).toList();
     return bankMasterData;
   }
 
@@ -655,8 +641,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           "name CONTAINS[c] \$0 && dealerCode == \$1",
           [searchString, dealerCode]).toList();
     } else if (salesmanCode.isNotEmpty) {
-      salesman = _realm.query<SalesmanMasterDB>(
-          "code == \$0", [salesmanCode]).toList();
+      salesman = _realm
+          .query<SalesmanMasterDB>("code == \$0", [salesmanCode]).toList();
     } else if (searchString.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
           "name CONTAINS[c] \$0", [searchString]).toList();
@@ -789,9 +775,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.all<BranchMasterDB>().toList();
 
   @override
-  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(String mitigantCode) {
-    var mitigants = _realm
-        .query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
+  List<DocumentTypeMasterDB> queryDocumentTypeBasedOnMitigantsCode(
+      String mitigantCode) {
+    var mitigants =
+        _realm.query<MitigantsMasterDB>("code == \$0", [mitigantCode]);
 
     if (mitigants.isNotEmpty) {
       return mitigants.first.documentType;
@@ -803,11 +790,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   List<MitigantsMasterDB> queryMitigantsMasterDB() =>
       _realm.all<MitigantsMasterDB>().toList();
 
-
   @override
   List<String> queryDeviationReasonMasterDB() {
     List<DeviationReasonMasterDB> deviationsReasonDB =
-    _realm.all<DeviationReasonMasterDB>().toList();
+        _realm.all<DeviationReasonMasterDB>().toList();
     final List<String> deviationReasons = deviationsReasonDB
         .where((item) => item.isActive == true)
         .map((item) => item.deviationDescription ?? "")
@@ -819,7 +805,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryDeferralReasonMasterDB() {
     List<DeferralReasonMasterDB1> deferralsReasonDB =
-    _realm.all<DeferralReasonMasterDB1>().toList();
+        _realm.all<DeferralReasonMasterDB1>().toList();
     final List<String> deferralReasons = deferralsReasonDB
         .where((item) => item.isActive == true)
         .map((item) => item.deferralDescription ?? "")
@@ -831,10 +817,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
       String vertical, String contractType, String source) {
-    final processSelectionMatrixData = _realm
-        .query<ProcessSelectionMatrixMasterDB>(
-            "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2",
-            [vertical, contractType, source]).toList();
+    final processSelectionMatrixData = _realm.query<
+            ProcessSelectionMatrixMasterDB>(
+        "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2",
+        [vertical, contractType, source]).toList();
     return processSelectionMatrixData;
   }
 
@@ -891,12 +877,15 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
     return assetMasterDB.first;
   }
+
   @override
-  BankMasterDB queryBankDetailsInBankMasterForBankName({required String bankName}){
+  BankMasterDB queryBankDetailsInBankMasterForBankName(
+      {required String bankName}) {
     RealmResults<BankMasterDB> bankMasterData =
-    _realm.query<BankMasterDB>("bankName == \$0", [bankName]);
+        _realm.query<BankMasterDB>("bankName == \$0", [bankName]);
     return bankMasterData.first;
   }
+
   @override
   DealerLocationMasterDB queryDealerLocationFromAssetModelCode(
       {required String? assetName, required String? dealerLocationCode}) {
@@ -924,10 +913,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       }
       List<DealerLocationMasterDB>? dealerLocation = _realm
           .query<DealerLocationMasterDB>(
-          "code == \$0", [dealerModelCode]).toList();
+              "code == \$0", [dealerModelCode]).toList();
       if (dealerLocation == null || dealerLocation.isEmpty) {
-        dealerLocation = _realm
-            .query<DealerLocationMasterDB>(
+        dealerLocation = _realm.query<DealerLocationMasterDB>(
             "code == \$0", [dealerLocationCode?.trim() ?? ""]).toList();
       }
       return dealerLocation.first;
