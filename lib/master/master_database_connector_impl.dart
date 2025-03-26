@@ -1,8 +1,8 @@
-import "tables/deviation_reason_master.dart";
 import "package:database/leads/tables/insurance_combo_option_master.dart";
 import 'package:database/master/tables/master_tables_detail.dart';
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
+
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -21,6 +21,7 @@ import "tables/customer_segment_master.dart";
 import "tables/dealer_asset_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/deferral_reason_master.dart";
+import "tables/deviation_reason_master.dart";
 import "tables/doc_def_dev_mapping_master.dart";
 import "tables/document_category_master.dart";
 import "tables/document_ref_master.dart";
@@ -37,6 +38,7 @@ import "tables/product_matrix_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
+import "tables/vertical_wise_payout_master.dart";
 import "tables/withdraw_reason_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
@@ -87,7 +89,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               ProcessSelectionMatrixMasterDB.schema,
               ProductMatrixTypeMasterDB.schema,
               DeviationReasonMasterDB.schema,
-              MasterTablesDetailDB.schema
+              MasterTablesDetailDB.schema,
+              VerticalWisePayoutMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -159,6 +162,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<ExternalAgencyNameMasterDB>();
       _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
       _realm.deleteAll<ProductMatrixTypeMasterDB>();
+      _realm.deleteAll<VerticalWisePayoutMasterDB>();
     });
   }
 
@@ -923,5 +927,15 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       debugPrint("$e");
     }
     return dealer;
+  }
+
+  @override
+  VerticalWisePayoutMasterDB queryVerticalWisePayout(
+      {required String verticalCode, required String contractType}) {
+    RealmResults<VerticalWisePayoutMasterDB> verticalWisePayoutMasterData =
+        _realm.query<VerticalWisePayoutMasterDB>(
+            "verticalCode == \$0 AND contractType == \$1 ",
+            [verticalCode, contractType]);
+    return verticalWisePayoutMasterData.first;
   }
 }
