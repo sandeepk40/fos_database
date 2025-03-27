@@ -147,20 +147,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   bool isMasterDataSynced({bool checkForAssetMasterDB = false}) {
     //MASTER-SYNC FLOW CHANGED FOR FOS USER
 
-    // if (checkForAssetMasterDB) {
-    //   final assetsStatus = _realm.all<AssetMasterDB>().isNotEmpty;
-    //   if (assetsStatus == false) return assetsStatus;
-    //   final dealerAssetStata = _realm.all<DealerAssetMasterDB>().isNotEmpty;
-    //   if (dealerAssetStata == false) return dealerAssetStata;
-    //   final dealerStata = _realm.all<DealerMasterDB>().isNotEmpty;
-    //   if (dealerStata == false) return dealerStata;
-    //   final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
-    //   if (salesManMaster == false) return salesManMaster;
-    //   final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
-    //   if (documentMaster == false) return documentMaster;
-    //   final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
-    //   if (addonMaster == false) return addonMaster;
-    // }
+    if (checkForAssetMasterDB) {
+      final salesManMaster = _realm.all<SalesmanMasterDB>().isNotEmpty;
+      if (salesManMaster == false) return salesManMaster;
+      final documentMaster = _realm.all<DocumentsReferenceMaster>().isNotEmpty;
+      if (documentMaster == false) return documentMaster;
+      final addonMaster = _realm.all<AddOnProductsMasterDB>().isNotEmpty;
+      if (addonMaster == false) return addonMaster;
+    }
     final cityDistrictStateMaster =
         _realm.all<CityDistrictStateMasterDB>().isNotEmpty;
     if (cityDistrictStateMaster == false) return cityDistrictStateMaster;
@@ -599,8 +593,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           "name CONTAINS[c] \$0 && dealerCode == \$1",
           [searchString, dealerCode]).toList();
     } else if (salesmanCode.isNotEmpty) {
-      salesman = _realm.query<SalesmanMasterDB>(
-          "code == \$0", [salesmanCode]).toList();
+      salesman = _realm
+          .query<SalesmanMasterDB>("code == \$0", [salesmanCode]).toList();
     } else if (searchString.isNotEmpty) {
       salesman = _realm.query<SalesmanMasterDB>(
           "name CONTAINS[c] \$0", [searchString]).toList();
@@ -761,8 +755,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           .query<DealerLocationMasterDB>(
               "code == \$0", [dealerModelCode]).toList();
       if (dealerLocation == null || dealerLocation.isEmpty) {
-        dealerLocation = _realm
-            .query<DealerLocationMasterDB>(
+        dealerLocation = _realm.query<DealerLocationMasterDB>(
             "code == \$0", [dealerLocationCode?.trim() ?? ""]).toList();
       }
       return dealerLocation.first;

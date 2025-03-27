@@ -163,6 +163,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String customerId});
 
   List<LeadApplicationDB> queryAllPersonaByLeadId({required String leadId});
+
+  void updateStageInLeadDB({required PrimaryStagesDB details});
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -792,5 +794,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     return _realm
         .all<LeadApplicationDB>()
         .query("leadId == \$0", [leadId]).toList();
+  }
+
+  @override
+  void updateStageInLeadDB({required PrimaryStagesDB details}) {
+    _realm.write<PrimaryStagesDB>(() {
+      return _realm.add(details, update: true);
+    });
   }
 }
