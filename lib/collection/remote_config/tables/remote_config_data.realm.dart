@@ -28,6 +28,7 @@ class RemoteConfigData extends _RemoteConfigData
     int? sourceOfFundAmountCheque,
     int? sourceOfFundAmountDD,
     int? sourceOfFundAmountDynamicQR,
+    String? pddUrl,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'forceUpdateTitle', forceUpdateTitle);
@@ -49,6 +50,7 @@ class RemoteConfigData extends _RemoteConfigData
     RealmObjectBase.set(this, 'sourceOfFundAmountDD', sourceOfFundAmountDD);
     RealmObjectBase.set(
         this, 'sourceOfFundAmountDynamicQR', sourceOfFundAmountDynamicQR);
+    RealmObjectBase.set(this, 'pddUrl', pddUrl);
   }
 
   RemoteConfigData._();
@@ -178,6 +180,11 @@ class RemoteConfigData extends _RemoteConfigData
       RealmObjectBase.set(this, 'sourceOfFundAmountDynamicQR', value);
 
   @override
+  String? get pddUrl => RealmObjectBase.get<String>(this, 'pddUrl') as String?;
+  @override
+  set pddUrl(String? value) => RealmObjectBase.set(this, 'pddUrl', value);
+
+  @override
   Stream<RealmObjectChanges<RemoteConfigData>> get changes =>
       RealmObjectBase.getChanges<RemoteConfigData>(this);
 
@@ -210,6 +217,7 @@ class RemoteConfigData extends _RemoteConfigData
       'sourceOfFundAmountCheque': sourceOfFundAmountCheque.toEJson(),
       'sourceOfFundAmountDD': sourceOfFundAmountDD.toEJson(),
       'sourceOfFundAmountDynamicQR': sourceOfFundAmountDynamicQR.toEJson(),
+      'pddUrl': pddUrl.toEJson(),
     };
   }
 
@@ -241,6 +249,7 @@ class RemoteConfigData extends _RemoteConfigData
           sourceOfFundAmountDD: fromEJson(ejson['sourceOfFundAmountDD']),
           sourceOfFundAmountDynamicQR:
               fromEJson(ejson['sourceOfFundAmountDynamicQR']),
+          pddUrl: fromEJson(ejson['pddUrl']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -281,6 +290,7 @@ class RemoteConfigData extends _RemoteConfigData
           optional: true),
       SchemaProperty('sourceOfFundAmountDynamicQR', RealmPropertyType.int,
           optional: true),
+      SchemaProperty('pddUrl', RealmPropertyType.string, optional: true),
     ]);
   }();
 

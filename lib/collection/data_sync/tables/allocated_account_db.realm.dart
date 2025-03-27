@@ -86,6 +86,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     DateTime? srVisitStatusExpDate,
     String? nachOfflineStatus,
     bool? isRepaymentAboveTwoLakh,
+    double? aum,
+    String? openingAgeing,
+    String? currentAgeing,
   }) {
     RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'firstName', firstName);
@@ -172,6 +175,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'nachOfflineStatus', nachOfflineStatus);
     RealmObjectBase.set(
         this, 'isRepaymentAboveTwoLakh', isRepaymentAboveTwoLakh);
+    RealmObjectBase.set(this, 'aum', aum);
+    RealmObjectBase.set(this, 'openingAgeing', openingAgeing);
+    RealmObjectBase.set(this, 'currentAgeing', currentAgeing);
   }
 
   AllocatedAccountDB._();
@@ -672,6 +678,25 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'isRepaymentAboveTwoLakh', value);
 
   @override
+  double? get aum => RealmObjectBase.get<double>(this, 'aum') as double?;
+  @override
+  set aum(double? value) => RealmObjectBase.set(this, 'aum', value);
+
+  @override
+  String? get openingAgeing =>
+      RealmObjectBase.get<String>(this, 'openingAgeing') as String?;
+  @override
+  set openingAgeing(String? value) =>
+      RealmObjectBase.set(this, 'openingAgeing', value);
+
+  @override
+  String? get currentAgeing =>
+      RealmObjectBase.get<String>(this, 'currentAgeing') as String?;
+  @override
+  set currentAgeing(String? value) =>
+      RealmObjectBase.set(this, 'currentAgeing', value);
+
+  @override
   Stream<RealmObjectChanges<AllocatedAccountDB>> get changes =>
       RealmObjectBase.getChanges<AllocatedAccountDB>(this);
 
@@ -762,6 +787,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       'srVisitStatusExpDate': srVisitStatusExpDate.toEJson(),
       'nachOfflineStatus': nachOfflineStatus.toEJson(),
       'isRepaymentAboveTwoLakh': isRepaymentAboveTwoLakh.toEJson(),
+      'aum': aum.toEJson(),
+      'openingAgeing': openingAgeing.toEJson(),
+      'currentAgeing': currentAgeing.toEJson(),
     };
   }
 
@@ -852,6 +880,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           srVisitStatusExpDate: fromEJson(ejson['srVisitStatusExpDate']),
           nachOfflineStatus: fromEJson(ejson['nachOfflineStatus']),
           isRepaymentAboveTwoLakh: fromEJson(ejson['isRepaymentAboveTwoLakh']),
+          aum: fromEJson(ejson['aum']),
+          openingAgeing: fromEJson(ejson['openingAgeing']),
+          currentAgeing: fromEJson(ejson['currentAgeing']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -968,6 +999,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           optional: true),
       SchemaProperty('isRepaymentAboveTwoLakh', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('aum', RealmPropertyType.double, optional: true),
+      SchemaProperty('openingAgeing', RealmPropertyType.string, optional: true),
+      SchemaProperty('currentAgeing', RealmPropertyType.string, optional: true),
     ]);
   }();
 
