@@ -30,4 +30,5 @@ class _CollectionsNotificationsDB {
   late String? srVisitStatus;
   late String? srVisitActDate;
   late String? navigateTo;
+  late String? notificationTitle;
 }
