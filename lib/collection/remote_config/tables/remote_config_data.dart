@@ -23,4 +23,5 @@ class _RemoteConfigData {
   late int? sourceOfFundAmountCheque;
   late int? sourceOfFundAmountDD;
   late int? sourceOfFundAmountDynamicQR;
+  late String? pddUrl;
 }

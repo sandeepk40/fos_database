@@ -35,6 +35,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     String? srVisitStatus,
     String? srVisitActDate,
     String? navigateTo,
+    String? notificationTitle,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'notificationType', notificationType);
@@ -62,6 +63,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     RealmObjectBase.set(this, 'srVisitStatus', srVisitStatus);
     RealmObjectBase.set(this, 'srVisitActDate', srVisitActDate);
     RealmObjectBase.set(this, 'navigateTo', navigateTo);
+    RealmObjectBase.set(this, 'notificationTitle', notificationTitle);
   }
 
   CollectionsNotificationsDB._();
@@ -235,6 +237,13 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       RealmObjectBase.set(this, 'navigateTo', value);
 
   @override
+  String? get notificationTitle =>
+      RealmObjectBase.get<String>(this, 'notificationTitle') as String?;
+  @override
+  set notificationTitle(String? value) =>
+      RealmObjectBase.set(this, 'notificationTitle', value);
+
+  @override
   Stream<RealmObjectChanges<CollectionsNotificationsDB>> get changes =>
       RealmObjectBase.getChanges<CollectionsNotificationsDB>(this);
 
@@ -274,6 +283,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       'srVisitStatus': srVisitStatus.toEJson(),
       'srVisitActDate': srVisitActDate.toEJson(),
       'navigateTo': navigateTo.toEJson(),
+      'notificationTitle': notificationTitle.toEJson(),
     };
   }
 
@@ -311,6 +321,7 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
           srVisitStatus: fromEJson(ejson['srVisitStatus']),
           srVisitActDate: fromEJson(ejson['srVisitActDate']),
           navigateTo: fromEJson(ejson['navigateTo']),
+          notificationTitle: fromEJson(ejson['notificationTitle']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -356,6 +367,8 @@ class CollectionsNotificationsDB extends _CollectionsNotificationsDB
       SchemaProperty('srVisitActDate', RealmPropertyType.string,
           optional: true),
       SchemaProperty('navigateTo', RealmPropertyType.string, optional: true),
+      SchemaProperty('notificationTitle', RealmPropertyType.string,
+          optional: true),
     ]);
   }();
 

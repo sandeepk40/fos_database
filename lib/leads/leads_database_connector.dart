@@ -3,6 +3,7 @@ import "package:realm/realm.dart";
 import "../collection/data_sync/tables/allocated_account_db.dart";
 import "../collection/data_sync/tables/collect_payment_db.dart";
 import "../collection/data_sync/tables/record_ptp_db.dart";
+import "../collection/notifications/tables/collections_notifications_db.dart";
 import "../collection/remote_config/tables/remote_config_data.dart";
 import "../collection/user_location/tables/user_location_data.dart";
 import "../master/tables/asset_master.dart";
@@ -258,7 +259,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           RecordPtpTransactionDetailDB.schema,
           CollectPaymentDB.schema,
           CollectPaymentTransactionDB.schema,
-          CollectPaymentDenominationDB.schema
+          CollectPaymentDenominationDB.schema,
+          CollectionsNotificationsDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
