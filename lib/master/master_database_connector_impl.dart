@@ -528,6 +528,30 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  List<String> queryInsuranceNameListInMaster({required String searchString}) {
+    final insuranceCompanyNamesList = _realm
+        .query<InsuranceCompanyMasterDB>("insuranceCompanyName CONTAINS[c] \$0", [searchString])
+        .map((item) => item.insuranceCompanyName ?? "")
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return insuranceCompanyNamesList;
+  }
+
+  @override
+  InsuranceCompanyMasterDB  queryInsuranceNameAndCodeListInMaster(
+      {required String searchString}) {
+    final InsuranceNameAndCodeList = _realm
+        .query<InsuranceCompanyMasterDB>(
+        "insuranceCompanyName CONTAINS[c] \$0 || insuranceCompanyCode CONTAINS[c] \$0",
+        [searchString]);
+    if (InsuranceNameAndCodeList.isEmpty) {
+      return InsuranceCompanyMasterDB("", insuranceCompanyName: "");
+    }
+    return InsuranceNameAndCodeList.first;
+  }
+
+  @override
   String queryIdInBankMaster({required String neftCode}) {
     RealmResults<BankMasterDB> bankMasterData =
         _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);

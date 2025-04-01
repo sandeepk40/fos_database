@@ -1,5 +1,6 @@
 import "package:database/master/tables/branch_master.dart";
 import "package:database/master/tables/process_selection_matrix_master.dart";
+import "../leads/tables/insurance_company_master.dart";
 import "tables/deviation_reason_master.dart";
 import "package:realm/realm.dart";
 
@@ -95,6 +96,10 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
       {required String searchString});
 
   List<String> queryBankNameListInMaster({required String searchString});
+
+  List<String> queryInsuranceNameListInMaster({required String searchString});
+
+  InsuranceCompanyMasterDB queryInsuranceNameAndCodeListInMaster({required String searchString});
 
   String queryIdInBankMaster({required String neftCode});
 
