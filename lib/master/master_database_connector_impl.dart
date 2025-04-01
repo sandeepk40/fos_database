@@ -1,3 +1,4 @@
+import "../leads/tables/insurance_company_master.dart";
 import "tables/deviation_reason_master.dart";
 import "package:database/leads/tables/insurance_combo_option_master.dart";
 import 'package:database/master/tables/master_tables_detail.dart';
@@ -87,7 +88,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               ProcessSelectionMatrixMasterDB.schema,
               ProductMatrixTypeMasterDB.schema,
               DeviationReasonMasterDB.schema,
-              MasterTablesDetailDB.schema
+              MasterTablesDetailDB.schema,
+              InsuranceCompanyMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

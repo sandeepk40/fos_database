@@ -92,6 +92,10 @@ StaticMastersModel _$StaticMastersModelFromJson(Map<String, dynamic> json) =>
       language: (json['language'] as List<dynamic>?)
           ?.map((e) => LanguageModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      insuranceCompanyMaster: (json['insurance_master'] as List<dynamic>?)
+          ?.map(
+              (e) => InsuranceCompanyModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
@@ -121,6 +125,7 @@ Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
       'address_proof_type': instance.addressProofType,
       'relationship_with_customer': instance.customerRelationship,
       'language': instance.language,
+      'insurance_master': instance.insuranceCompanyMaster,
     };
 
 ResidenceTypeModel _$ResidenceTypeModelFromJson(Map<String, dynamic> json) =>
@@ -508,4 +513,18 @@ Map<String, dynamic> _$LanguageModelToJson(LanguageModel instance) =>
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,
+    };
+
+InsuranceCompanyModel _$InsuranceCompanyModelFromJson(
+        Map<String, dynamic> json) =>
+    InsuranceCompanyModel(
+      code: json['insurance_company_code'] as String?,
+      name: json['insurance_company_name'] as String?,
+    );
+
+Map<String, dynamic> _$InsuranceCompanyModelToJson(
+        InsuranceCompanyModel instance) =>
+    <String, dynamic>{
+      'insurance_company_code': instance.code,
+      'insurance_company_name': instance.name,
     };
