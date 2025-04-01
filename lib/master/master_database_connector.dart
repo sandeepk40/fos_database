@@ -172,9 +172,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
 
-  DealerLocationMasterDB queryDealerLocationFromAssetModelCode(
-      {required String? assetName,required String? dealerLocationCode});
-
   List<String> queryExternalAgencyNameSmartSearch(
       {required String searchString});
 
