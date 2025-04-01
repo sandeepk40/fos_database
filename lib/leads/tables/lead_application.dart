@@ -458,6 +458,7 @@ class _CpvPersonaDB {
   late String customerId;
   late bool verified;
   late bool verifiedAtleastOneAddress;
+  late bool isCPVRequired;
   late bool isActive;
   late List<_AddressDB> addresses;
 }

@@ -4681,6 +4681,7 @@ class CpvPersonaDB extends _CpvPersonaDB
     String customerId,
     bool verified,
     bool verifiedAtleastOneAddress,
+    bool isCPVRequired,
     bool isActive, {
     Iterable<AddressDB> addresses = const [],
   }) {
@@ -4689,6 +4690,7 @@ class CpvPersonaDB extends _CpvPersonaDB
     RealmObjectBase.set(this, 'verified', verified);
     RealmObjectBase.set(
         this, 'verifiedAtleastOneAddress', verifiedAtleastOneAddress);
+    RealmObjectBase.set(this, 'isCPVRequired', isCPVRequired);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set<RealmList<AddressDB>>(
         this, 'addresses', RealmList<AddressDB>(addresses));
@@ -4721,6 +4723,13 @@ class CpvPersonaDB extends _CpvPersonaDB
       RealmObjectBase.set(this, 'verifiedAtleastOneAddress', value);
 
   @override
+  bool get isCPVRequired =>
+      RealmObjectBase.get<bool>(this, 'isCPVRequired') as bool;
+  @override
+  set isCPVRequired(bool value) =>
+      RealmObjectBase.set(this, 'isCPVRequired', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -4750,6 +4759,7 @@ class CpvPersonaDB extends _CpvPersonaDB
       'customerId': customerId.toEJson(),
       'verified': verified.toEJson(),
       'verifiedAtleastOneAddress': verifiedAtleastOneAddress.toEJson(),
+      'isCPVRequired': isCPVRequired.toEJson(),
       'isActive': isActive.toEJson(),
       'addresses': addresses.toEJson(),
     };
@@ -4764,6 +4774,7 @@ class CpvPersonaDB extends _CpvPersonaDB
         'customerId': EJsonValue customerId,
         'verified': EJsonValue verified,
         'verifiedAtleastOneAddress': EJsonValue verifiedAtleastOneAddress,
+        'isCPVRequired': EJsonValue isCPVRequired,
         'isActive': EJsonValue isActive,
       } =>
         CpvPersonaDB(
@@ -4771,6 +4782,7 @@ class CpvPersonaDB extends _CpvPersonaDB
           fromEJson(customerId),
           fromEJson(verified),
           fromEJson(verifiedAtleastOneAddress),
+          fromEJson(isCPVRequired),
           fromEJson(isActive),
           addresses: fromEJson(ejson['addresses']),
         ),
@@ -4787,6 +4799,7 @@ class CpvPersonaDB extends _CpvPersonaDB
       SchemaProperty('customerId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('verified', RealmPropertyType.bool),
       SchemaProperty('verifiedAtleastOneAddress', RealmPropertyType.bool),
+      SchemaProperty('isCPVRequired', RealmPropertyType.bool),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('addresses', RealmPropertyType.object,
           linkTarget: 'AddressDB', collectionType: RealmCollectionType.list),
