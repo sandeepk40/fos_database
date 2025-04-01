@@ -387,8 +387,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         /* dealer = _realm
             .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;*/
         dealer = _realm.query<DealerLocationMasterDB>(
-            "code CONTAINS \$0 and dealerCappingPercentage > '0' and salesmanCappingAmt > 0",
-            [locationCode]).first;
+            "code CONTAINS \$0", [locationCode]).first;
       }
     } catch (e) {
       debugPrint("$e");
