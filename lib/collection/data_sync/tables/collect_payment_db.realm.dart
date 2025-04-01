@@ -38,6 +38,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     String? depositorMobileNumber,
     String? customerState,
     String? primaryContactNo,
+    String? recieptDate,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'recordPtpDB', recordPtpDB);
@@ -71,6 +72,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     RealmObjectBase.set(this, 'depositorMobileNumber', depositorMobileNumber);
     RealmObjectBase.set(this, 'customerState', customerState);
     RealmObjectBase.set(this, 'primaryContactNo', primaryContactNo);
+    RealmObjectBase.set(this, 'recieptDate', recieptDate);
   }
 
   CollectPaymentDB._();
@@ -265,6 +267,13 @@ class CollectPaymentDB extends _CollectPaymentDB
       RealmObjectBase.set(this, 'primaryContactNo', value);
 
   @override
+  String? get recieptDate =>
+      RealmObjectBase.get<String>(this, 'recieptDate') as String?;
+  @override
+  set recieptDate(String? value) =>
+      RealmObjectBase.set(this, 'recieptDate', value);
+
+  @override
   Stream<RealmObjectChanges<CollectPaymentDB>> get changes =>
       RealmObjectBase.getChanges<CollectPaymentDB>(this);
 
@@ -307,6 +316,7 @@ class CollectPaymentDB extends _CollectPaymentDB
       'depositorMobileNumber': depositorMobileNumber.toEJson(),
       'customerState': customerState.toEJson(),
       'primaryContactNo': primaryContactNo.toEJson(),
+      'recieptDate': recieptDate.toEJson(),
     };
   }
 
@@ -346,6 +356,7 @@ class CollectPaymentDB extends _CollectPaymentDB
           depositorMobileNumber: fromEJson(ejson['depositorMobileNumber']),
           customerState: fromEJson(ejson['customerState']),
           primaryContactNo: fromEJson(ejson['primaryContactNo']),
+          recieptDate: fromEJson(ejson['recieptDate']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -399,6 +410,7 @@ class CollectPaymentDB extends _CollectPaymentDB
       SchemaProperty('customerState', RealmPropertyType.string, optional: true),
       SchemaProperty('primaryContactNo', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('recieptDate', RealmPropertyType.string, optional: true),
     ]);
   }();
 
