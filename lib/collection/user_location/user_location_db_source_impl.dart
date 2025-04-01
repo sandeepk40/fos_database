@@ -9,6 +9,8 @@ abstract class UserLocationDataDBSource with CoreDBUtil {
     required DateTime dateTime,
     required double latitude,
     required double longitude,
+    String? buildVersion,
+    String? appVersion,
     bool? isSynced,
   });
 
@@ -102,17 +104,23 @@ class UserLocationDataDBSourceImpl implements UserLocationDataDBSource {
     required DateTime dateTime,
     required double latitude,
     required double longitude,
+    String? appVersion,
+    String? buildVersion,
     bool? isSynced = false,
   }) async {
     try {
       await clearUserLocationData(
           locationEvent: locationEvent, dateTime: dateTime);
-      final userLocationData = UserLocationData(ObjectId().toString(),
-          locationEvent: locationEvent,
-          dateTime: dateTime,
-          latitude: latitude,
-          longitude: longitude,
-          isSynced: isSynced);
+      final userLocationData = UserLocationData(
+        ObjectId().toString(),
+        locationEvent: locationEvent,
+        dateTime: dateTime,
+        latitude: latitude,
+        longitude: longitude,
+        isSynced: isSynced,
+        appVersion: appVersion,
+        buildNumber: buildVersion
+      );
       await _realm.writeAsync(() {
         _realm.add(userLocationData, update: true);
       });

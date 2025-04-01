@@ -16,6 +16,8 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
 
   Future<bool> clearAllocatedAccountsOldThan(DateTime date);
 
+  Future<bool> isAllocationAvailable({required String hpaNumber});
+
   Future<bool> addAddressAllocatedAccount(
       {required String hpaNumber,
       required List<ContactAddressListDB> contactAddressListDB});
@@ -56,6 +58,19 @@ abstract class AllocatedAccountSyncDBSource with CoreDBUtil {
   Future<bool> addContactNumber({
     required String hpaNumber,
     required ContactNumberListDB contactNumberListDB,
+  });
+
+  Future<List<int?>> getContactNumber({
+    required String hpaNumber,
+  });
+
+  Future<ContactNumberListDB?> getContactNumberById(
+      {required String hpaNumber, required int contactId});
+
+  Future<bool> updateContactNumber({
+    required String hpaNumber,
+    required int contactNumberId,
+    required ContactNumberListDB updatedContact,
   });
 }
 
@@ -107,6 +122,20 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         _realm.addAll(accounts, update: true);
       });
       return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> isAllocationAvailable({required String hpaNumber}) async {
+    try {
+      AllocatedAccountDB? allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (allocatedAccountDB != null) {
+        return true;
+      }
+      return false;
     } catch (err) {
       return false;
     }
@@ -421,6 +450,60 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         await _realm.writeAsync(() {
           allocatedAccountDB.contactNumberDBList.add(contactNumberListDB);
           _realm.add(allocatedAccountDB, update: true);
+        });
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  Future<List<int?>> getContactNumber({required String hpaNumber}) async {
+    try {
+      AllocatedAccountDB? allocatedAccountDB =
+          _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (allocatedAccountDB != null) {
+        return allocatedAccountDB.contactNumberDBList
+            .map((contact) => contact.primaryBorrowerContactNumberId)
+            .toList();
+      }
+      return [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  @override
+  Future<ContactNumberListDB?> getContactNumberById(
+      {required String hpaNumber, required int contactId}) async {
+    final accountDB = _realm.find<AllocatedAccountDB>(hpaNumber);
+    return accountDB?.contactNumberDBList.firstWhere(
+      (contact) => contact.primaryBorrowerContactNumberId == contactId,
+    );
+  }
+
+  @override
+  Future<bool> updateContactNumber({
+    required String hpaNumber,
+    required int contactNumberId,
+    required ContactNumberListDB updatedContact,
+  }) async {
+    try {
+      final accountDB = _realm.find<AllocatedAccountDB>(hpaNumber);
+      if (accountDB != null) {
+        await _realm.writeAsync(() {
+          final contact = accountDB.contactNumberDBList.firstWhere(
+            (contact) => contact.id == updatedContact.id,
+          );
+
+          // Update the existing contact's properties
+          contact.primaryBorrowerContactNumberType =
+              updatedContact.primaryBorrowerContactNumberType;
+          contact.contactNumber = updatedContact.contactNumber;
+          contact.invalidContactNumber = updatedContact.invalidContactNumber;
+          contact.isMobileNo = updatedContact.isMobileNo;
+          contact.isUnverified = updatedContact.isUnverified;
         });
       }
       return true;

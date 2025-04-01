@@ -60,6 +60,8 @@ class $RecordPtpDB {
   late List<_RecordPtpFileDB> consentLetterImages;
   late bool? allowLinkedLoanDisposition;
   late bool? isSupervisor;
+  late bool? isContactUnverified;
+  late String? primaryContactNo;
 }
 
 @RealmModel()

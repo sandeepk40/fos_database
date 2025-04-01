@@ -172,6 +172,9 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
 
+  DealerLocationMasterDB queryDealerLocationFromAssetModelCode(
+      {required String? assetName,required String? dealerLocationCode});
+
   List<String> queryExternalAgencyNameSmartSearch(
       {required String searchString});
 
@@ -182,7 +185,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
       String assetOwnership,
       String liveLoanOf,
       String hypothecationStatus);
-  
+
   String? fetchProductMatrixDecisionForDDE({
     String? vertical,
     String? contractType,
@@ -191,7 +194,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
     String? liveLoanOf,
     String? hypothecationStatus,
   });
-  
+
   AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});
 
   BankMasterDB queryBankDetailsInBankMasterForBankName({required String bankName});

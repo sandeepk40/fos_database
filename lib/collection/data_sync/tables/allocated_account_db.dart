@@ -80,6 +80,7 @@ class _AllocatedAccountDB {
   late DateTime? srVisitStatusDspDate;
   late DateTime? srVisitStatusExpDate;
   late String? nachOfflineStatus;
+  late bool? isRepaymentAboveTwoLakh;
 }
 
 @RealmModel()
@@ -92,6 +93,7 @@ class _ContactNumberListDB {
   late String? contactNumber;
   late bool? invalidContactNumber;
   late bool? isMobileNo;
+  late bool? isUnverified;
 }
 
 @RealmModel()

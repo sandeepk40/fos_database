@@ -85,6 +85,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     DateTime? srVisitStatusDspDate,
     DateTime? srVisitStatusExpDate,
     String? nachOfflineStatus,
+    bool? isRepaymentAboveTwoLakh,
   }) {
     RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'firstName', firstName);
@@ -169,6 +170,8 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'srVisitStatusDspDate', srVisitStatusDspDate);
     RealmObjectBase.set(this, 'srVisitStatusExpDate', srVisitStatusExpDate);
     RealmObjectBase.set(this, 'nachOfflineStatus', nachOfflineStatus);
+    RealmObjectBase.set(
+        this, 'isRepaymentAboveTwoLakh', isRepaymentAboveTwoLakh);
   }
 
   AllocatedAccountDB._();
@@ -662,6 +665,13 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'nachOfflineStatus', value);
 
   @override
+  bool? get isRepaymentAboveTwoLakh =>
+      RealmObjectBase.get<bool>(this, 'isRepaymentAboveTwoLakh') as bool?;
+  @override
+  set isRepaymentAboveTwoLakh(bool? value) =>
+      RealmObjectBase.set(this, 'isRepaymentAboveTwoLakh', value);
+
+  @override
   Stream<RealmObjectChanges<AllocatedAccountDB>> get changes =>
       RealmObjectBase.getChanges<AllocatedAccountDB>(this);
 
@@ -751,6 +761,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       'srVisitStatusDspDate': srVisitStatusDspDate.toEJson(),
       'srVisitStatusExpDate': srVisitStatusExpDate.toEJson(),
       'nachOfflineStatus': nachOfflineStatus.toEJson(),
+      'isRepaymentAboveTwoLakh': isRepaymentAboveTwoLakh.toEJson(),
     };
   }
 
@@ -840,6 +851,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           srVisitStatusDspDate: fromEJson(ejson['srVisitStatusDspDate']),
           srVisitStatusExpDate: fromEJson(ejson['srVisitStatusExpDate']),
           nachOfflineStatus: fromEJson(ejson['nachOfflineStatus']),
+          isRepaymentAboveTwoLakh: fromEJson(ejson['isRepaymentAboveTwoLakh']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -954,6 +966,8 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           optional: true),
       SchemaProperty('nachOfflineStatus', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('isRepaymentAboveTwoLakh', RealmPropertyType.bool,
+          optional: true),
     ]);
   }();
 
@@ -970,6 +984,7 @@ class ContactNumberListDB extends _ContactNumberListDB
     String? contactNumber,
     bool? invalidContactNumber,
     bool? isMobileNo,
+    bool? isUnverified,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(
@@ -979,6 +994,7 @@ class ContactNumberListDB extends _ContactNumberListDB
     RealmObjectBase.set(this, 'contactNumber', contactNumber);
     RealmObjectBase.set(this, 'invalidContactNumber', invalidContactNumber);
     RealmObjectBase.set(this, 'isMobileNo', isMobileNo);
+    RealmObjectBase.set(this, 'isUnverified', isUnverified);
   }
 
   ContactNumberListDB._();
@@ -1024,6 +1040,13 @@ class ContactNumberListDB extends _ContactNumberListDB
   set isMobileNo(bool? value) => RealmObjectBase.set(this, 'isMobileNo', value);
 
   @override
+  bool? get isUnverified =>
+      RealmObjectBase.get<bool>(this, 'isUnverified') as bool?;
+  @override
+  set isUnverified(bool? value) =>
+      RealmObjectBase.set(this, 'isUnverified', value);
+
+  @override
   Stream<RealmObjectChanges<ContactNumberListDB>> get changes =>
       RealmObjectBase.getChanges<ContactNumberListDB>(this);
 
@@ -1046,6 +1069,7 @@ class ContactNumberListDB extends _ContactNumberListDB
       'contactNumber': contactNumber.toEJson(),
       'invalidContactNumber': invalidContactNumber.toEJson(),
       'isMobileNo': isMobileNo.toEJson(),
+      'isUnverified': isUnverified.toEJson(),
     };
   }
 
@@ -1065,6 +1089,7 @@ class ContactNumberListDB extends _ContactNumberListDB
           contactNumber: fromEJson(ejson['contactNumber']),
           invalidContactNumber: fromEJson(ejson['invalidContactNumber']),
           isMobileNo: fromEJson(ejson['isMobileNo']),
+          isUnverified: fromEJson(ejson['isUnverified']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -1085,6 +1110,7 @@ class ContactNumberListDB extends _ContactNumberListDB
       SchemaProperty('invalidContactNumber', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('isMobileNo', RealmPropertyType.bool, optional: true),
+      SchemaProperty('isUnverified', RealmPropertyType.bool, optional: true),
     ]);
   }();
 
