@@ -1,9 +1,9 @@
-import "../leads/tables/insurance_company_master.dart";
-import "tables/deviation_reason_master.dart";
 import "package:database/leads/tables/insurance_combo_option_master.dart";
 import 'package:database/master/tables/master_tables_detail.dart';
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
+
+import "../leads/tables/insurance_company_master.dart";
 import "../utils/core_db_util.dart";
 import "master_database_connector.dart";
 import "tables/add_on_products_master.dart";
@@ -534,7 +534,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   @override
   List<String> queryInsuranceNameListInMaster({required String searchString}) {
     final insuranceCompanyNamesList = _realm
-        .query<InsuranceCompanyMasterDB>("insuranceCompanyName CONTAINS[c] \$0", [searchString])
+        .query<InsuranceCompanyMasterDB>(
+            "insuranceCompanyName CONTAINS[c] \$0", [searchString])
         .map((item) => item.insuranceCompanyName ?? "")
         .toSet()
         .toList()
@@ -543,10 +544,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  InsuranceCompanyMasterDB  queryInsuranceNameAndCodeListInMaster(
+  InsuranceCompanyMasterDB queryInsuranceNameAndCodeListInMaster(
       {required String searchString}) {
-    final InsuranceNameAndCodeList = _realm
-        .query<InsuranceCompanyMasterDB>(
+    final InsuranceNameAndCodeList = _realm.query<InsuranceCompanyMasterDB>(
         "insuranceCompanyName CONTAINS[c] \$0 || insuranceCompanyCode CONTAINS[c] \$0",
         [searchString]);
     if (InsuranceNameAndCodeList.isEmpty) {

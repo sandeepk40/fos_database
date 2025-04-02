@@ -1,10 +1,9 @@
 import "package:database/master/tables/branch_master.dart";
 import "package:database/master/tables/master_tables_detail.dart";
 import "package:database/master/tables/process_selection_matrix_master.dart";
-import "../leads/tables/insurance_company_master.dart";
-import "tables/deviation_reason_master.dart";
 import "package:realm/realm.dart";
 
+import "../leads/tables/insurance_company_master.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_products_master.dart";
 import "tables/address_proof_type_master.dart";
@@ -28,7 +27,6 @@ import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
 import "tables/vertical_wise_payout_master.dart";
 import "tables/zipcode_taluk_master.dart";
-import "package:database/master/tables/master_tables_detail.dart";
 
 abstract class MasterDatabaseConnector with CoreDBUtil {
   // Master data sync - Storing to Database
@@ -101,7 +99,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   List<String> queryInsuranceNameListInMaster({required String searchString});
 
-  InsuranceCompanyMasterDB queryInsuranceNameAndCodeListInMaster({required String searchString});
+  InsuranceCompanyMasterDB queryInsuranceNameAndCodeListInMaster(
+      {required String searchString});
 
   String queryIdInBankMaster({required String neftCode});
 
