@@ -1,6 +1,7 @@
 import "package:database/leads/tables/insurance_combo_option_master.dart";
 import "package:json_annotation/json_annotation.dart";
 
+import "../../leads/tables/insurance_company_master.dart";
 import "../tables/address_proof_type_master.dart";
 import "../tables/change_of_business_unit_master.dart";
 import "../tables/constitution_master.dart";
@@ -96,6 +97,9 @@ class StaticMastersModel {
   @JsonKey(name: "language")
   List<LanguageModel>? language;
 
+  @JsonKey(name: "insurance_master")
+  List<InsuranceCompanyModel>? insuranceCompanyMaster;
+
   StaticMastersModel({
     this.residenceType,
     this.residenceOwnerShip,
@@ -122,6 +126,7 @@ class StaticMastersModel {
     this.addressProofType,
     this.customerRelationship,
     this.language,
+    this.insuranceCompanyMaster,
   });
 
   factory StaticMastersModel.fromJson(Map<String, dynamic> json) =>
@@ -734,4 +739,25 @@ class LanguageModel {
   Map<String, dynamic> toJson() => _$LanguageModelToJson(this);
 
   LanguageMasterDB get dbObject => LanguageMasterDB(code, name: name);
+}
+
+@JsonSerializable()
+class InsuranceCompanyModel {
+  @JsonKey(name: "insurance_company_code")
+  final String? code;
+
+  @JsonKey(name: "insurance_company_name")
+  final String? name;
+
+  InsuranceCompanyModel({
+    required this.code,
+    required this.name,
+  });
+
+  factory InsuranceCompanyModel.fromJson(Map<String, dynamic> json) =>
+      _$InsuranceCompanyModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InsuranceCompanyModelToJson(this);
+
+  InsuranceCompanyMasterDB get dbObject => InsuranceCompanyMasterDB(code, insuranceCompanyName: name);
 }

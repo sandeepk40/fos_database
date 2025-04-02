@@ -1,3 +1,4 @@
+import "package:database/leads/tables/insurance_company_master.dart";
 import "package:database/master/tables/document_reference_master.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
@@ -294,6 +295,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           AddressDB.schema,
           CpvNudgeAddressDB.schema,
           CpvAddressResponseDB.schema,
+          InsuranceCompanyMasterDB.schema,
 
           /// TODO : this is not the permanent fix for realm migration, we need to make a centralized DB for both business and collection.
           UserProfileDB.schema,
