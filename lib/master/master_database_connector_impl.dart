@@ -388,10 +388,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         if (locationCode.contains("-")) {
           locationCode = locationCode.split("-").first.trim();
         }
-        /* dealer = _realm
-            .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;*/
         dealer = _realm.query<DealerLocationMasterDB>(
-            "code CONTAINS \$0", [locationCode]).first;
+            "code == \$0", [locationCode]).first;
       }
     } catch (e) {
       debugPrint("$e");
