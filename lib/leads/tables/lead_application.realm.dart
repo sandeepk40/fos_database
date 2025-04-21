@@ -2032,6 +2032,7 @@ class DisbursementDB extends _DisbursementDB
     String generationStatus = "",
     String estampStatus = "",
     Iterable<DocumentCardDB> documents = const [],
+    String? errorMessage,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<DisbursementDB>({
@@ -2046,6 +2047,7 @@ class DisbursementDB extends _DisbursementDB
     RealmObjectBase.set(this, 'estampStatus', estampStatus);
     RealmObjectBase.set<RealmList<DocumentCardDB>>(
         this, 'documents', RealmList<DocumentCardDB>(documents));
+    RealmObjectBase.set(this, 'errorMessage', errorMessage);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -2087,6 +2089,13 @@ class DisbursementDB extends _DisbursementDB
       throw RealmUnsupportedSetError();
 
   @override
+  String? get errorMessage =>
+      RealmObjectBase.get<String>(this, 'errorMessage') as String?;
+  @override
+  set errorMessage(String? value) =>
+      RealmObjectBase.set(this, 'errorMessage', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -2110,6 +2119,7 @@ class DisbursementDB extends _DisbursementDB
       'generationStatus': generationStatus.toEJson(),
       'estampStatus': estampStatus.toEJson(),
       'documents': documents.toEJson(),
+      'errorMessage': errorMessage.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -2131,6 +2141,7 @@ class DisbursementDB extends _DisbursementDB
               fromEJson(ejson['generationStatus'], defaultValue: ""),
           estampStatus: fromEJson(ejson['estampStatus'], defaultValue: ""),
           documents: fromEJson(ejson['documents']),
+          errorMessage: fromEJson(ejson['errorMessage']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -2148,6 +2159,7 @@ class DisbursementDB extends _DisbursementDB
       SchemaProperty('documents', RealmPropertyType.object,
           linkTarget: 'DocumentCardDB',
           collectionType: RealmCollectionType.list),
+      SchemaProperty('errorMessage', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();

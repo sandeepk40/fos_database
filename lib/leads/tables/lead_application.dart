@@ -200,6 +200,7 @@ class _DisbursementDB {
   late String generationStatus = "";
   late String estampStatus = "";
   late List<_DocumentCardDB> documents;
+  late String? errorMessage;
 
   // Maintainable field
   late bool isActive;
