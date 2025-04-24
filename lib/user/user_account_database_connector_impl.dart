@@ -29,6 +29,13 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
   }
 
   @override
+  Future<void> deleteUserData() async {
+    _realm.write(() {
+      _realm.deleteAll<UserProfileDB>();
+    });
+  }
+
+  @override
   UserProfileDB queryUserInfo() {
     final userInfo = _realm.all<UserProfileDB>();
     return userInfo.last;

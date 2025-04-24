@@ -7,6 +7,8 @@ abstract class UserAccountDatabaseConnector with CoreDBUtil {
 
   UserProfileDB queryUserInfo();
 
+  Future<void> deleteUserData();
+
   bool doesUserExist();
 
   Future<bool> updateUserProfileData(
