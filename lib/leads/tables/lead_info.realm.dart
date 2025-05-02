@@ -29,6 +29,7 @@ class LeadInfoDB extends _LeadInfoDB
     String? assetCode,
     int? requestedLoanAmount,
     String? applicationStatus,
+    String? applicationState,
     int? applicationCreatedOn,
     bool? fiIndicator,
     int? createdAt,
@@ -67,6 +68,7 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'assetCode', assetCode);
     RealmObjectBase.set(this, 'requestedLoanAmount', requestedLoanAmount);
     RealmObjectBase.set(this, 'applicationStatus', applicationStatus);
+    RealmObjectBase.set(this, 'applicationState', applicationState);
     RealmObjectBase.set(this, 'applicationCreatedOn', applicationCreatedOn);
     RealmObjectBase.set(this, 'fiIndicator', fiIndicator);
     RealmObjectBase.set(this, 'createdAt', createdAt);
@@ -197,6 +199,13 @@ class LeadInfoDB extends _LeadInfoDB
       RealmObjectBase.set(this, 'applicationStatus', value);
 
   @override
+  String? get applicationState =>
+      RealmObjectBase.get<String>(this, 'applicationState') as String?;
+  @override
+  set applicationState(String? value) =>
+      RealmObjectBase.set(this, 'applicationState', value);
+
+  @override
   int? get applicationCreatedOn =>
       RealmObjectBase.get<int>(this, 'applicationCreatedOn') as int?;
   @override
@@ -318,6 +327,7 @@ class LeadInfoDB extends _LeadInfoDB
       'assetCode': assetCode.toEJson(),
       'requestedLoanAmount': requestedLoanAmount.toEJson(),
       'applicationStatus': applicationStatus.toEJson(),
+      'applicationState': applicationState.toEJson(),
       'applicationCreatedOn': applicationCreatedOn.toEJson(),
       'fiIndicator': fiIndicator.toEJson(),
       'createdAt': createdAt.toEJson(),
@@ -361,6 +371,7 @@ class LeadInfoDB extends _LeadInfoDB
           assetCode: fromEJson(ejson['assetCode']),
           requestedLoanAmount: fromEJson(ejson['requestedLoanAmount']),
           applicationStatus: fromEJson(ejson['applicationStatus']),
+          applicationState: fromEJson(ejson['applicationState']),
           applicationCreatedOn: fromEJson(ejson['applicationCreatedOn']),
           fiIndicator: fromEJson(ejson['fiIndicator']),
           createdAt: fromEJson(ejson['createdAt']),
@@ -405,6 +416,8 @@ class LeadInfoDB extends _LeadInfoDB
       SchemaProperty('requestedLoanAmount', RealmPropertyType.int,
           optional: true),
       SchemaProperty('applicationStatus', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('applicationState', RealmPropertyType.string,
           optional: true),
       SchemaProperty('applicationCreatedOn', RealmPropertyType.int,
           optional: true),

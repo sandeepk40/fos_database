@@ -31,6 +31,7 @@ class _LeadInfoDB {
   String? assetCode;
   int? requestedLoanAmount;
   String? applicationStatus;
+  String? applicationState;
   int? applicationCreatedOn;
   bool? fiIndicator;
   int? createdAt;
