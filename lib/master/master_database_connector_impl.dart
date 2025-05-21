@@ -172,7 +172,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   Future<void> deleteDynamicMaster() async {
     if (_realm.isClosed) return;
     _realm.write(() {
-      _realm.deleteAll<AssetMasterDB>();
       _realm.deleteAll<DealerMasterDB>();
       _realm.deleteAll<DealerAssetMasterDB>();
       _realm.deleteAll<DealerLocationMasterDB>();
@@ -388,8 +387,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         if (locationCode.contains("-")) {
           locationCode = locationCode.split("-").first.trim();
         }
-        dealer = _realm.query<DealerLocationMasterDB>(
-            "code == \$0", [locationCode]).first;
+        dealer = _realm
+            .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;
       }
     } catch (e) {
       debugPrint("$e");
