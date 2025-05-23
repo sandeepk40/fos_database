@@ -44,6 +44,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<String> queryAssetNamesInAssetMaster(
       {required List<String> assetCodeList});
 
+  List<String> queryAllAssetNameInAssetMaster({required String verticalCode});
+
   String queryAssetNameWithCodeInMaster({required String assetCode});
 
   List<DealerMasterDB> queryDealersByNameSmartSearch(
