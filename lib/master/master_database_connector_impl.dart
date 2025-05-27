@@ -237,14 +237,17 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryAllAssetNameInAssetMaster({required String verticalCode}) {
+  List<String> queryAllAssetNameInAssetMaster(
+      {required List<String> verticalCodes}) {
     final List<String> assetNamesList = [];
-    final assets =
-        _realm.query<AssetMasterDB>("vertical == \$0", [verticalCode]).toList();
-    if (assets.isNotEmpty) {
-      for (AssetMasterDB asset in assets) {
-        if (asset.name != null && asset.name!.isNotEmpty) {
-          assetNamesList.add(asset.name!);
+    for (String code in verticalCodes) {
+      final assets =
+          _realm.query<AssetMasterDB>("vertical == \$0", [code]).toList();
+      if (assets.isNotEmpty) {
+        for (AssetMasterDB asset in assets) {
+          if (asset.name != null && asset.name!.isNotEmpty) {
+            assetNamesList.add(asset.name!);
+          }
         }
       }
     }
