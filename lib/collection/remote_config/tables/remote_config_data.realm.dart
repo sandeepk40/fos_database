@@ -30,6 +30,10 @@ class RemoteConfigData extends _RemoteConfigData
     int? sourceOfFundAmountDynamicQR,
     String? pddUrl,
     bool? shouldEnableLockUser,
+    String? broadcastMessage,
+    bool? isBroadCastEnable,
+    int? broadCastVersion,
+    int? resignedDays,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'forceUpdateTitle', forceUpdateTitle);
@@ -53,6 +57,10 @@ class RemoteConfigData extends _RemoteConfigData
         this, 'sourceOfFundAmountDynamicQR', sourceOfFundAmountDynamicQR);
     RealmObjectBase.set(this, 'pddUrl', pddUrl);
     RealmObjectBase.set(this, 'shouldEnableLockUser', shouldEnableLockUser);
+    RealmObjectBase.set(this, 'broadcastMessage', broadcastMessage);
+    RealmObjectBase.set(this, 'isBroadCastEnable', isBroadCastEnable);
+    RealmObjectBase.set(this, 'broadCastVersion', broadCastVersion);
+    RealmObjectBase.set(this, 'resignedDays', resignedDays);
   }
 
   RemoteConfigData._();
@@ -194,6 +202,34 @@ class RemoteConfigData extends _RemoteConfigData
       RealmObjectBase.set(this, 'shouldEnableLockUser', value);
 
   @override
+  String? get broadcastMessage =>
+      RealmObjectBase.get<String>(this, 'broadcastMessage') as String?;
+  @override
+  set broadcastMessage(String? value) =>
+      RealmObjectBase.set(this, 'broadcastMessage', value);
+
+  @override
+  bool? get isBroadCastEnable =>
+      RealmObjectBase.get<bool>(this, 'isBroadCastEnable') as bool?;
+  @override
+  set isBroadCastEnable(bool? value) =>
+      RealmObjectBase.set(this, 'isBroadCastEnable', value);
+
+  @override
+  int? get broadCastVersion =>
+      RealmObjectBase.get<int>(this, 'broadCastVersion') as int?;
+  @override
+  set broadCastVersion(int? value) =>
+      RealmObjectBase.set(this, 'broadCastVersion', value);
+
+  @override
+  int? get resignedDays =>
+      RealmObjectBase.get<int>(this, 'resignedDays') as int?;
+  @override
+  set resignedDays(int? value) =>
+      RealmObjectBase.set(this, 'resignedDays', value);
+
+  @override
   Stream<RealmObjectChanges<RemoteConfigData>> get changes =>
       RealmObjectBase.getChanges<RemoteConfigData>(this);
 
@@ -228,6 +264,10 @@ class RemoteConfigData extends _RemoteConfigData
       'sourceOfFundAmountDynamicQR': sourceOfFundAmountDynamicQR.toEJson(),
       'pddUrl': pddUrl.toEJson(),
       'shouldEnableLockUser': shouldEnableLockUser.toEJson(),
+      'broadcastMessage': broadcastMessage.toEJson(),
+      'isBroadCastEnable': isBroadCastEnable.toEJson(),
+      'broadCastVersion': broadCastVersion.toEJson(),
+      'resignedDays': resignedDays.toEJson(),
     };
   }
 
@@ -261,6 +301,10 @@ class RemoteConfigData extends _RemoteConfigData
               fromEJson(ejson['sourceOfFundAmountDynamicQR']),
           pddUrl: fromEJson(ejson['pddUrl']),
           shouldEnableLockUser: fromEJson(ejson['shouldEnableLockUser']),
+          broadcastMessage: fromEJson(ejson['broadcastMessage']),
+          isBroadCastEnable: fromEJson(ejson['isBroadCastEnable']),
+          broadCastVersion: fromEJson(ejson['broadCastVersion']),
+          resignedDays: fromEJson(ejson['resignedDays']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -304,6 +348,12 @@ class RemoteConfigData extends _RemoteConfigData
       SchemaProperty('pddUrl', RealmPropertyType.string, optional: true),
       SchemaProperty('shouldEnableLockUser', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('broadcastMessage', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('isBroadCastEnable', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('broadCastVersion', RealmPropertyType.int, optional: true),
+      SchemaProperty('resignedDays', RealmPropertyType.int, optional: true),
     ]);
   }();
 

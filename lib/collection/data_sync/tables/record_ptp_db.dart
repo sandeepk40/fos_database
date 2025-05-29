@@ -62,6 +62,7 @@ class $RecordPtpDB {
   late bool? isSupervisor;
   late bool? isContactUnverified;
   late String? primaryContactNo;
+  late String? dispositionSubmitDate;
 }
 
 @RealmModel()

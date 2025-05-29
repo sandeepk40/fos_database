@@ -56,6 +56,7 @@ class RecordPtpDB extends $RecordPtpDB
     bool? isSupervisor,
     bool? isContactUnverified,
     String? primaryContactNo,
+    String? dispositionSubmitDate,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
@@ -126,6 +127,7 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'isSupervisor', isSupervisor);
     RealmObjectBase.set(this, 'isContactUnverified', isContactUnverified);
     RealmObjectBase.set(this, 'primaryContactNo', primaryContactNo);
+    RealmObjectBase.set(this, 'dispositionSubmitDate', dispositionSubmitDate);
   }
 
   RecordPtpDB._();
@@ -452,6 +454,13 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'primaryContactNo', value);
 
   @override
+  String? get dispositionSubmitDate =>
+      RealmObjectBase.get<String>(this, 'dispositionSubmitDate') as String?;
+  @override
+  set dispositionSubmitDate(String? value) =>
+      RealmObjectBase.set(this, 'dispositionSubmitDate', value);
+
+  @override
   Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
       RealmObjectBase.getChanges<RecordPtpDB>(this);
 
@@ -511,6 +520,7 @@ class RecordPtpDB extends $RecordPtpDB
       'isSupervisor': isSupervisor.toEJson(),
       'isContactUnverified': isContactUnverified.toEJson(),
       'primaryContactNo': primaryContactNo.toEJson(),
+      'dispositionSubmitDate': dispositionSubmitDate.toEJson(),
     };
   }
 
@@ -571,6 +581,7 @@ class RecordPtpDB extends $RecordPtpDB
           isSupervisor: fromEJson(ejson['isSupervisor']),
           isContactUnverified: fromEJson(ejson['isContactUnverified']),
           primaryContactNo: fromEJson(ejson['primaryContactNo']),
+          dispositionSubmitDate: fromEJson(ejson['dispositionSubmitDate']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -658,6 +669,8 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('isContactUnverified', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('primaryContactNo', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('dispositionSubmitDate', RealmPropertyType.string,
           optional: true),
     ]);
   }();

@@ -25,4 +25,8 @@ class _RemoteConfigData {
   late int? sourceOfFundAmountDynamicQR;
   late String? pddUrl;
   late bool? shouldEnableLockUser;
+  late String? broadcastMessage;
+  late bool? isBroadCastEnable;
+  late int? broadCastVersion;
+  late int? resignedDays;
 }
