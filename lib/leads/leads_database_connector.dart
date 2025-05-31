@@ -329,7 +329,10 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CollectPaymentDB.schema,
           CollectPaymentTransactionDB.schema,
           CollectPaymentDenominationDB.schema,
-          CollectionsNotificationsDB.schema
+          CollectionsNotificationsDB.schema,
+          CustomerSegmentMasterDB.schema,
+          CustomerSubSegmentMasterDB.schema,
+          DeferralReasonMasterDB1.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
