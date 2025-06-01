@@ -138,16 +138,16 @@ class CustomerSegmentMasterDB extends _CustomerSegmentMasterDB
 class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CustomerSubSegmentMasterDB(
-    String? subSegUniqueCode, {
-    String? code,
+    String? code, {
+    String? subSegUniqueCode,
     String? name,
     bool? isPV,
     bool? isFES,
     bool? isPOCL,
     bool? isSOT,
   }) {
-    RealmObjectBase.set(this, 'subSegUniqueCode', subSegUniqueCode);
     RealmObjectBase.set(this, 'code', code);
+    RealmObjectBase.set(this, 'subSegUniqueCode', subSegUniqueCode);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'isPV', isPV);
     RealmObjectBase.set(this, 'isFES', isFES);
@@ -158,16 +158,16 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
   CustomerSubSegmentMasterDB._();
 
   @override
+  String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
+  @override
+  set code(String? value) => RealmObjectBase.set(this, 'code', value);
+
+  @override
   String? get subSegUniqueCode =>
       RealmObjectBase.get<String>(this, 'subSegUniqueCode') as String?;
   @override
   set subSegUniqueCode(String? value) =>
       RealmObjectBase.set(this, 'subSegUniqueCode', value);
-
-  @override
-  String? get code => RealmObjectBase.get<String>(this, 'code') as String?;
-  @override
-  set code(String? value) => RealmObjectBase.set(this, 'code', value);
 
   @override
   String? get name => RealmObjectBase.get<String>(this, 'name') as String?;
@@ -223,8 +223,8 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'subSegUniqueCode': subSegUniqueCode.toEJson(),
       'code': code.toEJson(),
+      'subSegUniqueCode': subSegUniqueCode.toEJson(),
       'name': name.toEJson(),
       'isPV': isPV.toEJson(),
       'isFES': isFES.toEJson(),
@@ -239,11 +239,11 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'subSegUniqueCode': EJsonValue subSegUniqueCode,
+        'code': EJsonValue code,
       } =>
         CustomerSubSegmentMasterDB(
-          fromEJson(ejson['subSegUniqueCode']),
-          code: fromEJson(ejson['code']),
+          fromEJson(ejson['code']),
+          subSegUniqueCode: fromEJson(ejson['subSegUniqueCode']),
           name: fromEJson(ejson['name']),
           isPV: fromEJson(ejson['isPV']),
           isFES: fromEJson(ejson['isFES']),
@@ -259,9 +259,10 @@ class CustomerSubSegmentMasterDB extends _CustomerSubSegmentMasterDB
     register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject,
         CustomerSubSegmentMasterDB, 'CustomerSubSegmentMasterDB', [
-      SchemaProperty('subSegUniqueCode', RealmPropertyType.string,
+      SchemaProperty('code', RealmPropertyType.string,
           optional: true, primaryKey: true),
-      SchemaProperty('code', RealmPropertyType.string, optional: true),
+      SchemaProperty('subSegUniqueCode', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('name', RealmPropertyType.string, optional: true),
       SchemaProperty('isPV', RealmPropertyType.bool, optional: true),
       SchemaProperty('isFES', RealmPropertyType.bool, optional: true),

@@ -197,12 +197,12 @@ class CustomerSegmentModel {
 
   CustomerSegmentModel(
       {this.code,
-        this.name,
-        this.isPV,
-        this.isFES,
-        this.isPOCL,
-        this.isSOT,
-        this.subSegments});
+      this.name,
+      this.isPV,
+      this.isFES,
+      this.isPOCL,
+      this.isSOT,
+      this.subSegments});
 
   factory CustomerSegmentModel.fromJson(Map<String, dynamic> json) =>
       _$CustomerSegmentModelFromJson(json);
@@ -216,9 +216,10 @@ class CustomerSegmentModel {
       isPOCL: isPOCL,
       isSOT: isSOT,
       subSegments: subSegments?.map((e) {
-        e.segmentCode = code;
-        return e.dbObject;
-      }).toList() ?? []);
+            e.segmentCode = code;
+            return e.dbObject;
+          }).toList() ??
+          []);
 }
 
 @JsonSerializable()
@@ -240,13 +241,12 @@ class CustomerSubSegmentModel {
   String? segmentCode;
   CustomerSubSegmentModel(
       {this.code,
-        this.name,
-        this.isPV,
-        this.isFES,
-        this.isPOCL,
-        this.isSOT,
-        this.segmentCode
-      });
+      this.name,
+      this.isPV,
+      this.isFES,
+      this.isPOCL,
+      this.isSOT,
+      this.segmentCode});
 
   factory CustomerSubSegmentModel.fromJson(Map<String, dynamic> json) =>
       _$CustomerSubSegmentModelFromJson(json);
@@ -254,14 +254,15 @@ class CustomerSubSegmentModel {
   Map<String, dynamic> toJson() => _$CustomerSubSegmentModelToJson(this);
 
   CustomerSubSegmentMasterDB get dbObject => CustomerSubSegmentMasterDB(
-    getSubSegmentUniqueCode(segmentCode, code,
-        isPV: isPV, isFES: isFES, isPOCL: isPOCL, isSOT: isSOT),
-    code: code,
-    name: name,
-    isPV: isPV,
-    isFES: isFES,
-    isPOCL: isPOCL,
-    isSOT: isSOT,);
+        code,
+        subSegUniqueCode: getSubSegmentUniqueCode(segmentCode, code,
+            isPV: isPV, isFES: isFES, isPOCL: isPOCL, isSOT: isSOT),
+        name: name,
+        isPV: isPV,
+        isFES: isFES,
+        isPOCL: isPOCL,
+        isSOT: isSOT,
+      );
 }
 
 String? getSubSegmentUniqueCode(String? segmentCode, String? subSegmentCode,
@@ -316,11 +317,8 @@ class DocumentTypeModel {
 
   Map<String, dynamic> toJson() => _$DocumentTypeModelToJson(this);
 
-  DocumentTypeMasterDB get dbObject =>
-      DocumentTypeMasterDB(code, name: name);
+  DocumentTypeMasterDB get dbObject => DocumentTypeMasterDB(code, name: name);
 }
-
-
 
 @JsonSerializable()
 class RelationShipModel {
@@ -436,20 +434,18 @@ class InsuranceComboOptionModel {
 
   Map<String, dynamic> toJson() => _$InsuranceComboOptionModelToJson(this);
 
-  InsuranceComboOptionMasterDB get dbObject =>
-      InsuranceComboOptionMasterDB(
-        premiumId ?? "",
-        familyConstructCode ?? "",
-        comboCoverageOptionName ?? "",
-        code ?? "",
-        verticalCode ?? "",
-        finAmountMin ?? "",
-        finAmountMax ?? "",
-        coverageTenure ?? "",
-        startTenureMonth ?? "",
-        endTenureMonth ?? "",
-        true
-      );
+  InsuranceComboOptionMasterDB get dbObject => InsuranceComboOptionMasterDB(
+      premiumId ?? "",
+      familyConstructCode ?? "",
+      comboCoverageOptionName ?? "",
+      code ?? "",
+      verticalCode ?? "",
+      finAmountMin ?? "",
+      finAmountMax ?? "",
+      coverageTenure ?? "",
+      startTenureMonth ?? "",
+      endTenureMonth ?? "",
+      true);
 }
 
 @JsonSerializable()
@@ -759,5 +755,6 @@ class InsuranceCompanyModel {
 
   Map<String, dynamic> toJson() => _$InsuranceCompanyModelToJson(this);
 
-  InsuranceCompanyMasterDB get dbObject => InsuranceCompanyMasterDB(code, insuranceCompanyName: name);
+  InsuranceCompanyMasterDB get dbObject =>
+      InsuranceCompanyMasterDB(code, insuranceCompanyName: name);
 }
