@@ -1,5 +1,6 @@
 import "package:database/leads/tables/insurance_combo_option_master.dart";
 import 'package:database/master/tables/master_tables_detail.dart';
+import "package:database/master/tables/updated_bank_master_db.dart";
 import "package:flutter/foundation.dart";
 import "package:realm/realm.dart";
 
@@ -62,6 +63,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               DealerLocationMasterDB.schema,
               AddOnProductsMasterDB.schema,
               SalesmanMasterDB.schema,
+              UpdatedBankMasterDB.schema,
               ResidencyTypeMasterDB.schema,
               ResidenceOwnershipMasterDB.schema,
               PoaTypeMasterDB.schema,
@@ -158,6 +160,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<AddressProofTypeMasterDB>();
       _realm.deleteAll<LanguageMasterDB>();
       _realm.deleteAll<DocumentsReferenceMaster>();
+      _realm.deleteAll<UpdatedBankMasterDB>();
       _realm.deleteAll<DocumentsRefMaster>();
       _realm.deleteAll<DocumentsCategoryMaster>();
       _realm.deleteAll<DocumentDefferralDeviationMappingMaster>();
@@ -519,6 +522,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     });
   }
 
+  @override
+  void queryTableUpdataBankMaster({required UpdatedBankMasterDB data}) {
+    if (_realm.isClosed) return;
+    _realm.write(() {
+      _realm.add<UpdatedBankMasterDB>(data, update: true);
+    });
+  }
+
   /////////////////////////////////////////////////////////////////////////////////////////////
 
   @override
@@ -581,6 +592,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   String queryIdInBankMaster({required String neftCode}) {
     RealmResults<BankMasterDB> bankMasterData =
         _realm.query<BankMasterDB>("neftCode == \$0", [neftCode]);
+
+    return bankMasterData.first.id ?? "";
+  }
+
+  @override
+  String queryIdInUpdatedBankMaster({required String neftCode}) {
+    RealmResults<UpdatedBankMasterDB> bankMasterData =
+        _realm.query<UpdatedBankMasterDB>("neftCode == \$0", [neftCode]);
 
     return bankMasterData.first.id ?? "";
   }

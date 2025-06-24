@@ -1,6 +1,7 @@
 import "package:database/master/tables/branch_master.dart";
 import "package:database/master/tables/master_tables_detail.dart";
 import "package:database/master/tables/process_selection_matrix_master.dart";
+import "package:database/master/tables/updated_bank_master_db.dart";
 import "package:realm/realm.dart";
 
 import "../leads/tables/insurance_company_master.dart";
@@ -107,6 +108,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   String queryIdInBankMaster({required String neftCode});
 
+  String queryIdInUpdatedBankMaster({required String neftCode});
+
   String queryChargeIdInChargeMaster({required String displayName});
 
   List<String> queryCashFlowOptionsInChargeMaster();
@@ -211,4 +214,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   VerticalWisePayoutMasterDB queryVerticalWisePayout(
       {required String verticalCode, required String contractType});
+
+  void queryTableUpdataBankMaster({required UpdatedBankMasterDB data});
 }
