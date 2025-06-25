@@ -526,6 +526,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   void queryTableUpdataBankMaster({required UpdatedBankMasterDB data}) {
     if (_realm.isClosed) return;
     _realm.write(() {
+      _realm.deleteAll<UpdatedBankMasterDB>();
       _realm.add<UpdatedBankMasterDB>(data, update: true);
     });
   }
@@ -601,7 +602,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     RealmResults<UpdatedBankMasterDB> bankMasterData =
         _realm.query<UpdatedBankMasterDB>("neftCode == \$0", [neftCode]);
 
-    return bankMasterData.first.id ?? "";
+    return bankMasterData.last.id ?? "";
   }
 
   @override
