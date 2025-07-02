@@ -23,6 +23,7 @@ class _UploadDocumentsDataModelDB {
   late String category;
   late String subCategory;
   late bool isNew;
+  late bool autoDeferral;
   late bool displayOnDocUploadScreen;
   late String docId;
   late bool canDeleteDocument;
@@ -39,6 +40,8 @@ class _UploadDocumentsDataModelDB {
   late bool isManualSign;
   late bool isEligibleForReupload;
   late String approverLevel;
+  late bool isEdited;
+  late bool isSynced;
 }
 
 enum DocumentKebabOption {

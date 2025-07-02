@@ -34,6 +34,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     Iterable<SecondaryApplicantsDB> guarantors = const [],
     Iterable<NudgeHeaderDB> nudgeHeader = const [],
     bool isNewOfferRequired = false,
+    bool achallowed = false,
     bool? hardValuation,
     bool? enableCaseOnHold,
     bool? enableCustomerNotEligible,
@@ -481,6 +482,7 @@ class LeadApplicationDB extends _LeadApplicationDB
           nudgeHeader: fromEJson(ejson['nudgeHeader']),
           isNewOfferRequired:
               fromEJson(ejson['isNewOfferRequired'], defaultValue: false),
+          achallowed: fromEJson(ejson['achallowed'], defaultValue: false),
           hardValuation: fromEJson(ejson['hardValuation']),
           enableCaseOnHold: fromEJson(ejson['enableCaseOnHold']),
           enableCustomerNotEligible:
@@ -6394,10 +6396,10 @@ class TabFieldsDB extends _TabFieldsDB
     bool isVerified,
     String suffixHelperText,
     String iconTemplate,
-      bool isActive,
     String bankDocumentVerifyStatus,
     String pirimidVerifyStatus,
-    String consentReceivedTime, {
+    String consentReceivedTime,
+    bool isActive, {
     String? parentJsonKey,
     Iterable<String> fieldRules = const [],
     Iterable<String> options = const [],

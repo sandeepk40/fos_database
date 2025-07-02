@@ -10,12 +10,14 @@ abstract class UploadDocumentConnector with CoreDBUtil {
   List<UploadDocumentsDataModelDB> storeAddDocsToDatabaseU(
       List<UploadDocumentsDataModelDB> additiondocs);
 
-  List<UploadDocumentsDataModelDB> getUploadDocFromDB(String applicantID);
-
-  bool deleteLocalUploadedDocsDB(String applicantID);
+  List<UploadDocumentsDataModelDB> getLocallyStoredUnSyncedDocFromDB(
+      String applicantID);
+  List<UploadDocumentsDataModelDB> getDeletedUnsyncedDocumentsFromDB(
+      String applicantID);
+  
+  bool deleteLocalUploadedDocsPostToSyncFromDB(String applicantID);
 
   bool deleteLocalUploadedDocRefId(String applicantID, String docRefId);
-
 }
 
 class UploadDocumentConnectorImpl implements UploadDocumentConnector {
@@ -43,7 +45,9 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
       List<UploadDocumentsDataModelDB> additiondocs) {
     _realm.write(() {
       try {
-        _realm.addAll(additiondocs, update: true);
+        for (var documents in additiondocs) {
+          _realm.add(documents, update: documents.isNew != true);
+        }
       } catch (e) {
         log(e.toString());
       }
@@ -53,18 +57,19 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
     return queryAllLDocsU();
   }
 
-  @override
   List<UploadDocumentsDataModelDB> queryAllLDocsU() {
     final allLeads = _realm.all<UploadDocumentsDataModelDB>();
     return allLeads.toList();
   }
 
   @override
-  List<UploadDocumentsDataModelDB> getUploadDocFromDB(String applicantID) {
+  List<UploadDocumentsDataModelDB> getLocallyStoredUnSyncedDocFromDB(
+      String applicantID) {
     List<UploadDocumentsDataModelDB> docs = [];
     try {
       docs = _realm.query<UploadDocumentsDataModelDB>(
-          "applicantID == \$0", [applicantID]).toList();
+          "applicantID == \$0 && isDeleted == \$1",
+          [applicantID, false]).toList();
 
       return docs;
     } catch (e) {
@@ -74,11 +79,27 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
   }
 
   @override
-  bool deleteLocalUploadedDocsDB(String applicantID) {
+  List<UploadDocumentsDataModelDB> getDeletedUnsyncedDocumentsFromDB(
+      String applicantID) {
+    List<UploadDocumentsDataModelDB> docs = [];
     try {
-      _realm.write(() {
-        _realm.deleteAll<UploadDocumentsDataModelDB>();
-      });
+      docs = _realm.query<UploadDocumentsDataModelDB>(
+          "applicantID == \$0 && isSynced == \$1 && isDeleted == \$2 && isNew == \$3",
+          [applicantID, false, true, false]).toList();
+
+      return docs;
+    } catch (e) {
+      log(e.toString());
+    }
+    return docs;
+  }
+
+  @override
+  bool deleteLocalUploadedDocsPostToSyncFromDB(String applicantID) {
+    try {
+      final docs = _realm.query<UploadDocumentsDataModelDB>(
+          "applicantID == \$0", [applicantID]);
+      _realm.deleteMany(docs);
       return true;
     } catch (e) {
       return false;
@@ -89,10 +110,20 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
   bool deleteLocalUploadedDocRefId(String applicantID, String docRefId) {
     try {
       final doc = _realm.query<UploadDocumentsDataModelDB>(
-          "docReferenceId == \$0 && applicantID = \$1", [docRefId, applicantID]).firstOrNull;
-      if(doc != null){
+          "docReferenceId == \$0 && applicantID = \$1",
+          [docRefId, applicantID]).firstOrNull;
+
+      if (doc != null) {
         _realm.write(() {
-          _realm.delete(doc);
+          if (doc.isNew == true && doc.docId.isEmpty) {
+            _realm.delete(doc);
+          } else {
+            doc.isDeleted = true;
+            doc.isSynced = false;
+            doc.isEdited = false;
+
+            _realm.add(doc, update: true);
+          }
         });
       }
       return true;

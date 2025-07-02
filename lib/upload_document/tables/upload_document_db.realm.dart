@@ -128,6 +128,8 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     bool isManualSign,
     bool isEligibleForReupload,
     String approverLevel,
+    bool isEdited,
+    bool isSynced,
   ) {
     RealmObjectBase.set(this, 'applicantID', applicantID);
     RealmObjectBase.set(this, 'docReferenceId', docReferenceId);
@@ -157,6 +159,8 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     RealmObjectBase.set(this, 'isManualSign', isManualSign);
     RealmObjectBase.set(this, 'isEligibleForReupload', isEligibleForReupload);
     RealmObjectBase.set(this, 'approverLevel', approverLevel);
+    RealmObjectBase.set(this, 'isEdited', isEdited);
+    RealmObjectBase.set(this, 'isSynced', isSynced);
   }
 
   UploadDocumentsDataModelDB._();
@@ -333,6 +337,16 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       RealmObjectBase.set(this, 'approverLevel', value);
 
   @override
+  bool get isEdited => RealmObjectBase.get<bool>(this, 'isEdited') as bool;
+  @override
+  set isEdited(bool value) => RealmObjectBase.set(this, 'isEdited', value);
+
+  @override
+  bool get isSynced => RealmObjectBase.get<bool>(this, 'isSynced') as bool;
+  @override
+  set isSynced(bool value) => RealmObjectBase.set(this, 'isSynced', value);
+
+  @override
   Stream<RealmObjectChanges<UploadDocumentsDataModelDB>> get changes =>
       RealmObjectBase.getChanges<UploadDocumentsDataModelDB>(this);
 
@@ -374,6 +388,8 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       'isManualSign': isManualSign.toEJson(),
       'isEligibleForReupload': isEligibleForReupload.toEJson(),
       'approverLevel': approverLevel.toEJson(),
+      'isEdited': isEdited.toEJson(),
+      'isSynced': isSynced.toEJson(),
     };
   }
 
@@ -410,6 +426,8 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
         'isManualSign': EJsonValue isManualSign,
         'isEligibleForReupload': EJsonValue isEligibleForReupload,
         'approverLevel': EJsonValue approverLevel,
+        'isEdited': EJsonValue isEdited,
+        'isSynced': EJsonValue isSynced,
       } =>
         UploadDocumentsDataModelDB(
           fromEJson(applicantID),
@@ -439,6 +457,8 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
           fromEJson(isManualSign),
           fromEJson(isEligibleForReupload),
           fromEJson(approverLevel),
+          fromEJson(isEdited),
+          fromEJson(isSynced),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -476,6 +496,8 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       SchemaProperty('isManualSign', RealmPropertyType.bool),
       SchemaProperty('isEligibleForReupload', RealmPropertyType.bool),
       SchemaProperty('approverLevel', RealmPropertyType.string),
+      SchemaProperty('isEdited', RealmPropertyType.bool),
+      SchemaProperty('isSynced', RealmPropertyType.bool),
     ]);
   }();
 
