@@ -14,7 +14,7 @@ abstract class UploadDocumentConnector with CoreDBUtil {
       String applicantID);
   List<UploadDocumentsDataModelDB> getDeletedUnsyncedDocumentsFromDB(
       String applicantID);
-  
+
   bool deleteLocalUploadedDocsPostToSyncFromDB(String applicantID);
 
   bool deleteLocalUploadedDocRefId(String applicantID, String docRefId);
@@ -44,12 +44,33 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
   List<UploadDocumentsDataModelDB> storeAddDocsToDatabaseU(
       List<UploadDocumentsDataModelDB> additiondocs) {
     _realm.write(() {
-      try {
-        for (var documents in additiondocs) {
-          _realm.add(documents, update: documents.isNew != true);
+      for (UploadDocumentsDataModelDB currentDocument in additiondocs) {
+        UploadDocumentsDataModelDB? doc = _realm
+            .query<UploadDocumentsDataModelDB>(
+                "docReferenceId == \$0 && applicantID = \$1", [
+          currentDocument.docReferenceId,
+          currentDocument.applicantID
+        ]).firstOrNull;
+        if (doc != null) {
+          doc.content = currentDocument.content;
+          doc.contentPath = currentDocument.contentPath;
+          doc.thumbnail = currentDocument.thumbnail;
+          doc.docImageName = currentDocument.docImageName;
+          doc.isNew = currentDocument.isNew;
+          doc.docId = currentDocument.docId;
+          doc.canDeleteDocument = currentDocument.canDeleteDocument;
+          doc.isDeleted = currentDocument.isDeleted;
+          doc.isOSV = currentDocument.isOSV;
+          doc.isEdited = currentDocument.isEdited;
+          doc.isSynced = currentDocument.isSynced;
+        } else {
+          try {
+            _realm.add<UploadDocumentsDataModelDB>(currentDocument,
+                update: true);
+          } catch (e) {
+            log(e.toString());
+          }
         }
-      } catch (e) {
-        log(e.toString());
       }
     });
 
@@ -121,8 +142,6 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
             doc.isDeleted = true;
             doc.isSynced = false;
             doc.isEdited = false;
-
-            _realm.add(doc, update: true);
           }
         });
       }
