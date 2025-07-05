@@ -18,6 +18,9 @@ abstract class UploadDocumentConnector with CoreDBUtil {
   bool deleteLocalUploadedDocsPostToSyncFromDB(String applicantID);
 
   bool deleteLocalUploadedDocRefId(String applicantID, String docRefId);
+
+  UploadDocumentsDataModelDB? getLocallyStoredDocument(
+      String applicantId, String documentRefId);
 }
 
 class UploadDocumentConnectorImpl implements UploadDocumentConnector {
@@ -130,9 +133,7 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
   @override
   bool deleteLocalUploadedDocRefId(String applicantID, String docRefId) {
     try {
-      final doc = _realm.query<UploadDocumentsDataModelDB>(
-          "docReferenceId == \$0 && applicantID = \$1",
-          [docRefId, applicantID]).firstOrNull;
+      final doc = getLocallyStoredDocument(applicantID, docRefId);
 
       if (doc != null) {
         _realm.write(() {
@@ -149,5 +150,14 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
     } catch (e) {
       return false;
     }
+  }
+
+  @override
+  UploadDocumentsDataModelDB? getLocallyStoredDocument(
+      String applicantId, String documentRefId) {
+    final doc = _realm.query<UploadDocumentsDataModelDB>(
+        "docReferenceId == \$0 && applicantID = \$1",
+        [documentRefId, applicantId]).firstOrNull;
+    return doc;
   }
 }
