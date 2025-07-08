@@ -216,4 +216,6 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
       {required String verticalCode, required String contractType});
 
   void queryTableUpdataBankMaster({required UpdatedBankMasterDB data});
+
+  UpdatedBankMasterDB? queryUpdatedBankDetailsBankMaster({required String id});
 }

@@ -1006,4 +1006,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
             [verticalCode, contractType]);
     return verticalWisePayoutMasterData.first;
   }
+
+  @override
+  UpdatedBankMasterDB? queryUpdatedBankDetailsBankMaster(
+      {required String id}) {
+    RealmResults<UpdatedBankMasterDB> bankMasterData =
+        _realm.query<UpdatedBankMasterDB>("id == \$0", [id]);
+    if (bankMasterData != null && bankMasterData.isNotEmpty) {
+      return bankMasterData.last;
+    }
+  }
 }
