@@ -310,7 +310,8 @@ class CustomerAddressesDB extends _CustomerAddressesDB
   static var _defaultsSet = false;
 
   CustomerAddressesDB(
-    bool isActive, {
+    bool isActive,
+    String addressId, {
     String addressType = "",
     String addressLine1 = "",
     String addressLine2 = "",
@@ -326,11 +327,17 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     String addressProofNumber = "",
     String addressProofReferenceId = "",
     int noOfYearsInCurrentResidence = 0,
+    int noOfMonthsInCurrentResidence = 0,
     String geoLocation = "",
     int locationFailureRetryCount = 0,
     int locateOnMapRetryCount = 0,
     bool isAddressSameAsPrimary = false,
     bool? isReassignEnabled,
+    bool? addressSameAsApplicant,
+    String? cityCode,
+    String? talukCode,
+    String? districtCode,
+    String? stateCode,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<CustomerAddressesDB>({
@@ -349,6 +356,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
         'addressProofNumber': "",
         'addressProofReferenceId': "",
         'noOfYearsInCurrentResidence': 0,
+        'noOfMonthsInCurrentResidence': 0,
         'geoLocation': "",
         'locationFailureRetryCount': 0,
         'locateOnMapRetryCount': 0,
@@ -372,6 +380,8 @@ class CustomerAddressesDB extends _CustomerAddressesDB
         this, 'addressProofReferenceId', addressProofReferenceId);
     RealmObjectBase.set(
         this, 'noOfYearsInCurrentResidence', noOfYearsInCurrentResidence);
+    RealmObjectBase.set(
+        this, 'noOfMonthsInCurrentResidence', noOfMonthsInCurrentResidence);
     RealmObjectBase.set(this, 'geoLocation', geoLocation);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(
@@ -379,6 +389,12 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     RealmObjectBase.set(this, 'locateOnMapRetryCount', locateOnMapRetryCount);
     RealmObjectBase.set(this, 'isAddressSameAsPrimary', isAddressSameAsPrimary);
     RealmObjectBase.set(this, 'isReassignEnabled', isReassignEnabled);
+    RealmObjectBase.set(this, 'addressSameAsApplicant', addressSameAsApplicant);
+    RealmObjectBase.set(this, 'cityCode', cityCode);
+    RealmObjectBase.set(this, 'talukCode', talukCode);
+    RealmObjectBase.set(this, 'districtCode', districtCode);
+    RealmObjectBase.set(this, 'stateCode', stateCode);
+    RealmObjectBase.set(this, 'addressId', addressId);
   }
 
   CustomerAddressesDB._();
@@ -479,6 +495,13 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       RealmObjectBase.set(this, 'noOfYearsInCurrentResidence', value);
 
   @override
+  int get noOfMonthsInCurrentResidence =>
+      RealmObjectBase.get<int>(this, 'noOfMonthsInCurrentResidence') as int;
+  @override
+  set noOfMonthsInCurrentResidence(int value) =>
+      RealmObjectBase.set(this, 'noOfMonthsInCurrentResidence', value);
+
+  @override
   String get geoLocation =>
       RealmObjectBase.get<String>(this, 'geoLocation') as String;
   @override
@@ -519,6 +542,44 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       RealmObjectBase.set(this, 'isReassignEnabled', value);
 
   @override
+  bool? get addressSameAsApplicant =>
+      RealmObjectBase.get<bool>(this, 'addressSameAsApplicant') as bool?;
+  @override
+  set addressSameAsApplicant(bool? value) =>
+      RealmObjectBase.set(this, 'addressSameAsApplicant', value);
+
+  @override
+  String? get cityCode =>
+      RealmObjectBase.get<String>(this, 'cityCode') as String?;
+  @override
+  set cityCode(String? value) => RealmObjectBase.set(this, 'cityCode', value);
+
+  @override
+  String? get talukCode =>
+      RealmObjectBase.get<String>(this, 'talukCode') as String?;
+  @override
+  set talukCode(String? value) => RealmObjectBase.set(this, 'talukCode', value);
+
+  @override
+  String? get districtCode =>
+      RealmObjectBase.get<String>(this, 'districtCode') as String?;
+  @override
+  set districtCode(String? value) =>
+      RealmObjectBase.set(this, 'districtCode', value);
+
+  @override
+  String? get stateCode =>
+      RealmObjectBase.get<String>(this, 'stateCode') as String?;
+  @override
+  set stateCode(String? value) => RealmObjectBase.set(this, 'stateCode', value);
+
+  @override
+  String get addressId =>
+      RealmObjectBase.get<String>(this, 'addressId') as String;
+  @override
+  set addressId(String value) => RealmObjectBase.set(this, 'addressId', value);
+
+  @override
   Stream<RealmObjectChanges<CustomerAddressesDB>> get changes =>
       RealmObjectBase.getChanges<CustomerAddressesDB>(this);
 
@@ -548,12 +609,19 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       'addressProofNumber': addressProofNumber.toEJson(),
       'addressProofReferenceId': addressProofReferenceId.toEJson(),
       'noOfYearsInCurrentResidence': noOfYearsInCurrentResidence.toEJson(),
+      'noOfMonthsInCurrentResidence': noOfMonthsInCurrentResidence.toEJson(),
       'geoLocation': geoLocation.toEJson(),
       'isActive': isActive.toEJson(),
       'locationFailureRetryCount': locationFailureRetryCount.toEJson(),
       'locateOnMapRetryCount': locateOnMapRetryCount.toEJson(),
       'isAddressSameAsPrimary': isAddressSameAsPrimary.toEJson(),
       'isReassignEnabled': isReassignEnabled.toEJson(),
+      'addressSameAsApplicant': addressSameAsApplicant.toEJson(),
+      'cityCode': cityCode.toEJson(),
+      'talukCode': talukCode.toEJson(),
+      'districtCode': districtCode.toEJson(),
+      'stateCode': stateCode.toEJson(),
+      'addressId': addressId.toEJson(),
     };
   }
 
@@ -563,9 +631,11 @@ class CustomerAddressesDB extends _CustomerAddressesDB
     return switch (ejson) {
       {
         'isActive': EJsonValue isActive,
+        'addressId': EJsonValue addressId,
       } =>
         CustomerAddressesDB(
           fromEJson(isActive),
+          fromEJson(addressId),
           addressType: fromEJson(ejson['addressType'], defaultValue: ""),
           addressLine1: fromEJson(ejson['addressLine1'], defaultValue: ""),
           addressLine2: fromEJson(ejson['addressLine2'], defaultValue: ""),
@@ -586,6 +656,8 @@ class CustomerAddressesDB extends _CustomerAddressesDB
               fromEJson(ejson['addressProofReferenceId'], defaultValue: ""),
           noOfYearsInCurrentResidence:
               fromEJson(ejson['noOfYearsInCurrentResidence'], defaultValue: 0),
+          noOfMonthsInCurrentResidence:
+              fromEJson(ejson['noOfMonthsInCurrentResidence'], defaultValue: 0),
           geoLocation: fromEJson(ejson['geoLocation'], defaultValue: ""),
           locationFailureRetryCount:
               fromEJson(ejson['locationFailureRetryCount'], defaultValue: 0),
@@ -594,6 +666,11 @@ class CustomerAddressesDB extends _CustomerAddressesDB
           isAddressSameAsPrimary:
               fromEJson(ejson['isAddressSameAsPrimary'], defaultValue: false),
           isReassignEnabled: fromEJson(ejson['isReassignEnabled']),
+          addressSameAsApplicant: fromEJson(ejson['addressSameAsApplicant']),
+          cityCode: fromEJson(ejson['cityCode']),
+          talukCode: fromEJson(ejson['talukCode']),
+          districtCode: fromEJson(ejson['districtCode']),
+          stateCode: fromEJson(ejson['stateCode']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -619,6 +696,7 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       SchemaProperty('addressProofNumber', RealmPropertyType.string),
       SchemaProperty('addressProofReferenceId', RealmPropertyType.string),
       SchemaProperty('noOfYearsInCurrentResidence', RealmPropertyType.int),
+      SchemaProperty('noOfMonthsInCurrentResidence', RealmPropertyType.int),
       SchemaProperty('geoLocation', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('locationFailureRetryCount', RealmPropertyType.int),
@@ -626,6 +704,13 @@ class CustomerAddressesDB extends _CustomerAddressesDB
       SchemaProperty('isAddressSameAsPrimary', RealmPropertyType.bool),
       SchemaProperty('isReassignEnabled', RealmPropertyType.bool,
           optional: true),
+      SchemaProperty('addressSameAsApplicant', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('cityCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('talukCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('districtCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('stateCode', RealmPropertyType.string, optional: true),
+      SchemaProperty('addressId', RealmPropertyType.string),
     ]);
   }();
 

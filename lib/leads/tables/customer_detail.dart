@@ -43,11 +43,17 @@ class _CustomerAddressesDB {
   late String addressProofNumber = "";
   late String addressProofReferenceId = "";
   late int noOfYearsInCurrentResidence = 0;
+  late int noOfMonthsInCurrentResidence = 0;
   late String geoLocation = "";
-
   late bool isActive;
   late int locationFailureRetryCount = 0;
   late int locateOnMapRetryCount = 0;
   late bool isAddressSameAsPrimary = false;
   late bool? isReassignEnabled;
+  late bool? addressSameAsApplicant;
+  late String? cityCode;
+  late String? talukCode;
+  late String? districtCode;
+  late String? stateCode;
+  late String addressId;
 }
