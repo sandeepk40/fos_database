@@ -123,7 +123,9 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
     try {
       final docs = _realm.query<UploadDocumentsDataModelDB>(
           "applicantID == \$0", [applicantID]);
-      _realm.deleteMany(docs);
+      _realm.write(() {
+        _realm.deleteMany(docs);
+      });
       return true;
     } catch (e) {
       return false;
