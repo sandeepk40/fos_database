@@ -321,7 +321,9 @@ class _SubOptionsDB {
   late String title;
   late bool isEnabled;
   late String? status;
+  
   late bool? isResendLink;
+  late String errorMessage;
 
   @Backlink(#subOptionsList)
   late Iterable<_MandateDetailsDB> linkedMandateDetails;

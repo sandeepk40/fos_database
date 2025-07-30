@@ -3249,6 +3249,7 @@ class SubOptionsDB extends _SubOptionsDB
     String uniqueId,
     String title,
     bool isEnabled,
+    String errorMessage,
     bool isActive, {
     String? status,
     bool? isResendLink,
@@ -3258,6 +3259,7 @@ class SubOptionsDB extends _SubOptionsDB
     RealmObjectBase.set(this, 'isEnabled', isEnabled);
     RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'isResendLink', isResendLink);
+    RealmObjectBase.set(this, 'errorMessage', errorMessage);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -3290,6 +3292,13 @@ class SubOptionsDB extends _SubOptionsDB
   @override
   set isResendLink(bool? value) =>
       RealmObjectBase.set(this, 'isResendLink', value);
+
+  @override
+  String get errorMessage =>
+      RealmObjectBase.get<String>(this, 'errorMessage') as String;
+  @override
+  set errorMessage(String value) =>
+      RealmObjectBase.set(this, 'errorMessage', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -3328,6 +3337,7 @@ class SubOptionsDB extends _SubOptionsDB
       'isEnabled': isEnabled.toEJson(),
       'status': status.toEJson(),
       'isResendLink': isResendLink.toEJson(),
+      'errorMessage': errorMessage.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -3340,12 +3350,14 @@ class SubOptionsDB extends _SubOptionsDB
         'uniqueId': EJsonValue uniqueId,
         'title': EJsonValue title,
         'isEnabled': EJsonValue isEnabled,
+        'errorMessage': EJsonValue errorMessage,
         'isActive': EJsonValue isActive,
       } =>
         SubOptionsDB(
           fromEJson(uniqueId),
           fromEJson(title),
           fromEJson(isEnabled),
+          fromEJson(errorMessage),
           fromEJson(isActive),
           status: fromEJson(ejson['status']),
           isResendLink: fromEJson(ejson['isResendLink']),
@@ -3364,6 +3376,7 @@ class SubOptionsDB extends _SubOptionsDB
       SchemaProperty('isEnabled', RealmPropertyType.bool),
       SchemaProperty('status', RealmPropertyType.string, optional: true),
       SchemaProperty('isResendLink', RealmPropertyType.bool, optional: true),
+      SchemaProperty('errorMessage', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedMandateDetails', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'subOptionsList',
