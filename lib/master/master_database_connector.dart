@@ -18,6 +18,7 @@ import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/educational_qualification_master.dart";
+import "tables/ifsc_bank_master_db.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
@@ -89,6 +90,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   String queryNEFTCodeFromMasterWithUUID({required String uuid});
 
   List<String> queryNEFTCodeInBankMaster({required String searchString});
+
+  List<String> queryTopFiveNEFTCodeInBankMaster({required String searchString});
 
   String queryBankNameInBankMaster({required String neftCode});
 
@@ -209,6 +212,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   BankMasterDB queryBankDetailsInBankMasterForBankName(
       {required String bankName});
 
+  void addBankDataToIfscBankMasterDB({required IfscBankMasterDB data});
+
   DealerLocationMasterDB queryDealerLocationFromAssetModelCode(
       {required String? assetName, required String? dealerLocationCode});
 
@@ -216,6 +221,8 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
       {required String verticalCode, required String contractType});
 
   void queryTableUpdataBankMaster({required UpdatedBankMasterDB data});
+
+  IfscBankMasterDB queryIdInIfscBankMaster({required String neftCode});
 
   UpdatedBankMasterDB? queryUpdatedBankDetailsBankMaster({required String id});
 }

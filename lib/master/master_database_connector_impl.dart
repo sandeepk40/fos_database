@@ -30,6 +30,7 @@ import "tables/document_ref_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/external_agency_name_master.dart";
+import "tables/ifsc_bank_master_db.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
@@ -95,6 +96,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               MasterTablesDetailDB.schema,
               InsuranceCompanyMasterDB.schema,
               VerticalWisePayoutMasterDB.schema,
+              IfscBankMasterDB.schema
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -161,6 +163,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<LanguageMasterDB>();
       _realm.deleteAll<DocumentsReferenceMaster>();
       _realm.deleteAll<UpdatedBankMasterDB>();
+      _realm.deleteAll<IfscBankMasterDB>();
       _realm.deleteAll<DocumentsRefMaster>();
       _realm.deleteAll<DocumentsCategoryMaster>();
       _realm.deleteAll<DocumentDefferralDeviationMappingMaster>();
@@ -445,6 +448,18 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   List<String> queryNEFTCodeInBankMaster({required String searchString}) {
     final neftCodeList = _realm
         .query<BankMasterDB>("neftCode CONTAINS[c] \$0", [searchString])
+        .map((item) => item.neftCode ?? "")
+        .toSet()
+        .toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return neftCodeList;
+  }
+
+  @override
+  List<String> queryTopFiveNEFTCodeInBankMaster({required String searchString}) {
+    final neftCodeList = _realm
+        .query<BankMasterDB>("neftCode CONTAINS[c] \$0", [searchString])
+        .take(5)
         .map((item) => item.neftCode ?? "")
         .toSet()
         .toList()
@@ -1008,8 +1023,20 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  UpdatedBankMasterDB? queryUpdatedBankDetailsBankMaster(
-      {required String id}) {
+  void addBankDataToIfscBankMasterDB({required IfscBankMasterDB data}) {
+    if (_realm.isClosed) ;
+    _realm.write(() {
+      _realm.add<IfscBankMasterDB>(data);
+    });
+  }
+
+  @override
+  IfscBankMasterDB queryIdInIfscBankMaster({required String neftCode}) {
+    return _realm.query<IfscBankMasterDB>("neftCode == \$0", [neftCode]).first;
+  }
+
+  @override
+  UpdatedBankMasterDB? queryUpdatedBankDetailsBankMaster({required String id}) {
     RealmResults<UpdatedBankMasterDB> bankMasterData =
         _realm.query<UpdatedBankMasterDB>("id == \$0", [id]);
     if (bankMasterData != null && bankMasterData.isNotEmpty) {
