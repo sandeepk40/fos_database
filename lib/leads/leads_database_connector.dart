@@ -21,6 +21,7 @@ import "../master/tables/doc_def_dev_mapping_master.dart";
 import "../master/tables/document_category_master.dart";
 import "../master/tables/document_ref_master.dart";
 import "../master/tables/document_reference_master.dart";
+import "../master/tables/ifsc_bank_master_db.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../upload_document/tables/upload_document_db.dart";
@@ -334,7 +335,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CollectionsNotificationsDB.schema,
           CustomerSegmentMasterDB.schema,
           CustomerSubSegmentMasterDB.schema,
-          DeferralReasonMasterDB1.schema
+          DeferralReasonMasterDB1.schema,
+          IfscBankMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
