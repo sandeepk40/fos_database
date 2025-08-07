@@ -456,7 +456,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  List<String> queryTopFiveNEFTCodeInBankMaster({required String searchString}) {
+  List<String> queryTopFiveNEFTCodeInBankMaster(
+      {required String searchString}) {
     final neftCodeList = _realm
         .query<BankMasterDB>("neftCode CONTAINS[c] \$0", [searchString])
         .take(5)
@@ -593,15 +594,28 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  InsuranceCompanyMasterDB queryInsuranceNameAndCodeListInMaster(
-      {required String searchString}) {
-    final InsuranceNameAndCodeList = _realm.query<InsuranceCompanyMasterDB>(
-        "insuranceCompanyName CONTAINS[c] \$0 || insuranceCompanyCode CONTAINS[c] \$0",
-        [searchString]);
-    if (InsuranceNameAndCodeList.isEmpty) {
+  InsuranceCompanyMasterDB queryInsuranceNameAndCodeListInMaster({
+    required String searchString,
+  }) {
+    final int? searchCode = int.tryParse(searchString);
+    final RealmResults<InsuranceCompanyMasterDB> result;
+    if (searchCode != null) {
+      // Search for exact code match OR name contains (case-insensitive)
+      result = _realm.query<InsuranceCompanyMasterDB>(
+        "insuranceCompanyCode == \$0 OR insuranceCompanyName CONTAINS[c] \$1",
+        [searchCode.toString(), searchString],
+      );
+    } else {
+      // Search only name contains (case-insensitive)
+      result = _realm.query<InsuranceCompanyMasterDB>(
+        "insuranceCompanyName CONTAINS[c] \$0",
+        [searchString],
+      );
+    }
+    if (result.isEmpty) {
       return InsuranceCompanyMasterDB("", insuranceCompanyName: "");
     }
-    return InsuranceNameAndCodeList.first;
+    return result.first;
   }
 
   @override
