@@ -179,10 +179,14 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   String queryCustomerId({required String leadId});
 
+  String querySecondaryCustomerId({required String leadId});
+
   String queryApplicantId({required String leadId});
 
   String queryVertical({required String leadId});
+
   String queryContractTypeCode({required String leadId});
+
   String queryExistingContractNo({required String leadId});
 
   Future<void> addOfferToGenerateRepaymentScheduleDB(
@@ -446,6 +450,12 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     return queryLeadByApplicantId(
             leadId: leadId, applicantId: applicationData.applicantId)
         .customerUUID;
+  }
+  @override
+  String querySecondaryCustomerId({required String leadId}) {
+    final applicationData =
+        _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
+    return applicationData.coApplicants.first.customerId;
   }
 
   @override
