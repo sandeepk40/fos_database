@@ -432,7 +432,11 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   LeadApplicationDB queryLeadByLeadId({
     required String leadId,
   }) {
-    return _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
+    try {
+      return _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
+    } catch (e) {
+      return LeadApplicationDB("0");
+    }
   }
 
   @override
