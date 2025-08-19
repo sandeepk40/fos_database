@@ -51,6 +51,9 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
+  Future<void> updateCustomerId({required LeadApplicationDB lead, required String customerId,
+    required String applicantId});
+
   ECCResultDataDB storeEccResult({required ECCResultDataDB details});
 
   ECCResultDataDB queryEccResultByLeadId({
@@ -1139,6 +1142,32 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   void updateStageInLeadDB({required PrimaryStagesDB details}) {
     _realm.write<PrimaryStagesDB>(() {
       return _realm.add(details, update: true);
+    });
+  }
+
+  @override
+  Future<void> updateCustomerId({required LeadApplicationDB lead, required String customerId, required String applicantId}) async {
+    await _realm.writeAsync<LeadApplicationDB>(() {
+      var isCustomerIdUpdated = false;
+      for (var element in lead.coApplicants) {
+        if(element.applicantId == applicantId){
+          isCustomerIdUpdated = true;
+          element.customerId = customerId;
+          break;
+        }
+      }
+      if(!isCustomerIdUpdated) {
+        for (var element in lead.guarantors) {
+          if (element.applicantId == applicantId) {
+            element.customerId = customerId;
+            break;
+          }
+        }
+      }
+      return _realm.add(
+        lead,
+        update: true,
+      );
     });
   }
 }
