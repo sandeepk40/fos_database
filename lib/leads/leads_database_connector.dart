@@ -6,6 +6,7 @@ import "../collection/data_sync/tables/collect_payment_db.dart";
 import "../collection/data_sync/tables/record_ptp_db.dart";
 import "../collection/notifications/tables/collections_notifications_db.dart";
 import "../collection/remote_config/tables/remote_config_data.dart";
+import "../collection/remote_config/tables/remote_config_values.dart";
 import "../collection/user_location/tables/user_location_data.dart";
 import "../master/tables/asset_master.dart";
 import "../master/tables/bank_master.dart";
@@ -47,12 +48,15 @@ import "tables/secondary_lead_source_master.dart";
 
 abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
+
   void storeFieldsToDatabase(List<FieldsDB> leads);
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
-  Future<void> updateCustomerId({required LeadApplicationDB lead, required String customerId,
-    required String applicantId});
+  Future<void> updateCustomerId(
+      {required LeadApplicationDB lead,
+      required String customerId,
+      required String applicantId});
 
   ECCResultDataDB storeEccResult({required ECCResultDataDB details});
 
@@ -343,7 +347,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerSegmentMasterDB.schema,
           CustomerSubSegmentMasterDB.schema,
           DeferralReasonMasterDB1.schema,
-          IfscBankMasterDB.schema
+          IfscBankMasterDB.schema,
+          RemoteConfigValue.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -454,6 +459,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             leadId: leadId, applicantId: applicationData.applicantId)
         .customerUUID;
   }
+
   @override
   String querySecondaryCustomerId({required String leadId}) {
     final applicationData =
@@ -742,6 +748,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           isActive: true)),
     );
   }
+
   /* Unused
   @override
   DeferredImageInfoDB? getDeferredImageInfoFromDB(
@@ -1146,17 +1153,20 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  Future<void> updateCustomerId({required LeadApplicationDB lead, required String customerId, required String applicantId}) async {
+  Future<void> updateCustomerId(
+      {required LeadApplicationDB lead,
+      required String customerId,
+      required String applicantId}) async {
     await _realm.writeAsync<LeadApplicationDB>(() {
       var isCustomerIdUpdated = false;
       for (var element in lead.coApplicants) {
-        if(element.applicantId == applicantId){
+        if (element.applicantId == applicantId) {
           isCustomerIdUpdated = true;
           element.customerId = customerId;
           break;
         }
       }
-      if(!isCustomerIdUpdated) {
+      if (!isCustomerIdUpdated) {
         for (var element in lead.guarantors) {
           if (element.applicantId == applicantId) {
             element.customerId = customerId;
