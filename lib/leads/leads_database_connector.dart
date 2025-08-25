@@ -51,8 +51,10 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
 
-  Future<void> updateCustomerId({required LeadApplicationDB lead, required String customerId,
-    required String applicantId});
+  Future<void> updateCustomerId(
+      {required LeadApplicationDB lead,
+      required String customerId,
+      required String applicantId});
 
   ECCResultDataDB storeEccResult({required ECCResultDataDB details});
 
@@ -185,6 +187,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   String querySecondaryCustomerId({required String leadId});
 
   String queryApplicantId({required String leadId});
+
+  String querySecondaryApplicantId({required String leadId});
 
   String queryVertical({required String leadId});
 
@@ -454,6 +458,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             leadId: leadId, applicantId: applicationData.applicantId)
         .customerUUID;
   }
+
   @override
   String querySecondaryCustomerId({required String leadId}) {
     final applicationData =
@@ -466,6 +471,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     final applicationData =
         _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
     return applicationData.applicantId;
+  }
+
+  @override
+  String querySecondaryApplicantId({required String leadId}) {
+    final secondaryApplicantData = _realm
+        .query<LeadApplicationDB>("leadId == \$0", [leadId])
+        .first
+        .coApplicants
+        .first;
+    return secondaryApplicantData.applicantId;
   }
 
   @override
@@ -1146,17 +1161,20 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
   }
 
   @override
-  Future<void> updateCustomerId({required LeadApplicationDB lead, required String customerId, required String applicantId}) async {
+  Future<void> updateCustomerId(
+      {required LeadApplicationDB lead,
+      required String customerId,
+      required String applicantId}) async {
     await _realm.writeAsync<LeadApplicationDB>(() {
       var isCustomerIdUpdated = false;
       for (var element in lead.coApplicants) {
-        if(element.applicantId == applicantId){
+        if (element.applicantId == applicantId) {
           isCustomerIdUpdated = true;
           element.customerId = customerId;
           break;
         }
       }
-      if(!isCustomerIdUpdated) {
+      if (!isCustomerIdUpdated) {
         for (var element in lead.guarantors) {
           if (element.applicantId == applicantId) {
             element.customerId = customerId;
