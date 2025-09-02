@@ -23,6 +23,7 @@ import "../master/tables/document_ref_master.dart";
 import "../master/tables/document_reference_master.dart";
 import "../master/tables/ifsc_bank_master_db.dart";
 import "../master/tables/pincode_master.dart";
+import "../master/tables/vehicle_industry_cv_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../upload_document/tables/upload_document_db.dart";
 import "../user/user_profile_db.dart";
@@ -96,6 +97,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<RelationshipMasterDB> queryRelationshipsDataFromMasterDB();
 
   Future<void> addGenderDataToMasterDB();
+
+  Future<void> addVehicleIndustryCvMasterDB();
 
   List<GenderMasterDB> queryGenderDataFromMasterDB();
 
@@ -347,7 +350,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerSegmentMasterDB.schema,
           CustomerSubSegmentMasterDB.schema,
           DeferralReasonMasterDB1.schema,
-          IfscBankMasterDB.schema
+          IfscBankMasterDB.schema,
+          VehicleIndustryCvMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -590,6 +594,18 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       ], update: true);
     });
   }
+
+  
+  @override
+  Future<void> addVehicleIndustryCvMasterDB() async { //ToDo
+    _realm.write(() {
+      _realm.addAll([
+        VehicleIndustryCvMasterDB("Agriculture_and_Allied_Industries",name: "Agriculture and Allied Industries"),
+        VehicleIndustryCvMasterDB("Cement_Metal_Steel_etc",name: "Cement, Metal, Steel etc."),
+      ], update: true);
+    });
+  }
+
 
   @override
   Future<void> addFamilyConstructToMasterDB() async {

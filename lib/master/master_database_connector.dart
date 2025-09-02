@@ -27,6 +27,7 @@ import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
+import "tables/vehicle_industry_cv_master.dart";
 import "tables/vertical_wise_payout_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
@@ -177,6 +178,10 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<String> queryChangeOfBusinessUnitOptions();
 
   List<CustomerRelationshipMasterDB> queryCustomerRelationshipList();
+
+  List<VehicleIndustryCvMasterDB> queryVehicleIndustryCvList();
+
+  String queryCustomerVehicleIndustryCvKey(String vehicleIndustryCv);
 
   String queryCustomerRelationKey(String relation);
 

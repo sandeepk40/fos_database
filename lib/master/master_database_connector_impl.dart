@@ -41,6 +41,7 @@ import "tables/product_matrix_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
+import "tables/vehicle_industry_cv_master.dart";
 import "tables/vertical_wise_payout_master.dart";
 import "tables/withdraw_reason_master.dart";
 import "tables/zipcode_taluk_master.dart";
@@ -96,7 +97,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               MasterTablesDetailDB.schema,
               InsuranceCompanyMasterDB.schema,
               VerticalWisePayoutMasterDB.schema,
-              IfscBankMasterDB.schema
+              IfscBankMasterDB.schema,
+              VehicleIndustryCvMasterDB.schema
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -853,6 +855,22 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         _realm.query<CustomerRelationshipMasterDB>("name == \$0", [relation]);
 
     return customerRelationship.first.code ?? "";
+  }
+
+  @override
+  List<VehicleIndustryCvMasterDB> queryVehicleIndustryCvList() {
+    List<VehicleIndustryCvMasterDB> customerVehicleIndustryCvMaster =
+        _realm.all<VehicleIndustryCvMasterDB>().toList();
+
+    return customerVehicleIndustryCvMaster;
+  }
+
+  @override
+  String queryCustomerVehicleIndustryCvKey(String vehicleIndustryCv) {
+    RealmResults<VehicleIndustryCvMasterDB> customerVehicleIndustryCv =
+        _realm.query<VehicleIndustryCvMasterDB>("name == \$0", [vehicleIndustryCv]);
+
+    return customerVehicleIndustryCv.first.code ?? "";
   }
 
   @override
