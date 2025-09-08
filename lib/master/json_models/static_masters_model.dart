@@ -10,6 +10,7 @@ import "../tables/crop_type_master.dart";
 import "../tables/customer_relationship_master.dart";
 import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
+import "../tables/geo_coverage_master.dart";
 import "../tables/language_master.dart";
 import "../tables/marital_status_master.dart";
 import "../tables/mitigants_master.dart";
@@ -101,8 +102,11 @@ class StaticMastersModel {
   @JsonKey(name: "insurance_master")
   List<InsuranceCompanyModel>? insuranceCompanyMaster;
 
-  @JsonKey(name: "vehicle_industry_cv")
+  @JsonKey(name: "vehicle_industry_cv_type")
   List<VehicleIndustryCVModel>? vehicleIndustryCvMaster;
+
+  @JsonKey(name: "geo_coverage")
+  List<GeoCoverageModel>? geoCoverageMaster;
 
   StaticMastersModel({
     this.residenceType,
@@ -131,7 +135,8 @@ class StaticMastersModel {
     this.customerRelationship,
     this.language,
     this.insuranceCompanyMaster,
-    this.vehicleIndustryCvMaster
+    this.vehicleIndustryCvMaster,
+    this.geoCoverageMaster
   });
 
   factory StaticMastersModel.fromJson(Map<String, dynamic> json) =>
@@ -784,4 +789,26 @@ class VehicleIndustryCVModel {
 
   VehicleIndustryCvMasterDB get dbObject =>
       VehicleIndustryCvMasterDB(code, name: name);
+}
+
+@JsonSerializable()
+class GeoCoverageModel {
+  @JsonKey(name: "code")
+  final String? code;
+
+  @JsonKey(name: "name")
+  final String? name;
+
+  GeoCoverageModel({
+    required this.code,
+    required this.name,
+  });
+
+  factory GeoCoverageModel.fromJson(Map<String, dynamic> json) =>
+      _$GeoCoverageModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GeoCoverageModelToJson(this);
+
+  GeoCoverageMasterDB get dbObject =>
+      GeoCoverageMasterDB(code, name: name);
 }

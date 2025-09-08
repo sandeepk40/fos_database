@@ -21,6 +21,7 @@ import "../master/tables/doc_def_dev_mapping_master.dart";
 import "../master/tables/document_category_master.dart";
 import "../master/tables/document_ref_master.dart";
 import "../master/tables/document_reference_master.dart";
+import "../master/tables/geo_coverage_master.dart";
 import "../master/tables/ifsc_bank_master_db.dart";
 import "../master/tables/pincode_master.dart";
 import "../master/tables/vehicle_industry_cv_master.dart";
@@ -99,6 +100,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
   Future<void> addGenderDataToMasterDB();
 
   Future<void> addVehicleIndustryCvMasterDB();
+
+  Future<void> addGeoCoverageMasterDB();
 
   List<GenderMasterDB> queryGenderDataFromMasterDB();
 
@@ -351,7 +354,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerSubSegmentMasterDB.schema,
           DeferralReasonMasterDB1.schema,
           IfscBankMasterDB.schema,
-          VehicleIndustryCvMasterDB.schema
+          VehicleIndustryCvMasterDB.schema,
+          GeoCoverageMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -602,6 +606,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.addAll([
         VehicleIndustryCvMasterDB("Agriculture_and_Allied_Industries",name: "Agriculture and Allied Industries"),
         VehicleIndustryCvMasterDB("Cement_Metal_Steel_etc",name: "Cement, Metal, Steel etc."),
+      ], update: true);
+    });
+  }
+
+   @override
+  Future<void> addGeoCoverageMasterDB() async { //ToDo
+    _realm.write(() {
+      _realm.addAll([
+        GeoCoverageMasterDB("Within_City_Village",name: "Within City/Village"),
+        GeoCoverageMasterDB("Within_District",name: "Within District"),
       ], update: true);
     });
   }

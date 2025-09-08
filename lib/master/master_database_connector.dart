@@ -18,6 +18,7 @@ import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/educational_qualification_master.dart";
+import "tables/geo_coverage_master.dart";
 import "tables/ifsc_bank_master_db.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
@@ -182,6 +183,10 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<VehicleIndustryCvMasterDB> queryVehicleIndustryCvList();
 
   String queryCustomerVehicleIndustryCvKey(String vehicleIndustryCv);
+
+  List<GeoCoverageMasterDB> queryGeoCoverageList();
+
+  String queryCustomerGeoCoverageKey(String geoCoverage);
 
   String queryCustomerRelationKey(String relation);
 
