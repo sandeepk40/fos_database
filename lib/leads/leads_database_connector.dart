@@ -190,6 +190,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   String queryApplicantId({required String leadId});
 
+  String querySecondaryApplicantId({required String leadId});
+
   String queryVertical({required String leadId});
 
   String queryContractTypeCode({required String leadId});
@@ -472,6 +474,16 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     final applicationData =
         _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]).first;
     return applicationData.applicantId;
+  }
+
+  @override
+  String querySecondaryApplicantId({required String leadId}) {
+    final secondaryApplicantData = _realm
+        .query<LeadApplicationDB>("leadId == \$0", [leadId])
+        .first
+        .coApplicants
+        .first;
+    return secondaryApplicantData.applicantId;
   }
 
   @override
