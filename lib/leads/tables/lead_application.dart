@@ -36,6 +36,7 @@ class _LeadApplicationDB {
   late String? dealerCode;
   late String? brokerCode;
   late String? assetCode;
+  late String? assetSegment;
   late String? dealerLocationCode;
   bool achandForm60Allowed = false;
   String? currentApplicationState;
