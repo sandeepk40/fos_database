@@ -35,6 +35,7 @@ class _UploadDocumentsDataModelDB {
   late bool isOSVFinalStage;
   late bool isCPCSentBack;
   late bool isDeferred;
+  late bool isDeviation;
   late bool isRequired;
   late bool systemGenerated;
   late bool isManualSign;
