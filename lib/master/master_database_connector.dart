@@ -18,6 +18,7 @@ import "tables/customer_relationship_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/educational_qualification_master.dart";
+import "tables/geo_coverage_master.dart";
 import "tables/ifsc_bank_master_db.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
@@ -27,6 +28,7 @@ import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
+import "tables/vehicle_industry_cv_master.dart";
 import "tables/vertical_wise_payout_master.dart";
 import "tables/zipcode_taluk_master.dart";
 
@@ -177,6 +179,14 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<String> queryChangeOfBusinessUnitOptions();
 
   List<CustomerRelationshipMasterDB> queryCustomerRelationshipList();
+
+  List<VehicleIndustryCvMasterDB> queryVehicleIndustryCvList();
+
+  String queryCustomerVehicleIndustryCvKey(String vehicleIndustryCv);
+
+  List<GeoCoverageMasterDB> queryGeoCoverageList();
+
+  String queryCustomerGeoCoverageKey(String geoCoverage);
 
   String queryCustomerRelationKey(String relation);
 
