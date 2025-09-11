@@ -13,7 +13,7 @@ abstract class RemoteConfigDataDBSource with CoreDBUtil {
   Future<Map<String, String>?> storeRemoteConfigValues(
       {required Map<String, String>? remoteConfigValues});
 
-  Map<String, String> getRemoteConfigValues();
+  Map<String, dynamic> getRemoteConfigValues();
 }
 
 class RemoteConfigDataDBSourceImpl implements RemoteConfigDataDBSource {
@@ -58,12 +58,12 @@ class RemoteConfigDataDBSourceImpl implements RemoteConfigDataDBSource {
 
   @override
   Future<Map<String, String>?> storeRemoteConfigValues(
-      {required Map<String, String>? remoteConfigValues}) async {
+      {required Map<String, dynamic>? remoteConfigValues}) async {
     try {
       if (remoteConfigValues != null) {
         List<RemoteConfigValue> listOfConfigs = remoteConfigValues.entries
             .map((entry) => RemoteConfigValue(entry.key,
-                configValue: entry.value.toString()))
+                configValue: entry.value))
             .toList();
         await _realm.writeAsync(() {
           _realm.addAll(listOfConfigs, update: true);
