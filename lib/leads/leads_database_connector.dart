@@ -99,10 +99,6 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   Future<void> addGenderDataToMasterDB();
 
-  Future<void> addVehicleIndustryCvMasterDB();
-
-  Future<void> addGeoCoverageMasterDB();
-
   List<GenderMasterDB> queryGenderDataFromMasterDB();
 
   Future<void> addFamilyConstructToMasterDB();
@@ -598,28 +594,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       ], update: true);
     });
   }
-
-  
-  @override
-  Future<void> addVehicleIndustryCvMasterDB() async { //ToDo
-    _realm.write(() {
-      _realm.addAll([
-        VehicleIndustryCvMasterDB("Agriculture_and_Allied_Industries",name: "Agriculture and Allied Industries"),
-        VehicleIndustryCvMasterDB("Cement_Metal_Steel_etc",name: "Cement, Metal, Steel etc."),
-      ], update: true);
-    });
-  }
-
-   @override
-  Future<void> addGeoCoverageMasterDB() async { //ToDo
-    _realm.write(() {
-      _realm.addAll([
-        GeoCoverageMasterDB("Within_City_Village",name: "Within City/Village"),
-        GeoCoverageMasterDB("Within_District",name: "Within District"),
-      ], update: true);
-    });
-  }
-
 
   @override
   Future<void> addFamilyConstructToMasterDB() async {
