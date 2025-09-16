@@ -809,6 +809,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
               element.vertical?.toLowerCase() == vertical.toLowerCase() &&
               element.lob?.toLowerCase() == lob.toLowerCase())
           .toList();
+      return docDefDev;
+      /* TO Fix this ticket: MT-11677 Need to comment below code, because only check with vertical comes as "pv" and BAU also a PV so in BLM case also it took BAU Record.
       if (docDefDev != null && docDefDev.isNotEmpty) {
         return docDefDev;
       } else {
@@ -820,6 +822,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             .toList();
         return docDefDev;
       }
+      */
     } catch (e) {
       return [];
     }
