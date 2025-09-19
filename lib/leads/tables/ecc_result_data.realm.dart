@@ -163,6 +163,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
     String? eccSelectedAs,
     Iterable<ECCCustomerAddressesDB> customerAddresses = const [],
     String? contractType,
+    String? contractStatus,
   }) {
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'customerType', customerType);
@@ -191,6 +192,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
         'customerAddresses',
         RealmList<ECCCustomerAddressesDB>(customerAddresses));
     RealmObjectBase.set(this, 'contractType', contractType);
+    RealmObjectBase.set(this, 'contractStatus', contractStatus);
   }
 
   ECCCustomerDetailDB._();
@@ -357,6 +359,13 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       RealmObjectBase.set(this, 'contractType', value);
 
   @override
+  String? get contractStatus =>
+      RealmObjectBase.get<String>(this, 'contractStatus') as String?;
+  @override
+  set contractStatus(String? value) =>
+      RealmObjectBase.set(this, 'contractStatus', value);
+
+  @override
   Stream<RealmObjectChanges<ECCCustomerDetailDB>> get changes =>
       RealmObjectBase.getChanges<ECCCustomerDetailDB>(this);
 
@@ -395,6 +404,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       'eccSelectedAs': eccSelectedAs.toEJson(),
       'customerAddresses': customerAddresses.toEJson(),
       'contractType': contractType.toEJson(),
+      'contractStatus': contractStatus.toEJson(),
     };
   }
 
@@ -426,6 +436,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       eccSelectedAs: fromEJson(ejson['eccSelectedAs']),
       customerAddresses: fromEJson(ejson['customerAddresses']),
       contractType: fromEJson(ejson['contractType']),
+      contractStatus: fromEJson(ejson['contractStatus']),
     );
   }
 
@@ -467,6 +478,8 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
           linkTarget: 'ECCCustomerAddressesDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('contractType', RealmPropertyType.string, optional: true),
+      SchemaProperty('contractStatus', RealmPropertyType.string,
+          optional: true),
     ]);
   }();
 
