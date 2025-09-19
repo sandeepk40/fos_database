@@ -162,6 +162,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
     String? bankAccount,
     String? eccSelectedAs,
     Iterable<ECCCustomerAddressesDB> customerAddresses = const [],
+    String? contractType,
   }) {
     RealmObjectBase.set(this, 'customerId', customerId);
     RealmObjectBase.set(this, 'customerType', customerType);
@@ -189,6 +190,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
         this,
         'customerAddresses',
         RealmList<ECCCustomerAddressesDB>(customerAddresses));
+    RealmObjectBase.set(this, 'contractType', contractType);
   }
 
   ECCCustomerDetailDB._();
@@ -348,6 +350,13 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       throw RealmUnsupportedSetError();
 
   @override
+  String? get contractType =>
+      RealmObjectBase.get<String>(this, 'contractType') as String?;
+  @override
+  set contractType(String? value) =>
+      RealmObjectBase.set(this, 'contractType', value);
+
+  @override
   Stream<RealmObjectChanges<ECCCustomerDetailDB>> get changes =>
       RealmObjectBase.getChanges<ECCCustomerDetailDB>(this);
 
@@ -385,6 +394,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       'bankAccount': bankAccount.toEJson(),
       'eccSelectedAs': eccSelectedAs.toEJson(),
       'customerAddresses': customerAddresses.toEJson(),
+      'contractType': contractType.toEJson(),
     };
   }
 
@@ -415,6 +425,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       bankAccount: fromEJson(ejson['bankAccount']),
       eccSelectedAs: fromEJson(ejson['eccSelectedAs']),
       customerAddresses: fromEJson(ejson['customerAddresses']),
+      contractType: fromEJson(ejson['contractType']),
     );
   }
 
@@ -455,6 +466,7 @@ class ECCCustomerDetailDB extends _ECCCustomerDetailDB
       SchemaProperty('customerAddresses', RealmPropertyType.object,
           linkTarget: 'ECCCustomerAddressesDB',
           collectionType: RealmCollectionType.list),
+      SchemaProperty('contractType', RealmPropertyType.string, optional: true),
     ]);
   }();
 
