@@ -16,6 +16,7 @@ class _RepaymentScheduleDetailDB {
   late int installmentNo;
   late String installmentDate;
   late double installmentAmount;
+  late double? minimumInstalment;
 
   @Backlink(#repaymentScheduleDetails)
   late Iterable<_GenerateRepaymentScheduleDB> linkedGenerateRepaymentSchedule;

@@ -97,12 +97,14 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
     ObjectId uniqueId,
     int installmentNo,
     String installmentDate,
-    double installmentAmount,
-  ) {
+    double installmentAmount, {
+    double? minimumInstalment,
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'installmentNo', installmentNo);
     RealmObjectBase.set(this, 'installmentDate', installmentDate);
     RealmObjectBase.set(this, 'installmentAmount', installmentAmount);
+    RealmObjectBase.set(this, 'minimumInstalment', minimumInstalment);
   }
 
   RepaymentScheduleDetailDB._();
@@ -133,6 +135,13 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
   @override
   set installmentAmount(double value) =>
       RealmObjectBase.set(this, 'installmentAmount', value);
+
+  @override
+  double? get minimumInstalment =>
+      RealmObjectBase.get<double>(this, 'minimumInstalment') as double?;
+  @override
+  set minimumInstalment(double? value) =>
+      RealmObjectBase.set(this, 'minimumInstalment', value);
 
   @override
   RealmResults<GenerateRepaymentScheduleDB>
@@ -169,6 +178,7 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
       'installmentNo': installmentNo.toEJson(),
       'installmentDate': installmentDate.toEJson(),
       'installmentAmount': installmentAmount.toEJson(),
+      'minimumInstalment': minimumInstalment.toEJson(),
     };
   }
 
@@ -188,6 +198,7 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
           fromEJson(installmentNo),
           fromEJson(installmentDate),
           fromEJson(installmentAmount),
+          minimumInstalment: fromEJson(ejson['minimumInstalment']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -202,6 +213,8 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
       SchemaProperty('installmentNo', RealmPropertyType.int),
       SchemaProperty('installmentDate', RealmPropertyType.string),
       SchemaProperty('installmentAmount', RealmPropertyType.double),
+      SchemaProperty('minimumInstalment', RealmPropertyType.double,
+          optional: true),
       SchemaProperty(
           'linkedGenerateRepaymentSchedule', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'repaymentScheduleDetails',
