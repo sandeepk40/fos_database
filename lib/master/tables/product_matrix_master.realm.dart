@@ -12,6 +12,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
   ProductMatrixTypeMasterDB(
     String? id, {
     String? vertical,
+    String? contractStatus,
     String? contractType,
     String? processType,
     String? assetOwnership,
@@ -22,6 +23,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'vertical', vertical);
+    RealmObjectBase.set(this, 'contractStatus', contractStatus);
     RealmObjectBase.set(this, 'contractType', contractType);
     RealmObjectBase.set(this, 'processType', processType);
     RealmObjectBase.set(this, 'assetOwnership', assetOwnership);
@@ -43,6 +45,13 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
       RealmObjectBase.get<String>(this, 'vertical') as String?;
   @override
   set vertical(String? value) => RealmObjectBase.set(this, 'vertical', value);
+
+  @override
+  String? get contractStatus =>
+      RealmObjectBase.get<String>(this, 'contractStatus') as String?;
+  @override
+  set contractStatus(String? value) =>
+      RealmObjectBase.set(this, 'contractStatus', value);
 
   @override
   String? get contractType =>
@@ -109,6 +118,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
     return <String, dynamic>{
       'id': id.toEJson(),
       'vertical': vertical.toEJson(),
+      'contractStatus': contractStatus.toEJson(),
       'contractType': contractType.toEJson(),
       'processType': processType.toEJson(),
       'assetOwnership': assetOwnership.toEJson(),
@@ -130,6 +140,7 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
         ProductMatrixTypeMasterDB(
           fromEJson(ejson['id']),
           vertical: fromEJson(ejson['vertical']),
+          contractStatus: fromEJson(ejson['contractStatus']),
           contractType: fromEJson(ejson['contractType']),
           processType: fromEJson(ejson['processType']),
           assetOwnership: fromEJson(ejson['assetOwnership']),
@@ -150,6 +161,8 @@ class ProductMatrixTypeMasterDB extends _ProductMatrixTypeMasterDB
       SchemaProperty('id', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
+      SchemaProperty('contractStatus', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('contractType', RealmPropertyType.string, optional: true),
       SchemaProperty('processType', RealmPropertyType.string, optional: true),
       SchemaProperty('assetOwnership', RealmPropertyType.string,

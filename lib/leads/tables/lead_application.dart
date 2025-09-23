@@ -41,6 +41,8 @@ class _LeadApplicationDB {
   bool achandForm60Allowed = false;
   String? currentApplicationState;
   String? currentApplicationAction;
+  String? parentContractNumber;
+  String? parentContractStatus;
 
   // Maintainable field
   late bool isActive = false;
