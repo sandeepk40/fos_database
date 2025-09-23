@@ -16,6 +16,7 @@ class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
     String? source,
     String? processType,
     String? status,
+    String? contractStatus,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'vertical', vertical);
@@ -23,6 +24,7 @@ class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
     RealmObjectBase.set(this, 'source', source);
     RealmObjectBase.set(this, 'processType', processType);
     RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'contractStatus', contractStatus);
   }
 
   ProcessSelectionMatrixMasterDB._();
@@ -63,6 +65,13 @@ class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
   set status(String? value) => RealmObjectBase.set(this, 'status', value);
 
   @override
+  String? get contractStatus =>
+      RealmObjectBase.get<String>(this, 'contractStatus') as String?;
+  @override
+  set contractStatus(String? value) =>
+      RealmObjectBase.set(this, 'contractStatus', value);
+
+  @override
   Stream<RealmObjectChanges<ProcessSelectionMatrixMasterDB>> get changes =>
       RealmObjectBase.getChanges<ProcessSelectionMatrixMasterDB>(this);
 
@@ -84,6 +93,7 @@ class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
       'source': source.toEJson(),
       'processType': processType.toEJson(),
       'status': status.toEJson(),
+      'contractStatus': contractStatus.toEJson(),
     };
   }
 
@@ -102,6 +112,7 @@ class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
           source: fromEJson(ejson['source']),
           processType: fromEJson(ejson['processType']),
           status: fromEJson(ejson['status']),
+          contractStatus: fromEJson(ejson['contractStatus']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -119,6 +130,8 @@ class ProcessSelectionMatrixMasterDB extends _ProcessSelectionMatrixMasterDB
       SchemaProperty('source', RealmPropertyType.string, optional: true),
       SchemaProperty('processType', RealmPropertyType.string, optional: true),
       SchemaProperty('status', RealmPropertyType.string, optional: true),
+      SchemaProperty('contractStatus', RealmPropertyType.string,
+          optional: true),
     ]);
   }();
 

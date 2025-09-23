@@ -10,6 +10,7 @@ ProductMatrixMaster _$ProductMatrixMasterFromJson(Map<String, dynamic> json) =>
     ProductMatrixMaster(
       id: json['id'] as String?,
       vertical: json['vertical'] as String?,
+      contractStatus: json['contractStatus'] as String?,
       contractType: json['contractType'] as String?,
       processType: json['processType'] as String?,
       assetOwnership: json['assetOwnership'] as String?,
@@ -24,6 +25,7 @@ Map<String, dynamic> _$ProductMatrixMasterToJson(
     <String, dynamic>{
       'id': instance.id,
       'vertical': instance.vertical,
+      'contractStatus': instance.contractStatus,
       'contractType': instance.contractType,
       'processType': instance.processType,
       'assetOwnership': instance.assetOwnership,

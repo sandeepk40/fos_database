@@ -10,6 +10,8 @@ class ProductMatrixMaster {
   final String? id;
   @JsonKey(name: "vertical")
   final String? vertical;
+  @JsonKey(name: "contractStatus")
+  final String? contractStatus;
   @JsonKey(name: "contractType")
   final String? contractType;
   @JsonKey(name: "processType")
@@ -28,6 +30,7 @@ class ProductMatrixMaster {
   ProductMatrixMaster({
     this.id,
     this.vertical,
+    this.contractStatus,
     this.contractType,
     this.processType,
     this.assetOwnership,
@@ -48,6 +51,7 @@ class ProductMatrixMaster {
   ProductMatrixTypeMasterDB get dbObject => ProductMatrixTypeMasterDB(
         id,
         vertical: vertical,
+        contractStatus: contractStatus,
         contractType: contractType,
         processType: processType,
         assetOwnership: assetOwnership,

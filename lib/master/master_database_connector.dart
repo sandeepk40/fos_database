@@ -193,7 +193,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
-      String vertical, String contractType, String source);
+      String vertical, String contractType, String source, String contractStatus);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
 
@@ -201,12 +201,14 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
       {required String searchString});
 
   String fetchProductMatrixDecision(
-      String vertical,
-      String contractType,
-      String processType,
-      String assetOwnership,
-      String liveLoanOf,
-      String hypothecationStatus);
+    String vertical,
+    String contractType,
+    String processType,
+    String assetOwnership,
+    String liveLoanOf,
+    String hypothecationStatus,
+    String? contractStatus,
+  );
 
   String? fetchProductMatrixDecisionForDDE({
     String? vertical,
@@ -215,6 +217,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
     String? assetOwnership,
     String? liveLoanOf,
     String? hypothecationStatus,
+    String? contractStatus,
   });
 
   AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});

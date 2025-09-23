@@ -15,6 +15,7 @@ ProcessSelectionMatrixMaster _$ProcessSelectionMatrixMasterFromJson(
       source: json['source'] as String?,
       processType: json['processType'] as String?,
       status: json['status'] as String?,
+      contractStatus: json['contractStatus'] as String?,
     );
 
 Map<String, dynamic> _$ProcessSelectionMatrixMasterToJson(
@@ -26,4 +27,5 @@ Map<String, dynamic> _$ProcessSelectionMatrixMasterToJson(
       'source': instance.source,
       'processType': instance.processType,
       'status': instance.status,
+      'contractStatus': instance.contractStatus,
     };

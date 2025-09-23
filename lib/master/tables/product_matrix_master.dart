@@ -7,6 +7,7 @@ class _ProductMatrixTypeMasterDB {
   @PrimaryKey()
   String? id;
   String? vertical;
+  String? contractStatus;
   String? contractType;
   String? processType;
   String? assetOwnership;
