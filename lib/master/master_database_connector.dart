@@ -193,7 +193,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
-      String vertical, String contractType, String source, String contractStatus);
+      String vertical, String contractType, String source, String? contractStatus);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
 
