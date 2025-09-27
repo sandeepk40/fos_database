@@ -123,6 +123,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     bool isOSVFinalStage,
     bool isCPCSentBack,
     bool isDeferred,
+    bool isDeviation,
     bool isRequired,
     bool systemGenerated,
     bool isManualSign,
@@ -154,6 +155,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     RealmObjectBase.set(this, 'isOSVFinalStage', isOSVFinalStage);
     RealmObjectBase.set(this, 'isCPCSentBack', isCPCSentBack);
     RealmObjectBase.set(this, 'isDeferred', isDeferred);
+    RealmObjectBase.set(this, 'isDeviation', isDeviation);
     RealmObjectBase.set(this, 'isRequired', isRequired);
     RealmObjectBase.set(this, 'systemGenerated', systemGenerated);
     RealmObjectBase.set(this, 'isManualSign', isManualSign);
@@ -304,6 +306,13 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
   set isDeferred(bool value) => RealmObjectBase.set(this, 'isDeferred', value);
 
   @override
+  bool get isDeviation =>
+      RealmObjectBase.get<bool>(this, 'isDeviation') as bool;
+  @override
+  set isDeviation(bool value) =>
+      RealmObjectBase.set(this, 'isDeviation', value);
+
+  @override
   bool get isRequired => RealmObjectBase.get<bool>(this, 'isRequired') as bool;
   @override
   set isRequired(bool value) => RealmObjectBase.set(this, 'isRequired', value);
@@ -383,6 +392,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       'isOSVFinalStage': isOSVFinalStage.toEJson(),
       'isCPCSentBack': isCPCSentBack.toEJson(),
       'isDeferred': isDeferred.toEJson(),
+      'isDeviation': isDeviation.toEJson(),
       'isRequired': isRequired.toEJson(),
       'systemGenerated': systemGenerated.toEJson(),
       'isManualSign': isManualSign.toEJson(),
@@ -421,6 +431,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
         'isOSVFinalStage': EJsonValue isOSVFinalStage,
         'isCPCSentBack': EJsonValue isCPCSentBack,
         'isDeferred': EJsonValue isDeferred,
+        'isDeviation': EJsonValue isDeviation,
         'isRequired': EJsonValue isRequired,
         'systemGenerated': EJsonValue systemGenerated,
         'isManualSign': EJsonValue isManualSign,
@@ -452,6 +463,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
           fromEJson(isOSVFinalStage),
           fromEJson(isCPCSentBack),
           fromEJson(isDeferred),
+          fromEJson(isDeviation),
           fromEJson(isRequired),
           fromEJson(systemGenerated),
           fromEJson(isManualSign),
@@ -491,6 +503,7 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       SchemaProperty('isOSVFinalStage', RealmPropertyType.bool),
       SchemaProperty('isCPCSentBack', RealmPropertyType.bool),
       SchemaProperty('isDeferred', RealmPropertyType.bool),
+      SchemaProperty('isDeviation', RealmPropertyType.bool),
       SchemaProperty('isRequired', RealmPropertyType.bool),
       SchemaProperty('systemGenerated', RealmPropertyType.bool),
       SchemaProperty('isManualSign', RealmPropertyType.bool),

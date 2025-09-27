@@ -30,6 +30,7 @@ import "tables/document_ref_master.dart";
 import "tables/document_reference_master.dart";
 import "tables/educational_qualification_master.dart";
 import "tables/external_agency_name_master.dart";
+import "tables/geo_coverage_master.dart";
 import "tables/ifsc_bank_master_db.dart";
 import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
@@ -41,6 +42,7 @@ import "tables/product_matrix_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
 import "tables/salesman_master.dart";
+import "tables/vehicle_industry_cv_master.dart";
 import "tables/vertical_wise_payout_master.dart";
 import "tables/withdraw_reason_master.dart";
 import "tables/zipcode_taluk_master.dart";
@@ -96,7 +98,9 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               MasterTablesDetailDB.schema,
               InsuranceCompanyMasterDB.schema,
               VerticalWisePayoutMasterDB.schema,
-              IfscBankMasterDB.schema
+              IfscBankMasterDB.schema,
+              VehicleIndustryCvMasterDB.schema,
+              GeoCoverageMasterDB.schema
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -853,6 +857,38 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         _realm.query<CustomerRelationshipMasterDB>("name == \$0", [relation]);
 
     return customerRelationship.first.code ?? "";
+  }
+
+  @override
+  List<VehicleIndustryCvMasterDB> queryVehicleIndustryCvList() {
+    List<VehicleIndustryCvMasterDB> customerVehicleIndustryCvMaster =
+        _realm.all<VehicleIndustryCvMasterDB>().toList();
+
+    return customerVehicleIndustryCvMaster;
+  }
+
+  @override
+  String queryCustomerVehicleIndustryCvKey(String vehicleIndustryCv) {
+    RealmResults<VehicleIndustryCvMasterDB> customerVehicleIndustryCv =
+        _realm.query<VehicleIndustryCvMasterDB>("name == \$0", [vehicleIndustryCv]);
+
+    return customerVehicleIndustryCv.first.code ?? "";
+  }
+
+   @override
+  List<GeoCoverageMasterDB> queryGeoCoverageList() {
+    List<GeoCoverageMasterDB> customerGeoCoverageMaster =
+        _realm.all<GeoCoverageMasterDB>().toList();
+
+    return customerGeoCoverageMaster;
+  }
+
+  @override
+  String queryCustomerGeoCoverageKey(String geoCoverage) {
+    RealmResults<GeoCoverageMasterDB> customerGeoCoverage =
+        _realm.query<GeoCoverageMasterDB>("name == \$0", [geoCoverage]);
+
+    return customerGeoCoverage.first.code ?? "";
   }
 
   @override

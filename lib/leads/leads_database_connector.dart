@@ -22,8 +22,10 @@ import "../master/tables/doc_def_dev_mapping_master.dart";
 import "../master/tables/document_category_master.dart";
 import "../master/tables/document_ref_master.dart";
 import "../master/tables/document_reference_master.dart";
+import "../master/tables/geo_coverage_master.dart";
 import "../master/tables/ifsc_bank_master_db.dart";
 import "../master/tables/pincode_master.dart";
+import "../master/tables/vehicle_industry_cv_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../upload_document/tables/upload_document_db.dart";
 import "../user/user_profile_db.dart";
@@ -48,7 +50,6 @@ import "tables/secondary_lead_source_master.dart";
 
 abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
-
   void storeFieldsToDatabase(List<FieldsDB> leads);
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
@@ -350,7 +351,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           CustomerSubSegmentMasterDB.schema,
           DeferralReasonMasterDB1.schema,
           IfscBankMasterDB.schema,
-          RemoteConfigValue.schema
+          RemoteConfigValue.schema,
+          VehicleIndustryCvMasterDB.schema,
+          GeoCoverageMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -760,7 +763,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           isActive: true)),
     );
   }
-
   /* Unused
   @override
   DeferredImageInfoDB? getDeferredImageInfoFromDB(
@@ -809,6 +811,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
               element.vertical?.toLowerCase() == vertical.toLowerCase() &&
               element.lob?.toLowerCase() == lob.toLowerCase())
           .toList();
+      return docDefDev;
+      /* TO Fix this ticket: MT-11677 Need to comment below code, because only check with vertical comes as "pv" and BAU also a PV so in BLM case also it took BAU Record.
       if (docDefDev != null && docDefDev.isNotEmpty) {
         return docDefDev;
       } else {
@@ -820,6 +824,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
             .toList();
         return docDefDev;
       }
+      */
     } catch (e) {
       return [];
     }
