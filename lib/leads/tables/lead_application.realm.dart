@@ -16,6 +16,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String leadId = "",
     String sapCode = "",
     String mobileNumber = "",
+    bool isEccDataChanged = false,
     String firstName = "",
     String lastName = "",
     String middleName = "",
@@ -60,6 +61,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'leadId': "",
         'sapCode': "",
         'mobileNumber': "",
+        'isEccDataChanged': false,
         'firstName': "",
         'lastName': "",
         'middleName': "",
@@ -83,6 +85,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'leadId', leadId);
     RealmObjectBase.set(this, 'sapCode', sapCode);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
+    RealmObjectBase.set(this, 'isEccDataChanged', isEccDataChanged);
     RealmObjectBase.set(this, 'firstName', firstName);
     RealmObjectBase.set(this, 'lastName', lastName);
     RealmObjectBase.set(this, 'middleName', middleName);
@@ -158,6 +161,13 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   set mobileNumber(String value) =>
       RealmObjectBase.set(this, 'mobileNumber', value);
+
+  @override
+  bool get isEccDataChanged =>
+      RealmObjectBase.get<bool>(this, 'isEccDataChanged') as bool;
+  @override
+  set isEccDataChanged(bool value) =>
+      RealmObjectBase.set(this, 'isEccDataChanged', value);
 
   @override
   String get firstName =>
@@ -438,6 +448,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       'leadId': leadId.toEJson(),
       'sapCode': sapCode.toEJson(),
       'mobileNumber': mobileNumber.toEJson(),
+      'isEccDataChanged': isEccDataChanged.toEJson(),
       'firstName': firstName.toEJson(),
       'lastName': lastName.toEJson(),
       'middleName': middleName.toEJson(),
@@ -491,6 +502,8 @@ class LeadApplicationDB extends _LeadApplicationDB
           leadId: fromEJson(ejson['leadId'], defaultValue: ""),
           sapCode: fromEJson(ejson['sapCode'], defaultValue: ""),
           mobileNumber: fromEJson(ejson['mobileNumber'], defaultValue: ""),
+          isEccDataChanged:
+              fromEJson(ejson['isEccDataChanged'], defaultValue: false),
           firstName: fromEJson(ejson['firstName'], defaultValue: ""),
           lastName: fromEJson(ejson['lastName'], defaultValue: ""),
           middleName: fromEJson(ejson['middleName'], defaultValue: ""),
@@ -554,6 +567,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('leadId', RealmPropertyType.string),
       SchemaProperty('sapCode', RealmPropertyType.string),
       SchemaProperty('mobileNumber', RealmPropertyType.string),
+      SchemaProperty('isEccDataChanged', RealmPropertyType.bool),
       SchemaProperty('firstName', RealmPropertyType.string),
       SchemaProperty('lastName', RealmPropertyType.string),
       SchemaProperty('middleName', RealmPropertyType.string),

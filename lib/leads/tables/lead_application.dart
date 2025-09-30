@@ -9,6 +9,7 @@ class _LeadApplicationDB {
   late String leadId = "";
   late String sapCode = "";
   late String mobileNumber = "";
+  late bool isEccDataChanged = false;
   late String firstName = "";
   late String lastName = "";
   late String middleName = "";
