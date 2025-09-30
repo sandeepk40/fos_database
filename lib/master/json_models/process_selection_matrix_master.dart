@@ -18,6 +18,8 @@ class ProcessSelectionMatrixMaster {
   final String? processType;
   @JsonKey(name: "status")
   final String? status;
+  @JsonKey(name: "contractStatus")
+  final String? contractStatus;
 
   ProcessSelectionMatrixMaster ({
     this.id,
@@ -26,6 +28,7 @@ class ProcessSelectionMatrixMaster {
     this.source,
     this.processType,
     this.status,
+    this.contractStatus
   });
 
   factory ProcessSelectionMatrixMaster.fromJson(Map<String, dynamic> json) {
@@ -36,7 +39,7 @@ class ProcessSelectionMatrixMaster {
     return _$ProcessSelectionMatrixMasterToJson(this);
   }
 
-  ProcessSelectionMatrixMasterDB get dbObject => ProcessSelectionMatrixMasterDB(id, vertical: vertical, contractType: contractType, source: source, processType: processType , status: status);
+  ProcessSelectionMatrixMasterDB get dbObject => ProcessSelectionMatrixMasterDB(id, vertical: vertical, contractType: contractType, source: source, processType: processType , status: status,contractStatus: contractStatus);
 }
 
 

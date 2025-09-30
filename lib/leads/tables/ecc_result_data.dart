@@ -39,6 +39,8 @@ class _ECCCustomerDetailDB {
   String? bankAccount;
   String? eccSelectedAs;
   late List<_ECCCustomerAddressesDB> customerAddresses;
+  String? contractType;
+  String? contractStatus;
 }
 
 @RealmModel()
