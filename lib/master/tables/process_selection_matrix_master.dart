@@ -11,4 +11,5 @@ class _ProcessSelectionMatrixMasterDB {
   String? source;
   String? processType;
   String? status;
+  String? contractStatus;
 }

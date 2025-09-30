@@ -9,6 +9,7 @@ class _LeadApplicationDB {
   late String leadId = "";
   late String sapCode = "";
   late String mobileNumber = "";
+  late bool isEccDataChanged = false;
   late String firstName = "";
   late String lastName = "";
   late String middleName = "";
@@ -41,6 +42,8 @@ class _LeadApplicationDB {
   bool achandForm60Allowed = false;
   String? currentApplicationState;
   String? currentApplicationAction;
+  String? parentContractNumber;
+  String? parentContractStatus;
 
   // Maintainable field
   late bool isActive = false;

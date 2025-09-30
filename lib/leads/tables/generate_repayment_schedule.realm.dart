@@ -97,12 +97,17 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
     ObjectId uniqueId,
     int installmentNo,
     String installmentDate,
-    double installmentAmount,
-  ) {
+    double installmentAmount, {
+    double? minimumInstallmentAmount,
+    bool? valid,
+  }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'installmentNo', installmentNo);
     RealmObjectBase.set(this, 'installmentDate', installmentDate);
     RealmObjectBase.set(this, 'installmentAmount', installmentAmount);
+    RealmObjectBase.set(
+        this, 'minimumInstallmentAmount', minimumInstallmentAmount);
+    RealmObjectBase.set(this, 'valid', valid);
   }
 
   RepaymentScheduleDetailDB._();
@@ -133,6 +138,18 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
   @override
   set installmentAmount(double value) =>
       RealmObjectBase.set(this, 'installmentAmount', value);
+
+  @override
+  double? get minimumInstallmentAmount =>
+      RealmObjectBase.get<double>(this, 'minimumInstallmentAmount') as double?;
+  @override
+  set minimumInstallmentAmount(double? value) =>
+      RealmObjectBase.set(this, 'minimumInstallmentAmount', value);
+
+  @override
+  bool? get valid => RealmObjectBase.get<bool>(this, 'valid') as bool?;
+  @override
+  set valid(bool? value) => RealmObjectBase.set(this, 'valid', value);
 
   @override
   RealmResults<GenerateRepaymentScheduleDB>
@@ -169,6 +186,8 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
       'installmentNo': installmentNo.toEJson(),
       'installmentDate': installmentDate.toEJson(),
       'installmentAmount': installmentAmount.toEJson(),
+      'minimumInstallmentAmount': minimumInstallmentAmount.toEJson(),
+      'valid': valid.toEJson(),
     };
   }
 
@@ -188,6 +207,9 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
           fromEJson(installmentNo),
           fromEJson(installmentDate),
           fromEJson(installmentAmount),
+          minimumInstallmentAmount:
+              fromEJson(ejson['minimumInstallmentAmount']),
+          valid: fromEJson(ejson['valid']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -202,6 +224,9 @@ class RepaymentScheduleDetailDB extends _RepaymentScheduleDetailDB
       SchemaProperty('installmentNo', RealmPropertyType.int),
       SchemaProperty('installmentDate', RealmPropertyType.string),
       SchemaProperty('installmentAmount', RealmPropertyType.double),
+      SchemaProperty('minimumInstallmentAmount', RealmPropertyType.double,
+          optional: true),
+      SchemaProperty('valid', RealmPropertyType.bool, optional: true),
       SchemaProperty(
           'linkedGenerateRepaymentSchedule', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'repaymentScheduleDetails',

@@ -16,6 +16,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String leadId = "",
     String sapCode = "",
     String mobileNumber = "",
+    bool isEccDataChanged = false,
     String firstName = "",
     String lastName = "",
     String middleName = "",
@@ -48,6 +49,8 @@ class LeadApplicationDB extends _LeadApplicationDB
     bool achandForm60Allowed = false,
     String? currentApplicationState,
     String? currentApplicationAction,
+    String? parentContractNumber,
+    String? parentContractStatus,
     bool isActive = false,
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
@@ -58,6 +61,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         'leadId': "",
         'sapCode': "",
         'mobileNumber': "",
+        'isEccDataChanged': false,
         'firstName': "",
         'lastName': "",
         'middleName': "",
@@ -81,6 +85,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     RealmObjectBase.set(this, 'leadId', leadId);
     RealmObjectBase.set(this, 'sapCode', sapCode);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
+    RealmObjectBase.set(this, 'isEccDataChanged', isEccDataChanged);
     RealmObjectBase.set(this, 'firstName', firstName);
     RealmObjectBase.set(this, 'lastName', lastName);
     RealmObjectBase.set(this, 'middleName', middleName);
@@ -123,6 +128,8 @@ class LeadApplicationDB extends _LeadApplicationDB
         this, 'currentApplicationState', currentApplicationState);
     RealmObjectBase.set(
         this, 'currentApplicationAction', currentApplicationAction);
+    RealmObjectBase.set(this, 'parentContractNumber', parentContractNumber);
+    RealmObjectBase.set(this, 'parentContractStatus', parentContractStatus);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
@@ -154,6 +161,13 @@ class LeadApplicationDB extends _LeadApplicationDB
   @override
   set mobileNumber(String value) =>
       RealmObjectBase.set(this, 'mobileNumber', value);
+
+  @override
+  bool get isEccDataChanged =>
+      RealmObjectBase.get<bool>(this, 'isEccDataChanged') as bool;
+  @override
+  set isEccDataChanged(bool value) =>
+      RealmObjectBase.set(this, 'isEccDataChanged', value);
 
   @override
   String get firstName =>
@@ -376,6 +390,20 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'currentApplicationAction', value);
 
   @override
+  String? get parentContractNumber =>
+      RealmObjectBase.get<String>(this, 'parentContractNumber') as String?;
+  @override
+  set parentContractNumber(String? value) =>
+      RealmObjectBase.set(this, 'parentContractNumber', value);
+
+  @override
+  String? get parentContractStatus =>
+      RealmObjectBase.get<String>(this, 'parentContractStatus') as String?;
+  @override
+  set parentContractStatus(String? value) =>
+      RealmObjectBase.set(this, 'parentContractStatus', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -420,6 +448,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       'leadId': leadId.toEJson(),
       'sapCode': sapCode.toEJson(),
       'mobileNumber': mobileNumber.toEJson(),
+      'isEccDataChanged': isEccDataChanged.toEJson(),
       'firstName': firstName.toEJson(),
       'lastName': lastName.toEJson(),
       'middleName': middleName.toEJson(),
@@ -452,6 +481,8 @@ class LeadApplicationDB extends _LeadApplicationDB
       'achandForm60Allowed': achandForm60Allowed.toEJson(),
       'currentApplicationState': currentApplicationState.toEJson(),
       'currentApplicationAction': currentApplicationAction.toEJson(),
+      'parentContractNumber': parentContractNumber.toEJson(),
+      'parentContractStatus': parentContractStatus.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
@@ -471,6 +502,8 @@ class LeadApplicationDB extends _LeadApplicationDB
           leadId: fromEJson(ejson['leadId'], defaultValue: ""),
           sapCode: fromEJson(ejson['sapCode'], defaultValue: ""),
           mobileNumber: fromEJson(ejson['mobileNumber'], defaultValue: ""),
+          isEccDataChanged:
+              fromEJson(ejson['isEccDataChanged'], defaultValue: false),
           firstName: fromEJson(ejson['firstName'], defaultValue: ""),
           lastName: fromEJson(ejson['lastName'], defaultValue: ""),
           middleName: fromEJson(ejson['middleName'], defaultValue: ""),
@@ -512,6 +545,8 @@ class LeadApplicationDB extends _LeadApplicationDB
           currentApplicationState: fromEJson(ejson['currentApplicationState']),
           currentApplicationAction:
               fromEJson(ejson['currentApplicationAction']),
+          parentContractNumber: fromEJson(ejson['parentContractNumber']),
+          parentContractStatus: fromEJson(ejson['parentContractStatus']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
           isCoAppAndGuarEditable:
@@ -532,6 +567,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('leadId', RealmPropertyType.string),
       SchemaProperty('sapCode', RealmPropertyType.string),
       SchemaProperty('mobileNumber', RealmPropertyType.string),
+      SchemaProperty('isEccDataChanged', RealmPropertyType.bool),
       SchemaProperty('firstName', RealmPropertyType.string),
       SchemaProperty('lastName', RealmPropertyType.string),
       SchemaProperty('middleName', RealmPropertyType.string),
@@ -582,6 +618,10 @@ class LeadApplicationDB extends _LeadApplicationDB
       SchemaProperty('currentApplicationState', RealmPropertyType.string,
           optional: true),
       SchemaProperty('currentApplicationAction', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('parentContractNumber', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('parentContractStatus', RealmPropertyType.string,
           optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
