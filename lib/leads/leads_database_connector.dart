@@ -50,6 +50,9 @@ import "tables/secondary_lead_source_master.dart";
 
 abstract class LeadsDatabaseConnector with CoreDBUtil {
   List<LeadInfoDB> storeLeadsToDatabase(List<LeadInfoDB> leads);
+
+  List<LeadInfoDB> storeLeadsForSearchResult(List<LeadInfoDB> leads);
+
   void storeFieldsToDatabase(List<FieldsDB> leads);
 
   LeadApplicationDB storeLead({required LeadApplicationDB details});
@@ -384,6 +387,17 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       _realm.addAll(leads, update: true);
     });
     _removeAllInActiveRecords();
+    // Query all leads
+    return queryAllLeads();
+  }
+  
+  @override
+  List<LeadInfoDB> storeLeadsForSearchResult(List<LeadInfoDB> leads) {
+    _realm.write(() {
+      for (final lead in leads) {
+        _realm.add(lead, update: true);
+      }
+    });
     // Query all leads
     return queryAllLeads();
   }
