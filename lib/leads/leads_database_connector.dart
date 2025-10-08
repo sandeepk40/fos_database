@@ -356,7 +356,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           IfscBankMasterDB.schema,
           RemoteConfigValue.schema,
           VehicleIndustryCvMasterDB.schema,
-          GeoCoverageMasterDB.schema
+          GeoCoverageMasterDB.schema,
+          IbtContractDetailsDB.schema,
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);

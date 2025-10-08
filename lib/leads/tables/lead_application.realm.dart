@@ -51,6 +51,7 @@ class LeadApplicationDB extends _LeadApplicationDB
     String? currentApplicationAction,
     String? parentContractNumber,
     String? parentContractStatus,
+    IbtContractDetailsDB? ibtContractDetails,
     bool isActive = false,
     String customerType = "",
     bool isCoAppAndGuarEditable = true,
@@ -130,6 +131,7 @@ class LeadApplicationDB extends _LeadApplicationDB
         this, 'currentApplicationAction', currentApplicationAction);
     RealmObjectBase.set(this, 'parentContractNumber', parentContractNumber);
     RealmObjectBase.set(this, 'parentContractStatus', parentContractStatus);
+    RealmObjectBase.set(this, 'ibtContractDetails', ibtContractDetails);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isCoAppAndGuarEditable', isCoAppAndGuarEditable);
@@ -404,6 +406,14 @@ class LeadApplicationDB extends _LeadApplicationDB
       RealmObjectBase.set(this, 'parentContractStatus', value);
 
   @override
+  IbtContractDetailsDB? get ibtContractDetails =>
+      RealmObjectBase.get<IbtContractDetailsDB>(this, 'ibtContractDetails')
+          as IbtContractDetailsDB?;
+  @override
+  set ibtContractDetails(covariant IbtContractDetailsDB? value) =>
+      RealmObjectBase.set(this, 'ibtContractDetails', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -483,6 +493,7 @@ class LeadApplicationDB extends _LeadApplicationDB
       'currentApplicationAction': currentApplicationAction.toEJson(),
       'parentContractNumber': parentContractNumber.toEJson(),
       'parentContractStatus': parentContractStatus.toEJson(),
+      'ibtContractDetails': ibtContractDetails.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isCoAppAndGuarEditable': isCoAppAndGuarEditable.toEJson(),
@@ -547,6 +558,7 @@ class LeadApplicationDB extends _LeadApplicationDB
               fromEJson(ejson['currentApplicationAction']),
           parentContractNumber: fromEJson(ejson['parentContractNumber']),
           parentContractStatus: fromEJson(ejson['parentContractStatus']),
+          ibtContractDetails: fromEJson(ejson['ibtContractDetails']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
           customerType: fromEJson(ejson['customerType'], defaultValue: ""),
           isCoAppAndGuarEditable:
@@ -623,6 +635,8 @@ class LeadApplicationDB extends _LeadApplicationDB
           optional: true),
       SchemaProperty('parentContractStatus', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('ibtContractDetails', RealmPropertyType.object,
+          optional: true, linkTarget: 'IbtContractDetailsDB'),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isCoAppAndGuarEditable', RealmPropertyType.bool),
@@ -8617,6 +8631,98 @@ class AddressDB extends _AddressDB
       SchemaProperty('fileNumber', RealmPropertyType.string, optional: true),
       SchemaProperty('dobOnProof', RealmPropertyType.string, optional: true),
       SchemaProperty('isVirtualId', RealmPropertyType.bool, optional: true),
+    ]);
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
+}
+
+class IbtContractDetailsDB extends _IbtContractDetailsDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  IbtContractDetailsDB(
+    String uniqueId, {
+    Map<String, String?> parentContractDetails = const {},
+    Map<String, String?> childContractDetails = const {},
+  }) {
+    RealmObjectBase.set(this, 'uniqueId', uniqueId);
+    RealmObjectBase.set<RealmMap<String?>>(this, 'parentContractDetails',
+        RealmMap<String?>(parentContractDetails));
+    RealmObjectBase.set<RealmMap<String?>>(
+        this, 'childContractDetails', RealmMap<String?>(childContractDetails));
+  }
+
+  IbtContractDetailsDB._();
+
+  @override
+  String get uniqueId =>
+      RealmObjectBase.get<String>(this, 'uniqueId') as String;
+  @override
+  set uniqueId(String value) => RealmObjectBase.set(this, 'uniqueId', value);
+
+  @override
+  RealmMap<String?> get parentContractDetails =>
+      RealmObjectBase.get<String?>(this, 'parentContractDetails')
+          as RealmMap<String?>;
+  @override
+  set parentContractDetails(covariant RealmMap<String?> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmMap<String?> get childContractDetails =>
+      RealmObjectBase.get<String?>(this, 'childContractDetails')
+          as RealmMap<String?>;
+  @override
+  set childContractDetails(covariant RealmMap<String?> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  Stream<RealmObjectChanges<IbtContractDetailsDB>> get changes =>
+      RealmObjectBase.getChanges<IbtContractDetailsDB>(this);
+
+  @override
+  Stream<RealmObjectChanges<IbtContractDetailsDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<IbtContractDetailsDB>(this, keyPaths);
+
+  @override
+  IbtContractDetailsDB freeze() =>
+      RealmObjectBase.freezeObject<IbtContractDetailsDB>(this);
+
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'uniqueId': uniqueId.toEJson(),
+      'parentContractDetails': parentContractDetails.toEJson(),
+      'childContractDetails': childContractDetails.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(IbtContractDetailsDB value) => value.toEJson();
+  static IbtContractDetailsDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'uniqueId': EJsonValue uniqueId,
+      } =>
+        IbtContractDetailsDB(
+          fromEJson(uniqueId),
+          parentContractDetails: fromEJson(ejson['parentContractDetails']),
+          childContractDetails: fromEJson(ejson['childContractDetails']),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
+    RealmObjectBase.registerFactory(IbtContractDetailsDB._);
+    register(_toEJson, _fromEJson);
+    return const SchemaObject(
+        ObjectType.realmObject, IbtContractDetailsDB, 'IbtContractDetailsDB', [
+      SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('parentContractDetails', RealmPropertyType.string,
+          optional: true, collectionType: RealmCollectionType.map),
+      SchemaProperty('childContractDetails', RealmPropertyType.string,
+          optional: true, collectionType: RealmCollectionType.map),
     ]);
   }();
 
