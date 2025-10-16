@@ -44,7 +44,6 @@ class _LeadApplicationDB {
   String? currentApplicationAction;
   String? parentContractNumber;
   String? parentContractStatus;
-  late _IbtContractDetailsDB? ibtContractDetails;
 
   // Maintainable field
   late bool isActive = false;
@@ -844,14 +843,6 @@ class _AddressDB {
   late String? fileNumber;
   late String? dobOnProof;
   late bool? isVirtualId;
-}
-
-@RealmModel()
-class _IbtContractDetailsDB{
-  @PrimaryKey()
-  late String uniqueId;
-  late Map<String, String?> parentContractDetails;
-  late Map<String, String?> childContractDetails;
 }
 
 
