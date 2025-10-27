@@ -12,6 +12,8 @@ class AssetMaster {
   String? code;
   @JsonKey(name: "cost")
   double? cost;
+  @JsonKey(name: "status")
+  String? status;
   @JsonKey(name: "isActive")
   bool? isActive;
   @JsonKey(name: "vertical")
@@ -21,15 +23,15 @@ class AssetMaster {
   @JsonKey(name: "modelCode")
   String? modelCode;
 
-  AssetMaster({
-    required this.name,
-    required this.code,
-    required this.cost,
-    required this.vertical,
-    required this.isActive,
-    required this.assetRegistrable,
-    required this.modelCode
-  });
+  AssetMaster(
+      {required this.name,
+      required this.code,
+      required this.cost,
+      required this.vertical,
+      required this.status,
+      required this.isActive,
+      required this.assetRegistrable,
+      required this.modelCode});
 
   factory AssetMaster.fromJson(Map<String, dynamic> json) =>
       _$AssetMasterFromJson(json);
@@ -37,5 +39,11 @@ class AssetMaster {
   Map<String, dynamic> toJson() => _$AssetMasterToJson(this);
 
   AssetMasterDB get dbObject => AssetMasterDB(code,
-      name: name, cost: cost, isActive: isActive, vertical: vertical, assetRegistrable: assetRegistrable,modelCode: modelCode);
+      name: name,
+      cost: cost,
+      status: status,
+      isActive: isActive,
+      vertical: vertical,
+      assetRegistrable: assetRegistrable,
+      modelCode: modelCode);
 }

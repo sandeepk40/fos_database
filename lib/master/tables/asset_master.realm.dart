@@ -15,6 +15,7 @@ class AssetMasterDB extends _AssetMasterDB
     double? cost,
     String? vertical,
     String? assetRegistrable,
+    String? status,
     bool? isActive,
     String? modelCode,
   }) {
@@ -23,6 +24,7 @@ class AssetMasterDB extends _AssetMasterDB
     RealmObjectBase.set(this, 'cost', cost);
     RealmObjectBase.set(this, 'vertical', vertical);
     RealmObjectBase.set(this, 'assetRegistrable', assetRegistrable);
+    RealmObjectBase.set(this, 'status', status);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'modelCode', modelCode);
   }
@@ -58,6 +60,11 @@ class AssetMasterDB extends _AssetMasterDB
       RealmObjectBase.set(this, 'assetRegistrable', value);
 
   @override
+  String? get status => RealmObjectBase.get<String>(this, 'status') as String?;
+  @override
+  set status(String? value) => RealmObjectBase.set(this, 'status', value);
+
+  @override
   bool? get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool?;
   @override
   set isActive(bool? value) => RealmObjectBase.set(this, 'isActive', value);
@@ -87,6 +94,7 @@ class AssetMasterDB extends _AssetMasterDB
       'cost': cost.toEJson(),
       'vertical': vertical.toEJson(),
       'assetRegistrable': assetRegistrable.toEJson(),
+      'status': status.toEJson(),
       'isActive': isActive.toEJson(),
       'modelCode': modelCode.toEJson(),
     };
@@ -105,6 +113,7 @@ class AssetMasterDB extends _AssetMasterDB
           cost: fromEJson(ejson['cost']),
           vertical: fromEJson(ejson['vertical']),
           assetRegistrable: fromEJson(ejson['assetRegistrable']),
+          status: fromEJson(ejson['status']),
           isActive: fromEJson(ejson['isActive']),
           modelCode: fromEJson(ejson['modelCode']),
         ),
@@ -124,6 +133,7 @@ class AssetMasterDB extends _AssetMasterDB
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
       SchemaProperty('assetRegistrable', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('status', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool, optional: true),
       SchemaProperty('modelCode', RealmPropertyType.string, optional: true),
     ]);

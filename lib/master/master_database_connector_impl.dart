@@ -265,6 +265,24 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
+  List<String> queryActiveAssetNameInAssetMaster(
+      {required List<String> verticalCodes}) {
+    final List<String> assetNamesList = [];
+    for (String code in verticalCodes) {
+      final assets = _realm.query<AssetMasterDB>(
+          "vertical == \$0 AND status == \$1", [code, "ACTIVE"]).toList();
+      if (assets.isNotEmpty) {
+        for (AssetMasterDB asset in assets) {
+          if (asset.name != null && asset.name!.isNotEmpty) {
+            assetNamesList.add(asset.name!);
+          }
+        }
+      }
+    }
+    return assetNamesList;
+  }
+
+  @override
   List<String> queryExternalAgencyNameSmartSearch(
       {required String searchString}) {
     final externalAgencyNamesList = _realm
@@ -869,13 +887,13 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   String queryCustomerVehicleIndustryCvKey(String vehicleIndustryCv) {
-    RealmResults<VehicleIndustryCvMasterDB> customerVehicleIndustryCv =
-        _realm.query<VehicleIndustryCvMasterDB>("name == \$0", [vehicleIndustryCv]);
+    RealmResults<VehicleIndustryCvMasterDB> customerVehicleIndustryCv = _realm
+        .query<VehicleIndustryCvMasterDB>("name == \$0", [vehicleIndustryCv]);
 
     return customerVehicleIndustryCv.first.code ?? "";
   }
 
-   @override
+  @override
   List<GeoCoverageMasterDB> queryGeoCoverageList() {
     List<GeoCoverageMasterDB> customerGeoCoverageMaster =
         _realm.all<GeoCoverageMasterDB>().toList();
@@ -953,7 +971,10 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
-      String vertical, String contractType, String source, String? contractStatus) {
+      String vertical,
+      String contractType,
+      String source,
+      String? contractStatus) {
     final processSelectionMatrixData = _realm.query<
             ProcessSelectionMatrixMasterDB>(
         "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2 AND contractStatus CONTAINS[c] \$3",
@@ -963,14 +984,14 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   String fetchProductMatrixDecision(
-      String vertical,
-      String contractType,
-      String processType,
-      String assetOwnership,
-      String liveLoanOf,
-      String hypothecationStatus,
-      String? contractStatus,
-      ) {
+    String vertical,
+    String contractType,
+    String processType,
+    String assetOwnership,
+    String liveLoanOf,
+    String hypothecationStatus,
+    String? contractStatus,
+  ) {
     RealmResults<
         ProductMatrixTypeMasterDB> productMatrixMasterData = _realm.query<
             ProductMatrixTypeMasterDB>(

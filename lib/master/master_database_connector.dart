@@ -51,6 +51,9 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<String> queryAllAssetNameInAssetMaster(
       {required List<String> verticalCodes});
 
+  List<String> queryActiveAssetNameInAssetMaster(
+      {required List<String> verticalCodes});
+
   String queryAssetNameWithCodeInMaster({required String assetCode});
 
   List<DealerMasterDB> queryDealersByNameSmartSearch(
@@ -193,7 +196,10 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   AssetMasterDB queryAssetMasterDbUsingAssetCode(String assetCode);
 
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
-      String vertical, String contractType, String source, String? contractStatus);
+      String vertical,
+      String contractType,
+      String source,
+      String? contractStatus);
 
   List<LanguageMasterDB> queryLanguagesMasterDB();
 

@@ -10,6 +10,7 @@ class _AssetMasterDB {
   late double? cost;
   late String? vertical;
   late String? assetRegistrable;
+  late String? status;
 
   // Maintainable field
   late bool? isActive;
