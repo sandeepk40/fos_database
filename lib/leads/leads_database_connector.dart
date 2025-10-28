@@ -4,6 +4,7 @@ import "package:realm/realm.dart";
 import "../collection/data_sync/tables/allocated_account_db.dart";
 import "../collection/data_sync/tables/collect_payment_db.dart";
 import "../collection/data_sync/tables/record_ptp_db.dart";
+import "../collection/data_sync/tables/sme_ptp_mom_disposition_data_db.dart";
 import "../collection/notifications/tables/collections_notifications_db.dart";
 import "../collection/remote_config/tables/remote_config_data.dart";
 import "../collection/remote_config/tables/remote_config_values.dart";
@@ -356,7 +357,9 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           IfscBankMasterDB.schema,
           RemoteConfigValue.schema,
           VehicleIndustryCvMasterDB.schema,
-          GeoCoverageMasterDB.schema
+          GeoCoverageMasterDB.schema,
+          SMEPTPMOMDispositionDataDB.schema,
+          SMEPTPMOMSubDispositionDataDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
