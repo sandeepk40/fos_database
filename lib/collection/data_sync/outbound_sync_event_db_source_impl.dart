@@ -58,6 +58,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             CollectPaymentDenominationDB.schema,
             CollectPaymentReceiptNoDB.schema,
             PostApiDB.schema,
+            QuickPayData.schema,
           ],
           schemaVersion: buildNumber,
         )) {

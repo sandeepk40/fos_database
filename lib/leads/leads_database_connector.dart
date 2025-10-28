@@ -345,6 +345,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           PaymentDenominationDB.schema,
           PaymentTransactionDetailDB.schema,
           RecordPtpDB.schema,
+          QuickPayData.schema,
           RecordPtpFileDB.schema,
           RecordPtpTransactionDetailDB.schema,
           CollectPaymentDB.schema,

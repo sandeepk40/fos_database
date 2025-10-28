@@ -57,6 +57,7 @@ class RecordPtpDB extends $RecordPtpDB
     bool? isContactUnverified,
     String? primaryContactNo,
     String? dispositionSubmitDate,
+    QuickPayData? quickPayData,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
@@ -128,6 +129,7 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'isContactUnverified', isContactUnverified);
     RealmObjectBase.set(this, 'primaryContactNo', primaryContactNo);
     RealmObjectBase.set(this, 'dispositionSubmitDate', dispositionSubmitDate);
+    RealmObjectBase.set(this, 'quickPayData', quickPayData);
   }
 
   RecordPtpDB._();
@@ -461,6 +463,13 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'dispositionSubmitDate', value);
 
   @override
+  QuickPayData? get quickPayData =>
+      RealmObjectBase.get<QuickPayData>(this, 'quickPayData') as QuickPayData?;
+  @override
+  set quickPayData(covariant QuickPayData? value) =>
+      RealmObjectBase.set(this, 'quickPayData', value);
+
+  @override
   Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
       RealmObjectBase.getChanges<RecordPtpDB>(this);
 
@@ -521,6 +530,7 @@ class RecordPtpDB extends $RecordPtpDB
       'isContactUnverified': isContactUnverified.toEJson(),
       'primaryContactNo': primaryContactNo.toEJson(),
       'dispositionSubmitDate': dispositionSubmitDate.toEJson(),
+      'quickPayData': quickPayData.toEJson(),
     };
   }
 
@@ -582,6 +592,7 @@ class RecordPtpDB extends $RecordPtpDB
           isContactUnverified: fromEJson(ejson['isContactUnverified']),
           primaryContactNo: fromEJson(ejson['primaryContactNo']),
           dispositionSubmitDate: fromEJson(ejson['dispositionSubmitDate']),
+          quickPayData: fromEJson(ejson['quickPayData']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -672,6 +683,8 @@ class RecordPtpDB extends $RecordPtpDB
           optional: true),
       SchemaProperty('dispositionSubmitDate', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('quickPayData', RealmPropertyType.object,
+          optional: true, linkTarget: 'QuickPayData'),
     ]);
   }();
 
@@ -844,6 +857,116 @@ class RecordPtpTransactionDetailDB extends _RecordPtpTransactionDetailDB
           optional: true),
       SchemaProperty('transactionAmount', RealmPropertyType.double,
           optional: true),
+    ]);
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
+}
+
+class QuickPayData extends _QuickPayData
+    with RealmEntity, RealmObjectBase, RealmObject {
+  QuickPayData(
+    String hpaNo,
+    String phoneNumber,
+    double penalCharges,
+    double crcAmount,
+    double emiAmount,
+  ) {
+    RealmObjectBase.set(this, 'hpaNo', hpaNo);
+    RealmObjectBase.set(this, 'phoneNumber', phoneNumber);
+    RealmObjectBase.set(this, 'penalCharges', penalCharges);
+    RealmObjectBase.set(this, 'crcAmount', crcAmount);
+    RealmObjectBase.set(this, 'emiAmount', emiAmount);
+  }
+
+  QuickPayData._();
+
+  @override
+  String get hpaNo => RealmObjectBase.get<String>(this, 'hpaNo') as String;
+  @override
+  set hpaNo(String value) => RealmObjectBase.set(this, 'hpaNo', value);
+
+  @override
+  String get phoneNumber =>
+      RealmObjectBase.get<String>(this, 'phoneNumber') as String;
+  @override
+  set phoneNumber(String value) =>
+      RealmObjectBase.set(this, 'phoneNumber', value);
+
+  @override
+  double get penalCharges =>
+      RealmObjectBase.get<double>(this, 'penalCharges') as double;
+  @override
+  set penalCharges(double value) =>
+      RealmObjectBase.set(this, 'penalCharges', value);
+
+  @override
+  double get crcAmount =>
+      RealmObjectBase.get<double>(this, 'crcAmount') as double;
+  @override
+  set crcAmount(double value) => RealmObjectBase.set(this, 'crcAmount', value);
+
+  @override
+  double get emiAmount =>
+      RealmObjectBase.get<double>(this, 'emiAmount') as double;
+  @override
+  set emiAmount(double value) => RealmObjectBase.set(this, 'emiAmount', value);
+
+  @override
+  Stream<RealmObjectChanges<QuickPayData>> get changes =>
+      RealmObjectBase.getChanges<QuickPayData>(this);
+
+  @override
+  Stream<RealmObjectChanges<QuickPayData>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<QuickPayData>(this, keyPaths);
+
+  @override
+  QuickPayData freeze() => RealmObjectBase.freezeObject<QuickPayData>(this);
+
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'hpaNo': hpaNo.toEJson(),
+      'phoneNumber': phoneNumber.toEJson(),
+      'penalCharges': penalCharges.toEJson(),
+      'crcAmount': crcAmount.toEJson(),
+      'emiAmount': emiAmount.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(QuickPayData value) => value.toEJson();
+  static QuickPayData _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return switch (ejson) {
+      {
+        'hpaNo': EJsonValue hpaNo,
+        'phoneNumber': EJsonValue phoneNumber,
+        'penalCharges': EJsonValue penalCharges,
+        'crcAmount': EJsonValue crcAmount,
+        'emiAmount': EJsonValue emiAmount,
+      } =>
+        QuickPayData(
+          fromEJson(hpaNo),
+          fromEJson(phoneNumber),
+          fromEJson(penalCharges),
+          fromEJson(crcAmount),
+          fromEJson(emiAmount),
+        ),
+      _ => raiseInvalidEJson(ejson),
+    };
+  }
+
+  static final schema = () {
+    RealmObjectBase.registerFactory(QuickPayData._);
+    register(_toEJson, _fromEJson);
+    return const SchemaObject(
+        ObjectType.realmObject, QuickPayData, 'QuickPayData', [
+      SchemaProperty('hpaNo', RealmPropertyType.string),
+      SchemaProperty('phoneNumber', RealmPropertyType.string),
+      SchemaProperty('penalCharges', RealmPropertyType.double),
+      SchemaProperty('crcAmount', RealmPropertyType.double),
+      SchemaProperty('emiAmount', RealmPropertyType.double),
     ]);
   }();
 
