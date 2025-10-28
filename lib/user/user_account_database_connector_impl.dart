@@ -1,6 +1,7 @@
 import "package:realm/realm.dart";
 
 import "../utils/core_db_util.dart";
+import "user_access_db.dart";
 import "user_account_database_connector.dart";
 import "user_profile_db.dart";
 
@@ -9,7 +10,7 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
 
   UserAccountDatabaseConnectorImpl({required int buildNumber})
       : _realm = Realm(Configuration.local(
-            [UserProfileDB.schema, ReporteeModel.schema],
+            [UserProfileDB.schema, ReporteeModel.schema, UserAccessDB.schema],
             schemaVersion: buildNumber)) {
     openRealms.add(_realm);
   }
@@ -85,5 +86,29 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
       return true;
     }
     return false;
+  }
+
+  @override
+  UserAccessDB getUserAccessInfo() {
+    final userAccessInfo = _realm.all<UserAccessDB>().last;
+    if (userAccessInfo.userId.isNotEmpty) {
+      return userAccessInfo;
+    }
+    return UserAccessDB("", true, true);
+  }
+
+  @override
+  UserAccessDB? storeUserAccessToDatabase(
+      {required String userId,
+      required bool lmsAccess,
+      required bool finnoneAccess}) {
+    _realm.write(() {
+      _realm.add(UserAccessDB(userId, lmsAccess, finnoneAccess), update: true);
+    });
+    UserAccessDB? userAccess = _realm.find<UserAccessDB>(userId);
+    if (userAccess != null) {
+      return userAccess;
+    }
+    return UserAccessDB("", true, true);
   }
 }

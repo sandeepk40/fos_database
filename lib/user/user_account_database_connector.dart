@@ -1,4 +1,5 @@
 import "../utils/core_db_util.dart";
+import "user_access_db.dart";
 import "user_profile_db.dart";
 
 abstract class UserAccountDatabaseConnector with CoreDBUtil {
@@ -8,6 +9,13 @@ abstract class UserAccountDatabaseConnector with CoreDBUtil {
   UserProfileDB queryUserInfo();
 
   Future<void> deleteUserData();
+
+  UserAccessDB getUserAccessInfo();
+
+  UserAccessDB? storeUserAccessToDatabase(
+      {required String userId,
+      required bool lmsAccess,
+      required bool finnoneAccess});
 
   bool doesUserExist();
 

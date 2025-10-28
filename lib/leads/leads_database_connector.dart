@@ -29,6 +29,7 @@ import "../master/tables/pincode_master.dart";
 import "../master/tables/vehicle_industry_cv_master.dart";
 import "../master/tables/withdraw_reason_master.dart";
 import "../upload_document/tables/upload_document_db.dart";
+import "../user/user_access_db.dart";
 import "../user/user_profile_db.dart";
 import "../utils/core_db_util.dart";
 import "tables/add_on_product_option_master.dart";
@@ -360,7 +361,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           VehicleIndustryCvMasterDB.schema,
           GeoCoverageMasterDB.schema,
           SMEPTPMOMDispositionDataDB.schema,
-          SMEPTPMOMSubDispositionDataDB.schema
+          SMEPTPMOMSubDispositionDataDB.schema,
+          UserAccessDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
