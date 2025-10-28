@@ -63,7 +63,7 @@ class $RecordPtpDB {
   late bool? isContactUnverified;
   late String? primaryContactNo;
   late String? dispositionSubmitDate;
-  late _QuickPayData? quickPayData;
+  late _QuickPayDataDB? quickPayData;
 }
 
 @RealmModel()
@@ -85,7 +85,7 @@ class _RecordPtpTransactionDetailDB {
 }
 
 @RealmModel()
-class _QuickPayData {
+class _QuickPayDataDB {
   late String hpaNo;
   late String phoneNumber;
   late double penalCharges;
