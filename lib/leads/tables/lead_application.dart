@@ -32,6 +32,7 @@ class _LeadApplicationDB {
   late bool? hardValuation;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
+  late bool? enableCustomerNotEligibleForBRE1;
   late List<String> caseOnHoldReasons = const [];
   late List<String> customerNotEligibleReasons = const [];
   late String? dealerCode;
@@ -137,6 +138,7 @@ class _PrimaryStagesDB {
   late bool? enableAddCoApplicant;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
+  late bool? enableCustomerNotEligibleForBRE1;
   late List<String> caseOnHoldReasons = const [];
   late List<String> customerNotEligibleReasons = const [];
 }
@@ -325,7 +327,7 @@ class _SubOptionsDB {
   late String title;
   late bool isEnabled;
   late String? status;
-  
+
   late bool? isResendLink;
   late String errorMessage;
 
@@ -438,6 +440,7 @@ class _OfferDataDB {
   late bool? hardValuation;
   late bool? enableCaseOnHold;
   late bool? enableCustomerNotEligible;
+  late bool? enableCustomerNotEligibleForBRE1;
   late List<String> caseOnHoldReasons = const [];
   late List<String> customerNotEligibleReasons = const [];
   late bool? enableSubValInsNudge;
@@ -844,5 +847,3 @@ class _AddressDB {
   late String? dobOnProof;
   late bool? isVirtualId;
 }
-
-
