@@ -224,6 +224,7 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
     String? liveLoanOf,
     String? hypothecationStatus,
     String? contractStatus,
+    bool includeContractStatusOrNot,
   });
 
   AssetMasterDB queryAssetRegistrableInAssetMaster({required String assetName});

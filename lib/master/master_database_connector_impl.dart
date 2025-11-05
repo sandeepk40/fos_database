@@ -1009,17 +1009,31 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
   }
 
   @override
-  String? fetchProductMatrixDecisionForDDE({
-    String? vertical,
-    String? contractType,
-    String? processType,
-    String? assetOwnership,
-    String? liveLoanOf,
-    String? hypothecationStatus,
-    String? contractStatus,
-  }) {
+  String? fetchProductMatrixDecisionForDDE(
+      {String? vertical,
+      String? contractType,
+      String? processType,
+      String? assetOwnership,
+      String? liveLoanOf,
+      String? hypothecationStatus,
+      String? contractStatus,
+      bool includeContractStatusOrNot = false}) {
+    if (includeContractStatusOrNot) {
+      final productMatrixMasterData = _realm.query<ProductMatrixTypeMasterDB>(
+          "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 AND contractStatus == \$6",
+          [
+            vertical,
+            contractType,
+            processType,
+            assetOwnership,
+            liveLoanOf,
+            hypothecationStatus,
+            contractStatus,
+          ]);
+      return productMatrixMasterData.firstOrNull?.decisionDDE;
+    }
     final productMatrixMasterData = _realm.query<ProductMatrixTypeMasterDB>(
-        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 AND contractStatus == \$6",
+        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5",
         [
           vertical,
           contractType,
@@ -1027,7 +1041,6 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           assetOwnership,
           liveLoanOf,
           hypothecationStatus,
-          contractStatus,
         ]);
     return productMatrixMasterData.firstOrNull?.decisionDDE;
   }
