@@ -207,15 +207,16 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   List<String> queryExternalAgencyNameSmartSearch(
       {required String searchString});
 
-  String fetchProductMatrixDecision(
-    String vertical,
-    String contractType,
-    String processType,
-    String assetOwnership,
-    String liveLoanOf,
-    String hypothecationStatus,
+  String fetchProductMatrixDecision({
+    required String vertical,
+    required String contractType,
+    required String processType,
+    required String assetOwnership,
+    required String liveLoanOf,
+    required String hypothecationStatus,
     String? contractStatus,
-  );
+    bool includeContractStatusOrNot,
+  });
 
   String? fetchProductMatrixDecisionForDDE({
     String? vertical,

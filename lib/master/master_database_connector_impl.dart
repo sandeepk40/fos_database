@@ -991,18 +991,34 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   String fetchProductMatrixDecision(
-    String vertical,
-    String contractType,
-    String processType,
-    String assetOwnership,
-    String liveLoanOf,
-    String hypothecationStatus,
-    String? contractStatus,
-  ) {
+      {required String vertical,
+      required String contractType,
+      required String processType,
+      required String assetOwnership,
+      required String liveLoanOf,
+      required String hypothecationStatus,
+      String? contractStatus,
+      bool includeContractStatusOrNot = false}) {
+    if (includeContractStatusOrNot) {
+      RealmResults<
+          ProductMatrixTypeMasterDB> productMatrixMasterData = _realm.query<
+              ProductMatrixTypeMasterDB>(
+          "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 AND contractStatus == \$6",
+          [
+            vertical,
+            contractType,
+            processType,
+            assetOwnership,
+            liveLoanOf,
+            hypothecationStatus,
+            contractStatus,
+          ]);
+      return productMatrixMasterData.firstOrNull?.decision ?? "";
+    }
     RealmResults<
         ProductMatrixTypeMasterDB> productMatrixMasterData = _realm.query<
             ProductMatrixTypeMasterDB>(
-        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 AND contractStatus == \$6",
+        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5",
         [
           vertical,
           contractType,
@@ -1010,9 +1026,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           assetOwnership,
           liveLoanOf,
           hypothecationStatus,
-          contractStatus,
         ]);
-    return productMatrixMasterData.first.decision ?? "";
+    return productMatrixMasterData.firstOrNull?.decision ?? "";
   }
 
   @override
