@@ -971,14 +971,21 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
-      String vertical,
-      String contractType,
-      String source,
-      String? contractStatus) {
-    final processSelectionMatrixData = _realm.query<
-            ProcessSelectionMatrixMasterDB>(
-        "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2 AND contractStatus CONTAINS[c] \$3",
-        [vertical, contractType, source, contractStatus]).toList();
+      {required String vertical,
+      required String contractType,
+      required String source,
+      String? contractStatus,
+      bool includeContractStatus = false}) {
+    List<ProcessSelectionMatrixMasterDB> processSelectionMatrixData = [];
+    if (includeContractStatus) {
+      processSelectionMatrixData = _realm.query<ProcessSelectionMatrixMasterDB>(
+          "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2 AND contractStatus CONTAINS[c] \$3",
+          [vertical, contractType, source, contractStatus]).toList();
+    } else {
+      processSelectionMatrixData = _realm.query<ProcessSelectionMatrixMasterDB>(
+          "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2",
+          [vertical, contractType, source]).toList();
+    }
     return processSelectionMatrixData;
   }
 
