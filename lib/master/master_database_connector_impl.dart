@@ -971,31 +971,54 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   @override
   List<ProcessSelectionMatrixMasterDB> queryProcessSelectionMatrix(
-      String vertical,
-      String contractType,
-      String source,
-      String? contractStatus) {
-    final processSelectionMatrixData = _realm.query<
-        ProcessSelectionMatrixMasterDB>(
-        "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2 AND contractStatus CONTAINS[c] \$3",
-        [vertical, contractType, source, contractStatus]).toList();
+      {required String vertical,
+      required String contractType,
+      required String source,
+      String? contractStatus,
+      bool includeContractStatus = false}) {
+    List<ProcessSelectionMatrixMasterDB> processSelectionMatrixData = [];
+    if (includeContractStatus) {
+      processSelectionMatrixData = _realm.query<ProcessSelectionMatrixMasterDB>(
+          "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2 AND contractStatus CONTAINS[c] \$3",
+          [vertical, contractType, source, contractStatus]).toList();
+    } else {
+      processSelectionMatrixData = _realm.query<ProcessSelectionMatrixMasterDB>(
+          "vertical CONTAINS[c] \$0 AND contractType CONTAINS[c] \$1 AND source CONTAINS[c] \$2",
+          [vertical, contractType, source]).toList();
+    }
     return processSelectionMatrixData;
   }
 
   @override
   String fetchProductMatrixDecision(
-      String vertical,
-      String contractType,
-      String processType,
-      String assetOwnership,
-      String liveLoanOf,
-      String hypothecationStatus,
+      {required String vertical,
+      required String contractType,
+      required String processType,
+      required String assetOwnership,
+      required String liveLoanOf,
+      required String hypothecationStatus,
       String? contractStatus,
-      ) {
+      bool includeContractStatusOrNot = false}) {
+    if (includeContractStatusOrNot) {
+      RealmResults<
+          ProductMatrixTypeMasterDB> productMatrixMasterData = _realm.query<
+              ProductMatrixTypeMasterDB>(
+          "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 AND contractStatus == \$6",
+          [
+            vertical,
+            contractType,
+            processType,
+            assetOwnership,
+            liveLoanOf,
+            hypothecationStatus,
+            contractStatus,
+          ]);
+      return productMatrixMasterData.firstOrNull?.decision ?? "";
+    }
     RealmResults<
         ProductMatrixTypeMasterDB> productMatrixMasterData = _realm.query<
-        ProductMatrixTypeMasterDB>(
-        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5 AND contractStatus == \$6",
+            ProductMatrixTypeMasterDB>(
+        "vertical == \$0 AND contractType == \$1 AND processType == \$2 AND assetOwnership == \$3 AND liveLoanOf == \$4 AND hypothecationStatus == \$5",
         [
           vertical,
           contractType,
@@ -1003,9 +1026,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
           assetOwnership,
           liveLoanOf,
           hypothecationStatus,
-          contractStatus,
         ]);
-    return productMatrixMasterData.first.decision ?? "";
+    return productMatrixMasterData.firstOrNull?.decision ?? "";
   }
 
   @override
