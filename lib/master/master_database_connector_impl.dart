@@ -36,6 +36,7 @@ import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
 import "tables/mitigants_master.dart";
+import "tables/payout_recipient_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/process_selection_matrix_master.dart";
 import "tables/product_matrix_master.dart";
@@ -100,7 +101,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               VerticalWisePayoutMasterDB.schema,
               IfscBankMasterDB.schema,
               VehicleIndustryCvMasterDB.schema,
-              GeoCoverageMasterDB.schema
+              GeoCoverageMasterDB.schema,
+              PayoutReceipientMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -175,6 +177,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
       _realm.deleteAll<ProductMatrixTypeMasterDB>();
       _realm.deleteAll<VerticalWisePayoutMasterDB>();
+      _realm.deleteAll<PayoutReceipientMasterDB>();
     });
   }
 
