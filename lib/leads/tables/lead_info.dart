@@ -40,13 +40,15 @@ class _LeadInfoDB {
   String? existingContractNo;
   String? contractCode;
   String? vertical;
+  String? parentVertical;
   String? pan;
   String? searchIndex;
   String? brokerCode;
   String? sourceType;
+  String? leadSubSourceCode;
   String? branch;
   bool? assigned;
-  
+
   // Maintainable field
   late bool isActive = false;
 }

@@ -74,25 +74,22 @@ class PayoutRecipientsMaster {
 
   Map<String, dynamic> toJson() => _$PayoutRecipientsMasterToJson(this);
 
-
   /// ✅ Add this getter for Realm conversion
-  PayoutReceipientMasterDB get dbObject => PayoutReceipientMasterDB(
-    id,
-    leadSource,
-    leadSourceCode,
-    leadSubSource,
-    leadSubSourceCode,
-    defaultPayoutForDmt: defaultPayoutForDmt,
-    payoutRecipentForDmt: payoutRecipientForDmt,
-    defaultPayoutForBau: defaultPayoutForBau,
-    payoutRecipentForBau: payoutRecipientForBau,
-    defaultPayoutForBlm: defaultPayoutForBlm,
-    payoutRecipentForBlm: payoutRecipientForBlm,
-    defaultPayoutForPocl: defaultPayoutForPocl,
-    payoutRecipentForPocl: payoutRecipientForPocl,
-    defaultPayoutForFes: defaultPayoutForFes,
-    payoutRecipentForFes: payoutRecipientForFes,
-  );
-
-
+  PayoutRecipientMasterDB get dbObject => PayoutRecipientMasterDB(
+        id,
+        leadSource,
+        leadSourceCode,
+        leadSubSource,
+        leadSubSourceCode,
+        defaultPayoutForDmt: defaultPayoutForDmt,
+        payoutRecipentForDmt: payoutRecipientForDmt,
+        defaultPayoutForBau: defaultPayoutForBau,
+        payoutRecipentForBau: payoutRecipientForBau,
+        defaultPayoutForBlm: defaultPayoutForBlm,
+        payoutRecipentForBlm: payoutRecipientForBlm,
+        defaultPayoutForPocl: defaultPayoutForPocl,
+        payoutRecipentForPocl: payoutRecipientForPocl,
+        defaultPayoutForFes: defaultPayoutForFes,
+        payoutRecipentForFes: payoutRecipientForFes,
+      );
 }

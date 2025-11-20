@@ -38,10 +38,12 @@ class LeadInfoDB extends _LeadInfoDB
     String? existingContractNo,
     String? contractCode,
     String? vertical,
+    String? parentVertical,
     String? pan,
     String? searchIndex,
     String? brokerCode,
     String? sourceType,
+    String? leadSubSourceCode,
     String? branch,
     bool? assigned,
     bool isActive = false,
@@ -77,10 +79,12 @@ class LeadInfoDB extends _LeadInfoDB
     RealmObjectBase.set(this, 'existingContractNo', existingContractNo);
     RealmObjectBase.set(this, 'contractCode', contractCode);
     RealmObjectBase.set(this, 'vertical', vertical);
+    RealmObjectBase.set(this, 'parentVertical', parentVertical);
     RealmObjectBase.set(this, 'pan', pan);
     RealmObjectBase.set(this, 'searchIndex', searchIndex);
     RealmObjectBase.set(this, 'brokerCode', brokerCode);
     RealmObjectBase.set(this, 'sourceType', sourceType);
+    RealmObjectBase.set(this, 'leadSubSourceCode', leadSubSourceCode);
     RealmObjectBase.set(this, 'branch', branch);
     RealmObjectBase.set(this, 'assigned', assigned);
     RealmObjectBase.set(this, 'isActive', isActive);
@@ -257,6 +261,13 @@ class LeadInfoDB extends _LeadInfoDB
   set vertical(String? value) => RealmObjectBase.set(this, 'vertical', value);
 
   @override
+  String? get parentVertical =>
+      RealmObjectBase.get<String>(this, 'parentVertical') as String?;
+  @override
+  set parentVertical(String? value) =>
+      RealmObjectBase.set(this, 'parentVertical', value);
+
+  @override
   String? get pan => RealmObjectBase.get<String>(this, 'pan') as String?;
   @override
   set pan(String? value) => RealmObjectBase.set(this, 'pan', value);
@@ -281,6 +292,13 @@ class LeadInfoDB extends _LeadInfoDB
   @override
   set sourceType(String? value) =>
       RealmObjectBase.set(this, 'sourceType', value);
+
+  @override
+  String? get leadSubSourceCode =>
+      RealmObjectBase.get<String>(this, 'leadSubSourceCode') as String?;
+  @override
+  set leadSubSourceCode(String? value) =>
+      RealmObjectBase.set(this, 'leadSubSourceCode', value);
 
   @override
   String? get branch => RealmObjectBase.get<String>(this, 'branch') as String?;
@@ -336,10 +354,12 @@ class LeadInfoDB extends _LeadInfoDB
       'existingContractNo': existingContractNo.toEJson(),
       'contractCode': contractCode.toEJson(),
       'vertical': vertical.toEJson(),
+      'parentVertical': parentVertical.toEJson(),
       'pan': pan.toEJson(),
       'searchIndex': searchIndex.toEJson(),
       'brokerCode': brokerCode.toEJson(),
       'sourceType': sourceType.toEJson(),
+      'leadSubSourceCode': leadSubSourceCode.toEJson(),
       'branch': branch.toEJson(),
       'assigned': assigned.toEJson(),
       'isActive': isActive.toEJson(),
@@ -380,10 +400,12 @@ class LeadInfoDB extends _LeadInfoDB
           existingContractNo: fromEJson(ejson['existingContractNo']),
           contractCode: fromEJson(ejson['contractCode']),
           vertical: fromEJson(ejson['vertical']),
+          parentVertical: fromEJson(ejson['parentVertical']),
           pan: fromEJson(ejson['pan']),
           searchIndex: fromEJson(ejson['searchIndex']),
           brokerCode: fromEJson(ejson['brokerCode']),
           sourceType: fromEJson(ejson['sourceType']),
+          leadSubSourceCode: fromEJson(ejson['leadSubSourceCode']),
           branch: fromEJson(ejson['branch']),
           assigned: fromEJson(ejson['assigned']),
           isActive: fromEJson(ejson['isActive'], defaultValue: false),
@@ -429,10 +451,14 @@ class LeadInfoDB extends _LeadInfoDB
           optional: true),
       SchemaProperty('contractCode', RealmPropertyType.string, optional: true),
       SchemaProperty('vertical', RealmPropertyType.string, optional: true),
+      SchemaProperty('parentVertical', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('pan', RealmPropertyType.string, optional: true),
       SchemaProperty('searchIndex', RealmPropertyType.string, optional: true),
       SchemaProperty('brokerCode', RealmPropertyType.string, optional: true),
       SchemaProperty('sourceType', RealmPropertyType.string, optional: true),
+      SchemaProperty('leadSubSourceCode', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('branch', RealmPropertyType.string, optional: true),
       SchemaProperty('assigned', RealmPropertyType.bool, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),

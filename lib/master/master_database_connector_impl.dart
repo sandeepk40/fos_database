@@ -102,7 +102,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               IfscBankMasterDB.schema,
               VehicleIndustryCvMasterDB.schema,
               GeoCoverageMasterDB.schema,
-              PayoutReceipientMasterDB.schema,
+              PayoutRecipientMasterDB.schema,
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -177,7 +177,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
       _realm.deleteAll<ProductMatrixTypeMasterDB>();
       _realm.deleteAll<VerticalWisePayoutMasterDB>();
-      _realm.deleteAll<PayoutReceipientMasterDB>();
+      _realm.deleteAll<PayoutRecipientMasterDB>();
     });
   }
 
@@ -1134,6 +1134,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
             "verticalCode == \$0 AND contractType == \$1 ",
             [verticalCode, contractType]);
     return verticalWisePayoutMasterData.first;
+  }
+
+  @override
+  PayoutRecipientMasterDB? queryPrimaryPayoutRecipient(
+      {required String leadSource, required String leadSubSourceCode}) {
+    RealmResults<PayoutRecipientMasterDB> payoutRecipientMasterDB = _realm
+        .query<PayoutRecipientMasterDB>(
+            "leadSource == \$0 AND leadSubSourceCode == \$1 ",
+            [leadSource, leadSubSourceCode]);
+    return payoutRecipientMasterDB.firstOrNull;
   }
 
   @override

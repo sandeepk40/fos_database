@@ -3,7 +3,7 @@ import "package:realm/realm.dart";
 part "payout_recipient_master.realm.dart";
 
 @RealmModel()
-class _PayoutReceipientMasterDB {
+class _PayoutRecipientMasterDB {
   @PrimaryKey()
   late String id;
   late String leadSource;

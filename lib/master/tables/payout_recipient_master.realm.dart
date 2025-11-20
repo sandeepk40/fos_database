@@ -7,9 +7,9 @@ part of 'payout_recipient_master.dart';
 // **************************************************************************
 
 // ignore_for_file: type=lint
-class PayoutReceipientMasterDB extends _PayoutReceipientMasterDB
+class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  PayoutReceipientMasterDB(
+  PayoutRecipientMasterDB(
     String id,
     String leadSource,
     String leadSourceCode,
@@ -43,7 +43,7 @@ class PayoutReceipientMasterDB extends _PayoutReceipientMasterDB
     RealmObjectBase.set(this, 'payoutRecipentForFes', payoutRecipentForFes);
   }
 
-  PayoutReceipientMasterDB._();
+  PayoutRecipientMasterDB._();
 
   @override
   String get id => RealmObjectBase.get<String>(this, 'id') as String;
@@ -149,17 +149,17 @@ class PayoutReceipientMasterDB extends _PayoutReceipientMasterDB
       RealmObjectBase.set(this, 'payoutRecipentForFes', value);
 
   @override
-  Stream<RealmObjectChanges<PayoutReceipientMasterDB>> get changes =>
-      RealmObjectBase.getChanges<PayoutReceipientMasterDB>(this);
+  Stream<RealmObjectChanges<PayoutRecipientMasterDB>> get changes =>
+      RealmObjectBase.getChanges<PayoutRecipientMasterDB>(this);
 
   @override
-  Stream<RealmObjectChanges<PayoutReceipientMasterDB>> changesFor(
+  Stream<RealmObjectChanges<PayoutRecipientMasterDB>> changesFor(
           [List<String>? keyPaths]) =>
-      RealmObjectBase.getChangesFor<PayoutReceipientMasterDB>(this, keyPaths);
+      RealmObjectBase.getChangesFor<PayoutRecipientMasterDB>(this, keyPaths);
 
   @override
-  PayoutReceipientMasterDB freeze() =>
-      RealmObjectBase.freezeObject<PayoutReceipientMasterDB>(this);
+  PayoutRecipientMasterDB freeze() =>
+      RealmObjectBase.freezeObject<PayoutRecipientMasterDB>(this);
 
   EJsonValue toEJson() {
     return <String, dynamic>{
@@ -181,8 +181,8 @@ class PayoutReceipientMasterDB extends _PayoutReceipientMasterDB
     };
   }
 
-  static EJsonValue _toEJson(PayoutReceipientMasterDB value) => value.toEJson();
-  static PayoutReceipientMasterDB _fromEJson(EJsonValue ejson) {
+  static EJsonValue _toEJson(PayoutRecipientMasterDB value) => value.toEJson();
+  static PayoutRecipientMasterDB _fromEJson(EJsonValue ejson) {
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
@@ -192,7 +192,7 @@ class PayoutReceipientMasterDB extends _PayoutReceipientMasterDB
         'leadSubSource': EJsonValue leadSubSource,
         'leadSubSourceCode': EJsonValue leadSubSourceCode,
       } =>
-        PayoutReceipientMasterDB(
+        PayoutRecipientMasterDB(
           fromEJson(id),
           fromEJson(leadSource),
           fromEJson(leadSourceCode),
@@ -214,10 +214,10 @@ class PayoutReceipientMasterDB extends _PayoutReceipientMasterDB
   }
 
   static final schema = () {
-    RealmObjectBase.registerFactory(PayoutReceipientMasterDB._);
+    RealmObjectBase.registerFactory(PayoutRecipientMasterDB._);
     register(_toEJson, _fromEJson);
-    return const SchemaObject(ObjectType.realmObject, PayoutReceipientMasterDB,
-        'PayoutReceipientMasterDB', [
+    return const SchemaObject(ObjectType.realmObject, PayoutRecipientMasterDB,
+        'PayoutRecipientMasterDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('leadSource', RealmPropertyType.string),
       SchemaProperty('leadSourceCode', RealmPropertyType.string),
