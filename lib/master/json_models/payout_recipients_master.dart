@@ -21,11 +21,11 @@ class PayoutRecipientsMaster {
   @JsonKey(name: "leadSubSourceCode")
   final String leadSubSourceCode;
 
-  @JsonKey(name: "defaultPayoutForDmt")
-  final String? defaultPayoutForDmt;
+  @JsonKey(name: "defaultPayoutForBdm")
+  final String? defaultPayoutForBdm;
 
-  @JsonKey(name: "payoutRecipentForDmt")
-  final String? payoutRecipientForDmt;
+  @JsonKey(name: "payoutRecipentForBdm")
+  final String? payoutRecipentForBdm;
 
   @JsonKey(name: "defaultPayoutForBau")
   final String? defaultPayoutForBau;
@@ -39,17 +39,17 @@ class PayoutRecipientsMaster {
   @JsonKey(name: "payoutRecipentForBlm")
   final String? payoutRecipientForBlm;
 
-  @JsonKey(name: "defaultPayoutForPocl")
-  final String? defaultPayoutForPocl;
+  @JsonKey(name: "defaultPayoutForBre")
+  final String? defaultPayoutForBre;
 
-  @JsonKey(name: "payoutRecipentForPocl")
-  final String? payoutRecipientForPocl;
+  @JsonKey(name: "payoutRecipentForBre")
+  final String? payoutRecipentForBre;
 
-  @JsonKey(name: "defaultPayoutForFes")
-  final String? defaultPayoutForFes;
+  @JsonKey(name: "defaultPayoutForBfe")
+  final String? defaultPayoutForBfe;
 
-  @JsonKey(name: "payoutRecipentForFes")
-  final String? payoutRecipientForFes;
+  @JsonKey(name: "payoutRecipentForBfe")
+  final String? payoutRecipentForBfe;
 
   PayoutRecipientsMaster({
     required this.id,
@@ -57,16 +57,16 @@ class PayoutRecipientsMaster {
     required this.leadSourceCode,
     required this.leadSubSource,
     required this.leadSubSourceCode,
-    this.defaultPayoutForDmt,
-    this.payoutRecipientForDmt,
+    this.defaultPayoutForBdm,
+    this.payoutRecipentForBdm,
     this.defaultPayoutForBau,
     this.payoutRecipientForBau,
     this.defaultPayoutForBlm,
     this.payoutRecipientForBlm,
-    this.defaultPayoutForPocl,
-    this.payoutRecipientForPocl,
-    this.defaultPayoutForFes,
-    this.payoutRecipientForFes,
+    this.defaultPayoutForBre,
+    this.payoutRecipentForBre,
+    this.defaultPayoutForBfe,
+    this.payoutRecipentForBfe,
   });
 
   factory PayoutRecipientsMaster.fromJson(Map<String, dynamic> json) =>
@@ -81,15 +81,15 @@ class PayoutRecipientsMaster {
         leadSourceCode,
         leadSubSource,
         leadSubSourceCode,
-        defaultPayoutForDmt: defaultPayoutForDmt,
-        payoutRecipentForDmt: payoutRecipientForDmt,
+        defaultPayoutForBdm: defaultPayoutForBdm,
+        payoutRecipentForBdm: payoutRecipentForBdm,
         defaultPayoutForBau: defaultPayoutForBau,
         payoutRecipentForBau: payoutRecipientForBau,
         defaultPayoutForBlm: defaultPayoutForBlm,
         payoutRecipentForBlm: payoutRecipientForBlm,
-        defaultPayoutForPocl: defaultPayoutForPocl,
-        payoutRecipentForPocl: payoutRecipientForPocl,
-        defaultPayoutForFes: defaultPayoutForFes,
-        payoutRecipentForFes: payoutRecipientForFes,
+        defaultPayoutForBre: defaultPayoutForBre,
+        payoutRecipentForBre: payoutRecipentForBre,
+        defaultPayoutForBfe: defaultPayoutForBfe,
+        payoutRecipentForBfe: payoutRecipentForBfe,
       );
 }

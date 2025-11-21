@@ -15,32 +15,32 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
     String leadSourceCode,
     String leadSubSource,
     String leadSubSourceCode, {
-    String? defaultPayoutForDmt,
-    String? payoutRecipentForDmt,
+    String? defaultPayoutForBdm,
+    String? payoutRecipentForBdm,
     String? defaultPayoutForBau,
     String? payoutRecipentForBau,
     String? defaultPayoutForBlm,
     String? payoutRecipentForBlm,
-    String? defaultPayoutForPocl,
-    String? payoutRecipentForPocl,
-    String? defaultPayoutForFes,
-    String? payoutRecipentForFes,
+    String? defaultPayoutForBre,
+    String? payoutRecipentForBre,
+    String? defaultPayoutForBfe,
+    String? payoutRecipentForBfe,
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'leadSource', leadSource);
     RealmObjectBase.set(this, 'leadSourceCode', leadSourceCode);
     RealmObjectBase.set(this, 'leadSubSource', leadSubSource);
     RealmObjectBase.set(this, 'leadSubSourceCode', leadSubSourceCode);
-    RealmObjectBase.set(this, 'defaultPayoutForDmt', defaultPayoutForDmt);
-    RealmObjectBase.set(this, 'payoutRecipentForDmt', payoutRecipentForDmt);
+    RealmObjectBase.set(this, 'defaultPayoutForBdm', defaultPayoutForBdm);
+    RealmObjectBase.set(this, 'payoutRecipentForBdm', payoutRecipentForBdm);
     RealmObjectBase.set(this, 'defaultPayoutForBau', defaultPayoutForBau);
     RealmObjectBase.set(this, 'payoutRecipentForBau', payoutRecipentForBau);
     RealmObjectBase.set(this, 'defaultPayoutForBlm', defaultPayoutForBlm);
     RealmObjectBase.set(this, 'payoutRecipentForBlm', payoutRecipentForBlm);
-    RealmObjectBase.set(this, 'defaultPayoutForPocl', defaultPayoutForPocl);
-    RealmObjectBase.set(this, 'payoutRecipentForPocl', payoutRecipentForPocl);
-    RealmObjectBase.set(this, 'defaultPayoutForFes', defaultPayoutForFes);
-    RealmObjectBase.set(this, 'payoutRecipentForFes', payoutRecipentForFes);
+    RealmObjectBase.set(this, 'defaultPayoutForBre', defaultPayoutForBre);
+    RealmObjectBase.set(this, 'payoutRecipentForBre', payoutRecipentForBre);
+    RealmObjectBase.set(this, 'defaultPayoutForBfe', defaultPayoutForBfe);
+    RealmObjectBase.set(this, 'payoutRecipentForBfe', payoutRecipentForBfe);
   }
 
   PayoutRecipientMasterDB._();
@@ -79,18 +79,18 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       RealmObjectBase.set(this, 'leadSubSourceCode', value);
 
   @override
-  String? get defaultPayoutForDmt =>
-      RealmObjectBase.get<String>(this, 'defaultPayoutForDmt') as String?;
+  String? get defaultPayoutForBdm =>
+      RealmObjectBase.get<String>(this, 'defaultPayoutForBdm') as String?;
   @override
-  set defaultPayoutForDmt(String? value) =>
-      RealmObjectBase.set(this, 'defaultPayoutForDmt', value);
+  set defaultPayoutForBdm(String? value) =>
+      RealmObjectBase.set(this, 'defaultPayoutForBdm', value);
 
   @override
-  String? get payoutRecipentForDmt =>
-      RealmObjectBase.get<String>(this, 'payoutRecipentForDmt') as String?;
+  String? get payoutRecipentForBdm =>
+      RealmObjectBase.get<String>(this, 'payoutRecipentForBdm') as String?;
   @override
-  set payoutRecipentForDmt(String? value) =>
-      RealmObjectBase.set(this, 'payoutRecipentForDmt', value);
+  set payoutRecipentForBdm(String? value) =>
+      RealmObjectBase.set(this, 'payoutRecipentForBdm', value);
 
   @override
   String? get defaultPayoutForBau =>
@@ -121,32 +121,32 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       RealmObjectBase.set(this, 'payoutRecipentForBlm', value);
 
   @override
-  String? get defaultPayoutForPocl =>
-      RealmObjectBase.get<String>(this, 'defaultPayoutForPocl') as String?;
+  String? get defaultPayoutForBre =>
+      RealmObjectBase.get<String>(this, 'defaultPayoutForBre') as String?;
   @override
-  set defaultPayoutForPocl(String? value) =>
-      RealmObjectBase.set(this, 'defaultPayoutForPocl', value);
+  set defaultPayoutForBre(String? value) =>
+      RealmObjectBase.set(this, 'defaultPayoutForBre', value);
 
   @override
-  String? get payoutRecipentForPocl =>
-      RealmObjectBase.get<String>(this, 'payoutRecipentForPocl') as String?;
+  String? get payoutRecipentForBre =>
+      RealmObjectBase.get<String>(this, 'payoutRecipentForBre') as String?;
   @override
-  set payoutRecipentForPocl(String? value) =>
-      RealmObjectBase.set(this, 'payoutRecipentForPocl', value);
+  set payoutRecipentForBre(String? value) =>
+      RealmObjectBase.set(this, 'payoutRecipentForBre', value);
 
   @override
-  String? get defaultPayoutForFes =>
-      RealmObjectBase.get<String>(this, 'defaultPayoutForFes') as String?;
+  String? get defaultPayoutForBfe =>
+      RealmObjectBase.get<String>(this, 'defaultPayoutForBfe') as String?;
   @override
-  set defaultPayoutForFes(String? value) =>
-      RealmObjectBase.set(this, 'defaultPayoutForFes', value);
+  set defaultPayoutForBfe(String? value) =>
+      RealmObjectBase.set(this, 'defaultPayoutForBfe', value);
 
   @override
-  String? get payoutRecipentForFes =>
-      RealmObjectBase.get<String>(this, 'payoutRecipentForFes') as String?;
+  String? get payoutRecipentForBfe =>
+      RealmObjectBase.get<String>(this, 'payoutRecipentForBfe') as String?;
   @override
-  set payoutRecipentForFes(String? value) =>
-      RealmObjectBase.set(this, 'payoutRecipentForFes', value);
+  set payoutRecipentForBfe(String? value) =>
+      RealmObjectBase.set(this, 'payoutRecipentForBfe', value);
 
   @override
   Stream<RealmObjectChanges<PayoutRecipientMasterDB>> get changes =>
@@ -168,16 +168,16 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       'leadSourceCode': leadSourceCode.toEJson(),
       'leadSubSource': leadSubSource.toEJson(),
       'leadSubSourceCode': leadSubSourceCode.toEJson(),
-      'defaultPayoutForDmt': defaultPayoutForDmt.toEJson(),
-      'payoutRecipentForDmt': payoutRecipentForDmt.toEJson(),
+      'defaultPayoutForBdm': defaultPayoutForBdm.toEJson(),
+      'payoutRecipentForBdm': payoutRecipentForBdm.toEJson(),
       'defaultPayoutForBau': defaultPayoutForBau.toEJson(),
       'payoutRecipentForBau': payoutRecipentForBau.toEJson(),
       'defaultPayoutForBlm': defaultPayoutForBlm.toEJson(),
       'payoutRecipentForBlm': payoutRecipentForBlm.toEJson(),
-      'defaultPayoutForPocl': defaultPayoutForPocl.toEJson(),
-      'payoutRecipentForPocl': payoutRecipentForPocl.toEJson(),
-      'defaultPayoutForFes': defaultPayoutForFes.toEJson(),
-      'payoutRecipentForFes': payoutRecipentForFes.toEJson(),
+      'defaultPayoutForBre': defaultPayoutForBre.toEJson(),
+      'payoutRecipentForBre': payoutRecipentForBre.toEJson(),
+      'defaultPayoutForBfe': defaultPayoutForBfe.toEJson(),
+      'payoutRecipentForBfe': payoutRecipentForBfe.toEJson(),
     };
   }
 
@@ -198,16 +198,16 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
           fromEJson(leadSourceCode),
           fromEJson(leadSubSource),
           fromEJson(leadSubSourceCode),
-          defaultPayoutForDmt: fromEJson(ejson['defaultPayoutForDmt']),
-          payoutRecipentForDmt: fromEJson(ejson['payoutRecipentForDmt']),
+          defaultPayoutForBdm: fromEJson(ejson['defaultPayoutForBdm']),
+          payoutRecipentForBdm: fromEJson(ejson['payoutRecipentForBdm']),
           defaultPayoutForBau: fromEJson(ejson['defaultPayoutForBau']),
           payoutRecipentForBau: fromEJson(ejson['payoutRecipentForBau']),
           defaultPayoutForBlm: fromEJson(ejson['defaultPayoutForBlm']),
           payoutRecipentForBlm: fromEJson(ejson['payoutRecipentForBlm']),
-          defaultPayoutForPocl: fromEJson(ejson['defaultPayoutForPocl']),
-          payoutRecipentForPocl: fromEJson(ejson['payoutRecipentForPocl']),
-          defaultPayoutForFes: fromEJson(ejson['defaultPayoutForFes']),
-          payoutRecipentForFes: fromEJson(ejson['payoutRecipentForFes']),
+          defaultPayoutForBre: fromEJson(ejson['defaultPayoutForBre']),
+          payoutRecipentForBre: fromEJson(ejson['payoutRecipentForBre']),
+          defaultPayoutForBfe: fromEJson(ejson['defaultPayoutForBfe']),
+          payoutRecipentForBfe: fromEJson(ejson['payoutRecipentForBfe']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -223,9 +223,9 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       SchemaProperty('leadSourceCode', RealmPropertyType.string),
       SchemaProperty('leadSubSource', RealmPropertyType.string),
       SchemaProperty('leadSubSourceCode', RealmPropertyType.string),
-      SchemaProperty('defaultPayoutForDmt', RealmPropertyType.string,
+      SchemaProperty('defaultPayoutForBdm', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('payoutRecipentForDmt', RealmPropertyType.string,
+      SchemaProperty('payoutRecipentForBdm', RealmPropertyType.string,
           optional: true),
       SchemaProperty('defaultPayoutForBau', RealmPropertyType.string,
           optional: true),
@@ -235,13 +235,13 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
           optional: true),
       SchemaProperty('payoutRecipentForBlm', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('defaultPayoutForPocl', RealmPropertyType.string,
+      SchemaProperty('defaultPayoutForBre', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('payoutRecipentForPocl', RealmPropertyType.string,
+      SchemaProperty('payoutRecipentForBre', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('defaultPayoutForFes', RealmPropertyType.string,
+      SchemaProperty('defaultPayoutForBfe', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('payoutRecipentForFes', RealmPropertyType.string,
+      SchemaProperty('payoutRecipentForBfe', RealmPropertyType.string,
           optional: true),
     ]);
   }();

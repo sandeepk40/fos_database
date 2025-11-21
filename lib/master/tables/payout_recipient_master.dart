@@ -10,14 +10,14 @@ class _PayoutRecipientMasterDB {
   late String leadSourceCode;
   late String leadSubSource;
   late String leadSubSourceCode;
-  String? defaultPayoutForDmt;
-  String? payoutRecipentForDmt;
+  String? defaultPayoutForBdm;
+  String? payoutRecipentForBdm;
   String? defaultPayoutForBau;
   String? payoutRecipentForBau;
   String? defaultPayoutForBlm;
   String? payoutRecipentForBlm;
-  String? defaultPayoutForPocl;
-  String? payoutRecipentForPocl;
-  String? defaultPayoutForFes;
-  String? payoutRecipentForFes;
+  String? defaultPayoutForBre;
+  String? payoutRecipentForBre;
+  String? defaultPayoutForBfe;
+  String? payoutRecipentForBfe;
 }
