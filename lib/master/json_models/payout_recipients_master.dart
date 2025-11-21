@@ -22,31 +22,31 @@ class PayoutRecipientsMaster {
   final String leadSubSourceCode;
 
   @JsonKey(name: "defaultPayoutForBdm")
-  final String? defaultPayoutForBdm;
+  final int? defaultPayoutForBdm;
 
   @JsonKey(name: "payoutRecipentForBdm")
   final String? payoutRecipentForBdm;
 
   @JsonKey(name: "defaultPayoutForBau")
-  final String? defaultPayoutForBau;
+  final int? defaultPayoutForBau;
 
   @JsonKey(name: "payoutRecipentForBau")
   final String? payoutRecipientForBau;
 
   @JsonKey(name: "defaultPayoutForBlm")
-  final String? defaultPayoutForBlm;
+  final int? defaultPayoutForBlm;
 
   @JsonKey(name: "payoutRecipentForBlm")
   final String? payoutRecipientForBlm;
 
   @JsonKey(name: "defaultPayoutForBre")
-  final String? defaultPayoutForBre;
+  final int? defaultPayoutForBre;
 
   @JsonKey(name: "payoutRecipentForBre")
   final String? payoutRecipentForBre;
 
   @JsonKey(name: "defaultPayoutForBfe")
-  final String? defaultPayoutForBfe;
+  final int? defaultPayoutForBfe;
 
   @JsonKey(name: "payoutRecipentForBfe")
   final String? payoutRecipentForBfe;

@@ -15,15 +15,15 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
     String leadSourceCode,
     String leadSubSource,
     String leadSubSourceCode, {
-    String? defaultPayoutForBdm,
+    int? defaultPayoutForBdm,
     String? payoutRecipentForBdm,
-    String? defaultPayoutForBau,
+    int? defaultPayoutForBau,
     String? payoutRecipentForBau,
-    String? defaultPayoutForBlm,
+    int? defaultPayoutForBlm,
     String? payoutRecipentForBlm,
-    String? defaultPayoutForBre,
+    int? defaultPayoutForBre,
     String? payoutRecipentForBre,
-    String? defaultPayoutForBfe,
+    int? defaultPayoutForBfe,
     String? payoutRecipentForBfe,
   }) {
     RealmObjectBase.set(this, 'id', id);
@@ -79,10 +79,10 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       RealmObjectBase.set(this, 'leadSubSourceCode', value);
 
   @override
-  String? get defaultPayoutForBdm =>
-      RealmObjectBase.get<String>(this, 'defaultPayoutForBdm') as String?;
+  int? get defaultPayoutForBdm =>
+      RealmObjectBase.get<int>(this, 'defaultPayoutForBdm') as int?;
   @override
-  set defaultPayoutForBdm(String? value) =>
+  set defaultPayoutForBdm(int? value) =>
       RealmObjectBase.set(this, 'defaultPayoutForBdm', value);
 
   @override
@@ -93,10 +93,10 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       RealmObjectBase.set(this, 'payoutRecipentForBdm', value);
 
   @override
-  String? get defaultPayoutForBau =>
-      RealmObjectBase.get<String>(this, 'defaultPayoutForBau') as String?;
+  int? get defaultPayoutForBau =>
+      RealmObjectBase.get<int>(this, 'defaultPayoutForBau') as int?;
   @override
-  set defaultPayoutForBau(String? value) =>
+  set defaultPayoutForBau(int? value) =>
       RealmObjectBase.set(this, 'defaultPayoutForBau', value);
 
   @override
@@ -107,10 +107,10 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       RealmObjectBase.set(this, 'payoutRecipentForBau', value);
 
   @override
-  String? get defaultPayoutForBlm =>
-      RealmObjectBase.get<String>(this, 'defaultPayoutForBlm') as String?;
+  int? get defaultPayoutForBlm =>
+      RealmObjectBase.get<int>(this, 'defaultPayoutForBlm') as int?;
   @override
-  set defaultPayoutForBlm(String? value) =>
+  set defaultPayoutForBlm(int? value) =>
       RealmObjectBase.set(this, 'defaultPayoutForBlm', value);
 
   @override
@@ -121,10 +121,10 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       RealmObjectBase.set(this, 'payoutRecipentForBlm', value);
 
   @override
-  String? get defaultPayoutForBre =>
-      RealmObjectBase.get<String>(this, 'defaultPayoutForBre') as String?;
+  int? get defaultPayoutForBre =>
+      RealmObjectBase.get<int>(this, 'defaultPayoutForBre') as int?;
   @override
-  set defaultPayoutForBre(String? value) =>
+  set defaultPayoutForBre(int? value) =>
       RealmObjectBase.set(this, 'defaultPayoutForBre', value);
 
   @override
@@ -135,10 +135,10 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       RealmObjectBase.set(this, 'payoutRecipentForBre', value);
 
   @override
-  String? get defaultPayoutForBfe =>
-      RealmObjectBase.get<String>(this, 'defaultPayoutForBfe') as String?;
+  int? get defaultPayoutForBfe =>
+      RealmObjectBase.get<int>(this, 'defaultPayoutForBfe') as int?;
   @override
-  set defaultPayoutForBfe(String? value) =>
+  set defaultPayoutForBfe(int? value) =>
       RealmObjectBase.set(this, 'defaultPayoutForBfe', value);
 
   @override
@@ -223,23 +223,23 @@ class PayoutRecipientMasterDB extends _PayoutRecipientMasterDB
       SchemaProperty('leadSourceCode', RealmPropertyType.string),
       SchemaProperty('leadSubSource', RealmPropertyType.string),
       SchemaProperty('leadSubSourceCode', RealmPropertyType.string),
-      SchemaProperty('defaultPayoutForBdm', RealmPropertyType.string,
+      SchemaProperty('defaultPayoutForBdm', RealmPropertyType.int,
           optional: true),
       SchemaProperty('payoutRecipentForBdm', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('defaultPayoutForBau', RealmPropertyType.string,
+      SchemaProperty('defaultPayoutForBau', RealmPropertyType.int,
           optional: true),
       SchemaProperty('payoutRecipentForBau', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('defaultPayoutForBlm', RealmPropertyType.string,
+      SchemaProperty('defaultPayoutForBlm', RealmPropertyType.int,
           optional: true),
       SchemaProperty('payoutRecipentForBlm', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('defaultPayoutForBre', RealmPropertyType.string,
+      SchemaProperty('defaultPayoutForBre', RealmPropertyType.int,
           optional: true),
       SchemaProperty('payoutRecipentForBre', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('defaultPayoutForBfe', RealmPropertyType.string,
+      SchemaProperty('defaultPayoutForBfe', RealmPropertyType.int,
           optional: true),
       SchemaProperty('payoutRecipentForBfe', RealmPropertyType.string,
           optional: true),
