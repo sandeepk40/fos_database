@@ -1141,8 +1141,8 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       {required String leadSource, required String leadSubSourceCode}) {
     RealmResults<PayoutRecipientMasterDB> payoutRecipientMasterDB = _realm
         .query<PayoutRecipientMasterDB>(
-            "leadSource == \$0 AND leadSubSourceCode == \$1 ",
-            [leadSource, leadSubSourceCode]);
+            "leadSource ==[c] \$0 AND leadSubSourceCode == \$1 ",
+            [leadSource.toUpperCase(), leadSubSourceCode]);
     return payoutRecipientMasterDB.firstOrNull;
   }
 
