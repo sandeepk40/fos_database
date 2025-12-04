@@ -104,6 +104,11 @@ StaticMastersModel _$StaticMastersModelFromJson(Map<String, dynamic> json) =>
       geoCoverageMaster: (json['geo_coverage'] as List<dynamic>?)
           ?.map((e) => GeoCoverageModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      customerSegmentGoDecisionMaster:
+          (json['customer_segment_go_decision'] as List<dynamic>?)
+              ?.map((e) => CustomerSegmentGoDecisionModel.fromJson(
+                  e as Map<String, dynamic>))
+              .toList(),
     );
 
 Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
@@ -136,6 +141,7 @@ Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
       'insurance_master': instance.insuranceCompanyMaster,
       'vehicle_industry_cv_type': instance.vehicleIndustryCvMaster,
       'geo_coverage': instance.geoCoverageMaster,
+      'customer_segment_go_decision': instance.customerSegmentGoDecisionMaster,
     };
 
 ResidenceTypeModel _$ResidenceTypeModelFromJson(Map<String, dynamic> json) =>
@@ -563,4 +569,24 @@ Map<String, dynamic> _$GeoCoverageModelToJson(GeoCoverageModel instance) =>
     <String, dynamic>{
       'code': instance.code,
       'name': instance.name,
+    };
+
+CustomerSegmentGoDecisionModel _$CustomerSegmentGoDecisionModelFromJson(
+        Map<String, dynamic> json) =>
+    CustomerSegmentGoDecisionModel(
+      customerSegment: json['customer_segment'] as String?,
+      captiveType: json['captive_type'] as String?,
+      goDecision: json['go_decision'] as bool?,
+      stabilityProof: (json['stability_proof'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
+    );
+
+Map<String, dynamic> _$CustomerSegmentGoDecisionModelToJson(
+        CustomerSegmentGoDecisionModel instance) =>
+    <String, dynamic>{
+      'customer_segment': instance.customerSegment,
+      'captive_type': instance.captiveType,
+      'go_decision': instance.goDecision,
+      'stability_proof': instance.stabilityProof,
     };
