@@ -465,8 +465,19 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       {required String leadId, required String applicantId}) {
     _realm
         .refresh(); // To get latest data on all the instance of Realm. Details: https://mmfss.atlassian.net/browse/UDBTEY-10424?focusedCommentId=179476
-    return _realm.query<LeadApplicationDB>(
-        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]).first;
+    final resultsWithApplicant = _realm.query<LeadApplicationDB>(
+        "leadId == \$0 && applicantId == \$1", [leadId, applicantId]);
+    if (resultsWithApplicant.isNotEmpty) {
+      return resultsWithApplicant.first;
+    }
+
+    final resultsWithLead = _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]);
+    if (resultsWithLead.isNotEmpty) {
+      return resultsWithLead.first;
+    }
+
+    // Fallback to default when no lead found - matches pattern from queryLeadByLeadId
+    return LeadApplicationDB("0");
   }
 
   @override

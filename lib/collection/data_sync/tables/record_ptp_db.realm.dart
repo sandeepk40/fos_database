@@ -34,6 +34,7 @@ class RecordPtpDB extends $RecordPtpDB
     Iterable<RecordPtpFileDB> insuranceClaimFormImages = const [],
     bool? isFIRSeen,
     Iterable<RecordPtpFileDB> firImages = const [],
+    Iterable<RecordPtpFileDB> surrenderLetterImages = const [],
     Iterable<RecordPtpFileDB> deathCertificateImages = const [],
     String? visitTypeProof,
     Iterable<RecordPtpFileDB> visitProofImages = const [],
@@ -88,6 +89,10 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
         this, 'firImages', RealmList<RecordPtpFileDB>(firImages));
+    RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
+        this,
+        'surrenderLetterImages',
+        RealmList<RecordPtpFileDB>(surrenderLetterImages));
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
         this,
         'deathCertificateImages',
@@ -291,6 +296,14 @@ class RecordPtpDB extends $RecordPtpDB
           as RealmList<RecordPtpFileDB>;
   @override
   set firImages(covariant RealmList<RecordPtpFileDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<RecordPtpFileDB> get surrenderLetterImages =>
+      RealmObjectBase.get<RecordPtpFileDB>(this, 'surrenderLetterImages')
+          as RealmList<RecordPtpFileDB>;
+  @override
+  set surrenderLetterImages(covariant RealmList<RecordPtpFileDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -508,6 +521,7 @@ class RecordPtpDB extends $RecordPtpDB
       'insuranceClaimFormImages': insuranceClaimFormImages.toEJson(),
       'isFIRSeen': isFIRSeen.toEJson(),
       'firImages': firImages.toEJson(),
+      'surrenderLetterImages': surrenderLetterImages.toEJson(),
       'deathCertificateImages': deathCertificateImages.toEJson(),
       'visitTypeProof': visitTypeProof.toEJson(),
       'visitProofImages': visitProofImages.toEJson(),
@@ -568,6 +582,7 @@ class RecordPtpDB extends $RecordPtpDB
               fromEJson(ejson['insuranceClaimFormImages']),
           isFIRSeen: fromEJson(ejson['isFIRSeen']),
           firImages: fromEJson(ejson['firImages']),
+          surrenderLetterImages: fromEJson(ejson['surrenderLetterImages']),
           deathCertificateImages: fromEJson(ejson['deathCertificateImages']),
           visitTypeProof: fromEJson(ejson['visitTypeProof']),
           visitProofImages: fromEJson(ejson['visitProofImages']),
@@ -635,6 +650,9 @@ class RecordPtpDB extends $RecordPtpDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('isFIRSeen', RealmPropertyType.bool, optional: true),
       SchemaProperty('firImages', RealmPropertyType.object,
+          linkTarget: 'RecordPtpFileDB',
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('surrenderLetterImages', RealmPropertyType.object,
           linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('deathCertificateImages', RealmPropertyType.object,

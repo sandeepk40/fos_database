@@ -37,6 +37,7 @@ class $RecordPtpDB {
   late List<_RecordPtpFileDB> insuranceClaimFormImages;
   late bool? isFIRSeen;
   late List<_RecordPtpFileDB> firImages;
+  late List<_RecordPtpFileDB> surrenderLetterImages;
   late List<_RecordPtpFileDB> deathCertificateImages;
 
   late String? visitTypeProof;
