@@ -16,6 +16,7 @@ import "../master/tables/charge_master.dart";
 import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
 import "../master/tables/customer_relationship_master.dart";
+import "../master/tables/customer_segment_go_decision_master.dart";
 import "../master/tables/customer_segment_master.dart";
 import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
@@ -242,6 +243,8 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String customerId});
 
   void updateStageInLeadDB({required PrimaryStagesDB details});
+
+   Future<void> addCustomerSegmentGoDecisionMasterDB();
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -362,7 +365,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           GeoCoverageMasterDB.schema,
           SMEPTPMOMDispositionDataDB.schema,
           SMEPTPMOMSubDispositionDataDB.schema,
-          UserAccessDB.schema
+          UserAccessDB.schema,
+          CustomerSegmentGoDecisionMasterDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -594,6 +598,18 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         RelationshipMasterDB("6", "HUSBAND", "Husband", "MALE", true, true),
         RelationshipMasterDB("7", "BROTHER", "Brother", "MALE", false, true),
         RelationshipMasterDB("8", "SISTER", "Sister", "FEMALE", false, true),
+      ], update: true);
+    });
+  }
+
+  //temparary
+  @override
+  Future<void> addCustomerSegmentGoDecisionMasterDB() async {
+    _realm.write(() {
+      _realm.addAll([
+         CustomerSegmentGoDecisionMasterDB(customerSegment: "Salaried",captiveType: "Captive", goDecision: true, stabilityProof: ["1", "2"] ),
+         CustomerSegmentGoDecisionMasterDB(customerSegment: "Salaried",captiveType: "Non Captive", goDecision: false,  stabilityProof: ["ITRs", "Shop and Establishment Act Certificate", "Business Establishment Proof","None"] ),    
+         CustomerSegmentGoDecisionMasterDB(customerSegment: "Self Employed Business",captiveType: "Non Captive", goDecision: false,  stabilityProof: [] ),       
       ], update: true);
     });
   }
