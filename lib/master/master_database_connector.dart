@@ -15,6 +15,7 @@ import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
 import "tables/customer_relationship_master.dart";
+import "tables/customer_segment_go_decision_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_location_master.dart";
 import "tables/educational_qualification_master.dart";
@@ -246,4 +247,16 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
   IfscBankMasterDB queryIdInIfscBankMaster({required String neftCode});
 
   UpdatedBankMasterDB? queryUpdatedBankDetailsBankMaster({required String id});
+
+  List<CustomerSegmentGoDecisionMasterDB> queryCustomerSegmentGoDecisionList();
+
+  bool? fetchCustomerSegmentCaptiveTypeGoNoGoDecision({
+    String? customerSegment,
+    String? captiveType
+  });
+
+  List<String> fetchCustomerSegmentCaptiveTypeStabilityProofList({
+    String? customerSegment,
+    String? captiveType
+  });
 }
