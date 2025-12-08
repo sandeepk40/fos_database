@@ -99,6 +99,7 @@ class _SecondaryApplicantsDB {
   late String middleName;
   late String applicantId;
   late String customerId;
+  late String kycMode;
   // Maintainable field
   late bool isActive;
   late String customerType;
