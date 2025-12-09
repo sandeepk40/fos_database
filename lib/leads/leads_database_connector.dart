@@ -244,7 +244,6 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
 
   void updateStageInLeadDB({required PrimaryStagesDB details});
 
-   Future<void> addCustomerSegmentGoDecisionMasterDB();
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -609,18 +608,6 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
         RelationshipMasterDB("6", "HUSBAND", "Husband", "MALE", true, true),
         RelationshipMasterDB("7", "BROTHER", "Brother", "MALE", false, true),
         RelationshipMasterDB("8", "SISTER", "Sister", "FEMALE", false, true),
-      ], update: true);
-    });
-  }
-
-  //temparary
-  @override
-  Future<void> addCustomerSegmentGoDecisionMasterDB() async {
-    _realm.write(() {
-      _realm.addAll([
-         CustomerSegmentGoDecisionMasterDB(customerSegment: "Salaried",captiveType: "Captive", goDecision: true, stabilityProof: ["1", "2"] ),
-         CustomerSegmentGoDecisionMasterDB(customerSegment: "Salaried",captiveType: "Non Captive", goDecision: false,  stabilityProof: ["ITRs", "Shop and Establishment Act Certificate", "Business Establishment Proof","None"] ),    
-         CustomerSegmentGoDecisionMasterDB(customerSegment: "Self Employed Business",captiveType: "Non Captive", goDecision: false,  stabilityProof: [] ),       
       ], update: true);
     });
   }
