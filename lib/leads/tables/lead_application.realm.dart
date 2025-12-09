@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'lead_application.dart';
@@ -6,6 +7,7 @@ part of 'lead_application.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class LeadApplicationDB extends _LeadApplicationDB
     with RealmEntity, RealmObjectBase, RealmObject {
@@ -1009,6 +1011,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String middleName,
     String applicantId,
     String customerId,
+    String kycMode,
     bool isActive,
     String customerType,
     bool isRepayer,
@@ -1023,6 +1026,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set(this, 'customerId', customerId);
+    RealmObjectBase.set(this, 'kycMode', kycMode);
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isRepayer', isRepayer);
@@ -1078,6 +1082,11 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
   @override
   set customerId(String value) =>
       RealmObjectBase.set(this, 'customerId', value);
+
+  @override
+  String get kycMode => RealmObjectBase.get<String>(this, 'kycMode') as String;
+  @override
+  set kycMode(String value) => RealmObjectBase.set(this, 'kycMode', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -1137,6 +1146,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       'middleName': middleName.toEJson(),
       'applicantId': applicantId.toEJson(),
       'customerId': customerId.toEJson(),
+      'kycMode': kycMode.toEJson(),
       'isActive': isActive.toEJson(),
       'customerType': customerType.toEJson(),
       'isRepayer': isRepayer.toEJson(),
@@ -1158,6 +1168,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
         'middleName': EJsonValue middleName,
         'applicantId': EJsonValue applicantId,
         'customerId': EJsonValue customerId,
+        'kycMode': EJsonValue kycMode,
         'isActive': EJsonValue isActive,
         'customerType': EJsonValue customerType,
         'isRepayer': EJsonValue isRepayer,
@@ -1173,6 +1184,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
           fromEJson(middleName),
           fromEJson(applicantId),
           fromEJson(customerId),
+          fromEJson(kycMode),
           fromEJson(isActive),
           fromEJson(customerType),
           fromEJson(isRepayer),
@@ -1196,6 +1208,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('middleName', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('kycMode', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isRepayer', RealmPropertyType.bool),
