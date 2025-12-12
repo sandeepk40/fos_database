@@ -5,6 +5,7 @@ import "../collection/data_sync/tables/allocated_account_db.dart";
 import "../collection/data_sync/tables/collect_payment_db.dart";
 import "../collection/data_sync/tables/record_ptp_db.dart";
 import "../collection/data_sync/tables/sme_ptp_mom_disposition_data_db.dart";
+import "../collection/non_customer_visit/tables/non_customer_visit_db.dart";
 import "../collection/notifications/tables/collections_notifications_db.dart";
 import "../collection/remote_config/tables/remote_config_data.dart";
 import "../collection/remote_config/tables/remote_config_values.dart";
@@ -362,7 +363,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           GeoCoverageMasterDB.schema,
           SMEPTPMOMDispositionDataDB.schema,
           SMEPTPMOMSubDispositionDataDB.schema,
-          UserAccessDB.schema
+          UserAccessDB.schema,
+          NonCustomerVisitDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -396,7 +398,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
     // Query all leads
     return queryAllLeads();
   }
-  
+
   @override
   List<LeadInfoDB> storeLeadsForSearchResult(List<LeadInfoDB> leads) {
     _realm.write(() {
@@ -467,7 +469,8 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
       return resultsWithApplicant.first;
     }
 
-    final resultsWithLead = _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]);
+    final resultsWithLead =
+        _realm.query<LeadApplicationDB>("leadId == \$0", [leadId]);
     if (resultsWithLead.isNotEmpty) {
       return resultsWithLead.first;
     }

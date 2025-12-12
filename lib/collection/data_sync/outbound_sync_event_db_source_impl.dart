@@ -1,6 +1,6 @@
-
 import "package:realm/realm.dart";
 import "../../utils/core_db_util.dart";
+import "../non_customer_visit/tables/non_customer_visit_db.dart";
 import "models/constants.dart";
 import "tables/collect_payment_db.dart";
 import "tables/collect_payment_receipt_no_db.dart";
@@ -38,6 +38,11 @@ abstract class OutboundSyncEventDBSource with CoreDBUtil {
   PostApiDB? getPendingPostCallEvents({required String id});
 
   Future<bool> addPostRecord({required PostApiDB dbModel});
+
+  Future<bool> addNonCustomerVisit({required NonCustomerVisitDB dbModel});
+  NonCustomerVisitDB? getNonCustomerVisit({required String id});
+  Future<bool> _deleteNonCustomerVisitRecord(
+      {required NonCustomerVisitDB dbModel});
 }
 
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
@@ -56,6 +61,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             CollectPaymentReceiptNoDB.schema,
             PostApiDB.schema,
             QuickPayDataDB.schema,
+            NonCustomerVisitDB.schema,
           ],
           schemaVersion: buildNumber,
         )) {
@@ -87,6 +93,13 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             await _deleteCollectPayment(dbModel: dbModel);
           }
         }
+        if (event.recordType == OutboundSyncEventDBConstants.nonCustomerVisit) {
+          var dbModel = _realm.find<NonCustomerVisitDB>(event.id);
+          if (dbModel != null) {
+            await _deleteNonCustomerVisitRecord(dbModel: dbModel);
+          }
+        }
+
         await _deleteSyncEvent(dbModel: event);
       }
       return true;
@@ -279,6 +292,42 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             dbModel.id ?? "",
             OutboundSyncEventDBConstants.postEvent,
             OutboundSyncEventDBConstants.created));
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> addNonCustomerVisit(
+      {required NonCustomerVisitDB dbModel}) async {
+    try {
+      await _realm.writeAsync(() {
+        _realm.add(dbModel);
+        _realm.add(OutboundSyncEventDB(
+          dbModel.id,
+          OutboundSyncEventDBConstants.nonCustomerVisit,
+          OutboundSyncEventDBConstants.created,
+        ));
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  NonCustomerVisitDB? getNonCustomerVisit({required String id}) {
+    return _realm.find<NonCustomerVisitDB>(id);
+  }
+
+  @override
+  Future<bool> _deleteNonCustomerVisitRecord(
+      {required NonCustomerVisitDB dbModel}) async {
+    try {
+      await _realm.writeAsync(() {
+        _realm.delete(dbModel);
       });
       return true;
     } catch (err) {
