@@ -37,6 +37,7 @@ import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
 import "tables/mitigants_master.dart";
+import "tables/payout_recipient_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/process_selection_matrix_master.dart";
 import "tables/product_matrix_master.dart";
@@ -55,55 +56,56 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
 
   MasterDatabaseConnectorImpl({required int buildNumber, Realm? realm})
       : _realm = realm ??
-      Realm(Configuration.local([
-        ZipCodeTalukMasterDB.schema,
-        CityDistrictStateMasterDB.schema,
-        BankMasterDB.schema,
-        ChargeMasterDB.schema,
-        DeferralReasonMasterDB1.schema,
-        AssetMasterDB.schema,
-        DealerMasterDB.schema,
-        DealerAssetMasterDB.schema,
-        DealerLocationMasterDB.schema,
-        AddOnProductsMasterDB.schema,
-        SalesmanMasterDB.schema,
-        UpdatedBankMasterDB.schema,
-        ResidencyTypeMasterDB.schema,
-        ResidenceOwnershipMasterDB.schema,
-        PoaTypeMasterDB.schema,
-        CustomerRelationshipMasterDB.schema,
-        IndustryTypeMasterDB.schema,
-        CropCategoryMasterDB.schema,
-        CropTypeMasterDB.schema,
-        ConstitutionMasterDB.schema,
-        MaritalStatusMasterDB.schema,
-        EducationalQualificationMasterDB.schema,
-        CustomerSegmentMasterDB.schema,
-        CustomerSubSegmentMasterDB.schema,
-        MitigantsMasterDB.schema,
-        DocumentTypeMasterDB.schema,
-        WithdrawReasonMasterDB.schema,
-        ChangeOfBusinessUnitMasterDB.schema,
-        LanguageMasterDB.schema,
-        AddressProofTypeMasterDB.schema,
-        InsuranceComboOptionMasterDB.schema,
-        BranchMasterDB.schema,
-        DocumentsReferenceMaster.schema,
-        DocumentsRefMaster.schema,
-        DocumentsCategoryMaster.schema,
-        DocumentDefferralDeviationMappingMaster.schema,
-        ExternalAgencyNameMasterDB.schema,
-        ProcessSelectionMatrixMasterDB.schema,
-        ProductMatrixTypeMasterDB.schema,
-        DeviationReasonMasterDB.schema,
-        MasterTablesDetailDB.schema,
-        InsuranceCompanyMasterDB.schema,
-        VerticalWisePayoutMasterDB.schema,
-        IfscBankMasterDB.schema,
-        VehicleIndustryCvMasterDB.schema,
-        GeoCoverageMasterDB.schema,
-        CustomerSegmentGoDecisionMasterDB.schema
-      ], schemaVersion: buildNumber)) {
+            Realm(Configuration.local([
+              ZipCodeTalukMasterDB.schema,
+              CityDistrictStateMasterDB.schema,
+              BankMasterDB.schema,
+              ChargeMasterDB.schema,
+              DeferralReasonMasterDB1.schema,
+              AssetMasterDB.schema,
+              DealerMasterDB.schema,
+              DealerAssetMasterDB.schema,
+              DealerLocationMasterDB.schema,
+              AddOnProductsMasterDB.schema,
+              SalesmanMasterDB.schema,
+              UpdatedBankMasterDB.schema,
+              ResidencyTypeMasterDB.schema,
+              ResidenceOwnershipMasterDB.schema,
+              PoaTypeMasterDB.schema,
+              CustomerRelationshipMasterDB.schema,
+              IndustryTypeMasterDB.schema,
+              CropCategoryMasterDB.schema,
+              CropTypeMasterDB.schema,
+              ConstitutionMasterDB.schema,
+              MaritalStatusMasterDB.schema,
+              EducationalQualificationMasterDB.schema,
+              CustomerSegmentMasterDB.schema,
+              CustomerSubSegmentMasterDB.schema,
+              MitigantsMasterDB.schema,
+              DocumentTypeMasterDB.schema,
+              WithdrawReasonMasterDB.schema,
+              ChangeOfBusinessUnitMasterDB.schema,
+              LanguageMasterDB.schema,
+              AddressProofTypeMasterDB.schema,
+              InsuranceComboOptionMasterDB.schema,
+              BranchMasterDB.schema,
+              DocumentsReferenceMaster.schema,
+              DocumentsRefMaster.schema,
+              DocumentsCategoryMaster.schema,
+              DocumentDefferralDeviationMappingMaster.schema,
+              ExternalAgencyNameMasterDB.schema,
+              ProcessSelectionMatrixMasterDB.schema,
+              ProductMatrixTypeMasterDB.schema,
+              DeviationReasonMasterDB.schema,
+              MasterTablesDetailDB.schema,
+              InsuranceCompanyMasterDB.schema,
+              VerticalWisePayoutMasterDB.schema,
+              IfscBankMasterDB.schema,
+              VehicleIndustryCvMasterDB.schema,
+              GeoCoverageMasterDB.schema,
+              PayoutRecipientMasterDB.schema,
+              CustomerSegmentGoDecisionMasterDB.schema
+            ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
     }
@@ -177,6 +179,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       _realm.deleteAll<ProcessSelectionMatrixMasterDB>();
       _realm.deleteAll<ProductMatrixTypeMasterDB>();
       _realm.deleteAll<VerticalWisePayoutMasterDB>();
+      _realm.deleteAll<PayoutRecipientMasterDB>();
     });
   }
 
@@ -1133,6 +1136,16 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
         "verticalCode == \$0 AND contractType == \$1 ",
         [verticalCode, contractType]);
     return verticalWisePayoutMasterData.first;
+  }
+
+  @override
+  PayoutRecipientMasterDB? queryPrimaryPayoutRecipient(
+      {required String leadSource, required String leadSubSourceCode}) {
+    RealmResults<PayoutRecipientMasterDB> payoutRecipientMasterDB = _realm
+        .query<PayoutRecipientMasterDB>(
+            "leadSource ==[c] \$0 AND leadSubSourceCode == \$1 ",
+            [leadSource.toUpperCase(), leadSubSourceCode]);
+    return payoutRecipientMasterDB.firstOrNull;
   }
 
   @override

@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'lead_application.dart';
@@ -6,6 +7,7 @@ part of 'lead_application.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class LeadApplicationDB extends _LeadApplicationDB
     with RealmEntity, RealmObjectBase, RealmObject {
@@ -1009,6 +1011,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String middleName,
     String applicantId,
     String customerId,
+    
     bool isActive,
     String customerType,
     bool isRepayer,
@@ -1023,6 +1026,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set(this, 'customerId', customerId);
+    
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isRepayer', isRepayer);
@@ -1196,6 +1200,7 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('middleName', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string),
+      SchemaProperty('kycMode', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isRepayer', RealmPropertyType.bool),

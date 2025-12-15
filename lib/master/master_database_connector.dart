@@ -25,6 +25,7 @@ import "tables/industry_type_master.dart";
 import "tables/language_master.dart";
 import "tables/marital_status_master.dart";
 import "tables/mitigants_master.dart";
+import "tables/payout_recipient_master.dart";
 import "tables/poa_type_master.dart";
 import "tables/residence_ownership_master.dart";
 import "tables/residency_type_master.dart";
@@ -241,6 +242,9 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   VerticalWisePayoutMasterDB queryVerticalWisePayout(
       {required String verticalCode, required String contractType});
+
+  PayoutRecipientMasterDB? queryPrimaryPayoutRecipient(
+      {required String leadSource, required String leadSubSourceCode});
 
   void queryTableUpdataBankMaster({required UpdatedBankMasterDB data});
 

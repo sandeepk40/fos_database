@@ -3,7 +3,7 @@ import "package:realm/realm.dart";
 part "customer_detail.realm.dart";
 
 @RealmModel()
-class _CustomerDetailDB {
+class _CustomerDetailDB { 
   @PrimaryKey()
   late String customerId;
   late String firstName = "";
