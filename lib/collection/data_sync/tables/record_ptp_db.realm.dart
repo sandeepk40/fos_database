@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'record_ptp_db.dart';
@@ -6,6 +7,7 @@ part of 'record_ptp_db.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class RecordPtpDB extends $RecordPtpDB
     with RealmEntity, RealmObjectBase, RealmObject {

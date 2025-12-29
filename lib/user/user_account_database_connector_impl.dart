@@ -54,6 +54,8 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
   @override
   Future<bool> updateUserProfileData(
       {required String sub,
+        String? name,
+        String? email,
       String? designationCode,
       String? branchCode,
       String? mobileNo,
@@ -69,6 +71,8 @@ class UserAccountDatabaseConnectorImpl implements UserAccountDatabaseConnector {
     final userInfo = _realm.find<UserProfileDB>(sub);
     if (userInfo != null) {
       await _realm.writeAsync(() {
+        userInfo.name = name?? userInfo.name;
+        userInfo.email = email?? userInfo.email;
         userInfo.designationCode = designationCode;
         userInfo.branchCode = branchCode;
         userInfo.operationCategory = operationCategory;

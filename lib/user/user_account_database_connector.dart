@@ -21,6 +21,8 @@ abstract class UserAccountDatabaseConnector with CoreDBUtil {
 
   Future<bool> updateUserProfileData(
       {required String sub,
+        String? name,
+        String? email,
       String? designationCode,
       String? branchCode,
       String? mobileNo,
