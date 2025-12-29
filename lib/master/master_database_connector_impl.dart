@@ -19,6 +19,7 @@ import "tables/constitution_master.dart";
 import "tables/crop_category_master.dart";
 import "tables/crop_type_master.dart";
 import "tables/customer_relationship_master.dart";
+import "tables/customer_segment_go_decision_master.dart";
 import "tables/customer_segment_master.dart";
 import "tables/dealer_asset_master.dart";
 import "tables/dealer_location_master.dart";
@@ -103,6 +104,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
               VehicleIndustryCvMasterDB.schema,
               GeoCoverageMasterDB.schema,
               PayoutRecipientMasterDB.schema,
+              CustomerSegmentGoDecisionMasterDB.schema
             ], schemaVersion: buildNumber)) {
     if (kDebugMode) {
       print(_realm.config.path);
@@ -1167,4 +1169,27 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
       return bankMasterData.last;
     }
   }
+
+    @override
+  List<CustomerSegmentGoDecisionMasterDB> queryCustomerSegmentGoDecisionList() {
+    List<CustomerSegmentGoDecisionMasterDB> customerSegmentGoDecisionMaster =
+    _realm.all<CustomerSegmentGoDecisionMasterDB>().toList();
+
+    return customerSegmentGoDecisionMaster;
+  }
+
+  @override
+  bool? fetchCustomerSegmentCaptiveTypeGoNoGoDecision({String? customerSegment, String? captiveType}) {
+    RealmResults<CustomerSegmentGoDecisionMasterDB> customerSegmentGoDecision =
+    _realm.query<CustomerSegmentGoDecisionMasterDB>("customerSegment == \$0 AND captiveType == \$1", [customerSegment,captiveType]);
+    return customerSegmentGoDecision.first.goDecision;
+  }
+
+   @override
+  List<String> fetchCustomerSegmentCaptiveTypeStabilityProofList({String? customerSegment, String? captiveType}) {
+    RealmResults<CustomerSegmentGoDecisionMasterDB> customerSegmentGoDecision =
+    _realm.query<CustomerSegmentGoDecisionMasterDB>("customerSegment == \$0 AND captiveType == \$1", [customerSegment,captiveType]);
+    return customerSegmentGoDecision.first.stabilityProof;
+  }
+
 }

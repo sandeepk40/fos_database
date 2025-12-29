@@ -17,6 +17,7 @@ import "../master/tables/charge_master.dart";
 import "../master/tables/crop_category_master.dart";
 import "../master/tables/crop_type_master.dart";
 import "../master/tables/customer_relationship_master.dart";
+import "../master/tables/customer_segment_go_decision_master.dart";
 import "../master/tables/customer_segment_master.dart";
 import "../master/tables/dealer_location_master.dart";
 import "../master/tables/deferral_reason_master.dart";
@@ -243,6 +244,7 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String customerId});
 
   void updateStageInLeadDB({required PrimaryStagesDB details});
+
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -364,6 +366,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           SMEPTPMOMDispositionDataDB.schema,
           SMEPTPMOMSubDispositionDataDB.schema,
           UserAccessDB.schema,
+          CustomerSegmentGoDecisionMasterDB.schema,
           NonCustomerVisitDB.schema
         ], schemaVersion: buildNumber)) {
     if (kDebugMode) {

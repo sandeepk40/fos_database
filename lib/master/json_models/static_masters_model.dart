@@ -8,6 +8,7 @@ import "../tables/constitution_master.dart";
 import "../tables/crop_category_master.dart";
 import "../tables/crop_type_master.dart";
 import "../tables/customer_relationship_master.dart";
+import "../tables/customer_segment_go_decision_master.dart";
 import "../tables/customer_segment_master.dart";
 import "../tables/educational_qualification_master.dart";
 import "../tables/geo_coverage_master.dart";
@@ -108,6 +109,9 @@ class StaticMastersModel {
   @JsonKey(name: "geo_coverage")
   List<GeoCoverageModel>? geoCoverageMaster;
 
+  @JsonKey(name: "customer_segment_go_decision")
+  List<CustomerSegmentGoDecisionModel>? customerSegmentGoDecisionMaster;
+
   StaticMastersModel({
     this.residenceType,
     this.residenceOwnerShip,
@@ -136,7 +140,8 @@ class StaticMastersModel {
     this.language,
     this.insuranceCompanyMaster,
     this.vehicleIndustryCvMaster,
-    this.geoCoverageMaster
+    this.geoCoverageMaster,
+    this.customerSegmentGoDecisionMaster
   });
 
   factory StaticMastersModel.fromJson(Map<String, dynamic> json) =>
@@ -812,3 +817,37 @@ class GeoCoverageModel {
   GeoCoverageMasterDB get dbObject =>
       GeoCoverageMasterDB(code, name: name);
 }
+
+@JsonSerializable()
+class CustomerSegmentGoDecisionModel {
+
+  @JsonKey(name: "customer_segment")
+  final String? customerSegment;
+
+  @JsonKey(name: "captive_type")
+  final String? captiveType;
+
+  @JsonKey(name: "go_decision")
+  final bool? goDecision;
+
+  @JsonKey(name: "stability_proof")
+  final List<String> stabilityProof;
+
+  CustomerSegmentGoDecisionModel({
+    required this.customerSegment,
+    required this.captiveType,
+    required this.goDecision,
+    required this.stabilityProof,
+  });
+
+  factory CustomerSegmentGoDecisionModel.fromJson(Map<String, dynamic> json) =>
+      _$CustomerSegmentGoDecisionModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CustomerSegmentGoDecisionModelToJson(this);
+
+  CustomerSegmentGoDecisionMasterDB get dbObject =>
+      CustomerSegmentGoDecisionMasterDB(customerSegment: customerSegment, captiveType : captiveType,
+    goDecision: goDecision,
+    stabilityProof: stabilityProof);
+}
+
