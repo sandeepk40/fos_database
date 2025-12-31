@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'document_reference_master.dart';
@@ -6,6 +7,7 @@ part of 'document_reference_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class DocumentsReferenceMaster extends _DocumentsReferenceMaster
     with RealmEntity, RealmObjectBase, RealmObject {

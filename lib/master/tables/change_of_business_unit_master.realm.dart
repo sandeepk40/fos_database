@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'change_of_business_unit_master.dart';
@@ -6,6 +7,7 @@ part of 'change_of_business_unit_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class ChangeOfBusinessUnitMasterDB extends _ChangeOfBusinessUnitMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {

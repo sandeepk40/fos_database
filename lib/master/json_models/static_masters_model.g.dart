@@ -109,6 +109,11 @@ StaticMastersModel _$StaticMastersModelFromJson(Map<String, dynamic> json) =>
               ?.map((e) => CustomerSegmentGoDecisionModel.fromJson(
                   e as Map<String, dynamic>))
               .toList(),
+      valuationVendorMasterDB: (json['valuation_vendor_config']
+              as List<dynamic>?)
+          ?.map((e) =>
+              ValuationVendorConfigModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
@@ -142,6 +147,7 @@ Map<String, dynamic> _$StaticMastersModelToJson(StaticMastersModel instance) =>
       'vehicle_industry_cv_type': instance.vehicleIndustryCvMaster,
       'geo_coverage': instance.geoCoverageMaster,
       'customer_segment_go_decision': instance.customerSegmentGoDecisionMaster,
+      'valuation_vendor_config': instance.valuationVendorMasterDB,
     };
 
 ResidenceTypeModel _$ResidenceTypeModelFromJson(Map<String, dynamic> json) =>
@@ -589,4 +595,30 @@ Map<String, dynamic> _$CustomerSegmentGoDecisionModelToJson(
       'captive_type': instance.captiveType,
       'go_decision': instance.goDecision,
       'stability_proof': instance.stabilityProof,
+    };
+
+ValuationVendorConfigModel _$ValuationVendorConfigModelFromJson(
+        Map<String, dynamic> json) =>
+    ValuationVendorConfigModel(
+      verticalCode: json['vertical_code'] as String?,
+      contractTypeCode: json['contractTypeCode'] as String?,
+      ruleKey: json['ruleKey'] as String?,
+      vendorName: json['vendorName'] as String?,
+      priorityIndex: (json['priorityIndex'] as num?)?.toInt(),
+      isEnabled: json['isEnabled'] as bool?,
+      isEnabledInitiateValuation: json['isEnabledInitiateValuation'] as bool?,
+      isEnabledReportDownload: json['isEnabledReportDownload'] as bool?,
+    );
+
+Map<String, dynamic> _$ValuationVendorConfigModelToJson(
+        ValuationVendorConfigModel instance) =>
+    <String, dynamic>{
+      'vertical_code': instance.verticalCode,
+      'contractTypeCode': instance.contractTypeCode,
+      'ruleKey': instance.ruleKey,
+      'vendorName': instance.vendorName,
+      'priorityIndex': instance.priorityIndex,
+      'isEnabled': instance.isEnabled,
+      'isEnabledInitiateValuation': instance.isEnabledInitiateValuation,
+      'isEnabledReportDownload': instance.isEnabledReportDownload,
     };

@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'lead_info.dart';
@@ -6,6 +7,7 @@ part of 'lead_info.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class LeadInfoDB extends _LeadInfoDB
     with RealmEntity, RealmObjectBase, RealmObject {

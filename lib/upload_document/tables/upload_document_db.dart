@@ -25,7 +25,9 @@ class _UploadDocumentsDataModelDB {
   late bool isNew;
   late bool autoDeferral;
   late bool displayOnDocUploadScreen;
-  late String docId;
+  late String documentId;
+  late String dmsId;
+  late String gcpId;
   late bool canDeleteDocument;
   late String applicationStage;
   late String customerStage;

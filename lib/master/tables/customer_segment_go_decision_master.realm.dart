@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'customer_segment_go_decision_master.dart';
@@ -6,6 +7,7 @@ part of 'customer_segment_go_decision_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class CustomerSegmentGoDecisionMasterDB
     extends _CustomerSegmentGoDecisionMasterDB

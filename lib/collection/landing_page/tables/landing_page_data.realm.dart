@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'landing_page_data.dart';
@@ -6,6 +7,7 @@ part of 'landing_page_data.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class LandingPageData extends _LandingPageData
     with RealmEntity, RealmObjectBase, RealmObject {

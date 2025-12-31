@@ -1011,7 +1011,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     String middleName,
     String applicantId,
     String customerId,
-    
     bool isActive,
     String customerType,
     bool isRepayer,
@@ -1026,7 +1025,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
     RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'applicantId', applicantId);
     RealmObjectBase.set(this, 'customerId', customerId);
-    
     RealmObjectBase.set(this, 'isActive', isActive);
     RealmObjectBase.set(this, 'customerType', customerType);
     RealmObjectBase.set(this, 'isRepayer', isRepayer);
@@ -1200,7 +1198,6 @@ class SecondaryApplicantsDB extends _SecondaryApplicantsDB
       SchemaProperty('middleName', RealmPropertyType.string),
       SchemaProperty('applicantId', RealmPropertyType.string),
       SchemaProperty('customerId', RealmPropertyType.string),
-      SchemaProperty('kycMode', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('customerType', RealmPropertyType.string),
       SchemaProperty('isRepayer', RealmPropertyType.bool),
@@ -5443,6 +5440,8 @@ class FieldsDB extends _FieldsDB
     SalesmanPayoutDB? salesmanPayout,
     int? retryCount,
     String? path,
+    String? dmsId,
+    String? gcpId,
   }) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'fieldTemplate', fieldTemplate);
@@ -5483,6 +5482,8 @@ class FieldsDB extends _FieldsDB
     RealmObjectBase.set(this, 'docId', docId);
     RealmObjectBase.set(this, 'retryCount', retryCount);
     RealmObjectBase.set(this, 'path', path);
+    RealmObjectBase.set(this, 'dmsId', dmsId);
+    RealmObjectBase.set(this, 'gcpId', gcpId);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -5695,6 +5696,16 @@ class FieldsDB extends _FieldsDB
   set path(String? value) => RealmObjectBase.set(this, 'path', value);
 
   @override
+  String? get dmsId => RealmObjectBase.get<String>(this, 'dmsId') as String?;
+  @override
+  set dmsId(String? value) => RealmObjectBase.set(this, 'dmsId', value);
+
+  @override
+  String? get gcpId => RealmObjectBase.get<String>(this, 'gcpId') as String?;
+  @override
+  set gcpId(String? value) => RealmObjectBase.set(this, 'gcpId', value);
+
+  @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
   @override
   set isActive(bool value) => RealmObjectBase.set(this, 'isActive', value);
@@ -5758,6 +5769,8 @@ class FieldsDB extends _FieldsDB
       'docId': docId.toEJson(),
       'retryCount': retryCount.toEJson(),
       'path': path.toEJson(),
+      'dmsId': dmsId.toEJson(),
+      'gcpId': gcpId.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -5826,6 +5839,8 @@ class FieldsDB extends _FieldsDB
           salesmanPayout: fromEJson(ejson['salesmanPayout']),
           retryCount: fromEJson(ejson['retryCount']),
           path: fromEJson(ejson['path']),
+          dmsId: fromEJson(ejson['dmsId']),
+          gcpId: fromEJson(ejson['gcpId']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -5876,6 +5891,8 @@ class FieldsDB extends _FieldsDB
       SchemaProperty('docId', RealmPropertyType.string),
       SchemaProperty('retryCount', RealmPropertyType.int, optional: true),
       SchemaProperty('path', RealmPropertyType.string, optional: true),
+      SchemaProperty('dmsId', RealmPropertyType.string, optional: true),
+      SchemaProperty('gcpId', RealmPropertyType.string, optional: true),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedSubStages', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'fields',
@@ -7741,7 +7758,8 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
     bool isActive, {
     Iterable<DeviationsDB> deviations = const [],
     Iterable<DeferralsDB> deferrals = const [],
-    Iterable<String> docId = const [],
+    Iterable<DeviationsConditionsDocumentMappingDB> documentMappingIds =
+        const [],
   }) {
     RealmObjectBase.set(this, 'personaType', personaType);
     RealmObjectBase.set(this, 'personaName', personaName);
@@ -7752,8 +7770,10 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
     RealmObjectBase.set<RealmList<DeferralsDB>>(
         this, 'deferrals', RealmList<DeferralsDB>(deferrals));
     RealmObjectBase.set(this, 'remarks', remarks);
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'docId', RealmList<String>(docId));
+    RealmObjectBase.set<RealmList<DeviationsConditionsDocumentMappingDB>>(
+        this,
+        'documentMappingIds',
+        RealmList<DeviationsConditionsDocumentMappingDB>(documentMappingIds));
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -7809,10 +7829,13 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
   set remarks(String value) => RealmObjectBase.set(this, 'remarks', value);
 
   @override
-  RealmList<String> get docId =>
-      RealmObjectBase.get<String>(this, 'docId') as RealmList<String>;
+  RealmList<DeviationsConditionsDocumentMappingDB> get documentMappingIds =>
+      RealmObjectBase.get<DeviationsConditionsDocumentMappingDB>(
+              this, 'documentMappingIds')
+          as RealmList<DeviationsConditionsDocumentMappingDB>;
   @override
-  set docId(covariant RealmList<String> value) =>
+  set documentMappingIds(
+          covariant RealmList<DeviationsConditionsDocumentMappingDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -7855,7 +7878,7 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
       'deviations': deviations.toEJson(),
       'deferrals': deferrals.toEJson(),
       'remarks': remarks.toEJson(),
-      'docId': docId.toEJson(),
+      'documentMappingIds': documentMappingIds.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -7881,7 +7904,7 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
           fromEJson(isActive),
           deviations: fromEJson(ejson['deviations']),
           deferrals: fromEJson(ejson['deferrals']),
-          docId: fromEJson(ejson['docId']),
+          documentMappingIds: fromEJson(ejson['documentMappingIds']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -7901,7 +7924,8 @@ class PersonaDeviationsDB extends _PersonaDeviationsDB
       SchemaProperty('deferrals', RealmPropertyType.object,
           linkTarget: 'DeferralsDB', collectionType: RealmCollectionType.list),
       SchemaProperty('remarks', RealmPropertyType.string),
-      SchemaProperty('docId', RealmPropertyType.string,
+      SchemaProperty('documentMappingIds', RealmPropertyType.object,
+          linkTarget: 'DeviationsConditionsDocumentMappingDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedOfferDataDB', RealmPropertyType.linkingObjects,
@@ -7922,13 +7946,16 @@ class ConditionsDB extends _ConditionsDB
     String conditionValue,
     String remarks,
     bool isActive, {
-    Iterable<String> docId = const [],
+    Iterable<DeviationsConditionsDocumentMappingDB> documentMappingIds =
+        const [],
   }) {
     RealmObjectBase.set(this, 'conditionKey', conditionKey);
     RealmObjectBase.set(this, 'conditionValue', conditionValue);
     RealmObjectBase.set(this, 'remarks', remarks);
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'docId', RealmList<String>(docId));
+    RealmObjectBase.set<RealmList<DeviationsConditionsDocumentMappingDB>>(
+        this,
+        'documentMappingIds',
+        RealmList<DeviationsConditionsDocumentMappingDB>(documentMappingIds));
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -7954,10 +7981,13 @@ class ConditionsDB extends _ConditionsDB
   set remarks(String value) => RealmObjectBase.set(this, 'remarks', value);
 
   @override
-  RealmList<String> get docId =>
-      RealmObjectBase.get<String>(this, 'docId') as RealmList<String>;
+  RealmList<DeviationsConditionsDocumentMappingDB> get documentMappingIds =>
+      RealmObjectBase.get<DeviationsConditionsDocumentMappingDB>(
+              this, 'documentMappingIds')
+          as RealmList<DeviationsConditionsDocumentMappingDB>;
   @override
-  set docId(covariant RealmList<String> value) =>
+  set documentMappingIds(
+          covariant RealmList<DeviationsConditionsDocumentMappingDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -7995,7 +8025,7 @@ class ConditionsDB extends _ConditionsDB
       'conditionKey': conditionKey.toEJson(),
       'conditionValue': conditionValue.toEJson(),
       'remarks': remarks.toEJson(),
-      'docId': docId.toEJson(),
+      'documentMappingIds': documentMappingIds.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -8015,7 +8045,7 @@ class ConditionsDB extends _ConditionsDB
           fromEJson(conditionValue),
           fromEJson(remarks),
           fromEJson(isActive),
-          docId: fromEJson(ejson['docId']),
+          documentMappingIds: fromEJson(ejson['documentMappingIds']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -8029,13 +8059,96 @@ class ConditionsDB extends _ConditionsDB
       SchemaProperty('conditionKey', RealmPropertyType.string),
       SchemaProperty('conditionValue', RealmPropertyType.string),
       SchemaProperty('remarks', RealmPropertyType.string),
-      SchemaProperty('docId', RealmPropertyType.string,
+      SchemaProperty('documentMappingIds', RealmPropertyType.object,
+          linkTarget: 'DeviationsConditionsDocumentMappingDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('isActive', RealmPropertyType.bool),
       SchemaProperty('linkedOfferDataDB', RealmPropertyType.linkingObjects,
           linkOriginProperty: 'offerConditions',
           collectionType: RealmCollectionType.list,
           linkTarget: 'OfferDataDB'),
+    ]);
+  }();
+
+  @override
+  SchemaObject get objectSchema => RealmObjectBase.getSchema(this) ?? schema;
+}
+
+class DeviationsConditionsDocumentMappingDB
+    extends _DeviationsConditionsDocumentMappingDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  DeviationsConditionsDocumentMappingDB({
+    String? docId,
+    String? dmsId,
+    String? gcpId,
+  }) {
+    RealmObjectBase.set(this, 'docId', docId);
+    RealmObjectBase.set(this, 'dmsId', dmsId);
+    RealmObjectBase.set(this, 'gcpId', gcpId);
+  }
+
+  DeviationsConditionsDocumentMappingDB._();
+
+  @override
+  String? get docId => RealmObjectBase.get<String>(this, 'docId') as String?;
+  @override
+  set docId(String? value) => RealmObjectBase.set(this, 'docId', value);
+
+  @override
+  String? get dmsId => RealmObjectBase.get<String>(this, 'dmsId') as String?;
+  @override
+  set dmsId(String? value) => RealmObjectBase.set(this, 'dmsId', value);
+
+  @override
+  String? get gcpId => RealmObjectBase.get<String>(this, 'gcpId') as String?;
+  @override
+  set gcpId(String? value) => RealmObjectBase.set(this, 'gcpId', value);
+
+  @override
+  Stream<RealmObjectChanges<DeviationsConditionsDocumentMappingDB>>
+      get changes =>
+          RealmObjectBase.getChanges<DeviationsConditionsDocumentMappingDB>(
+              this);
+
+  @override
+  Stream<RealmObjectChanges<DeviationsConditionsDocumentMappingDB>> changesFor(
+          [List<String>? keyPaths]) =>
+      RealmObjectBase.getChangesFor<DeviationsConditionsDocumentMappingDB>(
+          this, keyPaths);
+
+  @override
+  DeviationsConditionsDocumentMappingDB freeze() =>
+      RealmObjectBase.freezeObject<DeviationsConditionsDocumentMappingDB>(this);
+
+  EJsonValue toEJson() {
+    return <String, dynamic>{
+      'docId': docId.toEJson(),
+      'dmsId': dmsId.toEJson(),
+      'gcpId': gcpId.toEJson(),
+    };
+  }
+
+  static EJsonValue _toEJson(DeviationsConditionsDocumentMappingDB value) =>
+      value.toEJson();
+  static DeviationsConditionsDocumentMappingDB _fromEJson(EJsonValue ejson) {
+    if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
+    return DeviationsConditionsDocumentMappingDB(
+      docId: fromEJson(ejson['docId']),
+      dmsId: fromEJson(ejson['dmsId']),
+      gcpId: fromEJson(ejson['gcpId']),
+    );
+  }
+
+  static final schema = () {
+    RealmObjectBase.registerFactory(DeviationsConditionsDocumentMappingDB._);
+    register(_toEJson, _fromEJson);
+    return const SchemaObject(
+        ObjectType.realmObject,
+        DeviationsConditionsDocumentMappingDB,
+        'DeviationsConditionsDocumentMappingDB', [
+      SchemaProperty('docId', RealmPropertyType.string, optional: true),
+      SchemaProperty('dmsId', RealmPropertyType.string, optional: true),
+      SchemaProperty('gcpId', RealmPropertyType.string, optional: true),
     ]);
   }();
 

@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'change_request_offer.dart';
@@ -6,6 +7,7 @@ part of 'change_request_offer.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class ChangeRequestOfferDB extends _ChangeRequestOfferDB
     with RealmEntity, RealmObjectBase, RealmObject {

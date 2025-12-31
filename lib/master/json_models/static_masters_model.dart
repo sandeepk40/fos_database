@@ -18,6 +18,7 @@ import "../tables/mitigants_master.dart";
 import "../tables/poa_type_master.dart";
 import "../tables/residence_ownership_master.dart";
 import "../tables/residency_type_master.dart";
+import "../tables/valuation_vendor_master.dart";
 import "../tables/vehicle_industry_cv_master.dart";
 import "../tables/withdraw_reason_master.dart";
 
@@ -112,37 +113,40 @@ class StaticMastersModel {
   @JsonKey(name: "customer_segment_go_decision")
   List<CustomerSegmentGoDecisionModel>? customerSegmentGoDecisionMaster;
 
-  StaticMastersModel({
-    this.residenceType,
-    this.residenceOwnerShip,
-    this.customerSegment,
-    this.mitigants,
-    this.relationShip,
-    this.gender,
-    this.coverage,
-    this.familyConstruct,
-    this.insuranceComboOption,
-    this.cropCategory,
-    this.cropType,
-    this.withdrawReason,
-    this.deferralReason,
-    this.changeOfBusinessUnit,
-    this.constitution,
-    this.educationalQualification,
-    this.maritalStatus,
-    this.employmentType,
-    this.nationality,
-    this.installmentFrequency,
-    this.poiType,
-    this.poaType,
-    this.addressProofType,
-    this.customerRelationship,
-    this.language,
-    this.insuranceCompanyMaster,
-    this.vehicleIndustryCvMaster,
-    this.geoCoverageMaster,
-    this.customerSegmentGoDecisionMaster
-  });
+  @JsonKey(name: "valuation_vendor_config")
+  List<ValuationVendorConfigModel>? valuationVendorMasterDB;
+
+  StaticMastersModel(
+      {this.residenceType,
+      this.residenceOwnerShip,
+      this.customerSegment,
+      this.mitigants,
+      this.relationShip,
+      this.gender,
+      this.coverage,
+      this.familyConstruct,
+      this.insuranceComboOption,
+      this.cropCategory,
+      this.cropType,
+      this.withdrawReason,
+      this.deferralReason,
+      this.changeOfBusinessUnit,
+      this.constitution,
+      this.educationalQualification,
+      this.maritalStatus,
+      this.employmentType,
+      this.nationality,
+      this.installmentFrequency,
+      this.poiType,
+      this.poaType,
+      this.addressProofType,
+      this.customerRelationship,
+      this.language,
+      this.insuranceCompanyMaster,
+      this.vehicleIndustryCvMaster,
+      this.geoCoverageMaster,
+      this.customerSegmentGoDecisionMaster,
+      this.valuationVendorMasterDB});
 
   factory StaticMastersModel.fromJson(Map<String, dynamic> json) =>
       _$StaticMastersModelFromJson(json);
@@ -814,13 +818,11 @@ class GeoCoverageModel {
 
   Map<String, dynamic> toJson() => _$GeoCoverageModelToJson(this);
 
-  GeoCoverageMasterDB get dbObject =>
-      GeoCoverageMasterDB(code, name: name);
+  GeoCoverageMasterDB get dbObject => GeoCoverageMasterDB(code, name: name);
 }
 
 @JsonSerializable()
 class CustomerSegmentGoDecisionModel {
-
   @JsonKey(name: "customer_segment")
   final String? customerSegment;
 
@@ -846,8 +848,64 @@ class CustomerSegmentGoDecisionModel {
   Map<String, dynamic> toJson() => _$CustomerSegmentGoDecisionModelToJson(this);
 
   CustomerSegmentGoDecisionMasterDB get dbObject =>
-      CustomerSegmentGoDecisionMasterDB(customerSegment: customerSegment, captiveType : captiveType,
-    goDecision: goDecision,
-    stabilityProof: stabilityProof);
+      CustomerSegmentGoDecisionMasterDB(
+          customerSegment: customerSegment,
+          captiveType: captiveType,
+          goDecision: goDecision,
+          stabilityProof: stabilityProof);
 }
 
+@JsonSerializable()
+class ValuationVendorConfigModel {
+  @JsonKey(name: "vertical_code")
+  final String? verticalCode;
+
+  @JsonKey(name: "contractTypeCode")
+  final String? contractTypeCode;
+
+  @JsonKey(name: "ruleKey")
+  final String? ruleKey;
+
+  @JsonKey(name: "vendorName")
+  final String? vendorName;
+
+  @JsonKey(name: "priorityIndex")
+  final int? priorityIndex;
+
+  @JsonKey(name: "isEnabled")
+  final bool? isEnabled;
+
+  @JsonKey(name: "isEnabledInitiateValuation")
+  final bool? isEnabledInitiateValuation;
+
+  @JsonKey(name: "isEnabledReportDownload")
+  final bool? isEnabledReportDownload;
+
+  ValuationVendorConfigModel(
+      {required this.verticalCode,
+      required this.contractTypeCode,
+      required this.ruleKey,
+      required this.vendorName,
+      required this.priorityIndex,
+      required this.isEnabled,
+      required this.isEnabledInitiateValuation,
+      required this.isEnabledReportDownload});
+
+  factory ValuationVendorConfigModel.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$ValuationVendorConfigModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ValuationVendorConfigModelToJson(this);
+
+  ValuationVendorMasterDB get toDbObject => ValuationVendorMasterDB(
+        verticalCode: verticalCode,
+        contractTypeCode: contractTypeCode,
+        ruleKey: ruleKey,
+        vendorName: vendorName,
+        priorityIndex: priorityIndex,
+        isEnabled: isEnabled,
+        isEnabledInitiateValuation: isEnabledInitiateValuation,
+        isEnabledReportDownload: isEnabledReportDownload,
+      );
+}

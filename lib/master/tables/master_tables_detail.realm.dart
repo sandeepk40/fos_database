@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'master_tables_detail.dart';
@@ -6,6 +7,7 @@ part of 'master_tables_detail.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class MasterTablesDetailDB extends _MasterTablesDetailDB
     with RealmEntity, RealmObjectBase, RealmObject {

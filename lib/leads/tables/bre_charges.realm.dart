@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'bre_charges.dart';
@@ -6,6 +7,7 @@ part of 'bre_charges.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class BREChargesDB extends _BREChargesDB
     with RealmEntity, RealmObjectBase, RealmObject {

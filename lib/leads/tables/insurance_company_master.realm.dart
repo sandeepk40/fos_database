@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'insurance_company_master.dart';
@@ -6,6 +7,7 @@ part of 'insurance_company_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class InsuranceCompanyMasterDB extends _InsuranceCompanyMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {

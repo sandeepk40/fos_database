@@ -557,6 +557,8 @@ class _FieldsDB {
   late String docId;
   late int? retryCount;
   late String? path;
+  late String? dmsId;
+  late String? gcpId;
 
   @Backlink(#fields)
   late Iterable<_SubStagesDB> linkedSubStages;
@@ -757,7 +759,7 @@ class _PersonaDeviationsDB {
   late List<_DeviationsDB> deviations;
   late List<_DeferralsDB> deferrals;
   late String remarks;
-  late List<String> docId;
+  late List<_DeviationsConditionsDocumentMappingDB> documentMappingIds;
 
   @Backlink(#offerDeviations)
   late Iterable<_OfferDataDB> linkedOfferDataDB;
@@ -771,13 +773,20 @@ class _ConditionsDB {
   late String conditionKey;
   late String conditionValue;
   late String remarks;
-  late List<String> docId;
+  late List<_DeviationsConditionsDocumentMappingDB> documentMappingIds;
 
   @Backlink(#offerConditions)
   late Iterable<_OfferDataDB> linkedOfferDataDB;
 
   // Maintainable field
   late bool isActive;
+}
+
+@RealmModel()
+class _DeviationsConditionsDocumentMappingDB {
+  late String? docId;
+  late String? dmsId;
+  late String? gcpId;
 }
 
 @RealmModel()

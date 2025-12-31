@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'external_agency_name_master.dart';
@@ -6,6 +7,7 @@ part of 'external_agency_name_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class ExternalAgencyNameMasterDB extends _ExternalAgencyNameMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {

@@ -61,7 +61,7 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
           doc.thumbnail = currentDocument.thumbnail;
           doc.docImageName = currentDocument.docImageName;
           doc.isNew = currentDocument.isNew;
-          doc.docId = currentDocument.docId;
+          doc.documentId = currentDocument.documentId;
           doc.canDeleteDocument = currentDocument.canDeleteDocument;
           doc.isDeleted = currentDocument.isDeleted;
           doc.isOSV = currentDocument.isOSV;
@@ -143,7 +143,7 @@ class UploadDocumentConnectorImpl implements UploadDocumentConnector {
 
       if (doc != null) {
         _realm.write(() {
-          if (isForceDelete || (doc.isNew == true && doc.docId.isEmpty)) {
+          if (isForceDelete || (doc.isNew == true && doc.documentId.isEmpty)) {
             _realm.delete(doc);
           } else {
             doc.isDeleted = true;

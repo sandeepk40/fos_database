@@ -252,15 +252,22 @@ abstract class MasterDatabaseConnector with CoreDBUtil {
 
   UpdatedBankMasterDB? queryUpdatedBankDetailsBankMaster({required String id});
 
+  List<String> queryExternalAgencyName(
+      {required String verticalCode,
+      required String contractType,
+      required String selectValuator});
+
+  List<bool> queryValuationButtonVisibility(
+      {required String verticalCode,
+      required String contractType,
+      required String selectValuator,
+      required String selectAgencyName});
+
   List<CustomerSegmentGoDecisionMasterDB> queryCustomerSegmentGoDecisionList();
 
-  bool? fetchCustomerSegmentCaptiveTypeGoNoGoDecision({
-    String? customerSegment,
-    String? captiveType
-  });
+  bool? fetchCustomerSegmentCaptiveTypeGoNoGoDecision(
+      {String? customerSegment, String? captiveType});
 
-  List<String> fetchCustomerSegmentCaptiveTypeStabilityProofList({
-    String? customerSegment,
-    String? captiveType
-  });
+  List<String> fetchCustomerSegmentCaptiveTypeStabilityProofList(
+      {String? customerSegment, String? captiveType});
 }

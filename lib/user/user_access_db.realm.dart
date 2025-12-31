@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'user_access_db.dart';
@@ -6,6 +7,7 @@ part of 'user_access_db.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class UserAccessDB extends _UserAccessDB
     with RealmEntity, RealmObjectBase, RealmObject {

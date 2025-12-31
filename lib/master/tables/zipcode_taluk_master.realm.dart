@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'zipcode_taluk_master.dart';
@@ -6,6 +7,7 @@ part of 'zipcode_taluk_master.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class ZipCodeTalukMasterDB extends _ZipCodeTalukMasterDB
     with RealmEntity, RealmObjectBase, RealmObject {

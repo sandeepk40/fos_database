@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'deferred_image_info.dart';
@@ -6,6 +7,7 @@ part of 'deferred_image_info.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class DeferredImageInfoDB extends _DeferredImageInfoDB
     with RealmEntity, RealmObjectBase, RealmObject {

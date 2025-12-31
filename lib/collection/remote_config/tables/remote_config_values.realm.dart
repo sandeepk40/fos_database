@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'remote_config_values.dart';
@@ -6,6 +7,7 @@ part of 'remote_config_values.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class RemoteConfigValue extends _RemoteConfigValue
     with RealmEntity, RealmObjectBase, RealmObject {

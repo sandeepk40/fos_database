@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'collections_notifications_db.dart';
@@ -6,6 +7,7 @@ part of 'collections_notifications_db.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class CollectionsNotificationsDB extends _CollectionsNotificationsDB
     with RealmEntity, RealmObjectBase, RealmObject {

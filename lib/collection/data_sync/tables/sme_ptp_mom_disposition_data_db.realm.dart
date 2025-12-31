@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'sme_ptp_mom_disposition_data_db.dart';
@@ -6,6 +7,7 @@ part of 'sme_ptp_mom_disposition_data_db.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class SMEPTPMOMDispositionDataDB extends _SMEPTPMOMDispositionDataDB
     with RealmEntity, RealmObjectBase, RealmObject {

@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'upload_document_db.dart';
@@ -6,6 +7,7 @@ part of 'upload_document_db.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class DocumentChecklistDB extends _DocumentChecklistDB
     with RealmEntity, RealmObjectBase, RealmObject {
@@ -113,7 +115,9 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     bool isNew,
     bool autoDeferral,
     bool displayOnDocUploadScreen,
-    String docId,
+    String documentId,
+    String dmsId,
+    String gcpId,
     bool canDeleteDocument,
     String applicationStage,
     String customerStage,
@@ -145,7 +149,9 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
     RealmObjectBase.set(this, 'autoDeferral', autoDeferral);
     RealmObjectBase.set(
         this, 'displayOnDocUploadScreen', displayOnDocUploadScreen);
-    RealmObjectBase.set(this, 'docId', docId);
+    RealmObjectBase.set(this, 'documentId', documentId);
+    RealmObjectBase.set(this, 'dmsId', dmsId);
+    RealmObjectBase.set(this, 'gcpId', gcpId);
     RealmObjectBase.set(this, 'canDeleteDocument', canDeleteDocument);
     RealmObjectBase.set(this, 'applicationStage', applicationStage);
     RealmObjectBase.set(this, 'customerStage', customerStage);
@@ -246,9 +252,21 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       RealmObjectBase.set(this, 'displayOnDocUploadScreen', value);
 
   @override
-  String get docId => RealmObjectBase.get<String>(this, 'docId') as String;
+  String get documentId =>
+      RealmObjectBase.get<String>(this, 'documentId') as String;
   @override
-  set docId(String value) => RealmObjectBase.set(this, 'docId', value);
+  set documentId(String value) =>
+      RealmObjectBase.set(this, 'documentId', value);
+
+  @override
+  String get dmsId => RealmObjectBase.get<String>(this, 'dmsId') as String;
+  @override
+  set dmsId(String value) => RealmObjectBase.set(this, 'dmsId', value);
+
+  @override
+  String get gcpId => RealmObjectBase.get<String>(this, 'gcpId') as String;
+  @override
+  set gcpId(String value) => RealmObjectBase.set(this, 'gcpId', value);
 
   @override
   bool get canDeleteDocument =>
@@ -382,7 +400,9 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       'isNew': isNew.toEJson(),
       'autoDeferral': autoDeferral.toEJson(),
       'displayOnDocUploadScreen': displayOnDocUploadScreen.toEJson(),
-      'docId': docId.toEJson(),
+      'documentId': documentId.toEJson(),
+      'dmsId': dmsId.toEJson(),
+      'gcpId': gcpId.toEJson(),
       'canDeleteDocument': canDeleteDocument.toEJson(),
       'applicationStage': applicationStage.toEJson(),
       'customerStage': customerStage.toEJson(),
@@ -421,7 +441,9 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
         'isNew': EJsonValue isNew,
         'autoDeferral': EJsonValue autoDeferral,
         'displayOnDocUploadScreen': EJsonValue displayOnDocUploadScreen,
-        'docId': EJsonValue docId,
+        'documentId': EJsonValue documentId,
+        'dmsId': EJsonValue dmsId,
+        'gcpId': EJsonValue gcpId,
         'canDeleteDocument': EJsonValue canDeleteDocument,
         'applicationStage': EJsonValue applicationStage,
         'customerStage': EJsonValue customerStage,
@@ -453,7 +475,9 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
           fromEJson(isNew),
           fromEJson(autoDeferral),
           fromEJson(displayOnDocUploadScreen),
-          fromEJson(docId),
+          fromEJson(documentId),
+          fromEJson(dmsId),
+          fromEJson(gcpId),
           fromEJson(canDeleteDocument),
           fromEJson(applicationStage),
           fromEJson(customerStage),
@@ -493,7 +517,9 @@ class UploadDocumentsDataModelDB extends _UploadDocumentsDataModelDB
       SchemaProperty('isNew', RealmPropertyType.bool),
       SchemaProperty('autoDeferral', RealmPropertyType.bool),
       SchemaProperty('displayOnDocUploadScreen', RealmPropertyType.bool),
-      SchemaProperty('docId', RealmPropertyType.string),
+      SchemaProperty('documentId', RealmPropertyType.string),
+      SchemaProperty('dmsId', RealmPropertyType.string),
+      SchemaProperty('gcpId', RealmPropertyType.string),
       SchemaProperty('canDeleteDocument', RealmPropertyType.bool),
       SchemaProperty('applicationStage', RealmPropertyType.string),
       SchemaProperty('customerStage', RealmPropertyType.string),

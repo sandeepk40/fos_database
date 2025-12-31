@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'customer_detail.dart';
@@ -6,6 +7,7 @@ part of 'customer_detail.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class CustomerDetailDB extends _CustomerDetailDB
     with RealmEntity, RealmObjectBase, RealmObject {

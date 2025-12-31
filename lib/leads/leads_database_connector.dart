@@ -244,7 +244,6 @@ abstract class LeadsDatabaseConnector with CoreDBUtil {
       required String customerId});
 
   void updateStageInLeadDB({required PrimaryStagesDB details});
-
 }
 
 class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
@@ -366,6 +365,7 @@ class LeadsDatabaseConnectorImpl implements LeadsDatabaseConnector {
           SMEPTPMOMDispositionDataDB.schema,
           SMEPTPMOMSubDispositionDataDB.schema,
           UserAccessDB.schema,
+          DeviationsConditionsDocumentMappingDB.schema,
           CustomerSegmentGoDecisionMasterDB.schema,
           NonCustomerVisitDB.schema
         ], schemaVersion: buildNumber)) {
