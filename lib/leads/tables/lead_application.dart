@@ -606,6 +606,7 @@ class _LabelModelDB {
   late String uniqueId;
   late String name;
   late String amount;
+  late String chargeId;
 
   // Maintainable field
   late bool isActive;

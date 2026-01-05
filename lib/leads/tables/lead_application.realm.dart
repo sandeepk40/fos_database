@@ -6190,11 +6190,13 @@ class LabelModelDB extends _LabelModelDB
     String uniqueId,
     String name,
     String amount,
+    String chargeId,
     bool isActive,
   ) {
     RealmObjectBase.set(this, 'uniqueId', uniqueId);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'amount', amount);
+    RealmObjectBase.set(this, 'chargeId', chargeId);
     RealmObjectBase.set(this, 'isActive', isActive);
   }
 
@@ -6215,6 +6217,12 @@ class LabelModelDB extends _LabelModelDB
   String get amount => RealmObjectBase.get<String>(this, 'amount') as String;
   @override
   set amount(String value) => RealmObjectBase.set(this, 'amount', value);
+
+  @override
+  String get chargeId =>
+      RealmObjectBase.get<String>(this, 'chargeId') as String;
+  @override
+  set chargeId(String value) => RealmObjectBase.set(this, 'chargeId', value);
 
   @override
   bool get isActive => RealmObjectBase.get<bool>(this, 'isActive') as bool;
@@ -6238,6 +6246,7 @@ class LabelModelDB extends _LabelModelDB
       'uniqueId': uniqueId.toEJson(),
       'name': name.toEJson(),
       'amount': amount.toEJson(),
+      'chargeId': chargeId.toEJson(),
       'isActive': isActive.toEJson(),
     };
   }
@@ -6250,12 +6259,14 @@ class LabelModelDB extends _LabelModelDB
         'uniqueId': EJsonValue uniqueId,
         'name': EJsonValue name,
         'amount': EJsonValue amount,
+        'chargeId': EJsonValue chargeId,
         'isActive': EJsonValue isActive,
       } =>
         LabelModelDB(
           fromEJson(uniqueId),
           fromEJson(name),
           fromEJson(amount),
+          fromEJson(chargeId),
           fromEJson(isActive),
         ),
       _ => raiseInvalidEJson(ejson),
@@ -6270,6 +6281,7 @@ class LabelModelDB extends _LabelModelDB
       SchemaProperty('uniqueId', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('amount', RealmPropertyType.string),
+      SchemaProperty('chargeId', RealmPropertyType.string),
       SchemaProperty('isActive', RealmPropertyType.bool),
     ]);
   }();
