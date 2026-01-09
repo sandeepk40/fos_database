@@ -32,6 +32,7 @@ class RemoteConfigData extends _RemoteConfigData
     int? sourceOfFundAmountDynamicQR,
     String? pddUrl,
     bool? shouldEnableLockUser,
+    bool? enableSsoOTPLoginFlow,
     String? broadcastMessage,
     bool? isBroadCastEnable,
     int? broadCastVersion,
@@ -59,6 +60,7 @@ class RemoteConfigData extends _RemoteConfigData
         this, 'sourceOfFundAmountDynamicQR', sourceOfFundAmountDynamicQR);
     RealmObjectBase.set(this, 'pddUrl', pddUrl);
     RealmObjectBase.set(this, 'shouldEnableLockUser', shouldEnableLockUser);
+    RealmObjectBase.set(this, 'enableSsoOTPLoginFlow', enableSsoOTPLoginFlow);
     RealmObjectBase.set(this, 'broadcastMessage', broadcastMessage);
     RealmObjectBase.set(this, 'isBroadCastEnable', isBroadCastEnable);
     RealmObjectBase.set(this, 'broadCastVersion', broadCastVersion);
@@ -204,6 +206,13 @@ class RemoteConfigData extends _RemoteConfigData
       RealmObjectBase.set(this, 'shouldEnableLockUser', value);
 
   @override
+  bool? get enableSsoOTPLoginFlow =>
+      RealmObjectBase.get<bool>(this, 'enableSsoOTPLoginFlow') as bool?;
+  @override
+  set enableSsoOTPLoginFlow(bool? value) =>
+      RealmObjectBase.set(this, 'enableSsoOTPLoginFlow', value);
+
+  @override
   String? get broadcastMessage =>
       RealmObjectBase.get<String>(this, 'broadcastMessage') as String?;
   @override
@@ -266,6 +275,7 @@ class RemoteConfigData extends _RemoteConfigData
       'sourceOfFundAmountDynamicQR': sourceOfFundAmountDynamicQR.toEJson(),
       'pddUrl': pddUrl.toEJson(),
       'shouldEnableLockUser': shouldEnableLockUser.toEJson(),
+      'enableSsoOTPLoginFlow': enableSsoOTPLoginFlow.toEJson(),
       'broadcastMessage': broadcastMessage.toEJson(),
       'isBroadCastEnable': isBroadCastEnable.toEJson(),
       'broadCastVersion': broadCastVersion.toEJson(),
@@ -303,6 +313,7 @@ class RemoteConfigData extends _RemoteConfigData
               fromEJson(ejson['sourceOfFundAmountDynamicQR']),
           pddUrl: fromEJson(ejson['pddUrl']),
           shouldEnableLockUser: fromEJson(ejson['shouldEnableLockUser']),
+          enableSsoOTPLoginFlow: fromEJson(ejson['enableSsoOTPLoginFlow']),
           broadcastMessage: fromEJson(ejson['broadcastMessage']),
           isBroadCastEnable: fromEJson(ejson['isBroadCastEnable']),
           broadCastVersion: fromEJson(ejson['broadCastVersion']),
@@ -349,6 +360,8 @@ class RemoteConfigData extends _RemoteConfigData
           optional: true),
       SchemaProperty('pddUrl', RealmPropertyType.string, optional: true),
       SchemaProperty('shouldEnableLockUser', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('enableSsoOTPLoginFlow', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('broadcastMessage', RealmPropertyType.string,
           optional: true),
