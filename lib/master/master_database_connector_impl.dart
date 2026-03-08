@@ -439,7 +439,7 @@ class MasterDatabaseConnectorImpl implements MasterDatabaseConnector {
     try {
       if (locationCode.isNotEmpty) {
         if (locationCode.contains("-")) {
-          locationCode = locationCode.split("-").first.trim();
+          // locationCode = locationCode.split("-").first.trim();
         }
         dealer = _realm
             .query<DealerLocationMasterDB>("code == \$0", [locationCode]).first;
